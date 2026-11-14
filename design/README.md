@@ -1,24 +1,29 @@
 # UI mockups
 
-Eleven phone screens (390 x 844) covering the journey from sign-up to family sharing.
+Sixteen phone screens (390 x 844) in three groups: Me, Us and Match.
 
 Live, clickable canvas: https://claude.ai/artifact/NyXurP8UQnbQ3o8Ai4knYw (private to the owner unless shared).
 
 The files in `mockups/` are the source of that canvas. Each `.dc.html` file is one screen, and `canvas.json` holds the layout. They load a runtime script from the canvas, so they do not render when opened directly from this folder. Treat them as the design reference for colours, type, spacing and copy.
 
-| # | File | Screen |
-| --- | --- | --- |
-| 1 | `Main.dc.html` | Welcome |
-| 2 | `Quiz.dc.html` | Expectations quiz |
-| 3 | `Home.dc.html` | Home |
-| 4 | `Learn.dc.html` | Ten principles |
-| 5 | `Lesson.dc.html` | Module lesson |
-| 6 | `Coach.dc.html` | AI coach |
-| 7 | `Matches.dc.html` | Weekly matches |
-| 8 | `Match.dc.html` | Match fit |
-| 9 | `Chat.dc.html` | Guided chat |
-| 10 | `Family.dc.html` | Share with family |
-| 11 | `Membership.dc.html` | Membership |
+| # | File | Screen | Mode |
+| --- | --- | --- | --- |
+| 1 | `Main.dc.html` | Welcome | Me |
+| 2 | `Quiz.dc.html` | Expectations quiz | Me |
+| 3 | `Home.dc.html` | Today | Me |
+| 4 | `Checkin.dc.html` | Daily check-in | Me |
+| 5 | `Coach.dc.html` | Private coach | Me |
+| 6 | `Learn.dc.html` | Ten principles | Me |
+| 7 | `Lesson.dc.html` | Module lesson | Me |
+| 8 | `Invite.dc.html` | Invite your partner | Us |
+| 9 | `Us.dc.html` | Shared space | Us |
+| 10 | `Talk.dc.html` | Mediated conversation | Us |
+| 11 | `Agreements.dc.html` | Agreements | Us |
+| 12 | `Membership.dc.html` | Couple plan | Us |
+| 13 | `Matches.dc.html` | Weekly matches | Match |
+| 14 | `Match.dc.html` | Match fit | Match |
+| 15 | `Chat.dc.html` | Guided chat | Match |
+| 16 | `Family.dc.html` | Share with family | Match |
 
 ## Visual language
 

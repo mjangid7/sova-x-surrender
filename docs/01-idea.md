@@ -2,45 +2,41 @@
 
 Nov 14, 2026 · @Mukund
 
-Surrender is a relationship app for Indians aged 18 to 35, including separated and divorced people. Matching is for members aged 24 and over, and younger members get the coach without matching. It is built on five things a good relationship needs: understanding, compatibility, accountability, respect and responsibility. It matches on declared expectations, teaches the principles behind lasting relationships, and gives every user a free AI relationship coach.
+Surrender is a daily relationship app for Indian adults. It helps one person become a good partner (Me), helps a couple run their life together (Us), and later helps singles find a compatible partner (Match). It is built on five foundations: understanding, compatibility, accountability, respect and responsibility.
 
 ## The problem
 
-Young Indians who want a serious, lasting relationship have two poor options, and neither prepares them for the relationship itself.
+Relationships in India get plenty of help starting and almost none continuing.
 
-| Option | What it does well | Where it fails |
+| Stage | What exists today | What is missing |
 | --- | --- | --- |
-| Matrimony sites | Serious intent, family comfort | Parent-driven, biodata and caste filters, no check on how two people will live together |
-| Dating apps | Self-driven, easy to start | Casual intent, heavily male, swipe fatigue, no path to commitment |
+| Finding a partner | Matrimony sites and dating apps | Any check on how two people will actually live together |
+| Being a couple, day to day | Advice from friends, family and social media | A neutral, shared place to talk through chores, money and family |
+| Becoming a better partner | General self-help content | Something personal, private and consistent |
 
 Three gaps follow from this:
 
 - **Expectations stay unspoken.** Couples discover differences on money, career, children and in-laws only after they have committed.
+- **Small issues pile up.** Who does what is never agreed, so the same argument returns every month.
 - **Nobody teaches the skills.** People enter relationships with ideas from films and social media, not from what has kept couples together.
-- **Separated and divorced people are sidelined.** They face stigma on matrimony sites and are not taken seriously on dating apps.
 
-## The idea
+## The idea: three modes in one app
 
-Surrender helps two people build a relationship as complementary partners, each trusting the other to lead where they are stronger.
+The app has three modes, and a person moves between them as their life changes.
+
+| Mode | Who it is for | What they get | When it launches |
+| --- | --- | --- | --- |
+| Me | Any adult, single or partnered | A private coach, a daily check-in, the ten principles, an expectations profile | First |
+| Us | Any couple, whether or not they met in the app | A shared space with an AI mediator, written agreements, weekly check-ins, appreciation notes | First |
+| Match | Singles aged 24 to 35, and separated or divorced people to about 38 | Matching on expectations, guided first conversations, family sharing | Later, city by city |
+
+A single person starts in Me. When they have a partner, the two move into Us. A couple who meet through Match move into Us as well and keep using the app, so a successful match does not end their use of the product.
 
 **What "surrender" means.** Acceptance of the other person as they are, and trust in them. It is mutual: each partner yields in some areas and leads in others. It never means one person has no say.
 
-**Who it is for.**
+**Scope of "life".** The app covers the parts of life two people share: the relationship itself, the home, money, family, and each person's own growth as a partner. It is not a general assistant for career, fitness or productivity.
 
-- Indians aged 24 to 35 who want a serious relationship, not casual dating.
-- Separated and divorced people, accepted up to about 38.
-- People who choose their own partner but want family involved at the right moment.
-
-**Under 24.** Adults aged 18 to 23 can join and use the coach, the expectations profile and the ten principles. They are not matched and are not shown to anyone. Matching opens for them when they turn 24.
-
-**What makes it different.**
-
-1. **Matching on expectations.** Each user declares where they want to lead, where they will follow and what is non-negotiable. The app matches people whose answers fit.
-2. **Learning before matching.** A short curriculum on ten principles of lasting relationships must be completed before chat unlocks.
-3. **A free AI relationship coach.** Private, always available, usable without ever matching.
-4. **Family sharing.** A user can send a match's profile to parents as a view-only link.
-
-**Positioning.** The app says what it is for: understanding, compatibility, accountability, respect and responsibility. It does not lead with marriage. The coach helps users think about marriage when they raise it. It is never framed against women, men or any movement. Roles are chosen by each couple, not assigned by the app.
+**Positioning.** The app says what it is for: understanding, compatibility, accountability, respect and responsibility. It is never framed against women, men or any movement, and roles are chosen by each couple. It does not lead with marriage. The coach helps users think about marriage when they raise it.
 
 ## The five foundations
 
@@ -48,71 +44,81 @@ Everything in the app serves one of five things a good relationship needs.
 
 | Foundation | What it means | Where it shows in the app |
 | --- | --- | --- |
-| Understanding | Knowing yourself and the other person as they are | The expectations profile, the coach, guided first conversations |
-| Compatibility | Wanting the same kind of life and the same division of roles | Matching on expectations across seven areas |
-| Accountability | Doing what you said you would, and owning your part | ID verification, honest relationship status, commitments the coach follows up |
-| Respect | Disagreeing without contempt, and giving each other a real say | The ten principles, reporting, removal for disrespect |
-| Responsibility | Carrying your share and being someone a partner can rely on | Agreed roles, the curriculum exercises, readiness coaching |
+| Understanding | Knowing yourself and the other person as they are | Mediated conversations, the coach, the expectations profile |
+| Compatibility | Wanting the same kind of life and the same division of roles | Couples compare expectations. Singles are matched on them |
+| Accountability | Doing what you said you would, and owning your part | Written agreements with follow-ups, the daily check-in |
+| Respect | Disagreeing without contempt, and giving each other a real say | The mediator's ground rules, the ten principles |
+| Responsibility | Carrying your share and being someone a partner can rely on | Visible roles and shared commitments |
 
-Marriage is not part of the pitch or the sign-up. A user who wants to understand marriage, or decide whether they are ready for it, explores that privately with the coach.
+## A day and a week in the app
 
-## How it works
+The app earns a place in daily life through small, regular moments, not long sessions.
 
-A user moves through six steps, and the coach is available at every one.
+| When | In Me | In Us |
+| --- | --- | --- |
+| Daily, two minutes | A check-in: how you are and one thing on your mind. The coach replies | One appreciation for your partner, and any agreement due today |
+| When something comes up | Think it through privately with the coach | Open a topic and let the mediator guide you both |
+| Weekly, fifteen minutes | A private reflection on the week | A check-in together: what went well, what to adjust, one new agreement |
+| Monthly | A view of your own progress | A review of your agreements and expectations |
 
-1. **Sign up and verify.** Phone number, then government ID check. Marital status is declared honestly: single, separated or divorced.
-2. **Build the expectations profile.** A guided quiz on money, career, children, household, in-laws, decision-making and emotional needs. For each area the user marks lead, follow, share or non-negotiable.
-3. **Complete the curriculum.** Ten short modules, one per principle, with real-life scenarios. Finishing them unlocks matching.
-4. **Get matched.** From age 24, a small number of suggested matches per week, each with a plain explanation of where the two fit and where they differ.
-5. **Talk, with prompts.** Chat opens with guided questions on the areas where the two differ, so hard topics come up early.
-6. **Involve family.** Either person can share the other's profile with parents as a view-only link, with consent.
+## How a mediated conversation works
 
-Matching opens city by city once a city has enough verified users with a healthy share of women. Sign-up, the curriculum and the coach work everywhere in India from day one.
+A mediated conversation turns a recurring argument into a written agreement in six steps.
+
+1. **Open a topic.** One partner names it, for example "Splitting household chores".
+2. **Each gives their side.** Both write in turn, and the mediator reflects each view back before anyone replies.
+3. **Find the common ground.** The mediator says what both want and where they differ.
+4. **Choose a way forward.** The mediator offers options. The couple decides.
+5. **Write the agreement.** The outcome is saved with who does what and a date to review it.
+6. **Follow up.** The app checks in on the agreement, and either partner can reopen the topic.
+
+The mediator never takes a side, and it stops mediating if it sees signs of abuse or control.
 
 ## Why it can work and what could kill it
 
-The idea is viable if women join in meaningful numbers, and that is unproven today.
+Me and Us are useful from the first day with no city density or gender ratio to reach, which removes the largest risk of the earlier matching-first plan.
 
 **Strengths**
 
-- **A real gap.** Many people want something between a parent-run matrimony site and a casual dating app.
-- **Expectation fit matters.** Couples tend to do well when their expectations match, whether traditional or modern. Mismatch is what hurts.
-- **An underserved group.** Separated and divorced people have few respectful options.
-- **A reason to return.** The coach and curriculum give value on days when there are no matches.
+- **Daily use.** Check-ins, agreements and appreciation give a reason to open the app every day.
+- **Success keeps the user.** A dating app loses its best users when they pair up. Here they move into Us.
+- **A larger market.** Existing couples are now the biggest group, not an afterthought.
+- **One path.** No other product in this plan's competitor list takes a person from single, to matched, to a working couple.
 
 **Risks**
 
 | Risk | Why it matters | How we reduce it |
 | --- | --- | --- |
-| Too few women join | A male-heavy app dies within months | Women-first waitlist, verification, coach as the front door, city unlock tied to share of women |
-| Wrong men are attracted | Men who want control, not partnership, damage the brand | Curriculum gate, respect as a stated principle, fast reporting and removal |
-| The name is misread | "Surrender" can be read as submission | The name is final. The tagline and store listing define it as mutual trust and acceptance |
-| The coach gives harmful advice | Users may be in abusive or unsafe situations | Coach, not therapist. Hard escalation to helplines for abuse and self-harm |
-| Thin density | Users spread across India find no nearby matches | City-by-city matching unlock |
-| Solo founder overload | Building everything at once delays launch | Four phases, each with a pass or fail gate |
+| Scope is too large | Three modes are close to three products for a solo founder | Build Me and Us first. Match comes later |
+| Only one partner joins | Us needs both people | Me is useful alone. The invite flow is tested early, and partner join rate is a gate |
+| Privacy between partners | A leak from the private coach into the shared space would destroy trust | An absolute wall: nothing from Me appears in Us |
+| Mediation where there is abuse | Mediation can harm someone who is being controlled | Detect the signs, stop mediating, give helplines privately |
+| Existing couples apps | Others already offer AI mediation | The ten principles, the expectations profile and the single-to-couple path |
+| The name is misread | "Surrender" can be read as submission | The name is under review |
+| The coach gives harmful advice | Users may be in unsafe situations | Coach, not therapist. Hard escalation to helplines |
 
 ## Decisions and open questions
-
-Thirteen decisions are settled and no questions are open.
 
 **Decided**
 
 | Topic | Decision |
 | --- | --- |
-| Name | Surrender |
 | Market | India |
-| Audience | Matching for ages 24 to 35, singles plus separated and divorced (to about 38). Ages 18 to 23 get the coach, with no matching |
-| Role model | Matching-based. Users declare roles, the app does not assign them |
-| Product | Relationship app with matching, education and coaching. Marriage is not part of the pitch |
-| Coach | Free AI relationship coach, built on an existing model at first |
-| Revenue | Coach and curriculum free, matching paid |
-| Pricing | Men ₹599 and women ₹299 a month, with identical features |
-| Launch | Sign-up, curriculum and coach nationwide. Matching unlocks city by city |
-| Family | View-only profile sharing with parents |
+| Modes | Me, Us and Match in one app |
+| Order | Me and Us launch first, nationwide. Match follows city by city |
+| Audience | Me and Us for adults from 18. Match for singles aged 24 to 35, separated and divorced to about 38 |
+| Couples | Any couple can use Us, including those who did not meet in the app |
+| Scope of life | The relationship, home, money, family and personal growth as a partner |
+| Marriage | Not part of the pitch. Handled by the coach when a user raises it |
+| Coach | Free, with a daily message limit, built on an existing model at first |
+| Revenue | Me is free. Us has a paid couple plan. Match membership comes later |
+| Pricing | Couple plan at one price per couple. Match membership at ₹599 for men and ₹299 for women a month |
+| Family | View-only profile sharing with parents, inside Match |
 | Team | Solo founder who codes the product, with part-time help after Gate 1 |
 | Budget | ₹10 lakh a month |
-| Age floor | 24 for matching, 18 to join and use the coach |
 
 **Open questions**
 
-None at present. The next decision comes from the Gate 1 results.
+- [ ] What is the final name? Surrender is under review
+- [ ] Is ₹499 a month per couple the right starting price for the couple plan?
+- [ ] Can members aged 18 to 23 use Us with an existing partner? This plan assumes yes

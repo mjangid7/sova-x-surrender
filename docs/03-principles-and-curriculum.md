@@ -1,6 +1,6 @@
 # Principles and curriculum
 
-Ten principles sit under everything the app teaches, matches on and coaches toward. Each becomes one short module that users finish before matching unlocks.
+Ten principles sit under everything the app teaches, matches on and coaches toward. Each becomes one short module, open to every member and required before a Match conversation.
 
 ## The ten principles
 
@@ -37,7 +37,7 @@ Each user answers for seven areas, choosing one stance per area and marking any 
 | Big decisions | Home purchase, relocation, major spending | I lead, partner leads, shared |
 | Emotional needs | How you want support, how you handle anger, space or closeness | Described in words |
 
-Matching compares two profiles area by area. Two people who both want to lead on the same area, or who clash on a non-negotiable, are not matched. Smaller differences are shown to both as topics to discuss.
+In Us, a couple sees both profiles side by side once both agree to compare, and each difference becomes a suggested topic for a mediated conversation. In Match, two people who both want to lead on the same area, or who clash on a non-negotiable, are not matched. Smaller differences are shown to both as topics to discuss.
 
 ## The AI coach
 
@@ -55,7 +55,7 @@ The coach helps a user think clearly about relationships, using the ten principl
 - Call itself a therapist or diagnose anything.
 - Tell anyone to stay in a relationship where there is violence, threats or control.
 - Take sides against a named partner based on one side of the story.
-- Share anything from a conversation with matches, family or the matching system.
+- Share anything from a conversation with a partner, matches, family or the matching system.
 
 When a user describes abuse, self-harm or danger, the coach stops coaching, says so plainly and gives helpline numbers.
 
