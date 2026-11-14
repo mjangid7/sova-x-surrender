@@ -26,6 +26,30 @@ The coach is a relationship coach, not a therapist, and it says so at the start 
 
 Helpline numbers are from memory and must be checked before launch.
 
+## Privacy between partners
+
+The wall between Me and Us is the most important promise in the product: nothing a member does privately is ever shown to their partner.
+
+| What | Who can see it |
+| --- | --- |
+| Private coach conversations, check-ins and reflections | Only that member |
+| A member's expectations profile | That member. A partner sees it only after both agree to compare |
+| Shared conversations and agreements | Both partners |
+| Appreciation notes | Both partners |
+
+The app never shows one partner the other's activity, location, or whether they spoke to the coach. Either partner can leave the shared space at any time, and it then closes for both.
+
+## When mediation is unsafe
+
+Mediation assumes two people who can both speak freely. Where one partner is afraid of the other, it can make things worse.
+
+- **The mediator stops.** When it sees signs of fear, threats, control or violence, it ends the shared conversation with a neutral message.
+- **It does not say why in the shared space.** Naming the reason in front of both partners could put one of them at risk.
+- **It reaches the person at risk privately.** In Me, that member is given the women's helpline (181), the emergency number (112) and plain information about their options.
+- **It never advises confronting the other partner,** and never suggests that an agreement can fix abuse.
+
+This behaviour must be designed and reviewed with a practising counsellor before Us launches.
+
 ## Who we keep out
 
 The pitch can attract men who want obedience, not partnership. Four filters work against that.
@@ -56,6 +80,6 @@ The app holds sensitive data: ID documents, marital history, expectations and co
 - [ ] Confirm that describing the coach as coaching, not therapy, is sufficient
 - [ ] Trademark search for the name Surrender
 - [ ] App store rules for dating apps: age limits, reporting tools, content moderation
-- [ ] Age check that enforces the minimum age
+- [ ] Age check that enforces the minimum age of 18 and the matching age of 24
 - [ ] Agreement with the ID verification provider
 - [ ] Agreement with the AI provider covering data use

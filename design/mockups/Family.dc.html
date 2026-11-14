@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share with family</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A1F3D}a:hover{color:#5E1730}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F1F2; color: #1F1418; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 56px 20px 28px; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Match.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.4px">Share with family</h1>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A3A40">Send Rohan's profile to your parents as a view-only link. They can read it. They cannot message him or browse anyone else.</p>
+<div style="border-radius: 16px; background: #E3F3F1; color: #0B4A44; padding: 12px 16px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>
+Rohan has agreed to be shared with your family
+</div>
+<section style="border-radius: 20px; background: #FFFFFF; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 16px">Your family will see</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Name, age, city and photos</li>
+<li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Education, work and family background</li>
+<li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>That his ID is verified</li>
+</ul>
+<h2 style="margin: 6px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 16px">Your family will not see</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #4A3A40">
+<li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A60" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>Your conversations with Rohan</li>
+<li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A60" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>Anything you told your coach</li>
+<li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A60" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>Your expectations answers, or his</li>
+</ul>
+</section>
+<div style="border-radius: 20px; background: #FFFFFF; padding: 6px 18px; display: flex; flex-direction: column">
+<div style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #F0E9EB">
+<label for="expiry" style="font-size: 15px; font-weight: 500">Link expires in</label>
+<select id="expiry" style="height: 44px; border-radius: 12px; border: 1.5px solid #D9CCD1; background: #FFFFFF; padding: 0 12px; font-family: Inter, sans-serif; font-size: 15px; color: #1F1418"><option>3 days</option><option selected>7 days</option><option>14 days</option></select>
+</div>
+<div style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 15px; font-weight: 500">You can turn the link off at any time</span>
+</div>
+</div>
+<div style="flex-grow: 1"></div>
+<button type="button" style="height: 56px; border-radius: 16px; border: 0; background: #7A1F3D; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px; flex-shrink: 0">Create family link</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

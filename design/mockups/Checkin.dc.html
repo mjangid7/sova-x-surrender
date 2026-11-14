@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily check-in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A1F3D}a:hover{color:#5E1730}
+input[type=radio]{accent-color:#7A1F3D;width:18px;height:18px;margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F1F2; color: #1F1418; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 56px 20px 28px; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Home.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></a>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px">Daily check-in</h1>
+<span style="font-size: 13px; color: #6B5A60">Only you see this</span>
+</div>
+<span style="padding: 8px 12px; border-radius: 999px; background: #FBF0D6; color: #7A4E00; font-size: 13px; font-weight: 600">Day 12</span>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px">How are you today?</legend>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<label style="height: 64px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E7DEE1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px"><input type="radio" name="mood">Low</label>
+<label style="height: 64px; border-radius: 14px; background: #FBEFF3; border: 1.5px solid #7A1F3D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600"><input type="radio" name="mood" checked>Okay</label>
+<label style="height: 64px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E7DEE1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px"><input type="radio" name="mood">Good</label>
+<label style="height: 64px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E7DEE1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px"><input type="radio" name="mood">Great</label>
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="mind" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px">What is on your mind?</label>
+<textarea id="mind" rows="3" style="box-sizing: border-box; width: 100%; border-radius: 14px; border: 1.5px solid #D9CCD1; background: #FFFFFF; padding: 12px 14px; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.45; color: #1F1418; resize: none">Rohan forgot the electricity bill again and I snapped at him. I feel bad about how I said it.</textarea>
+</div>
+<section style="border-radius: 20px; background: #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 32px; height: 32px; border-radius: 16px; background: #5E1730; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="14" viewBox="0 0 40 28" fill="none" stroke-width="3.5"><circle cx="13" cy="14" r="11" stroke="#F2B43C"></circle><circle cx="27" cy="14" r="11" stroke="#FFFFFF"></circle></svg></span>
+<span style="font-size: 13px; font-weight: 600; color: #6B5A60">Your coach</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">That sounds frustrating, more so because it has happened before. You also noticed your own tone, which is not easy to admit. Where would you like to take this?</p>
+</section>
+<div style="flex-grow: 1"></div>
+<a href="Talk.dc.html" style="height: 56px; border-radius: 16px; background: #7A1F3D; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0">Raise it with Rohan in Us</a>
+<a href="Coach.dc.html" style="height: 48px; border-radius: 14px; border: 1.5px solid #7A1F3D; font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0">Think it through privately first</a>
+<a href="Home.dc.html" style="height: 44px; font-size: 15px; font-weight: 600; color: #4A3A40; text-decoration: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0">That is all for today</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

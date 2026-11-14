@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expectations quiz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A1F3D}a:hover{color:#5E1730}
+input[type=radio],input[type=checkbox]{accent-color:#7A1F3D;width:22px;height:22px;margin:0;flex-shrink:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F1F2; color: #1F1418; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 56px 24px 32px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #6B5A60"><span>Your expectations</span><span>2 of 7</span></div>
+<div style="height: 6px; border-radius: 3px; background: #E7DEE1"><div style="width: 28%; height: 6px; border-radius: 3px; background: #7A1F3D"></div></div>
+</div>
+</div>
+<div style="margin-top: 36px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: #7A1F3D">MONEY</span>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 27px; line-height: 1.2; letter-spacing: -0.4px">Who should manage the household finances?</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #6B5A60">There is no right answer. You will meet people whose answers fit yours.</p>
+</div>
+<fieldset style="border: 0; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden">Choose one</legend>
+<label style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #E7DEE1">
+<input type="radio" name="stance">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 16px">I lead</span><span style="font-size: 14px; color: #6B5A60">I plan and decide, and keep my partner informed</span></span>
+</label>
+<label style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #E7DEE1">
+<input type="radio" name="stance">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 16px">My partner leads</span><span style="font-size: 14px; color: #6B5A60">I trust them to manage it, and I have a say</span></span>
+</label>
+<label style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: #FBEFF3; border: 1.5px solid #7A1F3D">
+<input type="radio" name="stance" checked>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 16px">We share it</span><span style="font-size: 14px; color: #6B5A60">We plan and decide together</span></span>
+</label>
+</fieldset>
+<label style="margin-top: 20px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: #FBF0D6; color: #5C3B00">
+<input type="checkbox">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">This is non-negotiable for me</span><span style="font-size: 13px">You will not be matched with anyone who differs</span></span>
+</label>
+<div style="flex-grow: 1"></div>
+<a href="Home.dc.html" style="height: 56px; border-radius: 16px; background: #7A1F3D; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px; text-decoration: none; display: flex; align-items: center; justify-content: center">Continue</a>
+<p style="margin: 14px 0 0; font-size: 13px; color: #6B5A60; text-align: center">Next: Career</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
