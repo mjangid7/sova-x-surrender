@@ -15,7 +15,7 @@ Talk to 30 women and 15 men in the target group, 20 to 30 minutes each. Include 
 1. How are you looking for a partner today, and what is frustrating about it?
 2. Tell me about the last time a promising match fell apart. What happened?
 3. Which expectations do you wish you had discussed earlier with a past partner?
-4. In which areas of a marriage would you want your partner to lead? Where would you want to lead?
+4. In which areas of a relationship would you want your partner to lead? Where would you want to lead?
 5. What would make you trust a new app enough to put your real profile on it?
 6. Would you want your parents involved? At what point?
 7. Have you ever wanted to talk to someone neutral about a relationship? Who did you turn to?
@@ -41,7 +41,7 @@ Run two or three versions of the headline to learn which words women respond to.
 
 | Version | Headline |
 | --- | --- |
-| A | For people who want a marriage, not a situationship |
+| A | For people who want a real relationship, not a situationship |
 | B | Know what you expect before you fall for someone |
 | C | Build a life together, not alone |
 | D | Second chances deserve a serious start (for separated and divorced users) |
@@ -54,9 +54,9 @@ None of these lines mentions feminism, gender roles or surrender. Those ideas li
 | --- | --- | --- |
 | Short videos on Instagram and YouTube | Relationship content spreads well. Each of the ten principles is a ready topic | Founder's time |
 | The quiz as a shareable result | People share personality-style results | None |
-| Women creators who talk about marriage and relationships | Their audiences are the hardest group to reach | Paid or revenue share |
+| Women creators who talk about relationships | Their audiences are the hardest group to reach | Paid or revenue share |
 | Communities for divorced and separated people | Underserved, and word spreads fast in small groups | Founder's time |
-| Marriage counsellors | They can refer clients and lend credibility | Later commission |
+| Relationship counsellors | They can refer clients and lend credibility | Later commission |
 
 ## City unlock rule
 

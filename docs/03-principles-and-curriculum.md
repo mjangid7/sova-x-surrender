@@ -7,7 +7,7 @@ Ten principles sit under everything the app teaches, matches on and coaches towa
 | # | Principle | What it means | What the module asks the user to do |
 | --- | --- | --- | --- |
 | 1 | Commitment is a decision | You stay and work through bad phases instead of leaving when feelings dip | Write what would make you stay through a hard year |
-| 2 | Respect, never contempt | Disagreement is normal. Mockery, insults and eye-rolling destroy a marriage | Rewrite three contemptuous lines as respectful ones |
+| 2 | Respect, never contempt | Disagreement is normal. Mockery, insults and eye-rolling destroy a relationship | Rewrite three contemptuous lines as respectful ones |
 | 3 | Trust and acceptance | Each lets the other lead where they are stronger and accepts them as they are. This is the "surrender" in the name | Name two areas where you would trust a partner's lead |
 | 4 | Clear, agreed roles | Both know who carries what, so nothing is fought over daily | Complete the expectations profile honestly |
 | 5 | Shared purpose | The couple is building something together: home, family, wealth | Describe the life you want to have built in ten years |
@@ -15,11 +15,11 @@ Ten principles sit under everything the app teaches, matches on and coaches towa
 | 7 | Repair after conflict | Fights happen. What matters is how fast and how well you make up | Practise an apology and a repair line on a scenario |
 | 8 | Appreciation and duty | Each gives more than they keep score of, and says thank you often | List what you will give, before what you want |
 | 9 | Loyalty and honesty about money | No secrets about people or finances | Answer the money questions: income, debt, family support |
-| 10 | Family and community | A marriage in India joins two families. Boundaries and belonging both matter | Describe the role you expect each family to play |
+| 10 | Family and community | A serious relationship in India involves two families. Boundaries and belonging both matter | Describe the role you expect each family to play |
 
 ## What the principles do not say
 
-The principles do not say that men must lead and women must follow. What has held up across cultures is that roles are agreed and both people have a real say. Marriages where one person has no influence do worse.
+The principles do not say that men must lead and women must follow. What has held up across cultures is that roles are agreed and both people have a real say. Relationships where one person has no influence do worse.
 
 The app respects every couple's choice. A woman who wants a man to lead and a man who wants to carry that responsibility can find each other here. So can a couple who want to share everything equally. The mismatch between the two is what the app prevents.
 
@@ -61,6 +61,6 @@ When a user describes abuse, self-harm or danger, the coach stops coaching, says
 
 ## Before launch
 
-- [ ] Have a practising marriage counsellor review all ten modules and the coach's limits.
+- [ ] Have a practising relationship counsellor review all ten modules and the coach's limits.
 - [ ] Test each module with five women and five men from the target group.
 - [ ] Write every scenario so that neither men nor women are the one at fault by default.

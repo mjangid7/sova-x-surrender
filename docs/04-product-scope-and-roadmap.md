@@ -46,5 +46,5 @@ These rules keep the product true to the idea, whatever is built later.
 - Regional languages beyond English and Hinglish.
 - Caste, community and horoscope filters.
 - Video and voice calls inside the app.
-- Features for couples who are already married.
+- Features for people who are already in a relationship.
 - Human counsellor sessions and the paid couples course.

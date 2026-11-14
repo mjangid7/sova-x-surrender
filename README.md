@@ -1,6 +1,6 @@
 # Surrender
 
-Surrender is a marriage-minded matching app for Indians aged 24 to 35, including separated and divorced people. It matches on declared expectations, teaches the principles behind lasting marriages, and gives every user a free AI relationship coach.
+Surrender is a relationship app for Indians aged 24 to 35, including separated and divorced people. It is built on five things a good relationship needs: understanding, compatibility, accountability, respect and responsibility. It matches on declared expectations, teaches the principles behind lasting relationships, and gives every user a free AI relationship coach.
 
 No product code exists yet. This repository currently holds the founding documents.
 
@@ -14,7 +14,7 @@ No product code exists yet. This repository currently holds the founding documen
 | [Product scope and roadmap](docs/04-product-scope-and-roadmap.md) | Four phases with gates, features by phase, product rules |
 | [Launch and validation](docs/05-launch-and-validation.md) | Interview plan, waitlist test, pitch lines, channels, city unlock rule |
 | [Trust, safety and legal](docs/06-trust-safety-and-legal.md) | Safety commitments, coach escalation, privacy, pre-launch legal checklist |
-| [AI coach framework](docs/07-ai-coach-framework.md) | Conversation method, principle map, coaching by stage, marriage-readiness life areas, voice, memory, quality checks |
+| [AI coach framework](docs/07-ai-coach-framework.md) | Conversation method, principle map, coaching by stage, when marriage comes up, relationship-readiness life areas, voice, memory, quality checks |
 
 ## Design
 

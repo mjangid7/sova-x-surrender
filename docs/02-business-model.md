@@ -21,7 +21,7 @@ Men pay more than women for membership. The lower price helps bring women in, wh
 | Stream | When | Assumed price | Notes |
 | --- | --- | --- | --- |
 | Matching membership | Phase 3 | Men ₹599 and women ₹299 a month, or ₹1,499 and ₹749 for 3 months | Main revenue. Test price in the first city |
-| Pre-marriage course for matched couples | After Phase 3 | ₹999 to ₹1,999 once | For couples who met on the app and are heading to engagement |
+| Couples course for matched pairs | After Phase 3 | ₹999 to ₹1,999 once | For couples who met on the app and want to plan their future together |
 | Sessions with human counsellors | Later | 15 to 20% commission | Coach refers users who need more than AI can give |
 
 The app will not sell ads or user data. Coach conversations are the most sensitive data the app holds, and trust is the product.
@@ -57,7 +57,7 @@ This list is from memory and must be verified before it goes into a pitch.
 | Type | Examples | Our difference |
 | --- | --- | --- |
 | Matrimony sites | Shaadi.com, BharatMatrimony, Jeevansathi | Self-driven, matched on expectations instead of biodata |
-| Dating apps | Tinder, Bumble, Hinge | Marriage intent, verified users, curriculum gate |
+| Dating apps | Tinder, Bumble, Hinge | Serious intent, verified users, curriculum gate |
 | Serious-dating apps | Aisle, Betterhalf | Expectations matching, free coach, welcome for separated and divorced users |
 
 ## Numbers to watch

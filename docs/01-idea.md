@@ -2,43 +2,57 @@
 
 Nov 14, 2026 · @Mukund
 
-Surrender is a marriage-minded matching app for Indians aged 24 to 35, including separated and divorced people. It matches on declared expectations, teaches the principles behind lasting marriages, and gives every user a free AI relationship coach.
+Surrender is a relationship app for Indians aged 24 to 35, including separated and divorced people. It is built on five things a good relationship needs: understanding, compatibility, accountability, respect and responsibility. It matches on declared expectations, teaches the principles behind lasting relationships, and gives every user a free AI relationship coach.
 
 ## The problem
 
-Young Indians who want a lasting marriage have two poor options, and neither prepares them for the relationship itself.
+Young Indians who want a serious, lasting relationship have two poor options, and neither prepares them for the relationship itself.
 
 | Option | What it does well | Where it fails |
 | --- | --- | --- |
-| Matrimony sites | Clear marriage intent, family comfort | Parent-driven, biodata and caste filters, no check on how two people will live together |
+| Matrimony sites | Serious intent, family comfort | Parent-driven, biodata and caste filters, no check on how two people will live together |
 | Dating apps | Self-driven, easy to start | Casual intent, heavily male, swipe fatigue, no path to commitment |
 
 Three gaps follow from this:
 
-- **Expectations stay unspoken.** Couples discover differences on money, career, children and in-laws after the wedding.
-- **Nobody teaches the skills.** People enter marriage with ideas from films and social media, not from what has kept marriages together.
+- **Expectations stay unspoken.** Couples discover differences on money, career, children and in-laws only after they have committed.
+- **Nobody teaches the skills.** People enter relationships with ideas from films and social media, not from what has kept couples together.
 - **Separated and divorced people are sidelined.** They face stigma on matrimony sites and are not taken seriously on dating apps.
 
 ## The idea
 
-Surrender helps two people build a marriage as complementary partners, each trusting the other to lead where they are stronger.
+Surrender helps two people build a relationship as complementary partners, each trusting the other to lead where they are stronger.
 
 **What "surrender" means.** Acceptance of the other person as they are, and trust in them. It is mutual: each partner yields in some areas and leads in others. It never means one person has no say.
 
 **Who it is for.**
 
-- Indians aged 24 to 35 who want marriage, not casual dating.
+- Indians aged 24 to 35 who want a serious relationship, not casual dating.
 - Separated and divorced people, accepted up to about 38.
 - People who choose their own partner but want family involved at the right moment.
 
 **What makes it different.**
 
 1. **Matching on expectations.** Each user declares where they want to lead, where they will follow and what is non-negotiable. The app matches people whose answers fit.
-2. **Learning before matching.** A short curriculum on ten principles of lasting marriage must be completed before chat unlocks.
+2. **Learning before matching.** A short curriculum on ten principles of lasting relationships must be completed before chat unlocks.
 3. **A free AI relationship coach.** Private, always available, usable without ever matching.
 4. **Family sharing.** A user can send a match's profile to parents as a view-only link.
 
-**Positioning.** The app says what it is for: commitment, respect, complementary roles, building a home together. It is never framed against women, men or any movement. Roles are chosen by each couple, not assigned by the app.
+**Positioning.** The app says what it is for: understanding, compatibility, accountability, respect and responsibility. It does not lead with marriage. The coach helps users think about marriage when they raise it. It is never framed against women, men or any movement. Roles are chosen by each couple, not assigned by the app.
+
+## The five foundations
+
+Everything in the app serves one of five things a good relationship needs.
+
+| Foundation | What it means | Where it shows in the app |
+| --- | --- | --- |
+| Understanding | Knowing yourself and the other person as they are | The expectations profile, the coach, guided first conversations |
+| Compatibility | Wanting the same kind of life and the same division of roles | Matching on expectations across seven areas |
+| Accountability | Doing what you said you would, and owning your part | ID verification, honest relationship status, commitments the coach follows up |
+| Respect | Disagreeing without contempt, and giving each other a real say | The ten principles, reporting, removal for disrespect |
+| Responsibility | Carrying your share and being someone a partner can rely on | Agreed roles, the curriculum exercises, readiness coaching |
+
+Marriage is not part of the pitch or the sign-up. A user who wants to understand marriage, or decide whether they are ready for it, explores that privately with the coach.
 
 ## How it works
 
@@ -87,7 +101,7 @@ Thirteen decisions are settled and no questions are open.
 | Market | India |
 | Audience | Ages 24 to 35, singles plus separated and divorced (to about 38) |
 | Role model | Matching-based. Users declare roles, the app does not assign them |
-| Product | Dating plus relationship education, with matching attached |
+| Product | Relationship app with matching, education and coaching. Marriage is not part of the pitch |
 | Coach | Free AI relationship coach, built on an existing model at first |
 | Revenue | Coach and curriculum free, matching paid |
 | Pricing | Men ₹599 and women ₹299 a month, with identical features |
@@ -95,7 +109,7 @@ Thirteen decisions are settled and no questions are open.
 | Family | View-only profile sharing with parents |
 | Team | Solo founder who codes the product, with part-time help after Gate 1 |
 | Budget | ₹10 lakh a month |
-| Age floor | 24, because marriage intent is low below it and it keeps the positioning serious |
+| Age floor | 24, because fewer people below it want a serious relationship |
 
 **Open questions**
 
