@@ -14,5 +14,6 @@ No product code exists yet. This repository currently holds the founding documen
 | [Product scope and roadmap](docs/04-product-scope-and-roadmap.md) | Four phases with gates, features by phase, product rules |
 | [Launch and validation](docs/05-launch-and-validation.md) | Interview plan, waitlist test, pitch lines, channels, city unlock rule |
 | [Trust, safety and legal](docs/06-trust-safety-and-legal.md) | Safety commitments, coach escalation, privacy, pre-launch legal checklist |
+| [AI coach framework](docs/07-ai-coach-framework.md) | Conversation method, principle map, coaching by stage, marriage-readiness life areas, voice, memory, quality checks |
 
 Rupee figures, targets and gate thresholds are planning assumptions. Competitor, helpline and legal details are unverified and must be checked before use.
