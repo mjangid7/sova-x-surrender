@@ -56,6 +56,6 @@ The app holds sensitive data: ID documents, marital history, expectations and co
 - [ ] Confirm that describing the coach as coaching, not therapy, is sufficient
 - [ ] Trademark search for the name Surrender
 - [ ] App store rules for dating apps: age limits, reporting tools, content moderation
-- [ ] Age check that enforces the minimum age
+- [ ] Age check that enforces the minimum age of 18 and the matching age of 24
 - [ ] Agreement with the ID verification provider
 - [ ] Agreement with the AI provider covering data use

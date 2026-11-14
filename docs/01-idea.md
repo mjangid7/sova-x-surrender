@@ -2,7 +2,7 @@
 
 Nov 14, 2026 · @Mukund
 
-Surrender is a relationship app for Indians aged 24 to 35, including separated and divorced people. It is built on five things a good relationship needs: understanding, compatibility, accountability, respect and responsibility. It matches on declared expectations, teaches the principles behind lasting relationships, and gives every user a free AI relationship coach.
+Surrender is a relationship app for Indians aged 18 to 35, including separated and divorced people. Matching is for members aged 24 and over, and younger members get the coach without matching. It is built on five things a good relationship needs: understanding, compatibility, accountability, respect and responsibility. It matches on declared expectations, teaches the principles behind lasting relationships, and gives every user a free AI relationship coach.
 
 ## The problem
 
@@ -30,6 +30,8 @@ Surrender helps two people build a relationship as complementary partners, each 
 - Indians aged 24 to 35 who want a serious relationship, not casual dating.
 - Separated and divorced people, accepted up to about 38.
 - People who choose their own partner but want family involved at the right moment.
+
+**Under 24.** Adults aged 18 to 23 can join and use the coach, the expectations profile and the ten principles. They are not matched and are not shown to anyone. Matching opens for them when they turn 24.
 
 **What makes it different.**
 
@@ -61,7 +63,7 @@ A user moves through six steps, and the coach is available at every one.
 1. **Sign up and verify.** Phone number, then government ID check. Marital status is declared honestly: single, separated or divorced.
 2. **Build the expectations profile.** A guided quiz on money, career, children, household, in-laws, decision-making and emotional needs. For each area the user marks lead, follow, share or non-negotiable.
 3. **Complete the curriculum.** Ten short modules, one per principle, with real-life scenarios. Finishing them unlocks matching.
-4. **Get matched.** A small number of suggested matches per week, each with a plain explanation of where the two fit and where they differ.
+4. **Get matched.** From age 24, a small number of suggested matches per week, each with a plain explanation of where the two fit and where they differ.
 5. **Talk, with prompts.** Chat opens with guided questions on the areas where the two differ, so hard topics come up early.
 6. **Involve family.** Either person can share the other's profile with parents as a view-only link, with consent.
 
@@ -99,7 +101,7 @@ Thirteen decisions are settled and no questions are open.
 | --- | --- |
 | Name | Surrender |
 | Market | India |
-| Audience | Ages 24 to 35, singles plus separated and divorced (to about 38) |
+| Audience | Matching for ages 24 to 35, singles plus separated and divorced (to about 38). Ages 18 to 23 get the coach, with no matching |
 | Role model | Matching-based. Users declare roles, the app does not assign them |
 | Product | Relationship app with matching, education and coaching. Marriage is not part of the pitch |
 | Coach | Free AI relationship coach, built on an existing model at first |
@@ -109,7 +111,7 @@ Thirteen decisions are settled and no questions are open.
 | Family | View-only profile sharing with parents |
 | Team | Solo founder who codes the product, with part-time help after Gate 1 |
 | Budget | ₹10 lakh a month |
-| Age floor | 24, because fewer people below it want a serious relationship |
+| Age floor | 24 for matching, 18 to join and use the coach |
 
 **Open questions**
 

@@ -60,7 +60,7 @@ None of these lines mentions feminism, gender roles or surrender. Those ideas li
 
 ## City unlock rule
 
-Matching opens in a city when it has at least 300 verified users and women are at least 40% of them. The waitlist decides the first city. The founder does not pick it in advance.
+Matching opens in a city when it has at least 300 verified users aged 24 or over and women are at least 40% of them. The waitlist decides the first city. The founder does not pick it in advance.
 
 ## Order of work
 

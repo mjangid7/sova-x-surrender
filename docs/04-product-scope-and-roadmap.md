@@ -41,6 +41,8 @@ These rules keep the product true to the idea, whatever is built later.
 6. **Users run their own search.** Parents can view what is shared with them. They cannot create profiles, browse or chat.
 7. **Honest marital status.** Single, separated and divorced are shown plainly and treated equally.
 
+**Under 24.** Members aged 18 to 23 get the coach, the expectations profile and the ten principles. They see no matches and are never shown as a match. Matching opens on their 24th birthday, with no need to sign up again.
+
 ## Out of scope for the first version
 
 - Regional languages beyond English and Hinglish.

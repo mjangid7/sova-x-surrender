@@ -50,6 +50,8 @@ At these assumptions the app covers its running costs when about 6 in 100 active
 
 Two levers move this most: the share of users who pay, and coach cost per user. A 10% paying share gives about ₹47,900 revenue against the same ₹25,000 coach cost.
 
+Members aged 18 to 23 use the coach but cannot buy matching, so they add coach cost with no revenue until they turn 24. The daily message limit caps that cost, and they arrive at 24 with a finished profile and the principles completed.
+
 ## Competitors
 
 This list is from memory and must be verified before it goes into a pitch.

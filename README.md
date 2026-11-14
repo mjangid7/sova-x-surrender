@@ -1,6 +1,6 @@
 # Surrender
 
-Surrender is a relationship app for Indians aged 24 to 35, including separated and divorced people. It is built on five things a good relationship needs: understanding, compatibility, accountability, respect and responsibility. It matches on declared expectations, teaches the principles behind lasting relationships, and gives every user a free AI relationship coach.
+Surrender is a relationship app for Indians aged 18 to 35, including separated and divorced people. Matching is for members aged 24 and over, and younger members get the coach without matching. It is built on five things a good relationship needs: understanding, compatibility, accountability, respect and responsibility. It matches on declared expectations, teaches the principles behind lasting relationships, and gives every user a free AI relationship coach.
 
 No product code exists yet. This repository currently holds the founding documents.
 
