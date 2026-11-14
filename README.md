@@ -16,4 +16,8 @@ No product code exists yet. This repository currently holds the founding documen
 | [Trust, safety and legal](docs/06-trust-safety-and-legal.md) | Safety commitments, coach escalation, privacy, pre-launch legal checklist |
 | [AI coach framework](docs/07-ai-coach-framework.md) | Conversation method, principle map, coaching by stage, marriage-readiness life areas, voice, memory, quality checks |
 
+## Design
+
+UI mockups for eleven screens are in [design/](design/README.md).
+
 Rupee figures, targets and gate thresholds are planning assumptions. Competitor, helpline and legal details are unverified and must be checked before use.
