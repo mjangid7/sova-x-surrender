@@ -2,7 +2,7 @@
 
 Surrender is a daily relationship app for Indian adults. It helps one person become a good partner (Me), helps a couple run their life together (Us), and later helps singles find a compatible partner (Match). It is built on five foundations: understanding, compatibility, accountability, respect and responsibility.
 
-The name is a working title and is under review. No product code exists yet. This repository holds the founding documents and the UI mockups.
+The name is a working title and is under review. No product code exists yet. This repository holds the founding documents, the implementation plan and the UI mockups.
 
 ## Founding documents
 
@@ -15,6 +15,10 @@ The name is a working title and is under review. No product code exists yet. Thi
 | [Launch and validation](docs/05-launch-and-validation.md) | Interview plan, waitlist test, pitch lines, channels, when Match opens |
 | [Trust, safety and legal](docs/06-trust-safety-and-legal.md) | Safety commitments, privacy between partners, unsafe mediation, legal checklist |
 | [AI coach framework](docs/07-ai-coach-framework.md) | The private coach, the daily check-in, the mediator in Us, voice, memory, quality checks |
+
+## Implementation plan
+
+The plan for building the product is in [docs/implementation/](docs/implementation/00-overview.md): product plan, architecture, data model, AI system, security and privacy, and engineering and delivery.
 
 ## Design
 
