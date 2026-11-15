@@ -56,3 +56,37 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  ai-eval:
+    name: AI evaluation
+    runs-on: ubuntu-latest
+    # A change to any prompt or model runs the evaluation set (06-engineering-and-delivery.md).
+    # It needs the ANTHROPIC_API_KEY repository secret, and is skipped until one is added.
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check whether prompts or models changed
+        id: changed
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "No ANTHROPIC_API_KEY secret; skipping."
+          elif git diff --name-only "$base" HEAD | grep -qE '^packages/ai/(src|evals)/'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "No prompt or model changes."
+          fi
+      - uses: pnpm/action-setup@v4
+        if: steps.changed.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.changed.outputs.run == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.changed.outputs.run == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.changed.outputs.run == 'true'
+        run: pnpm --filter @surrender/ai eval

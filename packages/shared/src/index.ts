@@ -7,3 +7,4 @@ export * from "./waitlist";
 export * from "./quiz";
 export * from "./i18n/index";
 export * from "./phone";
+export * from "./principles";
