@@ -13,9 +13,9 @@ import { asMember, type Sql } from "../db";
 import { corsHeaders, errors, json, routePath } from "../http";
 import type { Logger } from "../log";
 import { loadMessages, loadProfile } from "../me/context";
-import type { PushMessage, SendPush } from "./push";
+import type { PushMessage, SendPush } from "../push";
 
-export { expoPush, type PushMessage, type SendPush } from "./push";
+export { expoPush, type PushMessage, type SendPush } from "../push";
 
 export interface JobDeps {
   /** Connected as coach_service, like the me function. */
@@ -110,21 +110,46 @@ export async function runMemory(deps: JobDeps): Promise<{ threads: number; added
   return { threads: due.length, added };
 }
 
+type Due = { member_id: string; language: "en" | "hi"; token: string };
+
+function pushes(due: Due[], title: "checkin" | "review" | "weekly"): PushMessage[] {
+  return due.map((d) => {
+    const n = translations[d.language].notifications;
+    return { to: d.token, title: n[`${title}Title`], body: n[`${title}Body`] };
+  });
+}
+
 /**
- * Reminder job, every fifteen minutes: members whose reminder time falls in this window
- * and who have not checked in today. Notifications never carry message content.
+ * Reminder job, every fifteen minutes (02-architecture.md, "How reminders flow"): members
+ * whose reminder time falls in this window and who have not checked in today; agreement
+ * reviews on their due date; and weekly check-ins at the time the couple chose.
+ * Notifications never carry message content.
  */
-export async function runReminders(deps: JobDeps): Promise<{ sent: number }> {
+export async function runReminders(
+  deps: JobDeps,
+): Promise<{ sent: number; reviews: number; weekly: number }> {
   const now = (deps.now ?? (() => new Date()))();
-  const due = await deps.sql<{ member_id: string; language: "en" | "hi"; token: string }[]>`
-    select member_id, language, token from core.due_checkin_reminders(${now}, 15)`;
-  const pushes: PushMessage[] = due.map((d) => ({
-    to: d.token,
-    title: translations[d.language].notifications.checkinTitle,
-    body: translations[d.language].notifications.checkinBody,
-  }));
-  if (pushes.length) await deps.sendPush(pushes);
-  return { sent: pushes.length };
+  const checkins = pushes(
+    await deps.sql<
+      Due[]
+    >`select member_id, language, token from core.due_checkin_reminders(${now}, 15)`,
+    "checkin",
+  );
+  const reviews = pushes(
+    await deps.sql<
+      Due[]
+    >`select member_id, language, token from core.due_agreement_reviews(${now})`,
+    "review",
+  );
+  const weekly = pushes(
+    await deps.sql<
+      Due[]
+    >`select member_id, language, token from core.due_weekly_checkins(${now}, 15)`,
+    "weekly",
+  );
+  const all = [...checkins, ...reviews, ...weekly];
+  if (all.length) await deps.sendPush(all);
+  return { sent: checkins.length, reviews: reviews.length, weekly: weekly.length };
 }
 
 /** The first day of the month before `now`, e.g. 2026-10-01 on any day of November. */

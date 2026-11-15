@@ -440,3 +440,11 @@ import_map = "./functions/deno.json"
 [functions.jobs]
 verify_jwt = false
 import_map = "./functions/deno.json"
+
+[functions.us]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.billing]
+verify_jwt = false
+import_map = "./functions/deno.json"
