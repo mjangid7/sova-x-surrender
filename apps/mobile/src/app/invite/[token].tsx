@@ -1,0 +1,96 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
+import { format } from "@surrender/shared";
+import { Body, Button, ErrorText, Screen, Title } from "@/components/ui";
+import { useAuth } from "@/lib/auth";
+import { useUsApi } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
+import { usKeys } from "@/lib/queries";
+import { storage } from "@/lib/storage";
+import { PENDING_INVITE } from "@/lib/invite";
+
+/**
+ * Where a partner's invitation link lands (surrender://invite/<token>, or the website's
+ * /u/<token> page handing over to the app). Joining needs a signed-in member.
+ */
+export default function AcceptInvite() {
+  const { token } = useLocalSearchParams<{ token: string }>();
+  const { m } = useI18n();
+  const t = m.us.accept;
+  const { session } = useAuth();
+  const api = useUsApi();
+  const queryClient = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const preview = useQuery({
+    queryKey: usKeys.invite(token ?? ""),
+    queryFn: () => (api && token ? api.previewInvite(token) : null),
+    enabled: !!api && !!token,
+  });
+
+  useEffect(() => {
+    if (!token) return;
+    if (session) void storage.removeItem(PENDING_INVITE);
+    else void storage.setItem(PENDING_INVITE, token);
+  }, [session, token]);
+
+  if (!session)
+    return (
+      <Screen>
+        <Title>{t.titleAnonymous}</Title>
+        <Body>{t.detail}</Body>
+        <Button label={m.app.getStarted} onPress={() => router.replace("/welcome")} />
+      </Screen>
+    );
+
+  const p = preview.data;
+  const name = p?.inviterName;
+  const unusable =
+    preview.isFetched && !p
+      ? t.notFound
+      : p?.state === "expired"
+        ? t.expired
+        : p?.state === "used"
+          ? t.used
+          : p?.state === "closed"
+            ? t.closed
+            : null;
+
+  async function join() {
+    if (!api || !token) return;
+    setBusy(true);
+    const result = await api.acceptInvite(token);
+    setBusy(false);
+    if (result.ok) {
+      await queryClient.invalidateQueries({ queryKey: ["us"] });
+      router.replace("/(tabs)/us");
+      return;
+    }
+    const e = result.error.error;
+    setError(
+      e === "invite_expired"
+        ? t.expired
+        : e === "invite_used"
+          ? t.used
+          : e === "invite_closed"
+            ? t.closed
+            : e === "own_invite"
+              ? t.own
+              : e === "already_paired"
+                ? t.alreadyPaired
+                : m.us.tryAgain,
+    );
+  }
+
+  return (
+    <Screen>
+      <Title>{name ? format(t.title, { name }) : t.titleAnonymous}</Title>
+      {p?.message ? <Body>“{p.message}”</Body> : null}
+      <Body>{t.detail}</Body>
+      {unusable ? <ErrorText>{unusable}</ErrorText> : null}
+      {error ? <ErrorText>{error}</ErrorText> : null}
+      {!unusable && <Button label={t.join} onPress={() => void join()} busy={busy} disabled={!p} />}
+    </Screen>
+  );
+}

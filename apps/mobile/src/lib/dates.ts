@@ -26,3 +26,19 @@ export function partOfDay(now = new Date()): "morning" | "afternoon" | "evening"
   const hour = now.getHours();
   return hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
 }
+
+/**
+ * Reads "DD-MM-YYYY HH:MM" as India time into a Date, or null. Used to plan the weekly
+ * check-in; the couple is in India, so India time avoids two phones disagreeing.
+ */
+export function parseIndiaDateTime(input: string): Date | null {
+  const match = input.trim().match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\s+(\d{1,2}):(\d{2})$/);
+  if (!match) return null;
+  const [, d, mo, y, h, mi] = match.map(Number) as [number, number, number, number, number, number];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59) return null;
+  const utc = Date.UTC(y, mo - 1, d, h, mi) - (5 * 60 + 30) * 60_000;
+  const date = new Date(utc);
+  // Reject dates like 31-02 that roll over into the next month.
+  const check = new Date(utc + (5 * 60 + 30) * 60_000);
+  return check.getUTCDate() === d && check.getUTCMonth() === mo - 1 ? date : null;
+}
