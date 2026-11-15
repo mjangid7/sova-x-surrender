@@ -2,7 +2,7 @@
 
 Nov 15, 2026 · @Mukund · Status: proposal, awaiting decisions
 
-This document takes the research on 27 apps (two research documents from Nov 2026) and works out how Surrender grows from three modes into one app for personal growth and relationships. It maps every researched feature against what is already built, proposes how the app is organised, says what changes in the AI, the data and privacy, and sets out a phased roadmap with what to cut or defer. Nothing in it is built yet. Open decisions are listed at the end.
+This document takes the research on 27 apps (two research documents from Nov 2026) and works out how Surrender grows from three modes into one app for personal growth and relationships. It maps every researched feature against what is already built, proposes how the app is organised, says what changes in the AI, the data and privacy, and sets out a phased roadmap. Every useful feature is kept: the few that are risky in their original form are kept in a safer form, nested in one of the five tabs. Nothing in it is built yet. Open decisions are listed at the end.
 
 ## Summary
 
@@ -10,7 +10,7 @@ This document takes the research on 27 apps (two research documents from Nov 202
 - **The biggest gains are in conflict and daily rhythm.** Private preparation before a mediated topic, a cooling-off rewrite before a heated message is sent, shared couple memory, double-blind daily questions and a visible streak would each make Us stickier and Me more useful alone. These come first.
 - **Three areas need a product decision before any code:** the tab layout (the two research documents disagree), the positioning (one research document frames the app around masculine and feminine polarity, which the founding documents rule out), and how far "life" now reaches (the founding documents exclude general life coaching).
 - **Some ideas carry real privacy or legal weight:** cycle tracking, voice and in-person listening, family circles and an intimacy deck. They are planned late and behind explicit consent, and each needs a lawyer's view under India's data protection law.
-- **Some ideas should be cut:** multi-model "council", philosopher personas, a keyboard extension, 0 to 100 relationship and harmony scores, and a document vault. The reasons are in the "Cut or defer" section.
+- **Nothing is dropped.** Mukund asked (Nov 15, 2026) to keep every useful feature. Seven ideas are kept in a changed form because the original version is unsafe or breaks a founding rule: the multi-model council, philosopher personas, a keyboard extension, AI-computed relationship scores, a document vault, no-account use and the five systemic dimensions. The section "Features kept in a safer form" says what changes and why.
 
 ## Where the research and the founding documents disagree
 
@@ -63,9 +63,9 @@ Every feature from both research documents, grouped by the job it does. "Built" 
 | One phone listening to an in-person talk, with speakers separated | Relationship Mend | New | Us | D |
 | Spoken venting turned into talking points | Rezon | New | Coach | D |
 | Session templates for high-stakes talks | Relationship Mend | New | Us | B |
-| Harmony score, sentiment ring and emotion donut | Relationship Mend | Not planned | — | Cut |
-| De-escalation keyboard inside WhatsApp | Resolve | Not planned | — | Cut |
-| Document vault for receipts and screenshots | BetweenUs | Not planned | — | Cut |
+| Harmony score, sentiment ring and emotion donut | Relationship Mend | New, kept in a safer form: each partner rates the talk privately, plus factual talk-time balance. No AI score of a person | Us, after a topic or in-person talk | C |
+| De-escalation help inside WhatsApp | Resolve | New, kept in a safer form: a share-sheet action "Ask Surrender before replying" instead of a keyboard | Coach | D |
+| Document vault | BetweenUs | New, kept in a safer form: attachments on an agreement (a budget, a schedule, a chore rota) | Us, inside agreements | C |
 | Crisis detection and helplines | Aligned | Built: safety check, helplines, mediation stops on signs of control | All | — |
 
 ### Personal growth (Me)
@@ -85,8 +85,8 @@ Every feature from both research documents, grouped by the job it does. "Built" 
 | Life direction: values and a picture of who I want to become | Path | Partly: principle 5 asks about a ten-year picture | Grow | C |
 | Attachment style, love language and conflict style in one profile | LoveType | New: the expectations profile covers roles, not styles | Grow | C |
 | A personal "how to love me" manual | LoveType | New | Grow, shareable to Us | C |
-| Philosopher persona chat | True Stoic | Not planned | — | Cut |
-| Multi-model council | Unium | Not planned | — | Cut |
+| Philosopher persona chat | True Stoic | New, kept in a safer form: "wisdom lenses" (Stoic, Gita, Sufi, elder's advice), labelled as a lens and never as the real person | Coach, and Grow | C |
+| Multi-model council and auto routing | Unium | New, kept in a safer form: "Second opinion" for big decisions, answering from several perspectives (yours, your partner's likely view, a family elder's) on one provider | Coach | C |
 
 ### Daily rhythm and habits
 
@@ -99,7 +99,7 @@ Every feature from both research documents, grouped by the job it does. "Built" 
 | Morning and evening ritual checklist | Renew, Path | New | Today | B |
 | Before-and-after view: did a habit help how I feel | Renew | New, from check-in moods | Grow | C |
 | Gentle nudges timed to the member's day | Renew, Knowly | Partly: one check-in reminder | Today | B |
-| 365-day ladder with badges | Daily Quotes | Not planned | — | Defer |
+| 365-day ladder with badges | Daily Quotes | New: quiet milestones at 7, 21, 63 and 365 days | Grow | C |
 | Evening tint and a dark theme | Vesper | New | App-wide | C |
 | Shareable quote cards | Vesper, Daily Quotes | New | Grow | C |
 
@@ -120,7 +120,7 @@ Every feature from both research documents, grouped by the job it does. "Built" 
 | Games and quizzes to play together | Knowly | New | Us | C |
 | Double-blind idea deck where only shared yeses show, with "not for me" | UnityPulse | New | Us | C (dates), D (intimacy) |
 | "Tonight" dice from shared yeses | UnityPulse | New | Us | C |
-| Couple's Mirror's five systemic dimensions | Couple's Mirror | Not planned: the seven expectation areas already do this job in plainer words | — | Cut |
+| Relationship landscape across five dimensions | Couple's Mirror | New, kept in a plainer form: the five dimensions renamed in everyday words, as an optional view in the weekly check-in | Us | C |
 
 ### Family and circles
 
@@ -149,9 +149,9 @@ Every feature from both research documents, grouped by the job it does. "Built" 
 | One link to join a partner | Unium | Built: invite link | Us | — |
 | One plan covers both partners | Unium, CouplesGPT | Built: couple plan | Us | — |
 | Biometric lock | UnityPulse | Built: optional app lock | Settings | — |
-| Local-first or no-account modes | Virtus, Visits Left, Couple's Mirror | Not planned: the coach needs an account | — | Cut |
-| Many languages | PairLume, Coupla | English and Hinglish | App-wide | Defer |
-| Therapist directory and booking | PairLume | Out of scope today | — | Defer |
+| Try before signing up | Virtus, Visits Left, Couple's Mirror, LoveType | Partly: the expectations quiz works without an account. Add the love profile test and visits left, kept on the device until the member signs up | Website and onboarding | B |
+| Many languages | PairLume, Coupla | English and Hinglish. Hindi next, then regional languages | App-wide | D |
+| Counsellor directory and booking | PairLume | New: a vetted list the coach can point to, booking later through partners | Coach | D |
 
 ## How the app is organised
 
@@ -214,26 +214,27 @@ Each phase keeps the founding gates: none of this replaces the need to launch Me
 | Phase | Theme | Contains | Why now | Size |
 | --- | --- | --- | --- | --- |
 | A | Better conflict | Private intake, cooling-off rewrite, pattern tags to the writer, specificity and need mapping, temperature and pause, issue map and trade-offs, domain-ownership and pact agreement templates, couple memory, reflection room from a topic | The mediator is the paid feature. These make the first mediated topic land, which is what converts to the couple plan | 4 to 5 weeks |
-| B | Daily rhythm | Struggle-based start and seven-day paths, two-prompt emotion entry and regulation flow, clarity tool, nightly duty review, daily wisdom, heatmap and forgiving streaks, 21-day goals, rituals checklist, double-blind daily question with archive, compare primer and weekly focus, journeys by domain, Hard day signal | Gives Me a reason to open the app daily without a partner, which is Gate 2 | 5 to 6 weeks |
-| C | Know each other, and family | Love profile and manual, little things vault, mood status, milestones, games, date-idea deck and dice, circles for family, visits left, life direction, before-and-after habit view, pattern view, dark theme, quote cards | Widens Us from conflict to closeness, and brings family in | 6 to 8 weeks |
-| D | Sensitive and heavy | Cycle care, voice sessions, in-person listening, chat-import analysis, intimacy deck, home screen widget | Each needs a privacy and legal review, and voice needs a cost check | After a legal review, each 2 to 4 weeks |
+| B | Daily rhythm | Struggle-based start and seven-day paths, two-prompt emotion entry and regulation flow, clarity tool, nightly duty review, daily wisdom, heatmap and forgiving streaks, 21-day goals, rituals checklist, double-blind daily question with archive, compare primer and weekly focus, journeys by domain, Hard day signal, try before signing up | Gives Me a reason to open the app daily without a partner, which is Gate 2 | 5 to 6 weeks |
+| C | Know each other, and family | Love profile and manual, little things vault, mood status, milestones, games, date-idea deck and dice, circles for family, visits left, life direction, before-and-after habit view, pattern view, dark theme, quote cards, second opinion, wisdom lenses, after-talk ratings and talk-time balance, attachments on agreements, milestones, relationship landscape view | Widens Us from conflict to closeness, and brings family in | 6 to 8 weeks |
+| D | Sensitive and heavy | Cycle care, voice sessions, in-person listening, chat-import analysis, share-sheet reply help, intimacy deck, home screen widget, counsellor directory, Hindi and regional languages | Each needs a privacy and legal review, and voice needs a cost check | After a legal review, each 2 to 4 weeks |
 
 Sizes are rough estimates for one developer with Claude, and assume the existing patterns are reused.
 
-## Cut or defer
+## Features kept in a safer form
 
-| Idea | Decision | Reason |
-| --- | --- | --- |
-| Multi-model council (Unium) | Cut | Costs several times more per message, gives answers that disagree in tone, and weakens the single safety and evaluation setup |
-| Philosopher personas (True Stoic) | Cut | Role-playing a historical figure invents quotes. Verified wisdom cards give the benefit without that risk |
-| Harmony, health and sentiment scores | Cut | Contradicts the founding rule against scores, and invites one partner to use a number against the other |
-| Keyboard extension for WhatsApp | Cut | Reads everything the member types in other apps, which conflicts with the privacy promise. Large platform work |
-| Document vault | Cut | Turns the space into a place to gather evidence against each other |
-| No-account and local-only modes | Cut | The coach and the shared space need an account. The privacy story is told through the wall instead |
-| Five systemic dimensions (Couple's Mirror) | Cut | The seven expectation areas do the same job in plain words |
-| 365-day ladder and badges | Defer | Streaks and the heatmap come first. Badges risk feeling like a game in a serious moment |
-| Therapist directory | Defer | Needs vetting and partnerships. The coach already refers members to a counsellor |
-| More languages | Defer | English and Hinglish first, as already decided |
+Every researched feature has a place in the five tabs. These seven are the ones whose original form is unsafe or breaks a founding rule, so each is kept with a change. If Mukund prefers the original form of any of them, that is a decision to make on the item, not a reason to drop it.
+
+| Original idea | Kept as | Where | Why the change |
+| --- | --- | --- | --- |
+| Multi-model council (Unium) | "Second opinion": one question answered from three perspectives, such as yours, your partner's likely view and a family elder's | Coach | Sending private conversations to several AI providers widens who processes them, which the privacy section and the lawyer review would need to cover. One provider with several perspectives gives the balanced view without that. A true multi-provider council can be added later with explicit consent |
+| Philosopher personas (True Stoic) | "Wisdom lenses": the coach answers in the spirit of a tradition, clearly labelled, quoting only from a verified list | Coach and Grow | A model speaking as Marcus Aurelius invents quotes and can sound like an authority it is not |
+| Health, harmony and sentiment scores (Bridge, Relationship Mend) | A private "how did that go" rating from each partner, a trend of their own ratings, and factual measures such as talk-time balance and topics resolved | Us | The founding docs rule out scoring a person or relationship. An AI-computed number about the relationship is easy for one partner to use against the other. This is the one item that **conflicts with a founding rule** and needs Mukund's explicit call if he wants the original |
+| Keyboard extension for WhatsApp (Resolve) | A share-sheet action: share a message from any app into the coach and get help drafting a reply | Coach | A keyboard extension can read everything the member types in every app, which **is unsafe** for a privacy-first product. The share sheet only sees what the member chooses to share |
+| Document vault (BetweenUs) | Attachments on agreements: a budget, a schedule, a chore rota | Us | A place to collect receipts and screenshots against a partner turns repair into a case file. Attachments that look forward keep the useful part |
+| No-account and local-only use (Virtus, Visits Left) | Try before signing up: the quiz, the love profile test and visits left work on the device, then move into the account at sign-up | Website and onboarding | The coach and the shared space need an account, but the first taste does not |
+| Five systemic dimensions (Couple's Mirror) | The same five dimensions in everyday words, as an optional view in the weekly check-in | Us | The original names ("Distributed Complexity", "Temporal Coherence") are hard to follow, and the seven expectation areas already cover part of it |
+
+Everything else from the research appears in the feature map at its phase, including the badges ladder, the counsellor directory and more languages, which were previously deferred.
 
 ## Pricing, if the scope grows
 
@@ -261,3 +262,4 @@ Today Me is free and the couple plan pays for heavier Us use. With more Me featu
 8. **Intimacy deck.** Include in phase D with an 18+ store rating, keep the deck to non-intimate date ideas, or leave it out.
 9. **Pricing.** Keep the current free and couple plan split with the table above as the starting point, or add a paid plan for singles in Me.
 10. **Design.** Keep the current palette and add a dark theme later (recommended), or move to Velvet Dusk.
+11. **Scores.** Keep the self-rated and factual version (recommended), or build the original AI-computed health and harmony scores, which changes the founding rule against scores.
