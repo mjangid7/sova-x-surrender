@@ -5,3 +5,4 @@ supabase/.temp/
 .next/
 .turbo/
 README.md
+apps/web/public/app/

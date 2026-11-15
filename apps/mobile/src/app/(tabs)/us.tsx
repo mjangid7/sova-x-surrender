@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { format } from "@surrender/shared";
 import { SharedBadge, usErrorText } from "@/components/us";
 import {
@@ -21,6 +21,7 @@ import { usKeys, useSpace, useSpaceLive } from "@/lib/queries";
 import { storage } from "@/lib/storage";
 import { colors, space } from "@/lib/theme";
 import { PENDING_INVITE } from "@/lib/invite";
+import { confirmAction } from "@/lib/share";
 
 /** The shared space: topics, agreements and appreciation in one place. */
 export default function Us() {
@@ -85,16 +86,9 @@ export default function Us() {
   }
 
   function leave() {
-    Alert.alert(t.leave, t.leaveConfirm, [
-      { text: t.cancel, style: "cancel" },
-      {
-        text: t.leaveYes,
-        style: "destructive",
-        onPress: () => {
-          void api?.leaveSpace().then(refresh);
-        },
-      },
-    ]);
+    confirmAction(t.leave, t.leaveConfirm, { cancel: t.cancel, confirm: t.leaveYes }, () => {
+      void api?.leaveSpace().then(refresh);
+    });
   }
 
   const openAgreements = data.agreements.filter((a) => a.status !== "ended");

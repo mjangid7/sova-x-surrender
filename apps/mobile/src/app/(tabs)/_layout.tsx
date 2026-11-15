@@ -1,5 +1,5 @@
 import { Redirect, Tabs } from "expo-router";
-import { Text } from "react-native";
+import { Platform, Text } from "react-native";
 import { useAuth } from "@/lib/auth";
 import { config } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
@@ -22,7 +22,12 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSecondary,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.ground },
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.ground,
+          // The browser has no safe area below the tab bar, so give the labels room.
+          ...(Platform.OS === "web" ? { height: 64, paddingBottom: 8, paddingTop: 6 } : {}),
+        },
         tabBarLabelStyle: { fontFamily: font.bodySemibold, fontSize: 12 },
         tabBarIcon: ({ color }) => (
           <Text importantForAccessibility="no" style={{ color, fontSize: 18 }}>

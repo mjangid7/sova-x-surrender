@@ -27,6 +27,9 @@ export default async function PartnerInvitePage({
         <a className="button" href={`surrender://invite/${token}`}>
           {m.invite.openApp}
         </a>
+        <a className="button button-quiet" href={`/app/invite/${token}`}>
+          {m.invite.openInBrowser}
+        </a>
       </div>
       <p>{m.invite.noApp}</p>
       <div className="actions">

@@ -130,6 +130,7 @@ export const en = {
     appLandingTitle: "Your partner invited you to share a space on Surrender",
     appLandingDetail:
       "Open the invitation in the Surrender app to join. You'll share topics, agreements and notes; your private coach stays private.",
+    openInBrowser: "Or continue in your browser",
     openApp: "Open in the app",
     noApp: "Don't have the app yet? Join the waitlist and we'll let you know when it's ready.",
   },
@@ -298,6 +299,8 @@ export const en = {
     },
     settings: {
       reminderTitle: "Daily reminder",
+      reminderWeb:
+        "Reminders arrive on your phone once you install the app. A browser can't send them.",
       reminderHint: "A reminder to check in at this time. Notifications never show what you wrote.",
       reminderLabel: "Time (HH:MM, 24-hour)",
       reminderOff: "Turn off",
@@ -538,6 +541,8 @@ export const en = {
       priceWomen: "₹299 a month",
       detail:
         "Same features for everyone: verified members, a few chosen matches a week, guided first conversations and family sharing.",
+      buy: "Become a member",
+      restore: "Restore my membership",
       unavailable: "Membership purchases aren't available in this build yet.",
     },
     weekly: {

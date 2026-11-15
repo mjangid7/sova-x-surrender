@@ -34,8 +34,12 @@ export function Title({ children }: { children: ReactNode }) {
   );
 }
 
-export function Body({ children, muted }: { children: ReactNode; muted?: boolean }) {
-  return <Text style={[styles.body, muted && styles.muted]}>{children}</Text>;
+export function Body(props: { children: ReactNode; muted?: boolean; selectable?: boolean }) {
+  return (
+    <Text selectable={props.selectable} style={[styles.body, props.muted && styles.muted]}>
+      {props.children}
+    </Text>
+  );
 }
 
 export function ErrorText({ children }: { children: ReactNode }) {

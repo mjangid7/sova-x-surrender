@@ -129,6 +129,7 @@ export const hi: Messages = {
     appLandingTitle: "Aapke partner ne aapko Surrender par ek shared space mein invite kiya hai",
     appLandingDetail:
       "Join karne ke liye invitation Surrender app mein kholo. Aap topics, agreements aur notes share karoge; aapka private coach private hi rahega.",
+    openInBrowser: "Ya browser mein aage badho",
     openApp: "App mein kholo",
     noApp: "Abhi app nahi hai? Waitlist join karo, app ready hote hi hum aapko batayenge.",
   },
@@ -297,6 +298,8 @@ export const hi: Messages = {
     },
     settings: {
       reminderTitle: "Daily reminder",
+      reminderWeb:
+        "Reminders phone par aayenge jab aap app install karoge. Browser inhe nahi bhej sakta.",
       reminderHint:
         "Iss time par check-in ka reminder. Notification mein kabhi aapka likha nahi dikhta.",
       reminderLabel: "Time (HH:MM, 24-ghante)",
@@ -539,6 +542,8 @@ export const hi: Messages = {
       priceWomen: "₹299 mahina",
       detail:
         "Sabke liye same features: verified members, har hafte kuch chune hue matches, guided pehli baatcheet aur family sharing.",
+      buy: "Member bano",
+      restore: "Meri membership wapas lao",
       unavailable: "Is build mein abhi membership purchase available nahi hai.",
     },
     weekly: {

@@ -9,6 +9,15 @@
       "dependsOn": ["^typecheck"]
     },
     "lint": {},
-    "test": {}
+    "test": {},
+    "@surrender/web#build": {
+      "dependsOn": ["^build", "@surrender/mobile#build"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "@surrender/mobile#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["EXPO_PUBLIC_*"]
+    }
   }
 }

@@ -41,8 +41,8 @@ export default function Membership() {
         <Body>✓ {m.match.checks.membership}</Body>
       ) : purchases.available ? (
         <>
-          <Button label={m.us.plan.buy} onPress={() => void run("buy")} busy={busy} />
-          <Button label={m.us.plan.restore} variant="quiet" onPress={() => void run("restore")} />
+          <Button label={t.buy} onPress={() => void run("buy")} busy={busy} />
+          <Button label={t.restore} variant="quiet" onPress={() => void run("restore")} />
         </>
       ) : (
         <Small>{t.unavailable}</Small>

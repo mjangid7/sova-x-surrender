@@ -6,7 +6,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Share,
   TextInput,
   View,
 } from "react-native";
@@ -17,6 +16,7 @@ import { Body, Button, Card, Choice, ErrorText, Small, Title, styles } from "@/c
 import { useMatchApi, type MatchFlag, type MatchLine, type ReportReason } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMatchConversation, useMatchLive } from "@/lib/queries";
+import { shareText } from "@/lib/share";
 import { colors, space } from "@/lib/theme";
 
 const REASONS: ReportReason[] = [
@@ -96,7 +96,11 @@ export default function MatchConversationScreen() {
     const result = await api.requestFamilyLink(s.id);
     if (!result.ok) return setNotice(m.match.tryAgain);
     await refresh();
-    await Share.share({ message: result.value.url });
+    const shared = await shareText(result.value.url);
+    if (shared !== "shared")
+      setNotice(
+        shared === "copied" ? `✓ ${m.result.copied}: ${result.value.url}` : result.value.url,
+      );
   }
 
   async function couple() {
