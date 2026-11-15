@@ -30,7 +30,7 @@ export default tseslint.config(
   {
     // The privacy wall, layer 3 (docs/implementation/05-security-and-privacy.md): mediator
     // code may not import anything that reaches a member's private data.
-    files: ["packages/server/src/us/**", "supabase/functions/mediator/**"],
+    files: ["packages/server/src/us/**", "supabase/functions/us/**"],
     rules: {
       "no-restricted-imports": [
         "error",

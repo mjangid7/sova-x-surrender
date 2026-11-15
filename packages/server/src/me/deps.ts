@@ -13,5 +13,7 @@ export interface MeDeps {
   log: Logger;
   /** Coach messages a member may send per day (Asia/Kolkata midnight reset). */
   dailyLimit: number;
+  /** The higher limit when the member's couple has the couple plan. Defaults to dailyLimit. */
+  planDailyLimit?: number;
   now?: () => Date;
 }

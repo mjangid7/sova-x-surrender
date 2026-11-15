@@ -324,6 +324,18 @@ export const hi: Messages = {
     // Never any message content: a notification can be seen by someone else.
     checkinTitle: "Aapka do minute ka check-in",
     checkinBody: "Aaj aap kaise ho? Do minute apne liye nikaalo.",
+    partnerJoinedTitle: "Aap connect ho gaye",
+    partnerJoinedBody: "Aapke partner aapke shared space mein aa gaye.",
+    turnTitle: "Aapki baari",
+    turnBody: "Aapke partner ne ek shared baatcheet mein jawab diya.",
+    appreciationTitle: "Aapke liye ek note",
+    appreciationBody: "Aapke partner ne kuch bheja hai. Padhne ke liye Us kholo.",
+    agreementTitle: "Ek agreement aapka intezaar kar raha hai",
+    agreementBody: "Aapke partner chahte hain ki aap ek agreement dekho.",
+    reviewTitle: "Ek chhota review",
+    reviewBody: "Saath mein dekho ki aapka ek agreement kaisa chal raha hai.",
+    weeklyTitle: "Aapka weekly check-in",
+    weeklyBody: "Pandrah minute saath mein: kya achha gaya aur kya badalna hai.",
   },
   common: {
     privacy: "Privacy",

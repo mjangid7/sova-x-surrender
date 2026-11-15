@@ -26,7 +26,12 @@ export function loadConfig(env: Env) {
       "COACH_DB_URL",
       "postgresql://coach_service:local-only@127.0.0.1:54322/postgres",
     ),
-    /** Supabase provides this to every function: it is used only by account deletion. */
+    /** Postgres URL that logs in as mediator_service. */
+    mediatorDbUrl: required(
+      "MEDIATOR_DB_URL",
+      "postgresql://mediator_service:local-only@127.0.0.1:54322/postgres",
+    ),
+    /** Supabase provides this to every function: used only by account deletion and billing. */
     serviceDbUrl: required(
       "SUPABASE_DB_URL",
       "postgresql://postgres:postgres@127.0.0.1:54322/postgres",
@@ -36,6 +41,12 @@ export function loadConfig(env: Env) {
     messageKeys: required("MESSAGE_KEYS", "local:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),
     anthropicKey: env("ANTHROPIC_API_KEY") || undefined,
     coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || 20),
+    /** The higher limit for both partners on the couple plan (docs/02-business-model.md). */
+    coachPlanDailyLimit: Number(env("COACH_PLAN_DAILY_LIMIT") || 60),
+    /** The website, for partner invitation links. */
+    siteUrl: required("SITE_URL", "http://localhost:3000"),
+    /** The Authorization header value set on the RevenueCat webhook. */
+    billingSecret: required("BILLING_WEBHOOK_SECRET", "local-billing-secret"),
     jobSecret: required("JOB_SECRET", "local-job-secret"),
     expoAccessToken: env("EXPO_ACCESS_TOKEN") || undefined,
   };
@@ -56,7 +67,14 @@ export function createModel(
       (request) =>
         request.job === "safety"
           ? { category: "none", severity: "none" }
-          : { add: [], kept: [], stage: null, summary: "" },
+          : request.job === "agreement"
+            ? {
+                agreed: true,
+                title: "Our agreement (local development)",
+                body: "Written without a Claude key, to try the flow.",
+                reviewInDays: 14,
+              }
+            : { add: [], kept: [], stage: null, summary: "" },
     ),
     batch: {
       submit: async () => "local",

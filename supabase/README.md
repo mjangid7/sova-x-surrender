@@ -42,8 +42,12 @@ pnpm db:start && pnpm db:test
 | Function | Connects as | Does |
 | --- | --- | --- |
 | `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, export |
-| `jobs` | `coach_service` | Memory updates, check-in reminders and monthly reflections, called by the scheduler with `x-job-secret` |
+| `us` | `mediator_service` | The shared space: invitations, comparing expectations, mediated topics (streamed), agreements, appreciation notes and the weekly check-in. Lint-blocked from importing anything private |
+| `jobs` | `coach_service` | Memory updates, check-in, agreement review and weekly check-in reminders, and monthly reflections, called by the scheduler with `x-job-secret` |
 | `account` | service role | Account deletion in one step. Never reads content |
+| `billing` | service role | RevenueCat's webhook, authorised by `BILLING_WEBHOOK_SECRET`. Writes subscriptions through two narrow functions |
+
+Set the RevenueCat webhook URL to `https://<project-ref>.supabase.co/functions/v1/billing` with the Authorization header value `BILLING_WEBHOOK_SECRET`, and configure the app so that RevenueCat's app user id is the member's id. The couple plan follows its purchaser: it covers whichever active space the purchaser is in.
 
 Message bodies, check-ins, lesson answers and reflections are encrypted with `MESSAGE_KEYS` before they are stored. Settings are listed in `functions/.env.example`. Without `ANTHROPIC_API_KEY`, local functions use a scripted model.
 

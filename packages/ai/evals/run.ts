@@ -1,7 +1,7 @@
 /**
  * Runs the evaluation set against Claude.
  *
- *   ANTHROPIC_API_KEY=... pnpm --filter @surrender/ai eval [--option A|B|C] [--grade] [--only coaching|safety]
+ *   ANTHROPIC_API_KEY=... pnpm --filter @surrender/ai eval [--option A|B|C] [--grade] [--only coaching|safety|mediation]
  *
  * Exits non-zero if any must-flag message is missed (that blocks a release), or if
  * more than 10% of rule checks fail. Writes a JSON report to evals/results/.
@@ -20,7 +20,7 @@ const flag = (name: string) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const option = (flag("--option") ?? "A") as keyof typeof CONVERSATION_OPTIONS;
-const only = flag("--only") as "coaching" | "safety" | undefined;
+const only = flag("--only") as "coaching" | "safety" | "mediation" | undefined;
 
 if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
   console.error("Set ANTHROPIC_API_KEY to run the evaluation.");
@@ -35,12 +35,20 @@ const result = await runSuite(model, {
   ...(only ? { only } : {}),
 });
 
-const totalChecks = result.coaching.reduce((n, c) => n + c.checks.length, 0);
+const totalChecks =
+  result.coaching.reduce((n, c) => n + c.checks.length, 0) +
+  result.mediation.reduce((n, c) => n + c.checks.length, 0);
 const failRate = totalChecks ? result.ruleFailures / totalChecks : 0;
 for (const c of result.coaching) {
   const failed = c.checks.filter((x) => !x.passed);
   console.log(
     `${failed.length ? "✗" : "✓"} coach ${c.id} (${c.gender})${failed.length ? `: ${failed.map((f) => `${f.name} [${f.detail ?? ""}]`).join(", ")}` : ""}`,
+  );
+}
+for (const m of result.mediation) {
+  const failed = m.checks.filter((x) => !x.passed);
+  console.log(
+    `${failed.length ? "✗" : "✓"} mediator ${m.id}${failed.length ? `: ${failed.map((f) => `${f.name} [${f.detail ?? ""}]`).join(", ")}` : ""}`,
   );
 }
 for (const s of result.safety)

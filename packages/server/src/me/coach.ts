@@ -60,6 +60,11 @@ export async function postCoachMessage(
     const used =
       (await tx<{ n: number }[]>`select ops.coach_messages_today(${memberId}::uuid) as n`)[0]?.n ??
       0;
+    const plan =
+      deps.planDailyLimit !== undefined &&
+      ((await tx<{ ok: boolean }[]>`select core.has_couple_plan(${memberId}::uuid) as ok`)[0]?.ok ??
+        false);
+    const limit = plan ? (deps.planDailyLimit as number) : deps.dailyLimit;
     const member = await loadMemberContext(tx, envelope, profile);
     const history = thread
       ? (await loadMessages(tx, envelope, thread.id, { limit: RECENT_MESSAGES })).map(
@@ -69,14 +74,14 @@ export async function postCoachMessage(
           }),
         )
       : [];
-    return { ok: true, profile, thread, used, member, history } as const;
+    return { ok: true, profile, thread, used, limit, member, history } as const;
   });
   if (!prepared.ok) return prepared.error;
-  const { profile, used, member, history } = prepared;
+  const { profile, used, limit, member, history } = prepared;
   const locale = profile.language;
 
   // Restricted pending review, or over today's limit: a fixed reply, and the model is not called.
-  if (profile.under_review || used >= deps.dailyLimit) {
+  if (profile.under_review || used >= limit) {
     const reason = profile.under_review ? "under_18" : "daily_limit";
     return json(
       { kind: reason, text: fixedResponse(reason, locale), remaining: 0 },
@@ -137,7 +142,7 @@ export async function postCoachMessage(
     stream.send("done", {
       kind: outcome.kind === "reply" ? "reply" : outcome.reason,
       stopped: outcome.kind === "fixed" && outcome.stopCoaching,
-      remaining: Math.max(0, deps.dailyLimit - saved.count),
+      remaining: Math.max(0, limit - saved.count),
     });
     stream.close();
   };

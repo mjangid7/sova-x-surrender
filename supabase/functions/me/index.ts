@@ -10,5 +10,6 @@ Deno.serve(
     verify,
     log,
     dailyLimit: config.coachDailyLimit,
+    planDailyLimit: config.coachPlanDailyLimit,
   }),
 );

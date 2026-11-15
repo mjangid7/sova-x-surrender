@@ -20,3 +20,6 @@ export const { model, batch } = createModel(config, log);
 
 /** coach_service: core and private only. Transaction pooler, so no prepared statements. */
 export const coachSql = () => postgres(config.coachDbUrl, { prepare: false, max: 3 });
+
+/** mediator_service: core names and the shared schema only, never private. */
+export const mediatorSql = () => postgres(config.mediatorDbUrl, { prepare: false, max: 3 });

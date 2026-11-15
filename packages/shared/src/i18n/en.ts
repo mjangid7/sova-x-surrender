@@ -324,6 +324,18 @@ export const en = {
     // Never any message content: a notification can be seen by someone else.
     checkinTitle: "Your two-minute check-in",
     checkinBody: "How are you today? Take two minutes for yourself.",
+    partnerJoinedTitle: "You are connected",
+    partnerJoinedBody: "Your partner joined your shared space.",
+    turnTitle: "Your turn",
+    turnBody: "Your partner replied in a conversation you share.",
+    appreciationTitle: "A note for you",
+    appreciationBody: "Your partner sent you something. Open Us to read it.",
+    agreementTitle: "An agreement is waiting",
+    agreementBody: "Your partner would like you to look at an agreement.",
+    reviewTitle: "Time for a quick review",
+    reviewBody: "Check together how one of your agreements is going.",
+    weeklyTitle: "Your weekly check-in",
+    weeklyBody: "Fifteen minutes together: what went well and what to adjust.",
   },
   common: {
     privacy: "Privacy",
