@@ -1,0 +1,17 @@
+import type { LanguageModel } from "@surrender/ai";
+import type { VerifyToken } from "../auth";
+import type { Envelope } from "../crypto";
+import type { Sql } from "../db";
+import type { Logger } from "../log";
+
+export interface MeDeps {
+  /** Connected as coach_service: core and private only, never shared. */
+  sql: Sql;
+  model: LanguageModel;
+  envelope: Envelope;
+  verify: VerifyToken;
+  log: Logger;
+  /** Coach messages a member may send per day (Asia/Kolkata midnight reset). */
+  dailyLimit: number;
+  now?: () => Date;
+}
