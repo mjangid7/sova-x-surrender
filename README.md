@@ -6,11 +6,11 @@ The name is a working title and is under review.
 
 ## What is in the repository
 
-This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineering plan](docs/implementation/06-engineering-and-delivery.md) describes. It currently holds milestone 1: the scaffold, the automated checks and the base data model.
+This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineering plan](docs/implementation/06-engineering-and-delivery.md) describes. It currently holds milestone 1 (scaffold, checks, base data model) and milestone 2 (the waitlist website).
 
 | Path | What it is |
 | --- | --- |
-| `apps/web` | Next.js website skeleton. The waitlist and quiz come in week 2 |
+| `apps/web` | The waitlist website: landing page with rotating headlines, expectations quiz, shareable result, waitlist, partner invite and the founder's Gate 1 dashboard |
 | `packages/shared` | Zod schemas and types shared by the app, website and backend |
 | `packages/ui` | Design tokens taken from the mockups |
 | `supabase/migrations` | SQL migrations. The four schemas (`core`, `private`, `shared`, `ops`) and the `core` tables |
@@ -36,6 +36,12 @@ pnpm lint
 pnpm test
 pnpm build
 ```
+
+### The website
+
+With no environment variables set, the website keeps its data in memory, so it runs with no accounts at all. The founder dashboard is at http://localhost:3000/dashboard, with the password `founder` in development. To use a real database, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in. For the local Supabase started below, `pnpm exec supabase status` prints the URL and service role key.
+
+All interface text lives in `packages/shared/src/i18n/` in English and Hinglish. A test fails if the two files have different keys or placeholders.
 
 ### Local database
 

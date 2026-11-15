@@ -28,8 +28,8 @@ values
 insert into core.lessons (position, title, body, published)
 values (1001, 'Test lesson', 'Published lesson', true), (1002, 'Test draft', 'Not yet', false);
 
-insert into core.waitlist (contact, age, city, gender, headline_variant)
-values ('a@example.com', 27, 'Pune', 'woman', 'a');
+insert into core.waitlist (contact, age, city, gender, relationship, consent_at, headline_variant)
+values ('a@example.com', 27, 'Pune', 'woman', 'single', now(), 'a');
 
 -- Act as member A.
 set local role authenticated;
