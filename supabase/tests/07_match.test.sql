@@ -2,7 +2,7 @@
 -- the provider's webhook can make suggestions or record a verification.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(14);
 
 select ok(not has_table_privilege('match_service', 'private.coach_memory', 'select'), 'match cannot read coach memory');
 select ok(not has_table_privilege('match_service', 'private.checkins', 'select'), 'match cannot read check-ins');
@@ -18,6 +18,15 @@ select ok(not has_table_privilege('mediator_service', 'match.messages', 'select'
 
 select ok(match.answers_fit('i_lead', null, 'partner_leads', null) and not match.answers_fit('i_lead', null, 'i_lead', null),
   'one leads where the other wants a partner to lead');
+
+select ok(
+  not has_function_privilege('authenticated', 'match.has_membership(uuid)', 'execute'),
+  'Members cannot ask about anyone''s membership directly'
+);
+select ok(
+  has_function_privilege('match_service', 'match.has_membership(uuid)', 'execute'),
+  'The match function can show the membership step'
+);
 
 select * from finish();
 rollback;

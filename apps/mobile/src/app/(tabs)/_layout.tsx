@@ -1,11 +1,12 @@
 import { Redirect, Tabs } from "expo-router";
 import { Text } from "react-native";
 import { useAuth } from "@/lib/auth";
+import { config } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { useProfile } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
 
-const icons: Record<string, string> = { today: "☀", coach: "✦", learn: "❖", us: "♡" };
+const icons: Record<string, string> = { today: "☀", coach: "✦", learn: "❖", us: "♡", match: "◇" };
 
 /** The signed-in app. Anyone without a session goes back to the welcome screen, and a new member to onboarding. */
 export default function TabsLayout() {
@@ -34,6 +35,11 @@ export default function TabsLayout() {
       <Tabs.Screen name="coach" options={{ title: m.app.tabs.coach }} />
       <Tabs.Screen name="learn" options={{ title: m.app.tabs.learn }} />
       <Tabs.Screen name="us" options={{ title: m.app.tabs.us }} />
+      {/* Match is Release 3, hidden unless switched on for this build. */}
+      <Tabs.Screen
+        name="match"
+        options={{ title: m.match.title, ...(config.matchEnabled ? {} : { href: null }) }}
+      />
     </Tabs>
   );
 }

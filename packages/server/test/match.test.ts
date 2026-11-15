@@ -187,6 +187,7 @@ describe.skipIf(!url)("the match function on the database", () => {
       verified: true,
       profile: true,
       cityOpen: false,
+      membership: true,
     });
 
     await unlock();

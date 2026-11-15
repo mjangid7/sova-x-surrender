@@ -77,6 +77,7 @@ async function getStatus(deps: MatchDeps, memberId: string) {
           open: boolean | null;
           unlocked: boolean | null;
           eligible: boolean;
+          member: boolean;
           answered: number;
         }[]
       >`
@@ -84,7 +85,7 @@ async function getStatus(deps: MatchDeps, memberId: string) {
                p.relationship_status, p.under_review,
                v.status as verification, mp.city, mp.gender, mp.seeking, mp.min_age, mp.max_age,
                mp.about, mp.open, c.unlocked_at is not null as unlocked,
-               match.is_eligible(p.id) as eligible,
+               match.is_eligible(p.id) as eligible, match.has_membership(p.id) as member,
                (select count(*)::int from core.expectation_answers e where e.member_id = p.id) as answered
           from core.profiles p
           left join match.verifications v on v.member_id = p.id
@@ -102,6 +103,7 @@ async function getStatus(deps: MatchDeps, memberId: string) {
           profile: !!row.city,
           cityOpen: !!row.unlocked,
           notRestricted: !row.under_review,
+          membership: row.member,
         },
         verification: row.verification,
         profile: row.city
