@@ -56,6 +56,12 @@ With no environment variables set, the app uses a development login: any Indian 
 
 Me is complete in the app: onboarding (four screens, under-18s refused, ending on the privacy promise), the expectations profile, Today, the daily check-in, the private coach with streamed replies, the ten principles, monthly reflections, and settings with reminders, what the coach remembers, export, account deletion and an optional app lock. In development mode all of this runs on the device with a scripted coach. Against Supabase, core tables are read directly and everything private goes through the `me` function. Push reminders need an EAS project id in `app.json` (`extra.eas.projectId`).
 
+#### The app on the web
+
+The same app runs in a browser, served by the website at `/app` (for example `https://<site>/app`). `pnpm turbo run build` builds the app for the web first and copies it into the website (`apps/web/scripts/copy-app.mjs`), so deploying the website deploys the web app with it. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` (and `EXPO_PUBLIC_MATCH_ENABLED` when Match opens) in the website's build environment; without them the web app uses the development login. A partner's invitation page offers "continue in your browser" as well as opening the phone app.
+
+In a browser: there are no push notifications or reminders, no app lock, sharing an invitation copies the link instead of opening the share sheet, and data export downloads a file. Everything else (login, Me, Us, Match) works the same.
+
 ### The AI package and its evaluation
 
 Nothing outside `packages/ai` imports the Claude SDK. Unit tests use a scripted fake model, so they need no key. To run the evaluation set against Claude:

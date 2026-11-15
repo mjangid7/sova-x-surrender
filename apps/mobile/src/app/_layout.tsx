@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { Platform, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
@@ -16,6 +17,12 @@ import { colors } from "@/lib/theme";
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 2 } },
 });
+
+// In a browser on a computer, the app keeps a phone-like column instead of stretching.
+const webFrame =
+  Platform.OS === "web"
+    ? ({ flex: 1, width: "100%", maxWidth: 640, alignSelf: "center" } as const)
+    : ({ flex: 1 } as const);
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -35,12 +42,16 @@ export default function RootLayout() {
           <AuthProvider>
             <LockProvider>
               <StatusBar style="dark" />
-              <Stack
-                screenOptions={{
-                  headerShown: false,
-                  contentStyle: { backgroundColor: colors.ground },
-                }}
-              />
+              <View style={{ flex: 1, backgroundColor: colors.ground }}>
+                <View style={webFrame}>
+                  <Stack
+                    screenOptions={{
+                      headerShown: false,
+                      contentStyle: { backgroundColor: colors.ground },
+                    }}
+                  />
+                </View>
+              </View>
             </LockProvider>
           </AuthProvider>
         </I18nProvider>

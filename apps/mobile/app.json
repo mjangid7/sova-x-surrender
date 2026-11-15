@@ -22,7 +22,10 @@
     },
     "web": {
       "favicon": "./assets/favicon.png",
-      "output": "single"
+      "output": "single",
+      "name": "Surrender",
+      "themeColor": "#7A1F3D",
+      "backgroundColor": "#FBF7F2"
     },
     "scheme": "surrender",
     "plugins": [
@@ -44,7 +47,8 @@
       ]
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "baseUrl": "/app"
     }
   }
 }

@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 import { displayIndianMobile, format, locales, messages } from "@surrender/shared";
 import { ConfirmLogin } from "@/components/ConfirmLogin";
 import {
@@ -72,6 +72,7 @@ export default function Settings() {
       <Card>
         <Heading>{t.reminderTitle}</Heading>
         <Small>{t.reminderHint}</Small>
+        {Platform.OS === "web" && <Small>{t.reminderWeb}</Small>}
         <Field
           label={t.reminderLabel}
           value={reminder}

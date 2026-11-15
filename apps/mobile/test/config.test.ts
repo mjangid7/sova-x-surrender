@@ -10,4 +10,10 @@ describe("readConfig", () => {
         .supabase,
     ).toEqual({ url: "http://x", anonKey: "k" });
   });
+
+  it("keeps Match hidden unless it is switched on", () => {
+    expect(readConfig({}).matchEnabled).toBe(false);
+    expect(readConfig({ EXPO_PUBLIC_MATCH_ENABLED: "1" }).matchEnabled).toBe(false);
+    expect(readConfig({ EXPO_PUBLIC_MATCH_ENABLED: "true" }).matchEnabled).toBe(true);
+  });
 });

@@ -1,13 +1,13 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Share } from "react-native";
 import { format } from "@surrender/shared";
 import { usErrorText } from "@/components/us";
 import { Body, Button, ErrorText, Field, Screen, Small, Title } from "@/components/ui";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { usKeys } from "@/lib/queries";
+import { shareText } from "@/lib/share";
 
 /**
  * An editable invitation, sent by WhatsApp or SMS through the phone's share sheet. The
@@ -21,6 +21,8 @@ export default function InviteScreen() {
   const [message, setMessage] = useState(t.defaultMessage);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // On a computer the link goes to the clipboard, or is shown to copy by hand.
+  const [copied, setCopied] = useState<{ text: string; done: boolean } | null>(null);
 
   async function share() {
     if (!api) return;
@@ -32,9 +34,10 @@ export default function InviteScreen() {
     const text = message.includes("{link}")
       ? format(message, { link: created.value.url })
       : `${message}\n${created.value.url}`;
-    await Share.share({ message: text });
+    const shared = await shareText(text);
     void queryClient.invalidateQueries({ queryKey: usKeys.space });
-    router.back();
+    if (shared === "shared") router.back();
+    else setCopied({ text, done: shared === "copied" });
   }
 
   return (
@@ -50,6 +53,12 @@ export default function InviteScreen() {
       />
       <Small>{m.us.start.detail}</Small>
       {error && <ErrorText>{error}</ErrorText>}
+      {copied && (
+        <>
+          {copied.done && <Body>✓ {m.result.copied}</Body>}
+          <Body selectable>{copied.text}</Body>
+        </>
+      )}
       <Button label={t.share} onPress={() => void share()} busy={busy} disabled={!message.trim()} />
     </Screen>
   );

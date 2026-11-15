@@ -5,16 +5,22 @@
  */
 export interface AppConfig {
   supabase: { url: string; anonKey: string } | null;
+  /** Match (Release 3) stays hidden unless this is set; the server has its own switch. */
+  matchEnabled: boolean;
 }
 
 export function readConfig(env: Record<string, string | undefined>): AppConfig {
   const url = env.EXPO_PUBLIC_SUPABASE_URL;
   const anonKey = env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
-  return { supabase: url && anonKey ? { url, anonKey } : null };
+  return {
+    supabase: url && anonKey ? { url, anonKey } : null,
+    matchEnabled: env.EXPO_PUBLIC_MATCH_ENABLED === "true",
+  };
 }
 
 // Expo inlines EXPO_PUBLIC_* variables at build time, so they must be read by name.
 export const config = readConfig({
   EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
   EXPO_PUBLIC_SUPABASE_ANON_KEY: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+  EXPO_PUBLIC_MATCH_ENABLED: process.env.EXPO_PUBLIC_MATCH_ENABLED,
 });

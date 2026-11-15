@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { useApi, useUsApi, type MeApi, type UsApi } from "./api";
+import { useApi, useMatchApi, useUsApi, type MatchApi, type MeApi, type UsApi } from "./api";
 
 /** Queries run only once signed in (`enabled`), so the service is always there. */
 function need(api: MeApi | null): MeApi {
@@ -165,4 +165,56 @@ export function useSpaceLive(spaceId: string | undefined) {
       void queryClient.invalidateQueries({ queryKey: ["us"] });
     });
   }, [api, spaceId, queryClient]);
+}
+
+// Match -----------------------------------------------------------------------------------
+
+export const matchKeys = {
+  status: ["match", "status"],
+  suggestions: ["match", "suggestions"],
+  conversation: (id: string) => ["match", "conversation", id],
+} as const;
+
+function needMatch(api: MatchApi | null): MatchApi {
+  if (!api) throw new Error("Match is off");
+  return api;
+}
+
+export function useMatchStatus() {
+  const api = useMatchApi();
+  return useQuery({
+    queryKey: matchKeys.status,
+    queryFn: () => needMatch(api).getStatus(),
+    enabled: !!api,
+  });
+}
+
+export function useSuggestions(enabled: boolean) {
+  const api = useMatchApi();
+  return useQuery({
+    queryKey: matchKeys.suggestions,
+    queryFn: () => needMatch(api).getSuggestions(),
+    enabled: !!api && enabled,
+  });
+}
+
+export function useMatchConversation(id: string) {
+  const api = useMatchApi();
+  return useQuery({
+    queryKey: matchKeys.conversation(id),
+    queryFn: () => needMatch(api).getConversation(id),
+    enabled: !!api && !!id,
+  });
+}
+
+/** Refetches Match screens when a suggestion or conversation changes on either phone. */
+export function useMatchLive() {
+  const api = useMatchApi();
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (!api) return;
+    return api.subscribe(() => {
+      void queryClient.invalidateQueries({ queryKey: ["match"] });
+    });
+  }, [api, queryClient]);
 }
