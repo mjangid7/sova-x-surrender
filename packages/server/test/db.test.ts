@@ -278,6 +278,28 @@ describe.skipIf(!url)("server functions on the database", () => {
     expect(data.coachConversations[0].messages[0].text).toContain(PLANTED);
   });
 
+  it("shows and deletes coach memory and safety notes, for the owner only", async () => {
+    const a = await newMember();
+    const b = await newMember("Kabir");
+    const [row] = await admin<{ id: string }[]>`
+      insert into private.coach_memory (member_id, kind, content) values (${a}, 'goal', 'You want calmer Sundays') returning id`;
+    await admin`insert into private.safety_notes (member_id, category) values (${a}, 'unsafe_mediation')`;
+    const { handler } = me();
+    const { memory } = await (await call(handler, a, "GET", "/memory")).json();
+    expect(memory).toMatchObject([
+      { kind: "goal", content: "You want calmer Sundays", status: "active" },
+    ]);
+    expect((await (await call(handler, b, "GET", "/memory")).json()).memory).toHaveLength(0);
+    expect((await call(handler, b, "DELETE", `/memory/${row?.id}`)).status).toBe(404);
+    expect((await call(handler, a, "DELETE", `/memory/${row?.id}`)).status).toBe(200);
+
+    const { notes } = await (await call(handler, a, "GET", "/safety-notes")).json();
+    expect(notes).toMatchObject([{ category: "unsafe_mediation" }]);
+    expect((await call(handler, b, "POST", `/safety-notes/${notes[0].id}/seen`)).status).toBe(404);
+    expect((await call(handler, a, "POST", `/safety-notes/${notes[0].id}/seen`)).status).toBe(200);
+    expect((await (await call(handler, a, "GET", "/safety-notes")).json()).notes).toHaveLength(0);
+  });
+
   it("rejects requests without a valid login", async () => {
     const { handler } = me({ verify: async () => null });
     expect((await call(handler, "x", "GET", "/checkins")).status).toBe(401);
