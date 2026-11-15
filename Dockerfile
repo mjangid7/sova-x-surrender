@@ -9,6 +9,7 @@ RUN pnpm install --frozen-lockfile
 ARG EXPO_PUBLIC_SUPABASE_URL=""
 ARG EXPO_PUBLIC_SUPABASE_ANON_KEY=""
 ARG EXPO_PUBLIC_MATCH_ENABLED=""
+ARG EXPO_PUBLIC_PREVIEW_FEATURES=""
 ENV NEXT_TELEMETRY_DISABLED=1
 # Builds the app for the web, copies it into the website at /app, then builds the website.
 RUN pnpm turbo run build --filter=@surrender/web

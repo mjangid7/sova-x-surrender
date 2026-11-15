@@ -1,7 +1,14 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, TextInput, View } from "react-native";
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  TextInput,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { format } from "@surrender/shared";
 import { SharedBadge, SharedLine, usErrorText } from "@/components/us";
@@ -10,6 +17,14 @@ import { useUsApi, type TopicLine, type TurnResult } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useSpace, useSpaceLive, useTopic } from "@/lib/queries";
 import { colors, space } from "@/lib/theme";
+import { config } from "@/lib/config";
+import {
+  CoolingPanel,
+  LineAssist,
+  TalkRating,
+  TopicToolbar,
+  needsCooling,
+} from "@/preview/topic-assist";
 
 /**
  * A mediated conversation. Each partner finishes before the other responds; the mediator
@@ -30,6 +45,8 @@ export default function TopicScreen() {
   const [pending, setPending] = useState<string | null>(null);
   const [streaming, setStreaming] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // Preview: a heated draft waits for the cooling-off step, seen only by the writer.
+  const [cooling, setCooling] = useState<string | null>(null);
   const list = useRef<FlatList<TopicLine>>(null);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["us"] });
@@ -47,9 +64,14 @@ export default function TopicScreen() {
     await refresh();
   }
 
-  async function send() {
-    const message = input.trim();
+  async function send(override?: string) {
+    const message = (override ?? input).trim();
     if (!api || !id || !message || streaming !== null) return;
+    if (config.previewEnabled && override === undefined && needsCooling(message)) {
+      setCooling(message);
+      return;
+    }
+    setCooling(null);
     setInput("");
     setNotice(null);
     setPending(message);
@@ -98,6 +120,7 @@ export default function TopicScreen() {
           <Title>{topic.title}</Title>
           <Small>{format(t.stepOf, { step: topic.step, name: stepName })}</Small>
           <SharedBadge label={m.us.bothSee} />
+          {config.previewEnabled && <TopicToolbar />}
         </View>
         <FlatList
           ref={list}
@@ -106,12 +129,19 @@ export default function TopicScreen() {
           contentContainerStyle={{ padding: space.xl, gap: space.md, flexGrow: 1 }}
           onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
           renderItem={({ item }) => (
-            <SharedLine
-              author={item.author}
-              who={item.author === "mediator" ? t.mediator : item.author === "me" ? t.you : partner}
-              text={item.text}
-              live={item.id === "streaming"}
-            />
+            <View style={{ gap: 4 }}>
+              <SharedLine
+                author={item.author}
+                who={
+                  item.author === "mediator" ? t.mediator : item.author === "me" ? t.you : partner
+                }
+                text={item.text}
+                live={item.id === "streaming"}
+              />
+              {config.previewEnabled && item.id !== "streaming" && (
+                <LineAssist author={item.author} text={item.text} />
+              )}
+            </View>
           )}
         />
         <View style={{ padding: space.lg, gap: space.sm, backgroundColor: colors.ground }}>
@@ -133,6 +163,21 @@ export default function TopicScreen() {
             </>
           )}
           {topic.status === "closed" && <Body muted>{t.closed}</Body>}
+          {config.previewEnabled && (topic.status === "agreed" || topic.status === "closed") && (
+            <TalkRating topicId={topic.id} />
+          )}
+          {cooling !== null && (
+            <ScrollView style={{ maxHeight: 420 }}>
+              <CoolingPanel
+                draft={cooling}
+                onSend={(text) => void send(text)}
+                onEdit={() => {
+                  setInput(cooling);
+                  setCooling(null);
+                }}
+              />
+            </ScrollView>
+          )}
           {open && topic.step < 5 && streaming === null && (
             <>
               {topic.turn === "partner" && (
@@ -144,7 +189,7 @@ export default function TopicScreen() {
                   <Button label={t.retry} variant="quiet" onPress={() => void retry()} />
                 </>
               )}
-              {topic.turn === "me" && (
+              {topic.turn === "me" && cooling === null && (
                 <>
                   <Small>{t.yourTurn}</Small>
                   <View style={{ flexDirection: "row", gap: space.sm, alignItems: "flex-end" }}>
@@ -162,7 +207,11 @@ export default function TopicScreen() {
                       ]}
                     />
                     <View style={{ width: 96 }}>
-                      <Button label={t.send} onPress={() => void send()} disabled={!input.trim()} />
+                      <Button
+                        label={t.send}
+                        onPress={() => void send()}
+                        disabled={!input.trim() || cooling !== null}
+                      />
                     </View>
                   </View>
                 </>

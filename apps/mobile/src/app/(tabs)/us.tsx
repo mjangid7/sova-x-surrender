@@ -22,6 +22,8 @@ import { storage } from "@/lib/storage";
 import { colors, space } from "@/lib/theme";
 import { PENDING_INVITE } from "@/lib/invite";
 import { confirmAction } from "@/lib/share";
+import { config } from "@/lib/config";
+import { UsConflict, UsMore, UsTop } from "@/preview/us-sections";
 
 /** The shared space: topics, agreements and appreciation in one place. */
 export default function Us() {
@@ -103,6 +105,8 @@ export default function Us() {
         </Pressable>
       </View>
 
+      {config.previewEnabled && <UsTop />}
+
       <Card>
         <Heading>{t.topics}</Heading>
         {s.limits.topicsPerMonth !== null && (
@@ -119,6 +123,8 @@ export default function Us() {
         ))}
         <Button label={t.newTopic} onPress={() => router.push("/us/topic/new")} />
       </Card>
+
+      {config.previewEnabled && <UsConflict />}
 
       <Card>
         <Heading>{t.agreements}</Heading>
@@ -182,6 +188,8 @@ export default function Us() {
         <Small>{t.weeklyDetail}</Small>
         <Button label={t.weekly} variant="quiet" onPress={() => router.push("/us/weekly")} />
       </Card>
+
+      {config.previewEnabled && <UsMore />}
 
       <Button label={t.leave} variant="quiet" onPress={leave} />
     </Screen>

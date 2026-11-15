@@ -62,6 +62,12 @@ The same app runs in a browser, served by the website at `/app` (for example `ht
 
 In a browser: there are no push notifications or reminders, no app lock, sharing an invitation copies the link instead of opening the share sheet, and data export downloads a file. Everything else (login, Me, Us, Match) works the same.
 
+#### The super app preview
+
+Every feature in the [super app plan](docs/08-super-app-plan.md) is in the app as UI with sample data and no backend: rituals and a streak heatmap, daily wisdom and the nightly review on Today; coach tools such as second opinion, calm down and help me reply on Coach; paths, feelings, the 21-day goal, the love profile, visits left and cycle care on Grow; and the daily question, circles, the cooling-off step in topics, in-person and voice sessions, play, little things and more on Us. Screens are marked "Preview · sample data", and the sample data lives only on the device (`apps/mobile/src/preview`).
+
+The preview is on in development mode (no Supabase) and off when Supabase is configured. `EXPO_PUBLIC_PREVIEW_FEATURES=true` turns it on with Supabase, and `false` turns it off everywhere.
+
 #### Running it in Docker
 
 To try the website and the web app without installing Node, build and run them in Docker:

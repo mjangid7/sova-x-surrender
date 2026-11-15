@@ -176,7 +176,7 @@ export const en = {
     devHint: "Development mode: use code 123456.",
     networkError: "Could not connect. Check your internet and try again.",
     tooMany: "Too many attempts. Please wait a minute and try again.",
-    tabs: { today: "Today", coach: "Coach", learn: "Learn", us: "Us" },
+    tabs: { today: "Today", coach: "Coach", grow: "Grow", us: "Us" },
     comingSoon: "Coming soon",
     todayTitle: "Today",
     coachTitle: "Your private coach",

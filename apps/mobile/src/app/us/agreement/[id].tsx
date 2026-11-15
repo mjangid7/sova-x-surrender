@@ -17,6 +17,8 @@ import {
 import { useUsApi, type UsError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useSpace, useSpaceLive } from "@/lib/queries";
+import { config } from "@/lib/config";
+import { AgreementAttachments } from "@/preview/topic-assist";
 
 /** One agreement: accept it, change it, review how it is going, or end it. */
 export default function AgreementScreen() {
@@ -149,6 +151,7 @@ export default function AgreementScreen() {
       )}
       {error && error.error !== "plan_required" && <ErrorText>{usErrorText(m, error)}</ErrorText>}
       <PlanPrompt m={m} error={error} />
+      {config.previewEnabled && <AgreementAttachments agreementId={a.id} />}
     </Screen>
   );
 }

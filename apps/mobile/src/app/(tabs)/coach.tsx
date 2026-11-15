@@ -1,6 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Text, TextInput, View } from "react-native";
+import { config } from "@/lib/config";
+import { CoachTools } from "@/preview/coach-tools";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { format } from "@surrender/shared";
 import { Body, Button, ErrorText, PrivateBadge, Small, Title, styles } from "@/components/ui";
@@ -102,6 +104,7 @@ export default function Coach() {
             <PrivateBadge label={m.me.onlyYou} />
             <Small>{t.notTherapist}</Small>
           </View>
+          {config.previewEnabled && <CoachTools />}
         </View>
         <FlatList
           ref={list}

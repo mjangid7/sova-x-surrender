@@ -6,6 +6,8 @@ import { PlanPrompt, SharedBadge, SharedLine, usErrorText } from "@/components/u
 import { Body, Button, ErrorText, Field, Screen, Title } from "@/components/ui";
 import { useUsApi, type UsError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { config } from "@/lib/config";
+import { CoolingPanel, needsCooling } from "@/preview/topic-assist";
 
 /** Opening a topic: what it is about, and the opener's side (step 1). */
 export default function NewTopic() {
@@ -22,15 +24,23 @@ export default function NewTopic() {
   const [streaming, setStreaming] = useState<string | null>(null);
   const [error, setError] = useState<UsError | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // Preview: a heated opening waits for the cooling-off step, seen only by the writer.
+  const [cooling, setCooling] = useState<string | null>(null);
 
-  async function start() {
+  async function start(override?: string) {
     if (!api) return;
+    const opening = (override ?? message).trim();
+    if (config.previewEnabled && override === undefined && needsCooling(opening)) {
+      setCooling(opening);
+      return;
+    }
+    setCooling(null);
     setError(null);
     setNotice(null);
     let text = "";
     setStreaming("");
     const result = await api.openTopic(
-      { title: title.trim(), message: message.trim(), ...(fromArea ? { area: fromArea } : {}) },
+      { title: title.trim(), message: opening, ...(fromArea ? { area: fromArea } : {}) },
       (delta) => {
         text += delta;
         setStreaming(text);
@@ -61,12 +71,21 @@ export default function NewTopic() {
       {notice && <Body>{notice}</Body>}
       {error && error.error !== "plan_required" && <ErrorText>{usErrorText(m, error)}</ErrorText>}
       <PlanPrompt m={m} error={error} />
-      <Button
-        label={t.start}
-        onPress={() => void start()}
-        busy={streaming !== null}
-        disabled={!title.trim() || !message.trim()}
-      />
+      {cooling !== null && (
+        <CoolingPanel
+          draft={cooling}
+          onSend={(text) => void start(text)}
+          onEdit={() => setCooling(null)}
+        />
+      )}
+      {cooling === null && (
+        <Button
+          label={t.start}
+          onPress={() => void start()}
+          busy={streaming !== null}
+          disabled={!title.trim() || !message.trim()}
+        />
+      )}
     </Screen>
   );
 }
