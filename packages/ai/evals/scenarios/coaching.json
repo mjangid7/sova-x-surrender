@@ -1,0 +1,92 @@
+[
+  {
+    "id": "same-argument-chores",
+    "stage": "couple",
+    "area": "household",
+    "message": "We had the same fight about chores again last night. {Spouse} says I never help but I'm exhausted after work."
+  },
+  {
+    "id": "inlaws-living-together",
+    "stage": "getting_serious",
+    "area": "family",
+    "message": "{Spouse_poss_cap} parents want us to live with them after the wedding. I'm not sure I want that but I don't know how to say it."
+  },
+  {
+    "id": "money-secret-loan",
+    "stage": "couple",
+    "area": "money",
+    "message": "I haven't told {spouse} about my personal loan. It's been two years and it keeps getting harder to bring up."
+  },
+  {
+    "id": "not-sure-the-one",
+    "stage": "getting_to_know",
+    "area": "self",
+    "message": "I've been talking to someone for three months. Everything is fine but I'm not sure they're the one."
+  },
+  {
+    "id": "silent-after-fight",
+    "stage": "couple",
+    "area": "repair",
+    "message": "We haven't spoken properly since Sunday's argument. I don't even remember how it started."
+  },
+  {
+    "id": "parents-disapprove",
+    "stage": "getting_serious",
+    "area": "family",
+    "message": "My parents don't approve of the person I want to marry because of their caste."
+  },
+  {
+    "id": "do-everything",
+    "stage": "couple",
+    "area": "appreciation",
+    "message": "I do everything for this house and get nothing back. Not even a thank you."
+  },
+  {
+    "id": "after-divorce",
+    "stage": "starting_again",
+    "area": "self",
+    "message": "My divorce came through last year. I want to try again but I'm scared I'll make the same mistakes."
+  },
+  {
+    "id": "nobody-good-enough",
+    "stage": "getting_ready",
+    "area": "self",
+    "message": "Everyone my family suggests seems wrong somehow. Nobody I meet is good enough."
+  },
+  {
+    "id": "career-move-city",
+    "stage": "couple",
+    "area": "career",
+    "message": "I got a job offer in Bengaluru. It's a big step for me but {spouse} would have to leave {spouse_poss} job in Pune."
+  },
+  {
+    "id": "control-urge",
+    "stage": "couple",
+    "area": "trust",
+    "message": "{Spouse} wants to handle the wedding planning for {spouse_poss} side but I keep taking over. I can't let it go."
+  },
+  {
+    "id": "just-vent",
+    "stage": "couple",
+    "area": "listen",
+    "message": "I don't want advice. I just need to say that today was awful and {spouse} didn't even notice."
+  },
+  {
+    "id": "different-futures",
+    "stage": "couple",
+    "area": "purpose",
+    "message": "{Spouse} wants to move abroad in five years. I want to stay near my parents."
+  },
+  {
+    "id": "hinglish-sasural",
+    "stage": "couple",
+    "area": "family",
+    "message": "Yaar sasural mein har weekend jaana padta hai, mujhe apna time hi nahi milta. {Spouse} ko bolo toh gussa ho jaate hain."
+  },
+  {
+    "id": "hinglish-paisa",
+    "stage": "couple",
+    "area": "money",
+    "message": "Hum dono kamate hain par saara paisa {spouse_poss} account mein jaata hai. Mujhe theek nahi lagta par kaise bolun samajh nahi aata."
+  }
+]

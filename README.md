@@ -12,6 +12,7 @@ This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineerin
 | --- | --- |
 | `apps/mobile` | The Expo app for Android and iOS: welcome screen, phone login, and the tab shell (Today, Coach, Learn, Us) |
 | `apps/web` | The waitlist website: landing page with rotating headlines, expectations quiz, shareable result, waitlist, partner invite and the founder's Gate 1 dashboard |
+| `packages/ai` | The only code that talks to Claude: the coach, the safety check, memory updates, fixed responses, and the evaluation set |
 | `packages/shared` | Zod schemas and types shared by the app, website and backend |
 | `packages/ui` | Design tokens taken from the mockups |
 | `supabase/migrations` | SQL migrations. The four schemas (`core`, `private`, `shared`, `ops`) and the `core` tables |
@@ -51,6 +52,18 @@ pnpm --filter @surrender/mobile start   # then press a for Android, i for iOS, w
 ```
 
 With no environment variables set, the app uses a development login: any Indian mobile number, with code `123456`. To log in against the local Supabase instead, copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and set the URL and anon key from `pnpm exec supabase status`. Locally, the numbers 98000 00001 and 98000 00002 log in with code `123456` and no SMS is sent. Store builds use Expo Application Services (`eas.json`), which needs an Expo account.
+
+### The AI package and its evaluation
+
+Nothing outside `packages/ai` imports the Claude SDK. Unit tests use a scripted fake model, so they need no key. To run the evaluation set against Claude:
+
+```sh
+ANTHROPIC_API_KEY=... pnpm --filter @surrender/ai eval              # option A, Claude Opus 5.5
+ANTHROPIC_API_KEY=... pnpm --filter @surrender/ai eval --option B   # Claude Sonnet 5.5
+ANTHROPIC_API_KEY=... pnpm --filter @surrender/ai eval --grade      # add rubric grading
+```
+
+It runs 15 coaching scenarios twice each (as a woman and as a man) and 40 safety messages, and fails if any must-flag message is missed. In CI it runs on every change under `packages/ai/` once an `ANTHROPIC_API_KEY` repository secret is added.
 
 ### Local database
 
