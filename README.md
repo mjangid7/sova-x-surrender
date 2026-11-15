@@ -15,12 +15,12 @@ This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineerin
 | `packages/ai` | The only code that talks to Claude: the coach, the safety check, memory updates, fixed responses, and the evaluation set |
 | `packages/shared` | Zod schemas and types shared by the app, website and backend |
 | `packages/ui` | Design tokens taken from the mockups |
-| `supabase/migrations` | SQL migrations. The four schemas (`core`, `private`, `shared`, `ops`) and the `core` tables |
-| `supabase/tests` | pgTAP tests proving each table refuses the wrong reader |
+| `supabase/migrations` | SQL migrations: the four schemas, every table in the data model, row-level security, and the coach and mediator database roles. See [supabase/README.md](supabase/README.md) |
+| `supabase/tests` | pgTAP tests proving each table refuses the wrong reader, and the leak test for the privacy wall |
 | `docs` | Founding documents and the [implementation plan](docs/implementation/00-overview.md) |
 | `design` | UI mockups, see [design/README.md](design/README.md) |
 
-The `private` and `shared` tables, the separate database roles for the coach and mediator, and the leak tests arrive with the privacy-wall spike in week 5. Server functions and the AI package follow with the features that use them.
+Server functions and the AI package follow with the features that use them.
 
 ## Running it locally
 
