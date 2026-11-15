@@ -93,6 +93,62 @@ export function Field(props: TextInputProps & { label: string }) {
   );
 }
 
+export function Card({ children, label }: { children: ReactNode; label?: string }) {
+  return (
+    <View style={styles.card} accessibilityLabel={label}>
+      {children}
+    </View>
+  );
+}
+
+export function Heading({ children }: { children: ReactNode }) {
+  return (
+    <Text accessibilityRole="header" style={styles.heading}>
+      {children}
+    </Text>
+  );
+}
+
+export function Small({ children }: { children: ReactNode }) {
+  return <Text style={styles.small}>{children}</Text>;
+}
+
+/** A choice that can be selected, such as a mood or a stance. */
+export function Choice(props: {
+  label: string;
+  detail?: string;
+  selected: boolean;
+  onPress(): void;
+  kind?: "radio" | "checkbox";
+}) {
+  return (
+    <Pressable
+      accessibilityRole={props.kind ?? "radio"}
+      accessibilityLabel={props.detail ? `${props.label}. ${props.detail}` : props.label}
+      accessibilityState={
+        props.kind === "checkbox" ? { checked: props.selected } : { selected: props.selected }
+      }
+      onPress={props.onPress}
+      style={[styles.choice, props.selected && styles.choiceSelected]}
+    >
+      <Text style={[styles.choiceLabel, props.selected && { color: colors.primary }]}>
+        {props.kind === "checkbox" ? (props.selected ? "☑ " : "☐ ") : ""}
+        {props.label}
+      </Text>
+      {props.detail ? <Text style={styles.small}>{props.detail}</Text> : null}
+    </Pressable>
+  );
+}
+
+/** "Only you see this", shown on every private screen. */
+export function PrivateBadge({ label }: { label: string }) {
+  return (
+    <Text style={styles.badge} accessibilityRole="text">
+      🔒 {label}
+    </Text>
+  );
+}
+
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.ground },
   content: { padding: space.xl, gap: space.lg, flexGrow: 1 },
@@ -126,6 +182,31 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     color: colors.text,
   },
+  heading: { fontFamily: font.headingBold, fontSize: 20, lineHeight: 26, color: colors.text },
+  small: { fontFamily: font.body, fontSize: 14, lineHeight: 20, color: colors.textSecondary },
+  badge: {
+    alignSelf: "flex-start",
+    fontFamily: font.bodySemibold,
+    fontSize: 13,
+    color: colors.textSecondary,
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs,
+    overflow: "hidden",
+  },
+  choice: {
+    minHeight: 52,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.surface,
+    backgroundColor: colors.surface,
+    padding: space.lg,
+    justifyContent: "center",
+    gap: 2,
+  },
+  choiceSelected: { borderColor: colors.primary },
+  choiceLabel: { fontFamily: font.bodySemibold, fontSize: 16, color: colors.text },
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,

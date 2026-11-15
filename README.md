@@ -10,7 +10,7 @@ This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineerin
 
 | Path | What it is |
 | --- | --- |
-| `apps/mobile` | The Expo app for Android and iOS: welcome screen, phone login, and the tab shell (Today, Coach, Learn, Us) |
+| `apps/mobile` | The Expo app for Android and iOS: phone login and all of Me (onboarding, expectations, Today, check-in, coach, the ten principles, privacy settings). Us is a placeholder tab |
 | `apps/web` | The waitlist website: landing page with rotating headlines, expectations quiz, shareable result, waitlist, partner invite and the founder's Gate 1 dashboard |
 | `packages/ai` | The only code that talks to Claude: the coach, the safety check, memory updates, fixed responses, and the evaluation set |
 | `packages/server` | The server functions' logic: the private coach, check-ins, lessons, export, account deletion and background jobs |
@@ -53,6 +53,8 @@ pnpm --filter @surrender/mobile start   # then press a for Android, i for iOS, w
 ```
 
 With no environment variables set, the app uses a development login: any Indian mobile number, with code `123456`. To log in against the local Supabase instead, copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and set the URL and anon key from `pnpm exec supabase status`. Locally, the numbers 98000 00001 and 98000 00002 log in with code `123456` and no SMS is sent. Store builds use Expo Application Services (`eas.json`), which needs an Expo account.
+
+Me is complete in the app: onboarding (four screens, under-18s refused, ending on the privacy promise), the expectations profile, Today, the daily check-in, the private coach with streamed replies, the ten principles, monthly reflections, and settings with reminders, what the coach remembers, export, account deletion and an optional app lock. In development mode all of this runs on the device with a scripted coach. Against Supabase, core tables are read directly and everything private goes through the `me` function. Push reminders need an EAS project id in `app.json` (`extra.eas.projectId`).
 
 ### The AI package and its evaluation
 

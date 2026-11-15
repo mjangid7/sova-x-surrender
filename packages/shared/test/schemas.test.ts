@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ageOn,
+  lessonSections,
   expectationAnswer,
   expectationAreas,
   profileInput,
@@ -77,5 +78,16 @@ describe("waitlistSignup", () => {
     expect(waitlistSignup.safeParse({ ...base, contact: "a@example.com", age: 16 }).success).toBe(
       false,
     );
+  });
+});
+
+describe("lessonSections", () => {
+  it("splits a lesson into an intro and headed sections", () => {
+    const body = "Intro text.\n\n## In everyday life\nAn example.\n\n## Try this\nThe exercise.";
+    expect(lessonSections(body)).toEqual([
+      { heading: null, text: "Intro text." },
+      { heading: "In everyday life", text: "An example." },
+      { heading: "Try this", text: "The exercise." },
+    ]);
   });
 });

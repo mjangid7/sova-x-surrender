@@ -2,15 +2,19 @@ import { Redirect, Tabs } from "expo-router";
 import { Text } from "react-native";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import { useProfile } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
 
 const icons: Record<string, string> = { today: "☀", coach: "✦", learn: "❖", us: "♡" };
 
-/** The signed-in app. Anyone without a session goes back to the welcome screen. */
+/** The signed-in app. Anyone without a session goes back to the welcome screen, and a new member to onboarding. */
 export default function TabsLayout() {
   const { session } = useAuth();
   const { m } = useI18n();
+  const profile = useProfile();
   if (session === null) return <Redirect href="/welcome" />;
+  // A new member finishes onboarding first.
+  if (profile.isSuccess && profile.data === null) return <Redirect href="/onboarding" />;
   return (
     <Tabs
       screenOptions={({ route }) => ({

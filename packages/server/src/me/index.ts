@@ -4,6 +4,7 @@ import { postCheckin, listCheckins } from "./checkins";
 import { deleteThread, getThread, listThreads, postCoachMessage } from "./coach";
 import type { MeDeps } from "./deps";
 import { exportData } from "./export";
+import { deleteMemory, listMemory, listSafetyNotes, markSafetyNoteSeen } from "./privacy";
 import { listLessonProgress, listReflections, putLessonProgress } from "./lessons";
 
 export type { MeDeps } from "./deps";
@@ -47,6 +48,12 @@ export function createMeHandler(deps: MeDeps): (request: Request) => Promise<Res
       if (route === "GET /lessons/progress") return await listLessonProgress(deps, member);
       if ((match = route.match(new RegExp(`^PUT /lessons/${UUID}/progress$`))))
         return await putLessonProgress(deps, member, match[1] as string, await body(request));
+      if (route === "GET /memory") return await listMemory(deps, member);
+      if ((match = route.match(new RegExp(`^DELETE /memory/${UUID}$`))))
+        return await deleteMemory(deps, member, match[1] as string);
+      if (route === "GET /safety-notes") return await listSafetyNotes(deps, member);
+      if ((match = route.match(new RegExp(`^POST /safety-notes/${UUID}/seen$`))))
+        return await markSafetyNoteSeen(deps, member, match[1] as string);
       if (route === "GET /reflections") return await listReflections(deps, member);
       if (route === "GET /export") {
         if (!isFresh(session, now())) return json({ error: "login_again" }, 403);
