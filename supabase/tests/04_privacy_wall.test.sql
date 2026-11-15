@@ -4,6 +4,10 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(50);
 
+-- pgTAP lives in the extensions schema, which the service roles cannot use. Let them
+-- call the test functions for the length of this test (rolled back at the end).
+grant usage on schema extensions to coach_service, mediator_service;
+
 -- Three members: A and B are a couple in one space, C is a stranger.
 insert into auth.users (id, aud, role, phone) values
   ('00000000-0000-0000-0000-0000000000a1', 'authenticated', 'authenticated', '919800000011'),
