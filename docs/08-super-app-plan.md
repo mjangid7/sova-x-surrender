@@ -18,7 +18,7 @@ These are the points where following the research would change a decision alread
 
 | # | Topic | The research says | The founding documents say | Recommendation |
 | --- | --- | --- | --- | --- |
-| 1 | Tab layout | The master specification proposes five tabs: Gate and Mastery, Mirror and Courtship, Conflict Studio, Rhythm and Rituals, Presence and Play. The feature analysis maps everything onto Me, Us, Mediator and Match | Three modes, Me, Us and Match. The built app has Today, Coach, Learn, Us and Match (hidden) | Keep the modes and grow them. Five tabs: Today, Coach, Grow, Us, Match. The mediator lives inside Us, not as its own tab. See "How the app is organised" |
+| 1 | Tab layout (decided: Today, Coach, Grow, Us, Match) | The master specification proposes five tabs: Gate and Mastery, Mirror and Courtship, Conflict Studio, Rhythm and Rituals, Presence and Play. The feature analysis maps everything onto Me, Us, Mediator and Match | Three modes, Me, Us and Match. The built app has Today, Coach, Learn, Us and Match (hidden) | Keep the modes and grow them. Five tabs: Today, Coach, Grow, Us, Match. The mediator lives inside Us, not as its own tab. See "How the app is organised" |
 | 2 | Positioning | "Complementary masculine-feminine polarity" replacing "50/50 scorekeeping", with a gold "masculine lead" colour and a rose "feminine yield" colour | "Never framed against women, men or any movement, and roles are chosen by each couple." The principles "do not say that men must lead and women must follow." Product rule 8: same rules and features for men and women | Keep the founding stance. Lead and yield stay as roles each couple chooses per area, shown in neutral colours, never tied to gender |
 | 3 | Scope of "life" | Stoic journaling, emotional regulation, habits, life direction (Path), family time | "It is not a general assistant for career, fitness or productivity." General life coaching is out of scope for the first version | Widen the scope to personal growth that makes someone a better partner and family member: emotions, character, duty, habits that affect the relationship. Keep career, fitness and productivity out |
 | 4 | Scores | A 0 to 100 relationship health score (Bridge) and harmony score (Relationship Mend), sentiment rings and emotion donuts | Progress "is never a score, and matches never see it" | No scores of a person or a relationship. Show streaks, kept agreements and resolved topics instead, which are facts the couple created |
@@ -251,7 +251,7 @@ Today Me is free and the couple plan pays for heavier Us use. With more Me featu
 
 ## Decisions needed from Mukund
 
-1. **Tab layout.** Today, Coach, Grow, Us, Match (recommended), or the five research tabs, or Me, Us, Mediator, Match.
+1. **Tab layout.** Decided on Nov 15, 2026: Today, Coach, Grow, Us, Match.
 2. **Positioning.** Keep "roles chosen by each couple" (recommended), or adopt the polarity framing from the master specification.
 3. **Scope of life.** Widen to personal growth that makes someone a better partner and family member, while keeping career, fitness and productivity out (recommended), or go wider.
 4. **Order against launch.** Build phases A and B before the public launch of Me and Us (recommended, as they target Gates 2 and 3), or launch what exists now and add them after.
