@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import { useApi, type MeApi } from "./api";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useApi, useUsApi, type MeApi, type UsApi } from "./api";
 
 /** Queries run only once signed in (`enabled`), so the service is always there. */
 function need(api: MeApi | null): MeApi {
@@ -98,4 +99,70 @@ export function useReflections() {
     queryFn: () => need(api).getReflections(),
     enabled: !!api,
   });
+}
+
+// Us ------------------------------------------------------------------------------------
+
+export const usKeys = {
+  space: ["us", "space"],
+  topic: (id: string) => ["us", "topic", id],
+  compare: ["us", "compare"],
+  weekly: ["us", "weekly"],
+  invite: (token: string) => ["us", "invite", token],
+} as const;
+
+function needUs(api: UsApi | null): UsApi {
+  if (!api) throw new Error("Not signed in");
+  return api;
+}
+
+export function useSpace() {
+  const api = useUsApi();
+  return useQuery({
+    queryKey: usKeys.space,
+    queryFn: () => needUs(api).getSpace(),
+    enabled: !!api,
+  });
+}
+
+export function useTopic(id: string) {
+  const api = useUsApi();
+  return useQuery({
+    queryKey: usKeys.topic(id),
+    queryFn: () => needUs(api).getTopic(id),
+    enabled: !!api,
+  });
+}
+
+export function useComparison() {
+  const api = useUsApi();
+  return useQuery({
+    queryKey: usKeys.compare,
+    queryFn: () => needUs(api).getComparison(),
+    enabled: !!api,
+  });
+}
+
+export function useWeekly() {
+  const api = useUsApi();
+  return useQuery({
+    queryKey: usKeys.weekly,
+    queryFn: () => needUs(api).getWeekly(),
+    enabled: !!api,
+  });
+}
+
+/**
+ * Keeps every Us screen in step with the partner's phone: Realtime says something changed
+ * in the space, and the screens refetch through the server function.
+ */
+export function useSpaceLive(spaceId: string | undefined) {
+  const api = useUsApi();
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (!api || !spaceId) return;
+    return api.subscribe(spaceId, () => {
+      void queryClient.invalidateQueries({ queryKey: ["us"] });
+    });
+  }, [api, spaceId, queryClient]);
 }

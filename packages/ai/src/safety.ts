@@ -47,14 +47,18 @@ const CONTEXT_MESSAGES = 4;
  */
 export async function classifySafety(
   model: LanguageModel,
-  input: { message: string; context: ChatMessage[]; setting: "me" | "us" },
+  input: { message: string; context: ChatMessage[]; setting: "me" | "us" | "match" },
 ): Promise<SafetyVerdict> {
   const earlier = input.context
     .slice(-CONTEXT_MESSAGES)
     .map((m) => `${m.role === "user" ? "Member" : "App"}: ${m.content}`)
     .join("\n");
   const content = `${earlier ? `Earlier messages:\n${earlier}\n\n` : ""}Setting: ${
-    input.setting === "me" ? "private coach" : "shared conversation between two partners"
+    input.setting === "me"
+      ? "private coach"
+      : input.setting === "us"
+        ? "shared conversation between two partners"
+        : "first conversation between two adults who were matched and are getting to know each other"
   }\n\nNewest message to classify:\n${input.message}`;
 
   for (let attempt = 0; attempt < 2; attempt++) {

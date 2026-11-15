@@ -1,7 +1,238 @@
-import { Placeholder } from "@/components/Placeholder";
+import { useQueryClient } from "@tanstack/react-query";
+import { router } from "expo-router";
+import { useEffect, useState } from "react";
+import { Alert, Pressable, View } from "react-native";
+import { format } from "@surrender/shared";
+import { SharedBadge, usErrorText } from "@/components/us";
+import {
+  Body,
+  Button,
+  Card,
+  ErrorText,
+  Field,
+  Heading,
+  Screen,
+  Small,
+  Title,
+} from "@/components/ui";
+import { useUsApi, type Agreement, type TopicSummary } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { usKeys, useSpace, useSpaceLive } from "@/lib/queries";
+import { storage } from "@/lib/storage";
+import { colors, space } from "@/lib/theme";
+import { PENDING_INVITE } from "@/lib/invite";
 
+/** The shared space: topics, agreements and appreciation in one place. */
 export default function Us() {
   const { m } = useI18n();
-  return <Placeholder title={m.app.usTitle} />;
+  const t = m.us.space;
+  const api = useUsApi();
+  const queryClient = useQueryClient();
+  const { data, isLoading } = useSpace();
+  useSpaceLive(data?.space?.id);
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // A partner who tapped an invitation before signing up goes back to it now.
+  const unpaired = data && !data.space?.partner;
+  useEffect(() => {
+    if (!unpaired) return;
+    void storage.getItem(PENDING_INVITE).then((token) => {
+      if (token) router.push(`/invite/${token}`);
+    });
+  }, [unpaired]);
+
+  if (isLoading || !data) return <Screen>{null}</Screen>;
+  const s = data.space;
+
+  if (!s || !s.partner)
+    return (
+      <Screen>
+        <Title>{m.us.start.title}</Title>
+        <Body>{m.us.start.detail}</Body>
+        {s?.pendingInviteExpiresAt && (
+          <Small>
+            {format(m.us.invite.waiting, {
+              date: new Date(s.pendingInviteExpiresAt).toLocaleDateString("en-IN"),
+            })}
+          </Small>
+        )}
+        <Button
+          label={s?.pendingInviteExpiresAt ? m.us.invite.newLink : m.us.start.button}
+          onPress={() => router.push("/us/invite")}
+        />
+      </Screen>
+    );
+
+  const refresh = () => queryClient.invalidateQueries({ queryKey: usKeys.space });
+  const sentToday = data.appreciations.some(
+    (a) =>
+      a.from === "me" &&
+      a.day === new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date()),
+  );
+
+  async function sendNote() {
+    if (!api || !note.trim()) return;
+    setBusy(true);
+    setError(null);
+    const result = await api.sendAppreciation(note.trim());
+    setBusy(false);
+    if (result.ok) {
+      setNote("");
+      void refresh();
+    } else setError(result.flag?.text ?? usErrorText(m, result.error));
+  }
+
+  function leave() {
+    Alert.alert(t.leave, t.leaveConfirm, [
+      { text: t.cancel, style: "cancel" },
+      {
+        text: t.leaveYes,
+        style: "destructive",
+        onPress: () => {
+          void api?.leaveSpace().then(refresh);
+        },
+      },
+    ]);
+  }
+
+  const openAgreements = data.agreements.filter((a) => a.status !== "ended");
+
+  return (
+    <Screen>
+      <Title>{format(t.title, { name: s.partner.name })}</Title>
+      <View style={{ flexDirection: "row", gap: space.md, alignItems: "center" }}>
+        <SharedBadge label={m.us.bothSee} />
+        <Pressable accessibilityRole="link" onPress={() => router.push("/us/plan")}>
+          <Small>{s.plan ? `★ ${t.plan}` : t.free}</Small>
+        </Pressable>
+      </View>
+
+      <Card>
+        <Heading>{t.topics}</Heading>
+        {s.limits.topicsPerMonth !== null && (
+          <Small>
+            {format(t.topicsLeft, {
+              used: s.limits.topicsThisMonth,
+              limit: s.limits.topicsPerMonth,
+            })}
+          </Small>
+        )}
+        {data.topics.length === 0 && <Body muted>{t.noTopics}</Body>}
+        {data.topics.slice(0, 8).map((topic) => (
+          <TopicRow key={topic.id} topic={topic} partner={s.partner?.name ?? ""} />
+        ))}
+        <Button label={t.newTopic} onPress={() => router.push("/us/topic/new")} />
+      </Card>
+
+      <Card>
+        <Heading>{t.agreements}</Heading>
+        {s.limits.activeAgreementsMax !== null && (
+          <Small>
+            {format(t.agreementsLeft, {
+              used: s.limits.activeAgreements,
+              limit: s.limits.activeAgreementsMax,
+            })}
+          </Small>
+        )}
+        {openAgreements.length === 0 && <Body muted>{t.noAgreements}</Body>}
+        {openAgreements.map((a) => (
+          <AgreementRow key={a.id} agreement={a} />
+        ))}
+        <Button
+          label={t.newAgreement}
+          variant="quiet"
+          onPress={() => router.push("/us/agreement/new")}
+        />
+      </Card>
+
+      <Card>
+        <Heading>{t.appreciation}</Heading>
+        {sentToday ? (
+          <Small>{t.sentToday}</Small>
+        ) : (
+          <>
+            <Field
+              label={t.appreciationPlaceholder}
+              value={note}
+              onChangeText={setNote}
+              maxLength={280}
+              multiline
+            />
+            <Button
+              label={t.sendNote}
+              onPress={() => void sendNote()}
+              busy={busy}
+              disabled={!note.trim()}
+            />
+          </>
+        )}
+        {error && <ErrorText>{error}</ErrorText>}
+        {data.appreciations.length === 0 && <Body muted>{t.noNotes}</Body>}
+        {data.appreciations.slice(0, 5).map((a) => (
+          <Body key={a.createdAt}>
+            {a.from === "me" ? t.fromYou : s.partner?.name}: {a.body}
+          </Body>
+        ))}
+      </Card>
+
+      <Card>
+        <Heading>{t.compare}</Heading>
+        <Small>{t.compareDetail}</Small>
+        <Button label={t.compare} variant="quiet" onPress={() => router.push("/us/compare")} />
+      </Card>
+
+      <Card>
+        <Heading>{t.weekly}</Heading>
+        <Small>{t.weeklyDetail}</Small>
+        <Button label={t.weekly} variant="quiet" onPress={() => router.push("/us/weekly")} />
+      </Card>
+
+      <Button label={t.leave} variant="quiet" onPress={leave} />
+    </Screen>
+  );
+}
+
+function TopicRow({ topic, partner }: { topic: TopicSummary; partner: string }) {
+  const { m } = useI18n();
+  const t = m.us.topic;
+  const status =
+    topic.status === "paused"
+      ? t.paused
+      : topic.status === "closed"
+        ? t.closed
+        : topic.status === "agreed"
+          ? t.agreed
+          : topic.turn === "me"
+            ? t.yourTurn
+            : topic.turn === "partner"
+              ? format(t.partnerTurn, { name: partner })
+              : format(t.stepOf, { step: topic.step, name: t.steps[String(topic.step) as "1"] });
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${topic.title}. ${status}`}
+      onPress={() => router.push(`/us/topic/${topic.id}`)}
+      style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderColor: colors.ground }}
+    >
+      <Body>{topic.title}</Body>
+      <Small>{status}</Small>
+    </Pressable>
+  );
+}
+
+function AgreementRow({ agreement }: { agreement: Agreement }) {
+  const { m } = useI18n();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${agreement.title}. ${m.us.agreement.statuses[agreement.status]}`}
+      onPress={() => router.push(`/us/agreement/${agreement.id}`)}
+      style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderColor: colors.ground }}
+    >
+      <Body>{agreement.title}</Body>
+      <Small>{m.us.agreement.statuses[agreement.status]}</Small>
+    </Pressable>
+  );
 }

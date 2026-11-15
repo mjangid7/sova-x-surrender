@@ -30,7 +30,13 @@ export default tseslint.config(
   {
     // The privacy wall, layer 3 (docs/implementation/05-security-and-privacy.md): mediator
     // code may not import anything that reaches a member's private data.
-    files: ["packages/server/src/us/**", "supabase/functions/us/**"],
+    // Match code is held to the same rule: nothing from Me is used for matching.
+    files: [
+      "packages/server/src/us/**",
+      "supabase/functions/us/**",
+      "packages/server/src/match/**",
+      "supabase/functions/match/**",
+    ],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -43,7 +49,7 @@ export default tseslint.config(
             {
               group: ["**/_shared/setup*"],
               importNames: ["coachSql"],
-              message: "The mediator connects as mediator_service, never coach_service.",
+              message: "Shared and Match code never connect as coach_service.",
             },
           ],
         },

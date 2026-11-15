@@ -25,6 +25,8 @@ export interface JobDeps {
   envelope: Envelope;
   sendPush: SendPush;
   log: Logger;
+  /** Match suggestions run only once Match is turned on. */
+  matchEnabled?: boolean;
   /** Shared secret that the scheduler sends in the x-job-secret header. */
   secret: string;
   now?: () => Date;
@@ -152,6 +154,24 @@ export async function runReminders(
   return { sent: checkins.length, reviews: reviews.length, weekly: weekly.length };
 }
 
+/**
+ * Match job, weekly (Monday morning India time): opens cities that reached their threshold,
+ * makes this week's few suggestions per member, and tells those members, in generic words.
+ */
+export async function runMatchWeekly(deps: JobDeps): Promise<{ made: number; told: number }> {
+  if (!deps.matchEnabled) return { made: 0, told: 0 };
+  const since = (deps.now ?? (() => new Date()))();
+  const [row] = await deps.sql<{ made: number }[]>`select match.make_weekly_suggestions(3) as made`;
+  const due = await deps.sql<Due[]>`
+    select member_id, language, token from match.members_with_new_suggestions(${since})`;
+  const messages = due.map((d) => {
+    const n = translations[d.language].notifications;
+    return { to: d.token, title: n.matchesTitle, body: n.matchesBody };
+  });
+  if (messages.length) await deps.sendPush(messages);
+  return { made: row?.made ?? 0, told: messages.length };
+}
+
 /** The first day of the month before `now`, e.g. 2026-10-01 on any day of November. */
 export function previousMonth(now: Date): string {
   const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
@@ -254,6 +274,8 @@ export function createJobsHandler(deps: JobDeps): (request: Request) => Promise<
     try {
       if (request.method === "POST" && path === "/memory") return json(await runMemory(deps));
       if (request.method === "POST" && path === "/reminders") return json(await runReminders(deps));
+      if (request.method === "POST" && path === "/match-weekly")
+        return json(await runMatchWeekly(deps));
       if (request.method === "POST" && path === "/reflections")
         return json(await runReflections(deps));
       return errors.notFound();

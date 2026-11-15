@@ -11,5 +11,6 @@ Deno.serve(
     sendPush: expoPush(config.expoAccessToken),
     log,
     secret: config.jobSecret,
+    matchEnabled: config.matchEnabled,
   }),
 );
