@@ -1,3 +1,4 @@
+-- Lessons use positions above 1000 so the tests never collide with supabase/seed.sql.
 -- Every core table refuses the wrong reader (docs/implementation/03-data-model.md, conventions).
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -25,7 +26,7 @@ values
   ('00000000-0000-0000-0000-00000000000b', 'token-b', 'ios');
 
 insert into core.lessons (position, title, body, published)
-values (1, 'Understanding', 'Published lesson', true), (2, 'Draft', 'Not yet', false);
+values (1001, 'Test lesson', 'Published lesson', true), (1002, 'Test draft', 'Not yet', false);
 
 insert into core.waitlist (contact, age, city, gender, headline_variant)
 values ('a@example.com', 27, 'Pune', 'woman', 'a');
@@ -50,8 +51,8 @@ select results_eq(
   'A sees only their own devices'
 );
 select results_eq(
-  'select title from core.lessons',
-  $$ values ('Understanding') $$,
+  'select title from core.lessons where position > 1000',
+  $$ values ('Test lesson') $$,
   'A sees only published lessons'
 );
 select throws_ok('select * from core.waitlist', '42501', null, 'A cannot read the waitlist');
@@ -73,7 +74,7 @@ select throws_ok(
   '42501', null, 'A cannot write to the waitlist'
 );
 select throws_ok(
-  $$ insert into core.lessons (position, title, body) values (3, 'Mine', 'x') $$,
+  $$ insert into core.lessons (position, title, body) values (1003, 'Mine', 'x') $$,
   '42501', null, 'A cannot write lessons'
 );
 
@@ -98,7 +99,7 @@ reset role;
 set local role anon;
 set local request.jwt.claims to '{"role":"anon"}';
 
-select results_eq('select title from core.lessons', $$ values ('Understanding') $$,
+select results_eq('select title from core.lessons where position > 1000', $$ values ('Test lesson') $$,
   'anon sees only published lessons');
 select throws_ok('select * from core.profiles', '42501', null, 'anon cannot read profiles');
 select throws_ok('select * from core.expectation_answers', '42501', null, 'anon cannot read answers');
