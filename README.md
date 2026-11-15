@@ -121,5 +121,6 @@ Staging and production Supabase projects, and automatic deploys to staging, are 
 | [Launch and validation](docs/05-launch-and-validation.md) | Interview plan, waitlist test, pitch lines, channels, when Match opens |
 | [Trust, safety and legal](docs/06-trust-safety-and-legal.md) | Safety commitments, privacy between partners, unsafe mediation, legal checklist |
 | [AI coach framework](docs/07-ai-coach-framework.md) | The private coach, the daily check-in, the mediator in Us, voice, memory, quality checks |
+| [Super app plan](docs/08-super-app-plan.md) | Proposal: the 27-app research mapped against the app, tabs, AI roles, privacy, phased roadmap, open decisions |
 
 Rupee figures, targets and gate thresholds are planning assumptions. Competitor, helpline and legal details are unverified and must be checked before use.
