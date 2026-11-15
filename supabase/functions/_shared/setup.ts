@@ -23,3 +23,6 @@ export const coachSql = () => postgres(config.coachDbUrl, { prepare: false, max:
 
 /** mediator_service: core names and the shared schema only, never private. */
 export const mediatorSql = () => postgres(config.mediatorDbUrl, { prepare: false, max: 3 });
+
+/** match_service: names, expectations of its own member, and the match schema only. */
+export const matchSql = () => postgres(config.matchDbUrl, { prepare: false, max: 3 });

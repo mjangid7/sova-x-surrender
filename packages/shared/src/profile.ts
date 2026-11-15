@@ -1,7 +1,14 @@
 import { z } from "zod";
 import { day, uuid } from "./ids";
 
-export const relationshipStatuses = ["single", "dating", "engaged", "married"] as const;
+export const relationshipStatuses = [
+  "single",
+  "dating",
+  "engaged",
+  "married",
+  "separated",
+  "divorced",
+] as const;
 export const relationshipStatus = z.enum(relationshipStatuses);
 export type RelationshipStatus = z.infer<typeof relationshipStatus>;
 

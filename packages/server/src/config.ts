@@ -31,6 +31,15 @@ export function loadConfig(env: Env) {
       "MEDIATOR_DB_URL",
       "postgresql://mediator_service:local-only@127.0.0.1:54322/postgres",
     ),
+    /** Postgres URL that logs in as match_service. */
+    matchDbUrl: required(
+      "MATCH_DB_URL",
+      "postgresql://match_service:local-only@127.0.0.1:54322/postgres",
+    ),
+    /** Match stays off until Gate 3. Set to "true" to turn it on. */
+    matchEnabled: env("MATCH_ENABLED") === "true",
+    /** The ID provider's webhook secret. Without a provider, development checks only. */
+    verificationSecret: env("VERIFICATION_WEBHOOK_SECRET") || undefined,
     /** Supabase provides this to every function: used only by account deletion and billing. */
     serviceDbUrl: required(
       "SUPABASE_DB_URL",

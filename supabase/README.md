@@ -45,6 +45,8 @@ pnpm db:start && pnpm db:test
 | `us` | `mediator_service` | The shared space: invitations, comparing expectations, mediated topics (streamed), agreements, appreciation notes and the weekly check-in. Lint-blocked from importing anything private |
 | `jobs` | `coach_service` | Memory updates, check-in, agreement review and weekly check-in reminders, and monthly reflections, called by the scheduler with `x-job-secret` |
 | `account` | service role | Account deletion in one step. Never reads content |
+| `match` | `match_service` | Release 3, off until `MATCH_ENABLED=true`: profile, ID verification, weekly suggestions, guided first conversations, family sharing, report and block. Lint-blocked like `us`; the role cannot read private or shared data |
+| `verification` | service role | The ID provider's webhook, authorised by `VERIFICATION_WEBHOOK_SECRET`. Records verified or failed, never the document |
 | `billing` | service role | RevenueCat's webhook, authorised by `BILLING_WEBHOOK_SECRET`. Writes subscriptions through two narrow functions |
 
 Set the RevenueCat webhook URL to `https://<project-ref>.supabase.co/functions/v1/billing` with the Authorization header value `BILLING_WEBHOOK_SECRET`, and configure the app so that RevenueCat's app user id is the member's id. The couple plan follows its purchaser: it covers whichever active space the purchaser is in.
@@ -75,5 +77,7 @@ $$;
 select cron.schedule('memory', '*/10 * * * *', $$select ops.call_job('memory')$$);
 select cron.schedule('reminders', '*/15 * * * *', $$select ops.call_job('reminders')$$);
 -- Daily at 03:30 IST: submits last month's reflections on the first run of a month, collects them after.
+-- Mondays at 08:00 IST, once Match is on: opens cities and makes the week's suggestions.
+select cron.schedule('match-weekly', '30 2 * * 1', $$select ops.call_job('match-weekly')$$);
 select cron.schedule('reflections', '0 22 * * *', $$select ops.call_job('reflections')$$);
 ```
