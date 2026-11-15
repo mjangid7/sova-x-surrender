@@ -1,0 +1,21 @@
+# Local testing only: `docker compose up --build`, then open http://localhost:3000/app
+# (set WEB_PORT to use another port).
+# With no Supabase values the website keeps data in memory and the app uses the
+# development login (any Indian mobile number, code 123456).
+services:
+  web:
+    build:
+      context: .
+      args:
+        EXPO_PUBLIC_SUPABASE_URL: ${EXPO_PUBLIC_SUPABASE_URL:-}
+        EXPO_PUBLIC_SUPABASE_ANON_KEY: ${EXPO_PUBLIC_SUPABASE_ANON_KEY:-}
+        EXPO_PUBLIC_MATCH_ENABLED: ${EXPO_PUBLIC_MATCH_ENABLED:-}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      # Lets the production build run without Supabase, on the in-memory store with the
+      # development secret and dashboard password ("founder"). Never set this when deployed.
+      SURRENDER_ALLOW_MEMORY_STORE: "1"
+      SITE_URL: http://localhost:${WEB_PORT:-3000}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}

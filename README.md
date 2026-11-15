@@ -62,6 +62,17 @@ The same app runs in a browser, served by the website at `/app` (for example `ht
 
 In a browser: there are no push notifications or reminders, no app lock, sharing an invitation copies the link instead of opening the share sheet, and data export downloads a file. Everything else (login, Me, Us, Match) works the same.
 
+#### Running it in Docker
+
+To try the website and the web app without installing Node, build and run them in Docker:
+
+```sh
+docker compose up --build        # then open http://localhost:3000/app
+WEB_PORT=3001 docker compose up --build   # if port 3000 is taken
+```
+
+This runs the production build. With no Supabase values it uses the in-memory store and the development login (any Indian mobile number, code `123456`); the founder dashboard password is `founder`. Data is lost when the container stops. To point it at the local Supabase, set `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in your shell or a `.env` file next to `docker-compose.yml` before building. Inside the container the local Supabase is at `http://host.docker.internal:54321`, not `127.0.0.1`, for the website's `SUPABASE_URL`. `SURRENDER_ALLOW_MEMORY_STORE` is set in the compose file for local testing only and must never be set when deployed.
+
 ### The AI package and its evaluation
 
 Nothing outside `packages/ai` imports the Claude SDK. Unit tests use a scripted fake model, so they need no key. To run the evaluation set against Claude:
