@@ -1,0 +1,8 @@
+# Secret scan settings: the default rules, plus example env files, which hold only
+# empty placeholders and variable names.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example environment files contain no secrets"
+paths = ['''(^|/)\.env\.example$''']
