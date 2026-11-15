@@ -14,6 +14,9 @@
 -- repository (see supabase/README.md), and the server functions connect as them.
 do $$ begin create role coach_service nologin noinherit; exception when duplicate_object then null; end $$;
 do $$ begin create role mediator_service nologin noinherit; exception when duplicate_object then null; end $$;
+-- The project owner (postgres) may act as either role, for tests and support tooling.
+-- On Supabase it is not a superuser, so it needs the membership explicitly.
+grant coach_service, mediator_service to postgres;
 
 grant usage on schema core, private to coach_service;
 grant usage on schema core, shared to mediator_service;
