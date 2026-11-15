@@ -25,6 +25,8 @@ export interface MemberContext {
   /** e.g. "Leads on money; shares household; emotional needs: space first". */
   expectations: string | null;
   memory: MemoryRow[];
+  /** The last few daily check-ins, newest first, so the coach remembers them. */
+  recentCheckins?: { day: string; mood: number; note: string | null }[];
 }
 
 /** The member block, which sits below the cache boundary. */
@@ -43,6 +45,12 @@ export function memberBlock(member: MemberContext, conversationSummary: string |
         `${kind[0]?.toUpperCase()}${kind.slice(1)}s:\n${rows.map((r) => `- ${r.content}`).join("\n")}`,
       );
   }
+  if (member.recentCheckins?.length)
+    lines.push(
+      `Recent check-ins (mood 1 very low to 5 very good):\n${member.recentCheckins
+        .map((c) => `- ${c.day}: mood ${c.mood}${c.note ? `, on their mind: ${c.note}` : ""}`)
+        .join("\n")}`,
+    );
   if (conversationSummary) lines.push(`\n## Earlier in this conversation\n${conversationSummary}`);
   return lines.join("\n");
 }

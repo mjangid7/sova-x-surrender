@@ -13,6 +13,7 @@ This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineerin
 | `apps/mobile` | The Expo app for Android and iOS: welcome screen, phone login, and the tab shell (Today, Coach, Learn, Us) |
 | `apps/web` | The waitlist website: landing page with rotating headlines, expectations quiz, shareable result, waitlist, partner invite and the founder's Gate 1 dashboard |
 | `packages/ai` | The only code that talks to Claude: the coach, the safety check, memory updates, fixed responses, and the evaluation set |
+| `packages/server` | The server functions' logic: the private coach, check-ins, lessons, export, account deletion and background jobs |
 | `packages/shared` | Zod schemas and types shared by the app, website and backend |
 | `packages/ui` | Design tokens taken from the mockups |
 | `supabase/migrations` | SQL migrations: the four schemas, every table in the data model, row-level security, and the coach and mediator database roles. See [supabase/README.md](supabase/README.md) |
@@ -65,6 +66,15 @@ ANTHROPIC_API_KEY=... pnpm --filter @surrender/ai eval --grade      # add rubric
 
 It runs 15 coaching scenarios twice each (as a woman and as a man) and 40 safety messages, and fails if any must-flag message is missed. In CI it runs on every change under `packages/ai/` once an `ANTHROPIC_API_KEY` repository secret is added.
 
+### Server functions
+
+The `me`, `jobs` and `account` functions live in `supabase/functions`, with their logic in `packages/server`. The coach and its background jobs connect as `coach_service`, which cannot read anything shared with a partner. See [supabase/README.md](supabase/README.md#server-functions) for settings, local serving and the job schedule.
+
+```sh
+pnpm db:start
+TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres pnpm --filter @surrender/server test
+```
+
 ### Local database
 
 The Supabase command-line tool is a dev dependency, so no global install is needed. It runs Postgres and the rest of Supabase in Docker.
@@ -87,7 +97,7 @@ Every schema change is a new file in `supabase/migrations`, created with `pnpm e
 Every pull request and every push to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml):
 
 - Type checks, ESLint and Prettier, Vitest unit tests, and the website build
-- The pgTAP access-rule tests against a fresh local Supabase database
+- The pgTAP access-rule tests against a fresh local Supabase database, then the server functions' tests against the same database, and a Deno type check of the function entry points
 - A secret scan with gitleaks
 
 Staging and production Supabase projects, and automatic deploys to staging, are set up once those projects exist in the Mumbai region.

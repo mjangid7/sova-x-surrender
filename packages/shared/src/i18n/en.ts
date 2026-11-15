@@ -180,6 +180,11 @@ export const en = {
     signOut: "Sign out",
     signedInAs: "Signed in as {phone}",
   },
+  notifications: {
+    // Never any message content: a notification can be seen by someone else.
+    checkinTitle: "Your two-minute check-in",
+    checkinBody: "How are you today? Take two minutes for yourself.",
+  },
   common: {
     privacy: "Privacy",
     language: "Language",

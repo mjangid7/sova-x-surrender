@@ -1,0 +1,90 @@
+import { describe, expect, it } from "vitest";
+import {
+  createEnvelope,
+  isFresh,
+  localDay,
+  newKey,
+  previousMonth,
+  routePath,
+  streak,
+} from "../src";
+import { expectationsSummary } from "../src/me/context";
+
+describe("envelope", () => {
+  it("round-trips and never stores plaintext", async () => {
+    const envelope = await createEnvelope(newKey("k1"));
+    const sealed = await envelope.encrypt("tell nobody");
+    expect(sealed).toMatch(/^v1\.k1\./);
+    expect(sealed).not.toContain("tell nobody");
+    expect(await envelope.decrypt(sealed)).toBe("tell nobody");
+  });
+
+  it("decrypts with an older key after rotation", async () => {
+    const old = newKey("k1");
+    const sealed = await (await createEnvelope(old)).encrypt("before rotation");
+    const rotated = await createEnvelope(`${newKey("k2")},${old}`);
+    expect(await rotated.decrypt(sealed)).toBe("before rotation");
+    expect(await rotated.encrypt("after")).toMatch(/^v1\.k2\./);
+  });
+
+  it("rejects tampered ciphertext and bad keys", async () => {
+    const envelope = await createEnvelope(newKey("k1"));
+    const sealed = await envelope.encrypt("hello");
+    const tampered = sealed.slice(0, -2) + (sealed.endsWith("A") ? "BB" : "AA");
+    await expect(envelope.decrypt(tampered)).rejects.toThrow();
+    await expect(createEnvelope("k1:short")).rejects.toThrow();
+    await expect(createEnvelope("")).rejects.toThrow();
+  });
+});
+
+describe("days", () => {
+  it("uses the member's time zone", () => {
+    const at = new Date("2026-11-15T20:00:00Z");
+    expect(localDay(at, "Asia/Kolkata")).toBe("2026-11-16");
+    expect(localDay(at, "Europe/London")).toBe("2026-11-15");
+    expect(localDay(at, "Not/AZone")).toBe("2026-11-16");
+  });
+
+  it("counts a streak ending today or yesterday", () => {
+    expect(streak(["2026-11-15", "2026-11-14", "2026-11-12"], "2026-11-15")).toBe(2);
+    expect(streak(["2026-11-14", "2026-11-13"], "2026-11-15")).toBe(2);
+    expect(streak(["2026-11-12"], "2026-11-15")).toBe(0);
+  });
+
+  it("finds the previous month", () => {
+    expect(previousMonth(new Date("2026-11-15T00:00:00Z"))).toBe("2026-10-01");
+    expect(previousMonth(new Date("2027-01-03T00:00:00Z"))).toBe("2026-12-01");
+  });
+});
+
+describe("routing and sessions", () => {
+  it("strips the function prefix", () => {
+    expect(routePath(new URL("https://x.supabase.co/functions/v1/me/coach/threads"), "me")).toBe(
+      "/coach/threads",
+    );
+    expect(routePath(new URL("http://localhost/me"), "me")).toBe("/");
+    expect(routePath(new URL("http://localhost/account/"), "account")).toBe("/");
+  });
+
+  it("accepts only a login from the last ten minutes for sensitive actions", () => {
+    const now = new Date("2026-11-15T10:00:00Z");
+    const at = (minutesAgo: number) => ({
+      memberId: "m",
+      issuedAt: now.getTime() / 1000 - minutesAgo * 60,
+    });
+    expect(isFresh(at(2), now)).toBe(true);
+    expect(isFresh(at(11), now)).toBe(false);
+  });
+});
+
+describe("expectationsSummary", () => {
+  it("summarises in area order", () => {
+    expect(
+      expectationsSummary([
+        { area: "household", stance: "shared", non_negotiable: false, note: null },
+        { area: "money", stance: "i_lead", non_negotiable: true, note: null },
+      ]),
+    ).toBe("money: wants to lead (non-negotiable); household: wants to share");
+    expect(expectationsSummary([])).toBeNull();
+  });
+});

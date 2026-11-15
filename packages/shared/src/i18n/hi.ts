@@ -179,6 +179,11 @@ export const hi: Messages = {
     signOut: "Sign out",
     signedInAs: "{phone} se signed in",
   },
+  notifications: {
+    // Never any message content: a notification can be seen by someone else.
+    checkinTitle: "Aapka do minute ka check-in",
+    checkinBody: "Aaj aap kaise ho? Do minute apne liye nikaalo.",
+  },
   common: {
     privacy: "Privacy",
     language: "Bhasha",

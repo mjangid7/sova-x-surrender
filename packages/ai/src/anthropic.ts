@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import type { BatchRunner } from "./reflection";
 import type {
   JsonRequest,
   LanguageModel,
@@ -100,4 +101,49 @@ export class AnthropicModel implements LanguageModel {
       stopReason: reason,
     });
   }
+}
+
+/** The Message Batches interface, for the monthly reflections. */
+export class AnthropicBatchRunner implements BatchRunner {
+  constructor(private readonly client: Anthropic = new Anthropic()) {}
+
+  async submit(requests: { id: string; request: TextRequest }[]) {
+    const batch = await this.client.messages.batches.create({
+      requests: requests.map(({ id, request }) => ({
+        custom_id: id,
+        params: {
+          model: request.model,
+          max_tokens: request.maxTokens,
+          system: system(request.system) as Anthropic.TextBlockParam[],
+          messages: request.messages,
+          output_config: { effort: request.effort },
+        },
+      })),
+    });
+    return batch.id;
+  }
+
+  async collect(batchId: string) {
+    const batch = await this.client.messages.batches.retrieve(batchId);
+    if (batch.processing_status !== "ended") return null;
+    const out = new Map<string, string | null>();
+    for await (const item of await this.client.messages.batches.results(batchId)) {
+      const message = item.result.type === "succeeded" ? item.result.message : null;
+      const text =
+        message && message.stop_reason !== "refusal"
+          ? message.content
+              .filter((b): b is Anthropic.TextBlock => b.type === "text")
+              .map((b) => b.text)
+              .join("")
+          : "";
+      out.set(item.custom_id, text.trim() ? text : null);
+    }
+    return out;
+  }
+}
+
+/** Claude for a server: the conversation model and the batch runner sharing one client. */
+export function claudeFromKey(apiKey: string, log: UsageLogger = () => undefined) {
+  const client = new Anthropic({ apiKey });
+  return { model: new AnthropicModel(client, log), batch: new AnthropicBatchRunner(client) };
 }

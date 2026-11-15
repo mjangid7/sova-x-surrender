@@ -1,0 +1,22 @@
+// Shared start-up for the server functions. The logic lives in packages/server, which is
+// tested on Node; these files only read the environment and connect.
+import postgres from "postgres";
+import {
+  consoleLogger,
+  createEnvelope,
+  createModel,
+  loadConfig,
+  supabaseVerifier,
+} from "@surrender/server";
+
+export const config = loadConfig((name) => Deno.env.get(name));
+export const log = consoleLogger;
+export const verify = supabaseVerifier({
+  supabaseUrl: config.supabaseUrl,
+  jwtSecret: config.jwtSecret,
+});
+export const envelope = await createEnvelope(config.messageKeys);
+export const { model, batch } = createModel(config, log);
+
+/** coach_service: core and private only. Transaction pooler, so no prepared statements. */
+export const coachSql = () => postgres(config.coachDbUrl, { prepare: false, max: 3 });

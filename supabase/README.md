@@ -34,3 +34,42 @@ alter role mediator_service login password '<from the secret store>';
 ```sh
 pnpm db:start && pnpm db:test
 ```
+
+## Server functions
+
+`functions/` holds thin Deno entry points. The logic is in `packages/server`, which is tested on Node against a real database (`pnpm --filter @surrender/server test` with `TEST_DATABASE_URL` set to a superuser connection).
+
+| Function | Connects as | Does |
+| --- | --- | --- |
+| `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, export |
+| `jobs` | `coach_service` | Memory updates, check-in reminders and monthly reflections, called by the scheduler with `x-job-secret` |
+| `account` | service role | Account deletion in one step. Never reads content |
+
+Message bodies, check-ins, lesson answers and reflections are encrypted with `MESSAGE_KEYS` before they are stored. Settings are listed in `functions/.env.example`. Without `ANTHROPIC_API_KEY`, local functions use a scripted model.
+
+```sh
+supabase functions serve --env-file supabase/functions/.env
+```
+
+### Scheduling the jobs
+
+Run once per environment, after storing the project URL and the job secret in Vault. It needs the `pg_cron` and `pg_net` extensions, which every Supabase project has.
+
+```sql
+select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
+select vault.create_secret('<JOB_SECRET>', 'job_secret');
+
+create or replace function ops.call_job(name text) returns void language sql security definer as $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets where name = 'project_url') || '/functions/v1/jobs/' || name,
+    headers := jsonb_build_object(
+      'content-type', 'application/json',
+      'x-job-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'job_secret')),
+    timeout_milliseconds := 120000);
+$$;
+
+select cron.schedule('memory', '*/10 * * * *', $$select ops.call_job('memory')$$);
+select cron.schedule('reminders', '*/15 * * * *', $$select ops.call_job('reminders')$$);
+-- Daily at 03:30 IST: submits last month's reflections on the first run of a month, collects them after.
+select cron.schedule('reflections', '0 22 * * *', $$select ops.call_job('reflections')$$);
+```
