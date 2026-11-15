@@ -10,6 +10,7 @@ This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineerin
 
 | Path | What it is |
 | --- | --- |
+| `apps/mobile` | The Expo app for Android and iOS: welcome screen, phone login, and the tab shell (Today, Coach, Learn, Us) |
 | `apps/web` | The waitlist website: landing page with rotating headlines, expectations quiz, shareable result, waitlist, partner invite and the founder's Gate 1 dashboard |
 | `packages/shared` | Zod schemas and types shared by the app, website and backend |
 | `packages/ui` | Design tokens taken from the mockups |
@@ -18,7 +19,7 @@ This is a pnpm and Turborepo monorepo in TypeScript, laid out as the [engineerin
 | `docs` | Founding documents and the [implementation plan](docs/implementation/00-overview.md) |
 | `design` | UI mockups, see [design/README.md](design/README.md) |
 
-The Expo mobile app (`apps/mobile`) arrives with the app shell in week 3. The `private` and `shared` tables, the separate database roles for the coach and mediator, and the leak tests arrive with the privacy-wall spike in week 5. Server functions and the AI package follow with the features that use them.
+The `private` and `shared` tables, the separate database roles for the coach and mediator, and the leak tests arrive with the privacy-wall spike in week 5. Server functions and the AI package follow with the features that use them.
 
 ## Running it locally
 
@@ -42,6 +43,14 @@ pnpm build
 With no environment variables set, the website keeps its data in memory, so it runs with no accounts at all. The founder dashboard is at http://localhost:3000/dashboard, with the password `founder` in development. To use a real database, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in. For the local Supabase started below, `pnpm exec supabase status` prints the URL and service role key.
 
 All interface text lives in `packages/shared/src/i18n/` in English and Hinglish. A test fails if the two files have different keys or placeholders.
+
+### The mobile app
+
+```sh
+pnpm --filter @surrender/mobile start   # then press a for Android, i for iOS, w for web
+```
+
+With no environment variables set, the app uses a development login: any Indian mobile number, with code `123456`. To log in against the local Supabase instead, copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and set the URL and anon key from `pnpm exec supabase status`. Locally, the numbers 98000 00001 and 98000 00002 log in with code `123456` and no SMS is sent. Store builds use Expo Application Services (`eas.json`), which needs an Expo account.
 
 ### Local database
 
