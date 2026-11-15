@@ -1,0 +1,279 @@
+import { router, type Href } from "expo-router";
+import { useState, type ReactNode } from "react";
+import { Pressable, Text, View } from "react-native";
+import { Screen, Small, Title, styles } from "@/components/ui";
+import { colors, font, radius, space } from "@/lib/theme";
+import { dayOffset, today } from "./content";
+
+/** Marks every preview screen, so sample data is never mistaken for real data. */
+export function PreviewNote({ text = "Preview · sample data" }: { text?: string }) {
+  return (
+    <Text
+      style={{
+        alignSelf: "flex-start",
+        fontFamily: font.bodySemibold,
+        fontSize: 12,
+        color: colors.toDiscuss,
+        backgroundColor: colors.toDiscussBackground,
+        borderRadius: radius.pill,
+        paddingHorizontal: space.md,
+        paddingVertical: 3,
+        overflow: "hidden",
+      }}
+    >
+      {text}
+    </Text>
+  );
+}
+
+export function BackLink() {
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel="Back"
+      onPress={() => (router.canGoBack() ? router.back() : router.replace("/today"))}
+      hitSlop={12}
+    >
+      <Text style={{ fontFamily: font.bodySemibold, color: colors.primary, fontSize: 15 }}>
+        ‹ Back
+      </Text>
+    </Pressable>
+  );
+}
+
+/** A preview screen: back link, title, the preview note and an optional privacy line. */
+export function PreviewScreen(props: {
+  title: string;
+  who?: "private" | "shared" | "circle";
+  intro?: string;
+  children: ReactNode;
+}) {
+  const who =
+    props.who === "private"
+      ? "🔒 Only you see this"
+      : props.who === "shared"
+        ? "👥 You both see this"
+        : props.who === "circle"
+          ? "👥 Everyone in this circle sees this"
+          : null;
+  return (
+    <Screen>
+      <BackLink />
+      <Title>{props.title}</Title>
+      <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap", alignItems: "center" }}>
+        <PreviewNote />
+        {who && <Small>{who}</Small>}
+      </View>
+      {props.intro && <Small>{props.intro}</Small>}
+      {props.children}
+      <View style={{ height: space.xl }} />
+    </Screen>
+  );
+}
+
+/** A row that opens another screen. */
+export function LinkRow(props: { icon: string; title: string; detail?: string; href: Href }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={props.detail ? `${props.title}. ${props.detail}` : props.title}
+      onPress={() => router.push(props.href)}
+      style={({ pressed }) => ({
+        flexDirection: "row",
+        alignItems: "center",
+        gap: space.md,
+        paddingVertical: space.sm,
+        opacity: pressed ? 0.6 : 1,
+      })}
+    >
+      <Text style={{ fontSize: 20, width: 28, textAlign: "center", color: colors.primary }}>
+        {props.icon}
+      </Text>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: font.bodySemibold, fontSize: 16, color: colors.text }}>
+          {props.title}
+        </Text>
+        {props.detail && <Small>{props.detail}</Small>}
+      </View>
+      <Text style={{ color: colors.textSecondary, fontSize: 18 }}>›</Text>
+    </Pressable>
+  );
+}
+
+/** A small tappable chip, used for presets, filters and multi-choice answers. */
+export function Chip(props: { label: string; selected?: boolean; onPress(): void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!props.selected }}
+      onPress={props.onPress}
+      style={{
+        borderRadius: radius.pill,
+        borderWidth: 1.5,
+        borderColor: props.selected ? colors.primary : colors.textSecondary,
+        backgroundColor: props.selected ? colors.primary : colors.surface,
+        paddingHorizontal: space.md,
+        paddingVertical: space.sm,
+      }}
+    >
+      <Text
+        style={{
+          fontFamily: font.bodySemibold,
+          fontSize: 14,
+          color: props.selected ? colors.surface : colors.text,
+        }}
+      >
+        {props.label}
+      </Text>
+    </Pressable>
+  );
+}
+
+export function Chips({ children }: { children: ReactNode }) {
+  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>{children}</View>;
+}
+
+export function Tag({
+  text,
+  tone = "discuss",
+}: {
+  text: string;
+  tone?: "discuss" | "aligned" | "primary";
+}) {
+  const palette =
+    tone === "aligned"
+      ? { fg: colors.aligned, bg: colors.alignedBackground }
+      : tone === "primary"
+        ? { fg: colors.surface, bg: colors.primary }
+        : { fg: colors.toDiscuss, bg: colors.toDiscussBackground };
+  return (
+    <Text
+      style={{
+        alignSelf: "flex-start",
+        fontFamily: font.bodySemibold,
+        fontSize: 12,
+        color: palette.fg,
+        backgroundColor: palette.bg,
+        borderRadius: radius.pill,
+        paddingHorizontal: space.sm,
+        paddingVertical: 2,
+        overflow: "hidden",
+      }}
+    >
+      {text}
+    </Text>
+  );
+}
+
+/** A horizontal bar for a value out of a maximum. */
+export function Bar(props: { value: number; max: number; color?: string; label?: string }) {
+  const pct = Math.max(0, Math.min(1, props.max ? props.value / props.max : 0));
+  return (
+    <View accessible accessibilityLabel={props.label} style={{ gap: 4 }}>
+      <View style={{ height: 10, borderRadius: radius.pill, backgroundColor: colors.ground }}>
+        <View
+          style={{
+            width: `${pct * 100}%`,
+            height: 10,
+            borderRadius: radius.pill,
+            backgroundColor: props.color ?? colors.primary,
+          }}
+        />
+      </View>
+    </View>
+  );
+}
+
+/** A GitHub-style grid of practice days: one column per week, newest on the right. */
+export function Heatmap({ days, weeks = 18 }: { days: Iterable<string>; weeks?: number }) {
+  const set = new Set(days);
+  const now = today();
+  const dow = new Date(`${now}T00:00:00Z`).getUTCDay();
+  const columns: string[][] = [];
+  for (let w = weeks - 1; w >= 0; w--) {
+    const col: string[] = [];
+    for (let d = 0; d < 7; d++) col.push(dayOffset(-(w * 7 + dow - d)));
+    columns.push(col);
+  }
+  const count = columns.flat().filter((d) => set.has(d)).length;
+  return (
+    <View accessible accessibilityLabel={`${count} practice days in the last ${weeks} weeks`}>
+      <View style={{ flexDirection: "row", gap: 3 }}>
+        {columns.map((col, i) => (
+          <View key={i} style={{ gap: 3 }}>
+            {col.map((d) => (
+              <View
+                key={d}
+                style={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: 3,
+                  backgroundColor:
+                    d > now
+                      ? "transparent"
+                      : set.has(d)
+                        ? colors.aligned
+                        : colors.alignedBackground,
+                }}
+              />
+            ))}
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Consecutive practice days, forgiving one missed day in any seven (a "rest day"). */
+export function forgivingStreak(days: Iterable<string>): { days: number; restUsed: number } {
+  const set = new Set(days);
+  let day = set.has(today()) ? today() : dayOffset(-1);
+  let count = 0;
+  let restUsed = 0;
+  let sinceRest = 7;
+  for (let i = 0; i < 400; i++) {
+    if (set.has(day)) {
+      count++;
+      sinceRest++;
+    } else if (sinceRest >= 7 && set.has(dayOffset(-1, day))) {
+      restUsed++;
+      sinceRest = 0;
+    } else break;
+    day = dayOffset(-1, day);
+  }
+  return { days: count, restUsed };
+}
+
+/** A soft card with a coloured left edge, for coach and mediator output. */
+export function Callout(props: { title?: string; children: ReactNode; color?: string }) {
+  return (
+    <View
+      style={[
+        styles.card,
+        { borderLeftWidth: 4, borderLeftColor: props.color ?? colors.aligned, gap: space.sm },
+      ]}
+    >
+      {props.title && (
+        <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: colors.textSecondary }}>
+          {props.title}
+        </Text>
+      )}
+      {props.children}
+    </View>
+  );
+}
+
+/** Stands in for an AI call: a short wait, then the sample answer appears. */
+export function useThinking(
+  ms = 900,
+): [phase: "idle" | "thinking" | "done", run: () => void, reset: () => void] {
+  const [phase, setPhase] = useState<"idle" | "thinking" | "done">("idle");
+  return [
+    phase,
+    () => {
+      setPhase("thinking");
+      setTimeout(() => setPhase("done"), ms);
+    },
+    () => setPhase("idle"),
+  ];
+}

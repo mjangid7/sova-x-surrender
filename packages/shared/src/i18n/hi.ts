@@ -175,7 +175,7 @@ export const hi: Messages = {
     devHint: "Development mode: code 123456 use karo.",
     networkError: "Connect nahi ho paya. Internet check karke phir try karo.",
     tooMany: "Bahut zyada koshishein. Ek minute ruk kar phir try karo.",
-    tabs: { today: "Aaj", coach: "Coach", learn: "Seekho", us: "Us" },
+    tabs: { today: "Aaj", coach: "Coach", grow: "Grow", us: "Us" },
     comingSoon: "Jald aa raha hai",
     todayTitle: "Aaj",
     coachTitle: "Aapka private coach",

@@ -13,6 +13,7 @@ import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
 import { LockProvider } from "@/lib/lock";
 import { colors } from "@/lib/theme";
+import { PreviewProvider } from "@/preview/store";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 2 } },
@@ -41,17 +42,19 @@ export default function RootLayout() {
         <I18nProvider>
           <AuthProvider>
             <LockProvider>
-              <StatusBar style="dark" />
-              <View style={{ flex: 1, backgroundColor: colors.ground }}>
-                <View style={webFrame}>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      contentStyle: { backgroundColor: colors.ground },
-                    }}
-                  />
+              <PreviewProvider>
+                <StatusBar style="dark" />
+                <View style={{ flex: 1, backgroundColor: colors.ground }}>
+                  <View style={webFrame}>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        contentStyle: { backgroundColor: colors.ground },
+                      }}
+                    />
+                  </View>
                 </View>
-              </View>
+              </PreviewProvider>
             </LockProvider>
           </AuthProvider>
         </I18nProvider>

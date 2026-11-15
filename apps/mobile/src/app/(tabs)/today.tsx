@@ -16,6 +16,8 @@ import {
   useSafetyNotes,
 } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
+import { config } from "@/lib/config";
+import { TodayBottom, TodayMiddle, TodayTop } from "@/preview/today-cards";
 
 export default function Today() {
   const { m } = useI18n();
@@ -70,6 +72,8 @@ export default function Today() {
         </Card>
       ))}
 
+      {config.previewEnabled && <TodayTop />}
+
       <Card>
         <Heading>{t.checkinTitle}</Heading>
         <Small>{t.checkinMinutes}</Small>
@@ -85,6 +89,8 @@ export default function Today() {
           </>
         )}
       </Card>
+
+      {config.previewEnabled && <TodayMiddle />}
 
       {answeredAreas < 7 && (
         <Card>
@@ -127,6 +133,7 @@ export default function Today() {
           lessons && <Body>{t.allPrinciples}</Body>
         )}
       </Card>
+      {config.previewEnabled && <TodayBottom />}
       <View style={styles.content} />
     </Screen>
   );

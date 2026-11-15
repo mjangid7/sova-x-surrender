@@ -5,9 +5,14 @@ import { Body, Screen, Small, Title, styles } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
 import { useLessonProgress, useLessons } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
+import { config } from "@/lib/config";
+import { GrowSections } from "@/preview/grow-sections";
 
-/** The ten principles, each a short module. Text is data, so it changes without a release. */
-export default function Learn() {
+/**
+ * Grow: the member's own growth. The ten principles are each a short module; text is data,
+ * so it changes without a release. The preview adds paths, feelings, goals and more.
+ */
+export default function Grow() {
   const { m } = useI18n();
   const t = m.me.learn;
   const { data: lessons } = useLessons();
@@ -17,6 +22,7 @@ export default function Learn() {
 
   return (
     <Screen>
+      {config.previewEnabled && <GrowSections />}
       <Title>{m.app.learnTitle}</Title>
       <Body muted>{t.intro}</Body>
       <Small>{format(t.progress, { done })}</Small>
