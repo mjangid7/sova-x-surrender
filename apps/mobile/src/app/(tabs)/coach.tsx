@@ -1,4 +1,4 @@
-import { router, type Href } from "expo-router";
+import { router, useLocalSearchParams, type Href } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -7,7 +7,28 @@ import { CoachChat } from "@/components/coach-chat";
 import { Icon, type IconName } from "@/components/icons";
 import { Kicker, Orb, Ring, RowCard, Scene, Segmented, Serif } from "@/components/kit";
 import { PrivateBadge, Title } from "@/components/ui";
-import { stories, storiesIn, storyMinutes, tracks, trackOf, type Story } from "@/learn/stories";
+import type { Stage } from "@surrender/shared/engine";
+import {
+  GuideRow,
+  QuestionCard,
+  SectionHead,
+  StageCheckBanner,
+  StageChip,
+  StageTabs,
+  StoryRow,
+} from "@/components/stage-feed";
+import { useFeed } from "@/learn/feed";
+import {
+  fromEngine,
+  stories,
+  storiesIn,
+  storyMinutes,
+  tracks,
+  trackOf,
+  type Story,
+} from "@/learn/stories";
+import { stageInfo } from "@/lib/look";
+import { useLifeStage } from "@/lib/stage";
 import { useI18n } from "@/lib/i18n";
 import { useLessonProgress, useLessons } from "@/lib/queries";
 import { colors, font, space } from "@/lib/theme";
@@ -19,7 +40,9 @@ type Mode = "learn" | "talk" | "practise";
 /** Coach: learn through stories, talk privately, and practise hard moments out loud. */
 export default function Coach() {
   const { m } = useI18n();
-  const [mode, setMode] = useState<Mode>("learn");
+  const params = useLocalSearchParams<{ mode?: Mode }>();
+  const [mode, setMode] = useState<Mode>(params.mode ?? "learn");
+  const { look } = useLifeStage();
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: colors.ground }}
@@ -35,6 +58,8 @@ export default function Coach() {
         <Segmented<Mode>
           value={mode}
           onChange={setMode}
+          color={look.accent}
+          onColor={look.onAccent}
           options={[
             { id: "learn", label: "Learn" },
             { id: "talk", label: "Talk" },
@@ -54,19 +79,27 @@ function Learn() {
   const { width } = useWindowDimensions();
   const cardW = Math.min(width, 640) - space.lg * 2;
   const read = new Set(state.storiesRead);
-  const next = stories.find((s) => !read.has(s.id)) ?? at(stories, 0);
+  const { age, stage, look } = useLifeStage();
+  const feed = useFeed();
+  const [browse, setBrowse] = useState<Stage>(stage);
+  const browseFeed = useFeed(browse);
+  const engineNext = feed.stories.find((s) => !read.has(s.id)) ?? feed.storyOfDay;
+  const legacyNext = stories.find((s) => !read.has(s.id)) ?? at(stories, 0);
+  const next: Story = engineNext ? fromEngine(engineNext) : legacyNext;
   const nextTrack = trackOf(next.track);
-  const inTrack = storiesIn(next.track);
-  const doneInTrack = inTrack.filter((s) => read.has(s.id)).length;
+  const doneForYou = feed.stories.filter((s) => read.has(s.id)).length;
   const { data: lessons } = useLessons();
   const { data: progress } = useLessonProgress();
   const completed = new Set((progress ?? []).filter((p) => p.completedAt).map((p) => p.lessonId));
   const nextLesson = (lessons ?? []).find((l) => !completed.has(l.id));
+  const questions = feed.questions.slice(0, 8);
 
   return (
     <ScrollView
       contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}
     >
+      <StageChip />
+      <StageCheckBanner />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Continue: ${next.title}. ${next.hook}`}
@@ -74,7 +107,7 @@ function Learn() {
         style={({ pressed }) => ({
           borderRadius: 26,
           overflow: "hidden",
-          backgroundColor: "#2B2347",
+          backgroundColor: look.sky[0],
           opacity: pressed ? 0.9 : 1,
         })}
       >
@@ -82,8 +115,8 @@ function Learn() {
           <Scene
             width={cardW}
             height={170}
-            left={colors.rose}
-            right={colors.gold}
+            left={engineNext ? look.scene[0] : colors.rose}
+            right={engineNext ? look.scene[1] : colors.gold}
             prop={next.frames[0]?.prop}
           />
           <View
@@ -98,9 +131,7 @@ function Learn() {
             }}
           >
             <Text style={{ fontFamily: font.bodySemibold, fontSize: 12, color: colors.text }}>
-              {doneInTrack > 0
-                ? `Continue · ${doneInTrack + 1} of ${inTrack.length}`
-                : `New · ${storyMinutes(next)} min`}
+              {`For you at ${age} · ${stageInfo[stage].short} · ${storyMinutes(next)} min`}
             </Text>
           </View>
         </View>
@@ -112,39 +143,119 @@ function Learn() {
               {next.title}
             </Text>
             <Text style={{ fontFamily: font.body, fontSize: 13, color: "#C9C2D6" }}>
-              {next.couple.join(" and ")} · {nextTrack.name}
+              {next.couple.join(" and ")} · {engineNext ? next.hook : nextTrack.name}
             </Text>
-            <View style={{ height: 4, borderRadius: 4, backgroundColor: "#463A63", marginTop: 8 }}>
+            {feed.stories.length > 0 && (
               <View
                 style={{
-                  width: `${(doneInTrack / inTrack.length) * 100}%`,
                   height: 4,
                   borderRadius: 4,
-                  backgroundColor: colors.rose,
+                  backgroundColor: "rgba(255,255,255,0.15)",
+                  marginTop: 8,
                 }}
-              />
-            </View>
+              >
+                <View
+                  style={{
+                    width: `${(doneForYou / feed.stories.length) * 100}%`,
+                    height: 4,
+                    borderRadius: 4,
+                    backgroundColor: look.accent,
+                  }}
+                />
+              </View>
+            )}
           </View>
           <View
             style={{
               width: 48,
               height: 48,
               borderRadius: 24,
-              backgroundColor: colors.rose,
+              backgroundColor: look.accent,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <Icon name="play" size={18} color={colors.onAccent} fill />
+            <Icon name="play" size={18} color={look.onAccent} fill />
           </View>
         </View>
       </Pressable>
+
+      {questions.length > 0 && (
+        <>
+          <SectionHead
+            title="Questions for you"
+            action={`All ${feed.questions.length}`}
+            color={look.accent}
+            onAction={() => router.push({ pathname: "/library", params: { kind: "questions" } })}
+          />
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ gap: 10 }}
+          >
+            {questions.map((q) => (
+              <QuestionCard
+                key={q.id}
+                question={q}
+                look={look}
+                answered={!!state.reflections[q.id]}
+              />
+            ))}
+          </ScrollView>
+        </>
+      )}
+
+      {feed.guides.length > 0 && (
+        <>
+          <SectionHead
+            title="What to do when…"
+            action={`All ${feed.guides.length}`}
+            color={look.accent}
+            onAction={() => router.push({ pathname: "/library", params: { kind: "guides" } })}
+          />
+          {feed.guides.slice(0, 4).map((g) => (
+            <GuideRow key={g.id} guide={g} look={look} />
+          ))}
+        </>
+      )}
+
+      <SectionHead
+        title="Learn every stage"
+        action="Library"
+        color={look.accent}
+        onAction={() =>
+          router.push({ pathname: "/library", params: { kind: "stories", stage: browse } })
+        }
+      />
+      <Text
+        style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary, marginTop: -8 }}
+      >
+        {stageInfo[browse].detail}. Stories picked for age {age}.
+      </Text>
+      <StageTabs value={browse} onChange={setBrowse} look={look} />
+      {browseFeed.stories.slice(0, 4).map((s) => (
+        <StoryRow key={s.id} story={s} look={look} read={read.has(s.id)} />
+      ))}
+      {browseFeed.stories.length === 0 && (
+        <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>
+          Stories for this stage at your age are on the way.
+        </Text>
+      )}
+
+      <RowCard
+        kicker={`Your year · ${look.name}`}
+        title={`Life at ${age}`}
+        detail="What's typical now, what people ask, what to work on"
+        icon="calendar"
+        iconColor={look.accent2}
+        onPress={() => router.push("/year")}
+      />
 
       <View
         style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}
       >
         <Text style={{ fontFamily: font.headingBold, fontSize: 18, color: colors.text }}>
-          Tracks
+          Couple skills
         </Text>
         <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>
           Story, lesson, practice

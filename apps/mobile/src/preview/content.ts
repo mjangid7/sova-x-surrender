@@ -3,6 +3,7 @@
  * names, people, quotes lists and counsellors are examples to show the flow, and the
  * interface text moves into the translation files when each feature is built for real.
  */
+import type { Stage } from "@surrender/shared/engine";
 
 export const PARTNER = "Meera";
 
@@ -1002,6 +1003,15 @@ export interface PreviewState {
   practiced: string[];
   /** The love profile questionnaire. */
   profile: { answers: Record<string, string | number>; shared: boolean } | null;
+  /**
+   * Where the member is in life, from the stage check-in. `age` overrides the age from the
+   * date of birth (useful for trying the app at another age). Asked again every 30 days.
+   */
+  lifeStage: { stage: Stage; age: number | null; askedAt: string } | null;
+  /** Engine questions answered privately, by question id. */
+  reflections: Record<string, { text: string; at: string }>;
+  /** Engine guides saved for later. */
+  guidesSaved: string[];
 }
 
 export function initialPreview(): PreviewState {
@@ -1076,5 +1086,8 @@ export function initialPreview(): PreviewState {
     storiesRead: ["same-fight", "fine"],
     practiced: [],
     profile: null,
+    lifeStage: null,
+    reflections: {},
+    guidesSaved: [],
   };
 }

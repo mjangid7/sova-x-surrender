@@ -1,0 +1,2206 @@
+{
+  "sources": [
+    {
+      "id": "hetherington-kelly-2002-for-better-or-worse",
+      "kind": "book",
+      "author": "E. Mavis Hetherington and John Kelly",
+      "title": "For Better or For Worse: Divorce Reconsidered",
+      "year": 2002,
+      "publisher": "W. W. Norton",
+      "note": "A long-running study of divorced families: most adults and children recover within a few years, and many divorced adults build better lives afterwards."
+    },
+    {
+      "id": "amato-2000-consequences-of-divorce",
+      "kind": "paper",
+      "author": "Paul R. Amato",
+      "title": "The Consequences of Divorce for Adults and Children",
+      "year": 2000,
+      "publisher": "Journal of Marriage and Family",
+      "note": "Divorce outcomes vary widely; ongoing conflict between parents, not the separation itself, does much of the harm to children."
+    },
+    {
+      "id": "papernow-2013-stepfamily-relationships",
+      "kind": "book",
+      "author": "Patricia L. Papernow",
+      "title": "Surviving and Thriving in Stepfamily Relationships: What Works and What Doesn't",
+      "year": 2013,
+      "publisher": "Routledge",
+      "url": "https://www.routledge.com/Surviving-and-Thriving-in-Stepfamily-Relationships-What-Works-and-What/Papernow/p/book/9780415894388",
+      "note": "Stepfamilies form slowly; children need one-to-one time with their parent, and the new partner should build connection before taking on discipline."
+    },
+    {
+      "id": "ganong-coleman-2017-stepfamily-relationships",
+      "kind": "book",
+      "author": "Lawrence Ganong and Marilyn Coleman",
+      "title": "Stepfamily Relationships: Development, Dynamics, and Interventions",
+      "year": 2017,
+      "publisher": "Springer",
+      "url": "https://link.springer.com/doi/10.1007/978-1-4899-7702-1",
+      "note": "Research review on how stepfamilies develop; stepparents who befriend first and let the parent lead discipline get on better with stepchildren."
+    },
+    {
+      "id": "emery-2016-two-homes-one-childhood",
+      "kind": "book",
+      "author": "Robert E. Emery",
+      "title": "Two Homes, One Childhood: A Parenting Plan to Last a Lifetime",
+      "year": 2016,
+      "publisher": "Avery",
+      "note": "Co-parenting as a businesslike partnership: keep children out of adult conflict and put the parenting plan ahead of old hurts."
+    },
+    {
+      "id": "depaulo-2006-singled-out",
+      "kind": "book",
+      "author": "Bella DePaulo",
+      "title": "Singled Out: How Singles Are Stereotyped, Stigmatized, and Ignored, and Still Live Happily Ever After",
+      "year": 2006,
+      "publisher": "St. Martin's Press",
+      "note": "Many beliefs about single people being lonely or incomplete do not hold up; single adults often have rich ties with friends and family."
+    },
+    {
+      "id": "lamb-2022-being-single-in-india",
+      "kind": "book",
+      "author": "Sarah Lamb",
+      "title": "Being Single in India: Stories of Gender, Exclusion, and Possibility",
+      "year": 2022,
+      "publisher": "University of California Press",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/9780520389434/html",
+      "note": "Interviews with never-married, divorced and widowed Indians: the stigma they face from family and society, and the freedom and meaning many build."
+    },
+    {
+      "id": "bonanno-2009-other-side-of-sadness",
+      "kind": "book",
+      "author": "George A. Bonanno",
+      "title": "The Other Side of Sadness: What the New Science of Bereavement Tells Us About Life After Loss",
+      "year": 2009,
+      "publisher": "Basic Books",
+      "note": "Most bereaved people are resilient; grief comes in waves, and laughter and new connection alongside it are normal, not disloyal."
+    },
+    {
+      "id": "holt-lunstad-2010-social-relationships-mortality",
+      "kind": "paper",
+      "author": "Julianne Holt-Lunstad, Timothy B. Smith and J. Bradley Layton",
+      "title": "Social Relationships and Mortality Risk: A Meta-analytic Review",
+      "year": 2010,
+      "publisher": "PLoS Medicine",
+      "note": "Across 148 studies, people with stronger social ties had about 50% better odds of survival; friendships count, not only partners."
+    },
+    {
+      "id": "hall-2019-hours-to-make-a-friend",
+      "kind": "paper",
+      "author": "Jeffrey A. Hall",
+      "title": "How many hours does it take to make a friend?",
+      "year": 2019,
+      "publisher": "Journal of Social and Personal Relationships",
+      "note": "Moving from acquaintance to friend took roughly 50 hours together and close friendship around 200; time and shared activity build friendships."
+    },
+    {
+      "id": "spielmann-2013-settling-for-less",
+      "kind": "paper",
+      "author": "Stephanie S. Spielmann, Geoff MacDonald and colleagues",
+      "title": "Settling for less out of fear of being single",
+      "year": 2013,
+      "publisher": "Journal of Personality and Social Psychology",
+      "note": "People more afraid of being single were less selective and more likely to stay in unsatisfying relationships."
+    },
+    {
+      "id": "acog-2014-age-related-fertility-decline",
+      "kind": "report",
+      "author": "American College of Obstetricians and Gynecologists and the Practice Committee of the American Society for Reproductive Medicine",
+      "title": "Female Age-Related Fertility Decline (Committee Opinion No. 589)",
+      "year": 2014,
+      "publisher": "Obstetrics & Gynecology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24559617/",
+      "note": "Fertility declines gradually and then faster after about 37; women over 35 should see a doctor after six months of trying, and tests cannot predict individual fertility exactly."
+    },
+    {
+      "id": "neff-2011-self-compassion",
+      "kind": "book",
+      "author": "Kristin Neff",
+      "title": "Self-Compassion: Stop Beating Yourself Up and Leave Insecurity Behind",
+      "year": 2011,
+      "publisher": "William Morrow",
+      "note": "Treating yourself as you would a good friend (kindness, common humanity, mindfulness) supports resilience better than self-criticism."
+    },
+    {
+      "id": "sbarra-2012-self-compassion-divorce",
+      "kind": "paper",
+      "author": "David A. Sbarra, Hillary L. Smith and Matthias R. Mehl",
+      "title": "When leaving your ex, love yourself: Observational ratings of self-compassion predict the course of emotional recovery following marital separation",
+      "year": 2012,
+      "publisher": "Psychological Science",
+      "note": "Divorced adults who spoke about the separation with more self-compassion recovered emotionally better over the following months."
+    }
+  ],
+  "questions": [
+    {
+      "id": "a35e-q-dating-for-what",
+      "ages": [35, 36],
+      "stages": ["exploring", "dating"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "If you're honest, what are you dating for now: a partner, company on Sundays, someone for the kids, or proof you can still be chosen?",
+      "hinglish": "Sach bolo, abhi date kis liye kar rahe ho: partner, Sunday ki company, bachchon ke liye koi, ya ye proof ki tumhe ab bhi koi choose karega?",
+      "why": "Knowing why you are dating lets you decide each step instead of sliding into whatever shows up. Deciding on purpose protects you more than chemistry alone.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a35e-q-marriage-taught-needs",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 3,
+      "text": "What did your marriage teach you about what you need, apart from what went wrong with them?",
+      "hinglish": "Shaadi ne tumhe apni zarooraton ke baare mein kya sikhaya, unki galtiyon ke alawa?",
+      "why": "In Hetherington's long study of divorced families, many adults came out stronger, and the ones who did had looked at their own part and needs, not only the other person's faults.",
+      "sourceIds": ["hetherington-kelly-2002-for-better-or-worse"]
+    },
+    {
+      "id": "a35e-q-single-story-relatives",
+      "ages": [35, 40],
+      "stages": ["exploring"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "Which story about being single at your age did you pick up from relatives, and do you actually believe it?",
+      "why": "Researchers who study single adults find that many beliefs about them being lonely or incomplete don't hold up. Indian singles in Sarah Lamb's interviews describe stigma, and also full lives.",
+      "sourceIds": ["depaulo-2006-singled-out", "lamb-2022-being-single-in-india"]
+    },
+    {
+      "id": "a35e-q-compromise-kar-lo",
+      "ages": [38, 39],
+      "stages": ["exploring"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "When a relative says 'ab toh compromise kar lo', what do you want to snap back, and what would you say calmly?",
+      "hinglish": "Jab koi rishtedaar bole 'ab toh compromise kar lo', tumhara gussa kya kehna chahta hai, aur shaanti se kya kahoge?",
+      "why": "Planning a calm line ahead keeps you from either swallowing it or exploding. A boundary is about what you will do, not about winning the argument.",
+      "sourceIds": ["lamb-2022-being-single-in-india", "cloud-townsend-1992-boundaries"]
+    },
+    {
+      "id": "a35e-q-thirty-eight-what-hurts",
+      "ages": [38, 38],
+      "stages": ["exploring"],
+      "topic": "family",
+      "kind": "self",
+      "depth": 3,
+      "text": "You're 38 and haven't married. Which part of the family pressure hurts most: their worry, the comparisons with cousins, or the feeling that your life doesn't count yet?",
+      "hinglish": "38 ki ho aur shaadi nahi hui. Family ke pressure mein sabse zyada kya chubhta hai: unki fikar, cousins se comparison, ya ye feeling ki tumhari life abhi 'shuru' nahi hui?",
+      "why": "Naming the exact hurt makes it easier to answer it. Never-married Indians in Lamb's research often said the sting was being treated as not yet a full adult.",
+      "sourceIds": ["lamb-2022-being-single-in-india", "depaulo-2006-singled-out"]
+    },
+    {
+      "id": "a35e-q-profile-for-one",
+      "ages": [35, 40],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "kind": "self",
+      "depth": 1,
+      "text": "What would your profile say if you wrote it for the one person you want, not for everyone scrolling?",
+      "why": "On apps, more choice can mean less satisfaction. A profile that is specific filters out mismatches early and saves you weeks of chatting.",
+      "sourceIds": ["ansari-klinenberg-2015-modern-romance", "schwartz-2004-paradox-of-choice"]
+    },
+    {
+      "id": "a35e-q-say-on-first-date",
+      "ages": [35, 36],
+      "stages": ["exploring", "dating"],
+      "topic": "apps",
+      "kind": "date",
+      "depth": 1,
+      "text": "What's one thing about your life now (a child, a parent living with you, a transferable job) you'd rather say on the first date than hide till the fifth?",
+      "hinglish": "Life ki kaunsi ek baat (bachcha, saath rehne wale parents, transfer wali job) tum pehli date pe hi bata dena chahoge, paanchvi tak chhupane ke bajaye?",
+      "why": "Saying the big facts early is a small act of vulnerability that lets the right person lean in and the wrong one leave before you're attached.",
+      "sourceIds": ["brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a35e-q-slow-reply-body",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "attachment",
+      "kind": "self",
+      "depth": 2,
+      "text": "When someone you like replies slowly, what does your body do first, and what story does your mind tell?",
+      "hinglish": "Jab koi pasand ka insaan late reply kare, tumhara body pehle kya karta hai, aur dimaag kaunsi kahani banata hai?",
+      "why": "Anxious attachment often shows up first in the body: checking the phone, tight chest, rehearsing texts. Noticing it is the first step to choosing a calmer response.",
+      "sourceIds": ["levine-heller-2010-attached", "hazan-shaver-1987-attachment"]
+    },
+    {
+      "id": "a35e-q-same-pattern-again",
+      "ages": [36, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "attachment",
+      "kind": "self",
+      "depth": 3,
+      "text": "Is the pattern you fell into in your marriage or your last long relationship the same one you notice with someone new?",
+      "why": "Attachment patterns carry from one relationship to the next unless you see them. Johnson's work shows the same pursue-withdraw dance can restart with a new partner.",
+      "sourceIds": ["johnson-2008-hold-me-tight", "levine-heller-2010-attached"]
+    },
+    {
+      "id": "a35e-q-when-i-go-quiet",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "attachment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When I go quiet, what do you think it means? And what does it usually mean when you go quiet?",
+      "hinglish": "Jab main chup ho jaata hoon, tumhe kya lagta hai iska matlab hai? Aur jab tum chup hote ho, uska asli matlab kya hota hai?",
+      "why": "Partners often read silence as rejection when it is overwhelm. Talking about it on a calm day lets you name the protest underneath before a fight.",
+      "sourceIds": ["johnson-2008-hold-me-tight"]
+    },
+    {
+      "id": "a35e-q-whose-list",
+      "ages": [35, 40],
+      "stages": ["exploring"],
+      "topic": "compatibility",
+      "kind": "self",
+      "depth": 2,
+      "text": "Write three non-negotiables and three nice-to-haves. Which list did your parents write for you, and which did you?",
+      "why": "People who fear being single tend to drop real needs, while chasing a perfect list can keep everyone out. Sorting must-haves from nice-to-haves helps with both.",
+      "sourceIds": ["spielmann-2013-settling-for-less", "schwartz-2004-paradox-of-choice"]
+    },
+    {
+      "id": "a35e-q-talking-stage-fear",
+      "ages": [37, 37],
+      "stages": ["exploring"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 3,
+      "text": "Am I staying in this talking stage because I like them, or because starting over again at 37 scares me?",
+      "hinglish": "Main is talking stage mein isliye hoon kyunki woh pasand hai, ya isliye ki 37 mein phir se shuru karne se darr lagta hai?",
+      "why": "Fear of being single predicts settling for less and staying longer in relationships that don't satisfy. Asking the question honestly breaks that pull.",
+      "sourceIds": ["spielmann-2013-settling-for-less"]
+    },
+    {
+      "id": "a35e-q-secure-without-label",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What would make this relationship feel secure for you, apart from any label or ceremony?",
+      "why": "Many people now expect a partner to support their growth, not just fill a role. Talking about what security means day to day helps you decide together instead of sliding.",
+      "sourceIds": ["finkel-2017-all-or-nothing", "stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a35e-q-companionship-who-owed",
+      "ages": [38, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 3,
+      "text": "If companionship without marriage is what you want, who would you need to explain it to, and who do you actually owe an explanation?",
+      "hinglish": "Agar tumhe shaadi nahi, bas saath chahiye, toh kisko samjhana padega, aur sach mein kisko jawab dena banta hai?",
+      "why": "Research on single and unmarried adults shows many build stable, close lives outside marriage. Knowing whose opinion you owe a reply saves energy for the people who matter.",
+      "sourceIds": ["depaulo-2006-singled-out", "lamb-2022-being-single-in-india"]
+    },
+    {
+      "id": "a35e-q-fertility-deciding",
+      "ages": [35, 36],
+      "stages": ["exploring", "dating"],
+      "topic": "parenting",
+      "kind": "self",
+      "depth": 3,
+      "text": "Is worry about fertility deciding who you date, how fast you move, or whether you date at all?",
+      "hinglish": "Kya fertility ki fikar decide kar rahi hai ki kisse milo, kitni jaldi badho, ya date karo bhi ya nahi?",
+      "why": "Fertility declines gradually and then faster after about 37, but tests can't predict any one person's future exactly. Getting real information from a doctor is better than letting the worry run every date.",
+      "sourceIds": ["acog-2014-age-related-fertility-decline"]
+    },
+    {
+      "id": "a35e-q-kids-plainly",
+      "ages": [35, 36],
+      "stages": ["dating"],
+      "topic": "parenting",
+      "kind": "date",
+      "depth": 2,
+      "text": "How do you feel about kids: wanting them, already having them, or neither? Can we both say it plainly now?",
+      "why": "Children are one of the big topics where couples need to know where each other stands. Gottman's structured date talks put it on the table early and kindly.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a35e-q-body-asking",
+      "ages": [37, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "wellbeing",
+      "kind": "self",
+      "depth": 2,
+      "text": "What is your body asking for these days (sleep, a check-up, more walking, less sugar), and are you listening or postponing?",
+      "hinglish": "Aajkal tumhara body kya maang raha hai (neend, check-up, walk, kam meetha), aur tum sun rahe ho ya taal rahe ho?",
+      "why": "The Harvard Study of Adult Development found that how people looked after health and relationships in midlife shaped how well they aged. Dating well needs energy you have looked after.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a35e-q-touch-changed",
+      "ages": [37, 40],
+      "stages": ["dating"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What has changed about how you like to be touched, or how desire shows up for you, compared to your twenties?",
+      "why": "Desire is often responsive, not spontaneous, and context like stress and health shapes it. Talking about what has changed avoids guessing and hurt.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a35e-q-body-to-know",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 3,
+      "text": "Is there anything about your body (a scar, a C-section, weight, a health condition) you'd like me to know so you can relax with me?",
+      "hinglish": "Tumhare body ke baare mein kuch hai (scar, C-section, weight, koi health issue) jo tum chahoge main jaanu, taaki tum mere saath relax kar sako?",
+      "why": "Feeling safe and accepted is one of the strongest accelerators of desire. Being asked with care makes it easier to share what feels exposed.",
+      "sourceIds": ["nagoski-2015-come-as-you-are", "brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a35e-q-child-needs-to-see",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "parenting",
+      "kind": "self",
+      "depth": 2,
+      "text": "Before your child meets anyone new, what do they need to see from you: calm, consistency, or simply more time?",
+      "why": "Stepfamily research shows children adjust better when changes come slowly and they keep one-to-one time with their parent.",
+      "sourceIds": ["papernow-2013-stepfamily-relationships", "emery-2016-two-homes-one-childhood"]
+    },
+    {
+      "id": "a35e-q-kids-in-weekends",
+      "ages": [36, 40],
+      "stages": ["dating"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 3,
+      "text": "How do you picture my kids fitting into our weekends, and what would feel like too much too soon?",
+      "hinglish": "Mere bachche hamare weekends mein kaise fit hote dikhte hain tumhe, aur kya bahut jaldi ho jaayega?",
+      "why": "New partners and children often move at different speeds. Papernow found that couples who talk about pace openly avoid many stepfamily fights.",
+      "sourceIds": ["papernow-2013-stepfamily-relationships"]
+    },
+    {
+      "id": "a35e-q-role-with-children",
+      "ages": [36, 40],
+      "stages": ["dating"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What role do you want with my children for now: friendly adult, someone who helps with homework, or not involved yet?",
+      "why": "Stepparents who build a friendship first and leave discipline to the parent get on better with stepchildren over time.",
+      "sourceIds": [
+        "ganong-coleman-2017-stepfamily-relationships",
+        "papernow-2013-stepfamily-relationships"
+      ]
+    },
+    {
+      "id": "a35e-q-talk-about-ex",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "family",
+      "kind": "self",
+      "depth": 2,
+      "text": "How do you talk about your ex in front of your child, and how would you like it to sound?",
+      "hinglish": "Bachche ke saamne apne ex ke baare mein kaise baat karte ho, aur kaisa sunna chahiye?",
+      "why": "Children are hurt less by divorce itself than by ongoing conflict between their parents. How you speak about the other parent is part of that.",
+      "sourceIds": ["amato-2000-consequences-of-divorce", "emery-2016-two-homes-one-childhood"]
+    },
+    {
+      "id": "a35e-q-ex-contact-okay",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "trust",
+      "kind": "partner",
+      "depth": 2,
+      "text": "How much contact with our exes feels okay to each of us, and how will we tell each other about it without anyone checking up?",
+      "why": "Trust grows from being open by choice, not from monitoring. Agreeing on what feels okay turns a hidden worry into a shared plan.",
+      "sourceIds": ["emery-2016-two-homes-one-childhood", "gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a35e-q-blended-house-rules",
+      "ages": [38, 40],
+      "stages": ["dating"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 3,
+      "text": "If our families lived together one day, which house rules would change, and who would decide for which child?",
+      "hinglish": "Agar kabhi dono families saath rahein, toh ghar ke kaunse rules badlenge, aur kis bachche ke liye kaun decide karega?",
+      "why": "Blended families do better when the couple agrees on rules early and each parent stays in charge of discipline for their own children at first.",
+      "sourceIds": [
+        "papernow-2013-stepfamily-relationships",
+        "ganong-coleman-2017-stepfamily-relationships"
+      ]
+    },
+    {
+      "id": "a35e-q-friends-faded",
+      "ages": [35, 40],
+      "stages": ["exploring"],
+      "topic": "friends",
+      "kind": "self",
+      "depth": 2,
+      "text": "Which friends faded when you married or got busy, and whom could you message this week?",
+      "hinglish": "Shaadi ya busy life mein kaunse dost door ho gaye, aur is hafte kise message kar sakte ho?",
+      "why": "Strong social ties predict a longer, healthier life, about as much as quitting smoking. Friends are not a backup plan to a partner.",
+      "sourceIds": [
+        "holt-lunstad-2010-social-relationships-mortality",
+        "hall-2019-hours-to-make-a-friend"
+      ]
+    },
+    {
+      "id": "a35e-q-who-knows-real",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "friends",
+      "kind": "friends",
+      "depth": 1,
+      "text": "Who in your life knows what's really happening in your dating life, and who only gets the highlights?",
+      "why": "Warm relationships, not achievements, were the strongest predictor of wellbeing in the Harvard study. One friend who knows the real story is protective.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a35e-q-sunday-morning-people",
+      "ages": [36, 37],
+      "stages": ["exploring"],
+      "topic": "friends",
+      "kind": "self",
+      "depth": 2,
+      "text": "Most of your friends are now in school-run mode. Where could you meet people who are free on a Sunday morning?",
+      "hinglish": "Zyaadatar dost ab school-run mode mein hain. Sunday subah free log kahan mil sakte hain?",
+      "why": "It takes roughly 50 hours together to turn an acquaintance into a friend. Repeated, shared activities like a running group or a class get you there.",
+      "sourceIds": ["hall-2019-hours-to-make-a-friend", "dunbar-2012-science-of-love"]
+    },
+    {
+      "id": "a35e-q-widow-betrayal",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 3,
+      "text": "If you lost a partner, does wanting someone new feel like a betrayal? What would they have wanted for you?",
+      "why": "Most bereaved people are resilient, and moments of joy or new connection alongside grief are normal, not disloyal.",
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "a35e-q-kinder-on-bad-days",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 2,
+      "text": "How do you talk to yourself about the divorce on a bad day? What would you say to a friend going through the same thing?",
+      "hinglish": "Bure din divorce ke baare mein khud se kaise baat karte ho? Kisi dost ko yahi ho raha hota toh usse kya kehte?",
+      "why": "Divorced adults who spoke about their separation with more self-compassion recovered better over the following months.",
+      "sourceIds": ["sbarra-2012-self-compassion-divorce", "neff-2011-self-compassion"]
+    },
+    {
+      "id": "a35e-q-fight-differently",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "compatibility",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What did you learn about fighting in your last relationship that you want to do differently with me?",
+      "why": "How couples start and repair arguments predicts how they last. Second relationships can be better when both people name the habits they want to drop.",
+      "sourceIds": ["gottman-1994-what-predicts-divorce", "markman-2010-prep"]
+    },
+    {
+      "id": "a35e-q-break-or-talk",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When we disagree, do you need a break first or to talk right away? How long a break, and who brings it back up?",
+      "hinglish": "Jab hum disagree karte hain, tumhe pehle break chahiye ya turant baat karni hai? Kitna lamba break, aur baat wapas kaun shuru karega?",
+      "why": "Agreed time-outs stop fights from flooding, but only if someone comes back to the topic. PREP builds this into its ground rules.",
+      "sourceIds": ["markman-2010-prep", "gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a35e-q-money-comes-with",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "money",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What money commitments come with you (maintenance, EMIs, school fees, parents' care), and what do you need me to understand about them?",
+      "why": "Money is one of the topics Gottman's eight date conversations put on the table early. At this age both people bring obligations, and naming them prevents quiet resentment.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a35e-q-introduce-to-parents",
+      "ages": [37, 40],
+      "stages": ["dating"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "How would you like to introduce me to your parents, and what might they ask about my divorce or my kids?",
+      "hinglish": "Mujhe apne parents se kaise milwana chahoge, aur woh mere divorce ya bachchon ke baare mein kya pooch sakte hain?",
+      "why": "Parents are still involved in most Indian partner choices, even self-arranged ones. Preparing together for their questions keeps you a team.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage", "kakar-2007-the-indians"]
+    },
+    {
+      "id": "a35e-q-app-feels-expired",
+      "ages": [35, 40],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "kind": "self",
+      "depth": 1,
+      "text": "Which app makes you feel hopeful and which one makes you feel 'expired'? Could you delete the second one?",
+      "why": "Endless choice and age filters can make people feel disposable. Fewer apps and fewer, better chats tend to feel better.",
+      "sourceIds": ["ansari-klinenberg-2015-modern-romance", "schwartz-2004-paradox-of-choice"]
+    },
+    {
+      "id": "a35e-q-exit-plan",
+      "ages": [35, 37],
+      "stages": ["exploring"],
+      "topic": "safety",
+      "kind": "self",
+      "depth": 2,
+      "text": "Before meeting someone from an app or a matrimony site, who knows where you are, and what's your exit if it feels off?",
+      "hinglish": "App ya matrimony site wale se milne se pehle, kisko pata hai tum kahan ho, aur kuch ajeeb lage toh nikalne ka plan kya hai?",
+      "why": "Online fraud and harassment are real at every age. Meeting in public, telling a friend and keeping your own transport are simple protections.",
+      "sourceIds": ["ncrb-crime-in-india"]
+    },
+    {
+      "id": "a35e-q-love-adds-at-40",
+      "ages": [39, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 3,
+      "text": "At 40, what do you want love to add to a life you already like, rather than rescue you from?",
+      "why": "Relationships do the most good when they add to a life with friends, health and purpose. Looking for rescue tends to lower the bar.",
+      "sourceIds": ["waldinger-schulz-2023-good-life", "finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a35e-q-not-settling-means",
+      "ages": [39, 40],
+      "stages": ["exploring"],
+      "topic": "compatibility",
+      "kind": "self",
+      "depth": 2,
+      "text": "What does 'not settling' actually mean for you now: high standards, or a list that keeps everyone out?",
+      "hinglish": "'Settle nahi karunga' ka tumhare liye ab matlab kya hai: high standards, ya aisi list jo sabko bahar rakhti hai?",
+      "why": "Fear of being single pushes people to settle, but maximising can also leave you unhappy with every choice. Clear must-haves sit between the two.",
+      "sourceIds": ["spielmann-2013-settling-for-less", "schwartz-2004-paradox-of-choice"]
+    },
+    {
+      "id": "a35e-q-thirties-joy",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "attraction",
+      "kind": "date",
+      "depth": 1,
+      "text": "What's something you only started enjoying in your thirties that you'd like to show me?",
+      "why": "Doing new things together raises closeness and satisfaction. Sharing a newer passion is an easy way in.",
+      "sourceIds": ["aron-2000-novel-activities"]
+    },
+    {
+      "id": "a35e-q-taken-care-of",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What's one thing I did this week that made you feel taken care of?",
+      "hinglish": "Is hafte maine kya kiya jisse tumhe laga ki tumhara khayal rakha gaya?",
+      "why": "Small everyday moments of turning toward each other build the goodwill couples draw on in hard times.",
+      "sourceIds": ["gottman-driver-2004-bids"]
+    },
+    {
+      "id": "a35e-q-old-age-answer",
+      "ages": [37, 38],
+      "stages": ["exploring", "dating"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 3,
+      "text": "When your parents ask, 'Who will look after you when you're old?', what do you honestly believe the answer is?",
+      "hinglish": "Jab parents poochte hain 'budhape mein tumhara kaun dhyan rakhega?', tumhe sach mein kya lagta hai jawab kya hai?",
+      "why": "Single adults often build wide networks of friends, siblings and community. Lamb's Indian interviews show many have a thought-out answer, and saying it calmly helps parents worry less.",
+      "sourceIds": ["lamb-2022-being-single-in-india", "depaulo-2006-singled-out"]
+    },
+    {
+      "id": "a35e-q-sliding-weekends",
+      "ages": [36, 37],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 2,
+      "text": "Are we sliding into weekends at each other's place with the kids, or have we actually decided that together?",
+      "why": "Couples who slide into living arrangements without a clear decision report lower quality later. Naming the step makes it a choice.",
+      "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-stanley-2009-cohabitation"]
+    },
+    {
+      "id": "a35e-q-alone-joy-keep",
+      "ages": [35, 40],
+      "stages": ["exploring"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 1,
+      "text": "What did you enjoy doing alone this month that you'd want to keep in a relationship?",
+      "hinglish": "Is mahine akele kya karke maza aaya jo relationship mein bhi chalu rakhna chahoge?",
+      "why": "Desire and closeness both need some separateness. Keeping your own space makes you a more interesting partner, not a less committed one.",
+      "sourceIds": ["perel-2006-mating-in-captivity"]
+    },
+    {
+      "id": "a35e-q-health-together",
+      "ages": [38, 40],
+      "stages": ["dating"],
+      "topic": "wellbeing",
+      "kind": "partner",
+      "depth": 2,
+      "text": "How do we want to handle health things together: reports, doctor visits, your knee, my BP?",
+      "why": "Close relationships buffer stress and help people look after their health in midlife. Deciding how to support each other makes it practical.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a35e-q-work-hiding",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "career",
+      "kind": "self",
+      "depth": 2,
+      "text": "Has work become the place you hide from dating, or the reason you have no time? What would you move to make space?",
+      "hinglish": "Kya kaam dating se chhupne ki jagah ban gaya hai, ya time na hone ka bahana? Jagah banane ke liye kya hata sakte ho?",
+      "why": "Relationships need time and attention to give what we now expect of them. If they get only leftovers, they rarely grow.",
+      "sourceIds": ["finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a35e-q-living-apart-together",
+      "ages": [39, 40],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 3,
+      "text": "What would living apart together look like for us, and what would make it feel close rather than distant?",
+      "why": "Couples now shape commitment in many ways. What matters is that both have a real say in the shape and that it gets regular attention.",
+      "sourceIds": ["finkel-2017-all-or-nothing", "stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a35e-q-swipe-at-25",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "kind": "self",
+      "depth": 1,
+      "text": "What made you say yes to coffee with someone lately, and is it what you'd have chosen at 25?",
+      "hinglish": "Haal mein kisi ko coffee ke liye haan kyun bola, aur kya 25 mein bhi yahi choose karte?",
+      "why": "Attraction mixes lust, romance and attachment, and what we look for in a long-term attachment often shifts with age and experience.",
+      "sourceIds": ["fisher-2016-anatomy-of-love"]
+    },
+    {
+      "id": "a35e-q-ex-shadow",
+      "ages": [37, 38],
+      "stages": ["dating"],
+      "topic": "trust",
+      "kind": "self",
+      "depth": 2,
+      "text": "Is something your new partner does reminding you of your ex, and are you reacting to them or to the memory?",
+      "hinglish": "Kya partner ki koi baat tumhe ex ki yaad dilaati hai, aur tum react unpe kar rahe ho ya yaad pe?",
+      "why": "Old hurts can trigger strong reactions in a new relationship. Naming the trigger out loud is a way of turning toward, not away.",
+      "sourceIds": ["johnson-2008-hold-me-tight"]
+    },
+    {
+      "id": "a35e-q-first-holiday-kids",
+      "ages": [38, 40],
+      "stages": ["dating"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 2,
+      "text": "If we took a short trip with the kids, what would make it easy for them rather than a test of us?",
+      "why": "Stepfamily researchers advise keeping children's routines and parent time intact as a new adult joins. Small, low-pressure outings work better than big shared holidays early on.",
+      "sourceIds": ["papernow-2013-stepfamily-relationships"]
+    },
+    {
+      "id": "a35e-q-friend-dinner-intro",
+      "ages": [35, 36],
+      "stages": ["dating"],
+      "topic": "friends",
+      "kind": "partner",
+      "depth": 1,
+      "text": "Which friend would you most like me to meet first, and why that one?",
+      "hinglish": "Tum mujhe sabse pehle kis dost se milwana chahoge, aur wahi kyun?",
+      "why": "Sharing your social world is a bid for closeness. Partners who are welcomed into each other's friendships feel more secure.",
+      "sourceIds": ["gottman-2001-relationship-cure"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "a35e-s-divorced-profile",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "title": "The line she kept deleting",
+      "hook": "Saying the big thing early",
+      "cast": ["Anjali", "Deepa"],
+      "frames": [
+        {
+          "kicker": "Saturday, 11 pm, Pune",
+          "caption": "Anjali, 35, is filling in her Hinge profile. Deepa, her college friend, is on the sofa with chai.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "The prompt",
+          "caption": "'A fact about me that surprises people.' Anjali types 'divorced, 2023' and deletes it. Three times.",
+          "lines": [
+            {
+              "who": "Anjali",
+              "text": "If I write that, nobody will swipe.",
+              "side": "left"
+            },
+            {
+              "who": "Deepa",
+              "text": "Or the right people will.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Two weeks later",
+          "caption": "She left it out. A good first date ends with him asking why she moved back to Pune.",
+          "lines": [
+            {
+              "who": "Anjali",
+              "text": "Long story. Another time.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "The fourth date",
+          "caption": "She finally tells him. He is fine with the divorce. He is not fine with feeling she hid it.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Sunday, back on the sofa",
+          "caption": "She edits the profile with Deepa watching.",
+          "lines": [
+            {
+              "who": "Anjali",
+              "text": "'Divorced, no kids, very good at starting over.'",
+              "side": "left"
+            },
+            {
+              "who": "Deepa",
+              "text": "That one sounds like you.",
+              "side": "right"
+            }
+          ],
+          "prop": "tea",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "If I write that, nobody will swipe.",
+        "meant": "I'm scared that my divorce makes me less worth choosing.",
+        "title": "Early honesty is a filter, not a flaw",
+        "insight": "Hiding a big fact doesn't remove it, it just delays the moment someone reacts, after you're more attached. Saying it early, in your own words, lets the right people lean in and the rest leave cheaply.",
+        "fact": {
+          "value": "Most",
+          "text": "divorced adults in Hetherington's long study were doing well within a few years, and many said life was better"
+        },
+        "tryThis": "Write one plain, light line about your past in your profile or first chat, and keep it."
+      },
+      "guide": {
+        "short": "Say it early, briefly and without apology.",
+        "steps": [
+          "Decide the one-line version of your story before you start chatting.",
+          "Put it in your profile or by the second conversation, not the fifth date.",
+          "Keep it short: what happened, and where you are now.",
+          "Let people who leave over it leave; that's the filter working.",
+          "Save the long story for someone who has earned it."
+        ],
+        "say": [
+          "I was married for six years, it ended in 2023, and I'm in a good place now.",
+          "Happy to tell you more over coffee if you're curious."
+        ],
+        "avoid": [
+          "Pretending it never happened till someone's attached.",
+          "Telling the whole saga or bad-mouthing your ex on date one."
+        ]
+      },
+      "practice": {
+        "as": "Your date, Rohan",
+        "line": "So why did you move back to Pune?",
+        "skill": "Share a hard fact simply",
+        "tip": "One sentence on what happened, one on where you are now. Then ask him something."
+      },
+      "sourceIds": [
+        "brown-2012-daring-greatly",
+        "hetherington-kelly-2002-for-better-or-worse",
+        "ansari-klinenberg-2015-modern-romance"
+      ]
+    },
+    {
+      "id": "a35e-s-thirty-eight-wedding",
+      "ages": [37, 38],
+      "stages": ["exploring"],
+      "topic": "family",
+      "title": "At cousin Divya's sangeet",
+      "hook": "When the question comes in front of everyone",
+      "cast": ["Sneha", "Amma"],
+      "frames": [
+        {
+          "kicker": "Friday evening, a hall in Chennai",
+          "caption": "Sneha, 38, a product manager, is at her younger cousin's sangeet in a silk saree she actually likes."
+        },
+        {
+          "kicker": "By the food counter",
+          "caption": "An aunt asks loudly, 'Sneha, still nothing? At 38 you can't be choosy, ma.' Amma's face tightens.",
+          "prop": "food"
+        },
+        {
+          "kicker": "In the car home",
+          "caption": "Amma has been quiet for twenty minutes.",
+          "lines": [
+            {
+              "who": "Amma",
+              "text": "I don't know what to tell people anymore.",
+              "side": "right"
+            },
+            {
+              "who": "Sneha",
+              "text": "So tell them nothing! Why is my life your embarrassment?",
+              "side": "left"
+            }
+          ],
+          "prop": "car",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Next morning",
+          "caption": "Sneha brings Amma filter coffee and sits down.",
+          "lines": [
+            {
+              "who": "Sneha",
+              "text": "Amma, are you embarrassed, or are you scared I'll be alone?",
+              "side": "left"
+            },
+            {
+              "who": "Amma",
+              "text": "Scared. Who will be there for you?",
+              "side": "right"
+            }
+          ],
+          "prop": "tea"
+        },
+        {
+          "kicker": "They talk",
+          "caption": "Sneha tells her about her friends, her flat, her plans for Amma's old age too. Amma listens.",
+          "lines": [
+            {
+              "who": "Sneha",
+              "text": "I'm open to a partner. I'm not open to anyone just because of my age.",
+              "side": "left"
+            },
+            {
+              "who": "Amma",
+              "text": "Then I'll tell the aunties you're busy being happy.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I don't know what to tell people anymore.",
+        "meant": "I'm frightened you'll be alone, and I feel judged for it.",
+        "title": "Behind the pressure is often fear",
+        "insight": "Family pressure at 38 usually mixes worry with social shame. When you answer the fear instead of the shame, parents often soften, and you keep your own say over your life.",
+        "fact": {
+          "value": "Many",
+          "text": "never-married Indians in Sarah Lamb's interviews described both stigma and lives full of friends, work and care for family"
+        },
+        "tryThis": "Ask your parent, calmly and alone, what exactly they're afraid of."
+      },
+      "guide": {
+        "short": "Answer the worry, hold the boundary.",
+        "steps": [
+          "Don't argue in public; a short smile and 'I'll let you know' is enough.",
+          "Talk to your parent later, one-to-one, on a calm day.",
+          "Ask what they fear, then tell them concretely how your life is held: friends, savings, plans.",
+          "State your boundary once: open to a partner, not to pressure.",
+          "Give them a line to use with relatives so they feel less exposed."
+        ],
+        "say": [
+          "Amma, I know you worry. I'm happy, and I'm not closing any doors.",
+          "When aunties ask, you can say: 'She's doing well, she'll tell us when there's news.'"
+        ],
+        "avoid": [
+          "Arguing in front of relatives.",
+          "Promising a deadline just to end the conversation."
+        ]
+      },
+      "practice": {
+        "as": "Amma",
+        "line": "People are asking, Sneha. What do I say?",
+        "skill": "Answer the fear under pressure",
+        "tip": "Start with 'I know you worry', then give one concrete fact about your life."
+      },
+      "sourceIds": [
+        "lamb-2022-being-single-in-india",
+        "depaulo-2006-singled-out",
+        "cloud-townsend-1992-boundaries"
+      ]
+    },
+    {
+      "id": "a35e-s-too-picky",
+      "ages": [38, 40],
+      "stages": ["exploring"],
+      "topic": "compatibility",
+      "title": "Rahul's rejection list",
+      "hook": "Standards, or a wall?",
+      "cast": ["Rahul", "Imran"],
+      "frames": [
+        {
+          "kicker": "Thursday night, a terrace in Hyderabad",
+          "caption": "Rahul, 39, divorced, and his friend Imran are scrolling Rahul's matches.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "One by one",
+          "caption": "Rahul swipes left on everyone.",
+          "lines": [
+            {
+              "who": "Rahul",
+              "text": "Too many selfies. Wrong city. Laughs too loud in the video.",
+              "side": "left"
+            },
+            {
+              "who": "Imran",
+              "text": "Yaar, these aren't reasons, they're excuses.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "The real list",
+          "caption": "Imran asks him what actually went wrong in his marriage.",
+          "lines": [
+            {
+              "who": "Rahul",
+              "text": "She never asked how I was. I stopped asking her too.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "A new list",
+          "caption": "They write it on the back of a bill: kind when tired, curious about me, can talk through a fight.",
+          "lines": [
+            {
+              "who": "Imran",
+              "text": "None of that shows in a photo.",
+              "side": "right"
+            },
+            {
+              "who": "Rahul",
+              "text": "So I have to actually meet people.",
+              "side": "left"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "Saturday",
+          "caption": "Rahul goes for coffee with Lakshmi, whose profile he'd have skipped. They talk for two hours.",
+          "prop": "tea"
+        }
+      ],
+      "lesson": {
+        "heard": "Too many selfies. Wrong city.",
+        "meant": "If I keep everyone out, I can't get hurt again.",
+        "title": "Real standards are about how someone treats you",
+        "insight": "After a hard marriage, 'not settling' can turn into rejecting people on surface details. Real must-haves are about kindness, curiosity and repair, and you can only see those by meeting.",
+        "fact": {
+          "value": "Fear",
+          "text": "of being single predicts settling for less, so keeping your standards is right; just make sure they're the ones that matter"
+        },
+        "tryThis": "Write three must-haves about how someone treats you, and say yes to one coffee with someone you'd usually skip."
+      },
+      "guide": {
+        "short": "Keep high standards on character, loosen them on details.",
+        "steps": [
+          "List what went wrong before in terms of behaviour, not looks.",
+          "Turn that into three must-haves you can check over time.",
+          "Drop filters that don't predict any of them.",
+          "Meet sooner: one coffee tells you more than two weeks of chat.",
+          "After each date, check only your must-haves."
+        ],
+        "say": ["I'd love to meet for coffee this week. I'm better in person than on chat."],
+        "avoid": [
+          "Rejecting people for things a photo shows.",
+          "Lowering must-haves because of age panic."
+        ]
+      },
+      "practice": {
+        "as": "Imran",
+        "line": "Be honest, why did you swipe left on her?",
+        "skill": "Separate fear from standards",
+        "tip": "If the reason is about a photo, say so out loud and see how it sounds."
+      },
+      "sourceIds": ["spielmann-2013-settling-for-less", "schwartz-2004-paradox-of-choice"]
+    },
+    {
+      "id": "a35e-s-widower-sunday",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "title": "Joseph's first yes",
+      "hook": "Grief and a new hello can live together",
+      "cast": ["Joseph", "Ann"],
+      "frames": [
+        {
+          "kicker": "Sunday after church, Kochi",
+          "caption": "Joseph, 36, lost his wife Mariam three years ago. His sister Ann notices him smiling at his phone.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "In the kitchen",
+          "caption": "He admits a colleague, Shalini, asked him for dinner.",
+          "lines": [
+            {
+              "who": "Joseph",
+              "text": "I said no. It felt wrong. Mariam's photo is right there.",
+              "side": "left"
+            },
+            {
+              "who": "Ann",
+              "text": "Wrong to whom?",
+              "side": "right"
+            }
+          ],
+          "prop": "food"
+        },
+        {
+          "kicker": "That night",
+          "caption": "He looks at Mariam's photo for a long time.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Next Sunday",
+          "caption": "Ann tells him what Mariam once said in hospital.",
+          "lines": [
+            {
+              "who": "Ann",
+              "text": "She told me, 'Don't let him sit alone for ten years.'",
+              "side": "right"
+            },
+            {
+              "who": "Joseph",
+              "text": "I still miss her every day.",
+              "side": "left"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "A week later",
+          "caption": "Joseph texts Shalini.",
+          "lines": [
+            {
+              "who": "Joseph",
+              "text": "If the dinner offer still stands, I'd like that. I'll be honest, I'm a widower and still learning this.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        }
+      ],
+      "lesson": {
+        "heard": "It felt wrong.",
+        "meant": "I'm afraid moving forward means I'm forgetting her.",
+        "title": "Missing someone and meeting someone can both be true",
+        "insight": "Grief comes in waves and doesn't need to end before life continues. Most bereaved people are resilient, and feeling drawn to someone new is a sign of that, not a betrayal.",
+        "fact": {
+          "value": "Most",
+          "text": "bereaved people show resilience, with grief easing in waves rather than stages, in Bonanno's research"
+        },
+        "tryThis": "Say out loud to someone you trust: 'I still miss them, and I'd like company.' Notice that both can be true."
+      },
+      "guide": {
+        "short": "Go at your pace, and let both feelings stay.",
+        "steps": [
+          "Check in with yourself: are you looking for company, or to stop the pain? Both are human; know which.",
+          "Start small: one coffee, no big expectations.",
+          "Tell your date early, simply, that you're widowed.",
+          "Keep the rituals that honour your partner; they don't have to end.",
+          "If guilt or sadness is heavy for weeks, talk to a grief counsellor."
+        ],
+        "say": [
+          "I'm a widower. I'm not looking to replace anyone, I'd just like to get to know you."
+        ],
+        "avoid": [
+          "Waiting for a 'right' amount of time set by others.",
+          "Comparing every date to your late partner out loud."
+        ],
+        "getHelp": "If grief stops you sleeping, eating or working for weeks, talk to a counsellor or call Tele MANAS on 14416."
+      },
+      "practice": {
+        "as": "Shalini",
+        "line": "I didn't know you'd lost your wife. Is it okay that we're here?",
+        "skill": "Share grief without apology",
+        "tip": "Say what's true for you in one or two sentences, then say what you'd like."
+      },
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "a35e-s-meet-the-kid",
+      "ages": [35, 37],
+      "stages": ["dating"],
+      "topic": "parenting",
+      "title": "Vikram wants to meet Aarav",
+      "hook": "Your pace, your child's pace",
+      "cast": ["Priyanka", "Vikram"],
+      "frames": [
+        {
+          "kicker": "Wednesday, a café in Indore",
+          "caption": "Priyanka, 36, single mother of eight-year-old Aarav, has been seeing Vikram for three months.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "He asks",
+          "caption": "Vikram means well.",
+          "lines": [
+            {
+              "who": "Vikram",
+              "text": "When can I meet Aarav? I'm great with kids, I promise.",
+              "side": "right"
+            },
+            {
+              "who": "Priyanka",
+              "text": "...I'll think about it.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "That night",
+          "caption": "She tucks Aarav in. He asks if his papa will come for sports day. She doesn't sleep much.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Saturday",
+          "caption": "She tells Vikram what's really going on.",
+          "lines": [
+            {
+              "who": "Priyanka",
+              "text": "It's not about you. Aarav has had enough people come and go.",
+              "side": "left"
+            },
+            {
+              "who": "Vikram",
+              "text": "Then let's do it his way, slowly.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "Three weeks later",
+          "caption": "Vikram joins them at the park for twenty minutes as 'Amma's friend'. He brings a cricket ball, not a gift.",
+          "lines": [
+            {
+              "who": "Vikram",
+              "text": "Can you show me how you bowl?",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I'll think about it.",
+        "meant": "I want this, but I'm terrified of my son losing someone again.",
+        "title": "Meet the child slowly, as a friend first",
+        "insight": "Children in separated families need stability and time with their parent. Introductions go best when the relationship is steady, the first meetings are short and casual, and the child sets the pace.",
+        "fact": {
+          "value": "Slow",
+          "text": "is faster: stepfamily research finds children adjust better when changes come gradually"
+        },
+        "tryThis": "Agree with your partner on a first meeting that's short, public and low-key."
+      },
+      "guide": {
+        "short": "Wait till you're steady, then start small.",
+        "steps": [
+          "Be sure the relationship is stable before any introduction.",
+          "Tell your child simply first: 'Amma has a friend she likes.'",
+          "Make the first meeting short, outside, and around an activity.",
+          "Keep your one-to-one time with your child exactly as before.",
+          "Let your partner be a friendly adult, not a parent, for a long while.",
+          "Let your co-parent know before your child tells them, if it's safe."
+        ],
+        "say": [
+          "I'd love you to meet Aarav, but let's keep it short and casual, maybe the park on Sunday.",
+          "Aarav, my friend Vikram might come to the park. You can show him your bowling."
+        ],
+        "avoid": [
+          "Introducing every person you date.",
+          "Sleepovers or big outings early on.",
+          "Asking your child to keep it secret."
+        ]
+      },
+      "practice": {
+        "as": "Vikram",
+        "line": "We've been together three months. When do I get to meet Aarav?",
+        "skill": "Set the pace kindly",
+        "tip": "Thank him for wanting to, then name your child's need, then offer one small next step."
+      },
+      "sourceIds": ["papernow-2013-stepfamily-relationships", "emery-2016-two-homes-one-childhood"]
+    },
+    {
+      "id": "a35e-s-ex-calls-dinner",
+      "ages": [37, 39],
+      "stages": ["dating"],
+      "topic": "trust",
+      "title": "The 8 pm call",
+      "hook": "When the ex is part of the package",
+      "cast": ["Shreya", "Nikhil"],
+      "frames": [
+        {
+          "kicker": "Friday, 8 pm, Gurugram",
+          "caption": "Shreya, 37, and Nikhil, 39, are finally at the restaurant they'd booked for weeks.",
+          "prop": "food"
+        },
+        {
+          "kicker": "His phone rings",
+          "caption": "It's his ex-wife. Their son Kabir has fever.",
+          "lines": [
+            {
+              "who": "Nikhil",
+              "text": "Sorry, I have to take this.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Fifteen minutes later",
+          "caption": "He comes back distracted. Shreya is quiet.",
+          "lines": [
+            {
+              "who": "Shreya",
+              "text": "It's fine. It's always fine.",
+              "side": "left"
+            },
+            {
+              "who": "Nikhil",
+              "text": "What does that mean?",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Sunday morning",
+          "caption": "Shreya tries again, softer.",
+          "lines": [
+            {
+              "who": "Shreya",
+              "text": "I know Kabir comes first. Sometimes I just feel like I'm not anywhere on the list.",
+              "side": "left"
+            },
+            {
+              "who": "Nikhil",
+              "text": "You are. I didn't show it on Friday.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "They plan",
+          "caption": "Nikhil tells her how co-parenting works, and they agree he'll text her when he steps out, and come back to her after.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "It's fine. It's always fine.",
+        "meant": "Am I important to you too?",
+        "title": "Co-parenting isn't competition",
+        "insight": "A good co-parent stays reachable for the child, and that's a green flag. What the new partner needs isn't less contact with the ex, but signs that they matter too.",
+        "fact": {
+          "value": "Conflict",
+          "text": "between parents, not the separation itself, is what harms children most, so a calm co-parenting call is good news"
+        },
+        "tryThis": "Tell your partner what reassures you, in one specific request."
+      },
+      "guide": {
+        "short": "Back the co-parenting, ask for reassurance.",
+        "steps": [
+          "Remind yourself that a reachable parent is a good sign.",
+          "Name your feeling as a need, not a complaint about the ex.",
+          "Ask for something specific: a word before stepping out, a check-in after.",
+          "Let your partner handle the co-parent; don't join in or comment.",
+          "If the contact goes beyond the child and bothers you, talk about it openly, never by checking their phone."
+        ],
+        "say": [
+          "I'm glad you're there for Kabir. When you step out, could you just squeeze my hand and come back to me after?"
+        ],
+        "avoid": [
+          "Making them choose between you and their child.",
+          "Criticising the ex.",
+          "Checking their phone."
+        ]
+      },
+      "practice": {
+        "as": "Nikhil",
+        "line": "It was about Kabir's fever. What did you want me to do, not pick up?",
+        "skill": "Turn a complaint into a request",
+        "tip": "Agree with what's fair first, then ask for one small thing."
+      },
+      "sourceIds": [
+        "emery-2016-two-homes-one-childhood",
+        "johnson-2008-hold-me-tight",
+        "amato-2000-consequences-of-divorce"
+      ]
+    },
+    {
+      "id": "a35e-s-blended-dinner",
+      "ages": [38, 40],
+      "stages": ["dating"],
+      "topic": "home",
+      "title": "Two kids, one dinner table",
+      "hook": "Who gets to say 'no phones'?",
+      "cast": ["Farah", "Arjun"],
+      "frames": [
+        {
+          "kicker": "Sunday, Arjun's flat in Mumbai",
+          "caption": "Farah, 39, and Arjun, 40, have been together two years. Her daughter Zoya is 12, his son Ishaan is 10. First weekend all together.",
+          "prop": "food"
+        },
+        {
+          "kicker": "At dinner",
+          "caption": "Zoya is on her phone. Arjun has a no-phones rule.",
+          "lines": [
+            {
+              "who": "Arjun",
+              "text": "Zoya, phone down please, we don't do that here.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Silence",
+          "caption": "Zoya looks at Farah. Farah says nothing. Zoya leaves the table.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "After the kids sleep",
+          "caption": "Farah and Arjun talk in the balcony.",
+          "lines": [
+            {
+              "who": "Farah",
+              "text": "She heard a stranger telling her what to do.",
+              "side": "left"
+            },
+            {
+              "who": "Arjun",
+              "text": "I thought I was being fair.",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "They agree",
+          "caption": "For now, each parent sets rules for their own child. Arjun focuses on being Zoya's friend: he asks about her football.",
+          "lines": [
+            {
+              "who": "Arjun",
+              "text": "Next time I'll tell you, and you'll tell her.",
+              "side": "right"
+            },
+            {
+              "who": "Farah",
+              "text": "And I'll do the same with Ishaan.",
+              "side": "left"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Phone down please, we don't do that here.",
+        "meant": "I want this to feel like one family, and my rules are how I know how.",
+        "title": "Connection first, discipline later",
+        "insight": "In blended families, discipline from a new adult usually feels like an intrusion until there's a relationship. Each parent leads with their own child while the stepparent builds warmth.",
+        "fact": {
+          "value": "Years",
+          "text": "not months: stepfamilies often take several years to feel settled, according to stepfamily researchers"
+        },
+        "tryThis": "Agree with your partner on two shared house rules, and who enforces each for which child."
+      },
+      "guide": {
+        "short": "Agree rules together, enforce your own child's.",
+        "steps": [
+          "Talk as a couple first about the few rules that matter in both homes.",
+          "Each parent explains and enforces rules with their own child.",
+          "The stepparent builds a friendship: one interest, one regular activity.",
+          "Protect one-to-one time each parent has with their own child.",
+          "Expect it to take years, and review rules every few months."
+        ],
+        "say": [
+          "Zoya, at Arjun's place dinner is phone-free. I'd like us to do that here too.",
+          "Can we decide the house rules together tonight, before the kids are back next weekend?"
+        ],
+        "avoid": [
+          "The stepparent disciplining early.",
+          "Expecting instant 'one big family' feelings.",
+          "Fighting about the kids in front of them."
+        ]
+      },
+      "practice": {
+        "as": "Zoya",
+        "line": "You're not my dad. Why should I listen to you?",
+        "skill": "Respond without power struggle",
+        "tip": "Agree with the true part, and hand the rule back to her parent."
+      },
+      "sourceIds": [
+        "papernow-2013-stepfamily-relationships",
+        "ganong-coleman-2017-stepfamily-relationships"
+      ]
+    },
+    {
+      "id": "a35e-s-anxious-text",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "attachment",
+      "title": "Tanvi's three drafts",
+      "hook": "Knowing your pattern before it runs you",
+      "cast": ["Tanvi", "Ritu"],
+      "frames": [
+        {
+          "kicker": "Tuesday, 10 pm, Bengaluru",
+          "caption": "Tanvi, 36, had a lovely second date with Ritu on Sunday. Ritu hasn't replied since lunch.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Draft one",
+          "caption": "'Hey! Hope you're okay?' Delete. Draft two: 'Guess you're busy.' Delete.",
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "A voice note to herself",
+          "caption": "Tanvi does something new: she names it.",
+          "lines": [
+            {
+              "who": "Tanvi",
+              "text": "This is the old thing. I'm not in danger. She's just not replied.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Next morning",
+          "caption": "Ritu calls.",
+          "lines": [
+            {
+              "who": "Ritu",
+              "text": "Sorry! Launch week, I fell asleep at 9.",
+              "side": "right"
+            },
+            {
+              "who": "Tanvi",
+              "text": "Glad you called. I'll be honest, I worry when it goes quiet. I'm working on it.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Saturday",
+          "caption": "Ritu offers something Tanvi didn't ask for.",
+          "lines": [
+            {
+              "who": "Ritu",
+              "text": "If I'm swamped, I'll send a quick 'busy, talk tonight'. Easy.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Guess you're busy.",
+        "meant": "Please tell me I still matter to you.",
+        "title": "Name the pattern, then ask for what helps",
+        "insight": "Anxious attachment makes silence feel like danger. Noticing the pattern lets you calm your body first, and asking plainly for what helps shows you who responds with care.",
+        "fact": {
+          "value": "Secure",
+          "text": "partners respond well when asked for reassurance, which is why Levine and Heller suggest saying needs openly early on"
+        },
+        "tryThis": "Next time you start drafting a hurt text, name the feeling to yourself first, then send one clear message or none."
+      },
+      "guide": {
+        "short": "Settle yourself first, then say the need simply.",
+        "steps": [
+          "Notice the physical signs: phone checking, tight chest, drafting.",
+          "Name it: 'This is my old pattern.'",
+          "Do something that calms your body for twenty minutes.",
+          "If you still want to, send one warm, plain message.",
+          "When things are calm, tell them what helps you.",
+          "Watch how they respond; consistent care is a good sign."
+        ],
+        "say": [
+          "I enjoyed Sunday a lot. Talk when you're free?",
+          "A quick 'busy, talk later' helps me a lot. Would that be okay?"
+        ],
+        "avoid": [
+          "Testing them with silence or sarcasm.",
+          "Sending many texts in a row.",
+          "Pretending you don't care."
+        ]
+      },
+      "practice": {
+        "as": "Ritu",
+        "line": "Sorry, I went quiet yesterday. Hope that was okay?",
+        "skill": "State a need without blame",
+        "tip": "Say what you felt, what helps, and thank them for calling."
+      },
+      "sourceIds": [
+        "levine-heller-2010-attached",
+        "hazan-shaver-1987-attachment",
+        "johnson-2008-hold-me-tight"
+      ]
+    },
+    {
+      "id": "a35e-s-companionship-own-homes",
+      "ages": [39, 40],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "title": "Two homes, one Sunday",
+      "hook": "Choosing the shape of your relationship",
+      "cast": ["Lalitha", "Suresh"],
+      "frames": [
+        {
+          "kicker": "Sunday lunch, Mysuru",
+          "caption": "Lalitha, 40, and Suresh, 41, both divorced, have been together a year. They love their own homes and their Sundays together.",
+          "prop": "food"
+        },
+        {
+          "kicker": "The family call",
+          "caption": "Suresh's brother wants to know what's going on.",
+          "lines": [
+            {
+              "who": "Suresh",
+              "text": "My brother says we're 'neither here nor there'.",
+              "side": "right"
+            },
+            {
+              "who": "Lalitha",
+              "text": "And what do you say?",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "He hesitates",
+          "caption": "Suresh isn't sure if Lalitha wants more and is being polite.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "They talk it through",
+          "caption": "Over coffee, they each say what they actually want.",
+          "lines": [
+            {
+              "who": "Lalitha",
+              "text": "I want you, not a second wedding. I like my flat and my mother next door.",
+              "side": "left"
+            },
+            {
+              "who": "Suresh",
+              "text": "Same. I just want us to say it out loud so neither of us is guessing.",
+              "side": "right"
+            }
+          ],
+          "prop": "tea",
+          "mood": "close"
+        },
+        {
+          "kicker": "Evening",
+          "caption": "They agree on what commitment means for them: Sundays, being each other's emergency contact, and a check-in every six months.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "We're neither here nor there.",
+        "meant": "Others don't understand our choice, and I'm not sure you and I have agreed on it.",
+        "title": "Decide your shape together",
+        "insight": "Commitment doesn't have one shape. What protects a relationship is that both people chose it on purpose and keep talking, whatever families call it.",
+        "fact": {
+          "value": "Deciding",
+          "text": "beats sliding: couples who make transitions on purpose report stronger commitment"
+        },
+        "tryThis": "Ask your partner what security looks like for them in practice, and write down what you agree."
+      },
+      "guide": {
+        "short": "Agree on your shape, then explain it to family once.",
+        "steps": [
+          "Each say what you want without trying to guess the other.",
+          "Name practical commitments: time, emergencies, money, health.",
+          "Decide what you'll tell family, using the same words.",
+          "Plan a regular check-in to see if it still fits.",
+          "Remember either of you can want something different later; say so early."
+        ],
+        "say": [
+          "We're together and committed. We've chosen to keep our own homes, and we're happy.",
+          "Is this still working for you? I'd rather hear it now than guess."
+        ],
+        "avoid": [
+          "Assuming what the other wants.",
+          "Letting relatives decide what your relationship is called."
+        ]
+      },
+      "practice": {
+        "as": "Suresh's brother",
+        "line": "At your age, what is this arrangement? Either marry or don't.",
+        "skill": "Explain a choice calmly",
+        "tip": "Say what it is, that you both chose it, and that you're happy. No need to defend."
+      },
+      "sourceIds": [
+        "finkel-2017-all-or-nothing",
+        "stanley-2006-sliding-deciding",
+        "depaulo-2006-singled-out"
+      ]
+    },
+    {
+      "id": "a35e-s-third-date-diabetes",
+      "ages": [37, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "wellbeing",
+      "title": "No dessert, please",
+      "hook": "Sharing a health change on a date",
+      "cast": ["Aditya", "Neha"],
+      "frames": [
+        {
+          "kicker": "Saturday, a restaurant in Ahmedabad",
+          "caption": "Aditya, 38, was told six months ago he has type 2 diabetes. It's his third date with Neha.",
+          "prop": "food"
+        },
+        {
+          "kicker": "Dessert menu",
+          "caption": "Neha orders gulab jamun for two.",
+          "lines": [
+            {
+              "who": "Neha",
+              "text": "Come on, one won't hurt.",
+              "side": "right"
+            },
+            {
+              "who": "Aditya",
+              "text": "I'm full, really.",
+              "side": "left"
+            }
+          ],
+          "prop": "food"
+        },
+        {
+          "kicker": "She notices",
+          "caption": "Neha wonders if he's not enjoying himself.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Walking out",
+          "caption": "Aditya decides to say it.",
+          "lines": [
+            {
+              "who": "Aditya",
+              "text": "Actually, I have diabetes. I'm managing it, and I'm a bit self-conscious about it.",
+              "side": "left"
+            },
+            {
+              "who": "Neha",
+              "text": "Thank you for telling me. My father has it. Next time I'll pick a place with good salads.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "Next week",
+          "caption": "Neha suggests a morning walk at the riverfront instead of dinner.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I'm full, really.",
+        "meant": "I'm worried my health makes me less attractive.",
+        "title": "Health is part of who you are now",
+        "insight": "Body and health changes arrive in the late thirties for many people. Sharing them simply lets a partner care for you, and how they respond tells you a lot about them.",
+        "tryThis": "Practise a two-line way to mention a health condition, and use it by the third date."
+      },
+      "guide": {
+        "short": "Share it simply when it starts affecting plans.",
+        "steps": [
+          "Decide what you're comfortable sharing and when.",
+          "Use two lines: what it is, and that you're managing it.",
+          "Mention what helps on dates, like food or timing.",
+          "Notice how they respond: curiosity and care are good signs.",
+          "Keep up your own check-ups; dating isn't a reason to skip them."
+        ],
+        "say": ["I have diabetes, it's well managed. I just skip sweets, so don't mind me."],
+        "avoid": ["Hiding it till it becomes awkward.", "Apologising for your body."]
+      },
+      "practice": {
+        "as": "Neha",
+        "line": "Why didn't you have any dessert? Didn't you like it?",
+        "skill": "Share something personal lightly",
+        "tip": "Two short sentences, then turn the talk back to her."
+      },
+      "sourceIds": [
+        "nagoski-2015-come-as-you-are",
+        "brown-2012-daring-greatly",
+        "waldinger-schulz-2023-good-life"
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "a35e-g-divorce-in-profile",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "ask": "I'm 35, divorced last year, and back on Hinge. Do I mention the divorce in my profile or wait till we meet?",
+      "hinglishAsk": "35 ki hoon, pichhle saal divorce hua, ab Hinge pe wapas. Profile mein divorce likhun ya milne tak rukun?",
+      "why": "Sharing a meaningful fact early is a small risk that builds trust; hiding it tends to feel like deception later. Most divorced adults recover well within a few years, and a calm one-liner signals exactly that.",
+      "sourceIds": [
+        "brown-2012-daring-greatly",
+        "hetherington-kelly-2002-for-better-or-worse",
+        "ansari-klinenberg-2015-modern-romance"
+      ],
+      "short": "Mention it early and briefly: in the profile or the first chat.",
+      "steps": [
+        "Write a one-line version: what happened and where you are now.",
+        "Use the app's status field honestly, or add it to a prompt.",
+        "If it's not in the profile, say it before you meet.",
+        "Don't explain the whole story; offer to share more in person.",
+        "Treat people who unmatch over it as a filter doing its job."
+      ],
+      "say": [
+        "Divorced, 2025. Learned a lot, happy now, and ready for something good.",
+        "Just so you know before we meet, I'm divorced. Happy to talk about it over coffee if you want."
+      ],
+      "avoid": [
+        "Lying about your status.",
+        "Leading with anger at your ex.",
+        "Apologising for being divorced."
+      ]
+    },
+    {
+      "id": "a35e-g-diwali-dread-38",
+      "ages": [37, 38],
+      "stages": ["exploring"],
+      "topic": "family",
+      "ask": "I'm 38 and never married. Every family call turns into 'kab tak?'. How do I stop dreading Diwali?",
+      "hinglishAsk": "38 ka hoon, shaadi nahi hui. Har family call 'kab tak?' pe khatam hoti hai. Diwali se darr lagna kaise band ho?",
+      "why": "Indian singles in Sarah Lamb's research face real stigma, and also build full lives. Research on single adults shows the 'lonely single' story is mostly myth. A planned, calm boundary reduces the dread more than avoiding family.",
+      "sourceIds": [
+        "lamb-2022-being-single-in-india",
+        "depaulo-2006-singled-out",
+        "cloud-townsend-1992-boundaries"
+      ],
+      "short": "Prepare two calm lines and one ally, then go and enjoy the parts you like.",
+      "steps": [
+        "Pick one family member who's on your side and tell them what you need.",
+        "Prepare a light line for public questions and a fuller one for your parents in private.",
+        "Change the topic with a question about them.",
+        "Plan your exits: a walk, helping in the kitchen, a friend's call.",
+        "Talk to your parents alone before the festival about what they fear."
+      ],
+      "say": [
+        "I'm doing well, Mausi. Tell me about Riya's new job!",
+        "Mummy, I know you worry. I'm open to the right person, but asking me in front of everyone makes me want to stay home."
+      ],
+      "avoid": [
+        "Promising a deadline to end the talk.",
+        "Skipping family completely and feeling worse.",
+        "Arguing in front of everyone."
+      ]
+    },
+    {
+      "id": "a35e-g-know-my-pattern",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "attachment",
+      "ask": "Every time someone I like replies late, I spiral. I'm 37, I thought I'd be past this. How do I figure out my pattern?",
+      "why": "Adult attachment follows the secure, anxious and avoidant patterns first seen in children, and it can shift with awareness and secure partners. Fights and spirals are often protests against feeling disconnected.",
+      "sourceIds": [
+        "hazan-shaver-1987-attachment",
+        "levine-heller-2010-attached",
+        "johnson-2008-hold-me-tight"
+      ],
+      "short": "Notice the pattern, calm your body, and choose people who reassure you easily.",
+      "steps": [
+        "For two weeks, note each spiral: what happened, what you felt, what you did.",
+        "Look for the pattern: pursuing, withdrawing, or both.",
+        "When it starts, pause for twenty minutes and do something physical.",
+        "Ask for what helps clearly, early in dating.",
+        "Notice who responds with warmth; that's useful data.",
+        "If it's heavy or old, a therapist who works with attachment can help."
+      ],
+      "say": [
+        "I like you, and I'm someone who does better with a quick heads-up when you're busy. Is that easy for you?"
+      ],
+      "avoid": [
+        "Testing people with silence.",
+        "Calling yourself 'too much'.",
+        "Choosing people who make you guess."
+      ],
+      "getHelp": "If anxiety is affecting sleep or work, talk to a counsellor or call Tele MANAS on 14416."
+    },
+    {
+      "id": "a35e-g-child-meet-partner",
+      "ages": [36, 40],
+      "stages": ["dating"],
+      "topic": "parenting",
+      "ask": "I've been seeing someone for four months. When should my 9-year-old meet him?",
+      "hinglishAsk": "Chaar mahine se kisi ko date kar rahi hoon. Mere 9 saal ke bete ko usse kab milwaun?",
+      "why": "Children in separated families do best with stability and time with each parent. Stepfamily research advises introducing a partner only once the relationship is steady, in short, low-key meetings, with the child's routines unchanged.",
+      "sourceIds": ["papernow-2013-stepfamily-relationships", "emery-2016-two-homes-one-childhood"],
+      "short": "When you're confident the relationship is lasting, start with something short and casual.",
+      "steps": [
+        "Ask yourself: would I be sure this person is staying if my child got attached?",
+        "Tell your child simply that you have a friend you like.",
+        "Plan a short first meeting outside the home, around an activity.",
+        "Keep your one-to-one routines with your child unchanged.",
+        "Let your partner be a friendly adult, not a parent figure.",
+        "Tell your co-parent before your child does, if it's safe to."
+      ],
+      "say": [
+        "I've got a friend called Arun. He's nice. Want to show him the park on Sunday?",
+        "I'd love you to meet him, but let's keep it to an hour and see how he feels."
+      ],
+      "avoid": [
+        "Overnight stays early on.",
+        "Asking your child to keep it secret.",
+        "Introducing everyone you date."
+      ]
+    },
+    {
+      "id": "a35e-g-ex-calls-every-night",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "trust",
+      "ask": "My girlfriend's ex-husband calls her every evening about their son. I know it's for the kid, but it bothers me.",
+      "why": "Ongoing conflict between parents harms children more than divorce itself, so calm, regular co-parenting is a good sign. Jealousy is often a bid for reassurance, and naming it as a need works better than criticising the contact.",
+      "sourceIds": [
+        "emery-2016-two-homes-one-childhood",
+        "amato-2000-consequences-of-divorce",
+        "johnson-2008-hold-me-tight"
+      ],
+      "short": "Respect the co-parenting; talk about what reassures you.",
+      "steps": [
+        "Separate the facts (calls about the child) from the feeling (feeling left out).",
+        "Tell her what you feel without asking her to cut contact.",
+        "Ask for a specific reassurance that's easy for her to give.",
+        "Stay out of their co-parenting decisions unless she asks.",
+        "If something about the contact seems more than co-parenting, say so openly. Never check her phone."
+      ],
+      "say": [
+        "I'm glad you two co-parent well. I notice I feel a bit outside it sometimes. Can we keep some evening time just for us?"
+      ],
+      "avoid": [
+        "Asking her to limit calls about her child.",
+        "Bad-mouthing the ex.",
+        "Going through her phone."
+      ]
+    },
+    {
+      "id": "a35e-g-moving-in-blended",
+      "ages": [38, 40],
+      "stages": ["dating"],
+      "topic": "home",
+      "ask": "We're thinking of moving in together with both our kids. How do we not mess this up?",
+      "hinglishAsk": "Hum dono apne bachchon ke saath ek ghar mein shift hone ka soch rahe hain. Isse bigadne se kaise bachayein?",
+      "why": "Stepfamilies often take several years to feel settled. Couples who decide such moves on purpose, rather than sliding, do better, and stepparents who build connection before discipline get on better with the children.",
+      "sourceIds": [
+        "papernow-2013-stepfamily-relationships",
+        "ganong-coleman-2017-stepfamily-relationships",
+        "stanley-2006-sliding-deciding"
+      ],
+      "short": "Decide it deliberately, plan the rules, and protect each child's time with their parent.",
+      "steps": [
+        "Talk about why now, and what each of you expects day to day.",
+        "Agree a few house rules; each parent enforces them with their own child.",
+        "Give each child their own space, even a shelf or a corner.",
+        "Keep one-to-one time each parent has with their child.",
+        "Agree on money: rent, school fees, groceries.",
+        "Check in every month for the first year."
+      ],
+      "say": [
+        "Before we tell the kids, can we sit down and write the five rules we both care about?",
+        "Ishaan, this is your shelf and your corner. Nobody touches it without asking."
+      ],
+      "avoid": [
+        "Moving in to save rent without talking about the rest.",
+        "Expecting the kids to love each other quickly.",
+        "The new adult taking charge of discipline."
+      ]
+    },
+    {
+      "id": "a35e-g-partner-not-wedding",
+      "ages": [38, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "commitment",
+      "ask": "I'm 40. I want a partner, not a wedding. My family says that's shameless. How do I explain?",
+      "hinglishAsk": "40 ki hoon. Mujhe saathi chahiye, shaadi nahi. Family kehti hai ye besharmi hai. Kaise samjhaun?",
+      "why": "Many adults now shape commitment in their own ways, and research on single and unmarried people shows they can have stable, close lives. What helps any relationship is that both people chose its shape on purpose.",
+      "sourceIds": [
+        "depaulo-2006-singled-out",
+        "finkel-2017-all-or-nothing",
+        "lamb-2022-being-single-in-india"
+      ],
+      "short": "Be clear with yourself and your partner first, then explain once, calmly.",
+      "steps": [
+        "Get clear on what you want and why: companionship, independence, past experience.",
+        "Make sure your partner wants the same, and talk about practical commitments.",
+        "Tell family once, calmly, without asking permission.",
+        "Answer their fear (being alone, what people say) rather than the word 'shameless'.",
+        "Don't keep re-arguing; repeat your line and change the topic."
+      ],
+      "say": [
+        "We're committed to each other. We've chosen not to marry, and we're both happy.",
+        "I know this is new for you. I'm not asking you to agree, just to trust me."
+      ],
+      "avoid": [
+        "Hiding the relationship to keep peace.",
+        "Arguing every visit.",
+        "Letting shame decide your life."
+      ]
+    },
+    {
+      "id": "a35e-g-too-picky-or-not",
+      "ages": [37, 40],
+      "stages": ["exploring"],
+      "topic": "compatibility",
+      "ask": "Friends say I'm too picky. I say I'm not settling again. Who's right?",
+      "why": "People who fear being single are more likely to settle for less, so holding standards is wise. But chasing a perfect option lowers satisfaction too. The answer is clear must-haves about how someone treats you, and flexibility on the rest.",
+      "sourceIds": ["spielmann-2013-settling-for-less", "schwartz-2004-paradox-of-choice"],
+      "short": "Both, maybe: keep high standards on character, relax them on surface things.",
+      "steps": [
+        "List what actually went wrong before, as behaviour.",
+        "Turn that into three must-haves (for example, kind when stressed).",
+        "Check your current filters: do any predict those three?",
+        "Meet people sooner; character shows in person.",
+        "After a date, judge only by your must-haves."
+      ],
+      "say": [
+        "I'm not looking for perfect. I'm looking for kind, curious and someone who can talk through a fight."
+      ],
+      "avoid": [
+        "Rejecting people for height, photos or 'vibes' alone.",
+        "Dropping must-haves out of panic about age."
+      ]
+    },
+    {
+      "id": "a35e-g-fertility-on-dates",
+      "ages": [36, 37],
+      "stages": ["exploring", "dating"],
+      "topic": "parenting",
+      "ask": "I'm 36 and single and the fertility clock is in my head on every date. What do I do with that?",
+      "hinglishAsk": "36 ki hoon, single hoon, aur har date pe fertility ki ghadi dimaag mein chalti rehti hai. Kya karun?",
+      "why": "Fertility declines gradually and faster after about 37, but no test predicts an individual's future exactly. Getting real information from a doctor, rather than guessing, lets you separate the medical question from the dating one.",
+      "sourceIds": ["acog-2014-age-related-fertility-decline"],
+      "short": "Take the fertility question to a doctor, so it stops running your dates.",
+      "steps": [
+        "Book an appointment with a gynaecologist to talk about your own situation.",
+        "Ask about tests, what they can and can't tell you, and options like egg freezing.",
+        "Decide what you want for yourself, partner or not.",
+        "On dates, share your wishes about children plainly when it becomes real.",
+        "Talk to a counsellor if the worry is constant."
+      ],
+      "say": [
+        "Kids matter to me, so I'd like to know where you stand when we get there.",
+        "I've spoken to my doctor, so I'm not in a panic about it."
+      ],
+      "avoid": [
+        "Interviewing every first date about children.",
+        "Choosing someone only because of the clock.",
+        "Trusting online calculators over a doctor."
+      ],
+      "getHelp": "See a gynaecologist or a fertility specialist; if the worry is affecting your mood, talk to a counsellor or call Tele MANAS on 14416."
+    },
+    {
+      "id": "a35e-g-no-friends-saturday",
+      "ages": [35, 40],
+      "stages": ["exploring"],
+      "topic": "friends",
+      "ask": "All my friends are married with kids or moved to Bengaluru. I'm 37 and I have no one to call on a Saturday.",
+      "hinglishAsk": "Saare dost shaadi-bachchon mein busy hain ya Bengaluru shift ho gaye. 37 ka hoon aur Saturday ko call karne wala koi nahi.",
+      "why": "Strong social ties predict health and longer life as much as many lifestyle factors. Friendships form through time together: roughly 50 hours to become friends, so regular, repeated activities matter more than one big outing.",
+      "sourceIds": [
+        "holt-lunstad-2010-social-relationships-mortality",
+        "hall-2019-hours-to-make-a-friend",
+        "waldinger-schulz-2023-good-life"
+      ],
+      "short": "Rebuild friendships on purpose: one regular activity, one old friend, one new person.",
+      "steps": [
+        "Join one weekly thing: a running club, a class, volunteering.",
+        "Message one old friend with a specific plan, not 'let's meet sometime'.",
+        "Offer to meet friends with kids on their terms: a park, a birthday party.",
+        "Say yes to repeat invites; friendship needs the same faces again and again.",
+        "Host something small: chai at home, a match on TV."
+      ],
+      "say": [
+        "I miss you. Can I come over Sunday and help with the kids' lunch? We can chat in between.",
+        "Want to grab chai after the class next week?"
+      ],
+      "avoid": [
+        "Waiting for others to call first.",
+        "Putting all your social needs on dating.",
+        "Dropping out after one awkward meet-up."
+      ]
+    },
+    {
+      "id": "a35e-g-widow-in-laws",
+      "ages": [35, 36],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "ask": "My husband died two years ago. I want to start dating, but his family would be hurt. Am I wrong?",
+      "why": "Most bereaved people are resilient, and grief doesn't need to end before new connection begins. Widowed Indians, women especially, often face extra judgment; your need for companionship is still valid.",
+      "sourceIds": ["bonanno-2009-other-side-of-sadness", "lamb-2022-being-single-in-india"],
+      "short": "You're not wrong. Go at your pace and decide who needs to know, and when.",
+      "steps": [
+        "Check what you want: company, partnership, or simply to feel alive again.",
+        "Start privately and slowly; you don't owe anyone a report.",
+        "If you live with or rely on your in-laws, think through what telling them would change.",
+        "When you tell them, honour your husband and their loss.",
+        "Keep rituals that matter to you; dating doesn't erase them."
+      ],
+      "say": [
+        "I'll always love him, and I'm still here. I'd like to have someone to share life with again."
+      ],
+      "avoid": ["Hiding a serious relationship for years.", "Letting guilt choose for you."],
+      "redFlags": [
+        "Being threatened with losing your home or your child's contact with family for dating."
+      ],
+      "getHelp": "If grief or pressure feels heavy, talk to a grief counsellor or call Tele MANAS on 14416. If anyone threatens you or controls your money, call women helpline 181."
+    },
+    {
+      "id": "a35e-g-body-after-divorce",
+      "ages": [37, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "wellbeing",
+      "ask": "I've put on weight after the divorce and I hate my photos. How do I date when I don't like my body right now?",
+      "hinglishAsk": "Divorce ke baad weight badh gaya hai aur apni photos se nafrat hai. Jab apna body pasand nahi, tab date kaise karun?",
+      "why": "Self-compassion predicts better recovery after separation than self-criticism. Desire and confidence depend heavily on feeling safe and accepted, which starts with how you speak to yourself.",
+      "sourceIds": [
+        "sbarra-2012-self-compassion-divorce",
+        "neff-2011-self-compassion",
+        "nagoski-2015-come-as-you-are"
+      ],
+      "short": "Treat your body like a friend's, use real photos, and look after health for you, not for dates.",
+      "steps": [
+        "Notice the words you use about your body and change one each day.",
+        "Use recent photos where you look happy, not older ones.",
+        "Move for mood and health, at a pace you can keep.",
+        "Get a basic check-up; weight change can have medical causes.",
+        "Choose dates where you feel comfortable: walks, cafés you like."
+      ],
+      "say": ["My body's carried me through a hard few years. I'm proud of it, mostly."],
+      "avoid": [
+        "Using old photos.",
+        "Waiting to 'lose the weight first' before living.",
+        "Crash diets."
+      ]
+    },
+    {
+      "id": "a35e-g-matrimony-money-request",
+      "ages": [35, 40],
+      "stages": ["exploring", "dating"],
+      "topic": "safety",
+      "ask": "A man I met on a second-marriage site wants money for his mother's surgery after three weeks of chatting. He seems so genuine. Is this a scam?",
+      "hinglishAsk": "Second marriage site pe ek aadmi se 3 hafte se baat ho rahi hai, ab woh maa ke operation ke liye paise maang raha hai. Bahut genuine lagta hai. Kya ye scam hai?",
+      "why": "Romance and matrimony fraud is common in India, and scammers often target divorced and widowed adults with urgent stories. Someone you've never met asking for money is a warning sign, however genuine they seem.",
+      "sourceIds": ["ncrb-crime-in-india"],
+      "short": "Don't send money. Treat this as a likely scam until proven otherwise.",
+      "steps": [
+        "Don't send money, gift cards, or share OTPs or bank details.",
+        "Ask for a video call; scammers usually avoid them.",
+        "Reverse image search his photos.",
+        "Talk to a friend or family member you trust before replying.",
+        "If you've already paid, call 1930 immediately and report on cybercrime.gov.in.",
+        "Report the profile to the site."
+      ],
+      "say": ["I'm sorry about your mother, but I don't send money to people I haven't met."],
+      "avoid": ["Sending 'just a little' to test him.", "Hiding it because you feel embarrassed."],
+      "redFlags": [
+        "Urgent money stories before meeting.",
+        "Avoiding video calls.",
+        "Moving quickly to WhatsApp and asking for secrecy.",
+        "Declaring love very fast."
+      ],
+      "getHelp": "Call cyber crime helpline 1930 or report at cybercrime.gov.in. If you feel threatened, call police on 112."
+    },
+    {
+      "id": "a35e-g-ex-angry-new-partner",
+      "ages": [35, 40],
+      "stages": ["dating"],
+      "topic": "safety",
+      "ask": "My ex sends angry messages and threatens to stop me seeing the kids since he found out I'm dating. What do I do?",
+      "why": "Threats and control are not a communication problem. Ongoing conflict harms children, and the law protects against emotional and economic abuse by a former partner. Keep co-parenting businesslike and get support.",
+      "sourceIds": [
+        "ipc-498a-dv-act-2005",
+        "emery-2016-two-homes-one-childhood",
+        "amato-2000-consequences-of-divorce"
+      ],
+      "short": "Don't argue. Save everything, keep contact about the kids only, and get legal help.",
+      "steps": [
+        "Don't respond to provocations; reply only about the children.",
+        "Save every message, with dates.",
+        "Talk to a family lawyer about custody and your rights.",
+        "Tell a trusted friend or family member what's happening.",
+        "If you feel unsafe, call 112 and contact the women helpline 181.",
+        "Keep your new partner out of exchanges with your ex."
+      ],
+      "say": ["I'll only discuss the children's schedule. Please message me about that."],
+      "avoid": [
+        "Arguing back in messages.",
+        "Hiding your dating life out of fear.",
+        "Using the kids to send messages."
+      ],
+      "redFlags": [
+        "Threats about taking the children.",
+        "Showing up uninvited.",
+        "Monitoring your location or social media."
+      ],
+      "getHelp": "Call police on 112 if you are in danger, women helpline 181, or speak to a family lawyer or protection officer."
+    },
+    {
+      "id": "a35e-g-both-scared-talk",
+      "ages": [35, 36],
+      "stages": ["dating"],
+      "topic": "communication",
+      "ask": "We're both divorced and both scared. How do we talk about what went wrong last time without it feeling like an interview?",
+      "hinglishAsk": "Hum dono divorced hain aur dono darrte hain. Pichhli baar kya galat hua, ispe baat kaise karein bina interrogation lage?",
+      "why": "Structured, gentle conversations help couples share histories without blame. Being vulnerable first, and talking about your own part rather than the ex's faults, makes it safe for the other person to do the same.",
+      "sourceIds": [
+        "gottman-2018-eight-dates",
+        "brown-2012-daring-greatly",
+        "hetherington-kelly-2002-for-better-or-worse"
+      ],
+      "short": "Take turns, talk about your own part, and keep it to one question per evening.",
+      "steps": [
+        "Pick a calm, unhurried time, like a walk.",
+        "Go first, and share one thing you'd do differently.",
+        "Listen without fixing or comparing.",
+        "Agree that the past stays the past unless you both want to revisit it.",
+        "Afterwards, name one thing you appreciated about the talk."
+      ],
+      "say": [
+        "One thing I learned from my marriage is that I go quiet when I'm hurt. I want to do better with you."
+      ],
+      "avoid": [
+        "Asking for every detail at once.",
+        "Using their past against them in a fight.",
+        "Only talking about the ex's faults."
+      ]
+    }
+  ]
+}

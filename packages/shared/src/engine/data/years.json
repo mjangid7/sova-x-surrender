@@ -1,0 +1,1370 @@
+{
+  "sources": [
+    {
+      "id": "csds-kas-2017-youth-india",
+      "kind": "survey",
+      "author": "Lokniti-CSDS and Konrad Adenauer Stiftung",
+      "title": "Attitudes, Anxieties and Aspirations of India's Youth: Changing Patterns",
+      "year": 2017,
+      "publisher": "Centre for the Study of Developing Societies",
+      "url": "https://www.lokniti.org/content/Attitudes-anxieties-and-aspirations-of-India-s-youth-changing-patterns",
+      "note": "Survey of 6,122 Indians aged 15 to 34 in 19 states (2016): job worries, living with parents, how married youth married, and views on dating and live-in relationships."
+    },
+    {
+      "id": "mospi-2024-plfs-annual",
+      "kind": "report",
+      "author": "National Statistics Office, Ministry of Statistics and Programme Implementation",
+      "title": "Periodic Labour Force Survey (PLFS) Annual Report, July 2023 - June 2024",
+      "year": 2024,
+      "publisher": "Government of India",
+      "note": "Official employment and unemployment rates by age, sex and rural or urban residence, including youth aged 15 to 29."
+    },
+    {
+      "id": "acog-asrm-2014-age-fertility",
+      "kind": "paper",
+      "author": "American College of Obstetricians and Gynecologists Committee on Gynecologic Practice and the Practice Committee of the American Society for Reproductive Medicine",
+      "title": "Female age-related fertility decline. Committee Opinion No. 589",
+      "year": 2014,
+      "publisher": "Fertility and Sterility 101(3); Obstetrics and Gynecology 123(3)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24559617/",
+      "note": "Fertility declines gradually from about 32 and faster after 37; women over 35 should be evaluated after 6 months of trying."
+    },
+    {
+      "id": "nimhans-2016-national-mental-health-survey",
+      "kind": "survey",
+      "author": "G. Gururaj and others, National Institute of Mental Health and Neuro Sciences",
+      "title": "National Mental Health Survey of India, 2015-16: Prevalence, Patterns and Outcomes",
+      "year": 2016,
+      "publisher": "NIMHANS and Ministry of Health and Family Welfare",
+      "url": "https://mohfw.gov.in/sites/default/files/National%20Mental%20Health%20Survey%2C%202015-16%20-%20Summary%20Report_0.pdf",
+      "note": "About one in ten Indian adults had a current mental health condition, most never treated; the working-age years carry much of the load."
+    },
+    {
+      "id": "census-2011-india",
+      "kind": "survey",
+      "author": "Office of the Registrar General and Census Commissioner, India",
+      "title": "Census of India 2011",
+      "year": 2011,
+      "publisher": "Government of India",
+      "note": "Population by marital status, including the counts of divorced and separated Indians (about two-thirds of them women)."
+    },
+    {
+      "id": "ipsos-match-2026-human-connection",
+      "kind": "survey",
+      "author": "Ipsos for Match Group",
+      "title": "Match Group Human Connection Survey (India)",
+      "year": 2026,
+      "url": "https://www.medianews4u.com/35-of-indian-singles-feel-lonely-70-actively-building-social-connections-match-group-ipsos-survey/",
+      "note": "1,000 single adults aged 18 to 45 in Indian metro and tier-1 cities: loneliness, dating-app use and online safety worries."
+    }
+  ],
+  "years": [
+    {
+      "age": 18,
+      "headline": "First year away, first real freedom",
+      "life": "Most 18-year-olds are finishing Class 12 or starting first year of college, polytechnic, coaching for NEET or JEE, or a first job in a family business or shop. Many move to a hostel or PG in a bigger city for the first time; others stay home and commute. Money comes from parents, often counted out monthly. Phones carry the whole social life: Instagram, Snapchat streaks, college WhatsApp groups. Health habits slip with mess food, late nights and exam stress. In small towns, some classmates, mostly girls, are already being talked about for marriage.",
+      "pressures": [
+        "Entrance results and the first big comparison with cousins and batchmates",
+        "Homesickness and loneliness in a new hostel or PG, hidden behind group photos",
+        "Parents who still check location, call every night, or forbid friendships with the opposite sex",
+        "Ragging, peer pressure to drink or smoke, and wanting to fit in",
+        "First crushes and first rejections playing out in public on social media"
+      ],
+      "hopes": [
+        "Real independence: own room, own timetable, own choices",
+        "Finding 'my people', friends who get them",
+        "A first relationship that feels like the films, but kinder"
+      ],
+      "asks": [
+        "How do I make friends when everyone already has a group?",
+        "She left me on seen after we talked for three weeks. What did I do wrong?",
+        "Is it normal that I've never had a crush, or never been in a relationship?",
+        "My parents track my location. How do I ask for some space without a fight?",
+        "Someone in my hostel keeps asking for my pics. How do I say no without being called boring?",
+        "How do I know if I actually like someone or I'm just lonely?",
+        "Ghar ki bahut yaad aati hai, sab normal hai na?"
+      ],
+      "coachFocus": [
+        "Knowing yourself before choosing someone: values, likes, limits (Arnett's exploration years)",
+        "Consent and online safety basics: no pics under pressure, how to say no, what sextortion looks like",
+        "Making and keeping friends: small repeated contact, turning towards bids (Gottman)",
+        "Noticing your attachment pattern: why a late reply feels like a crisis"
+      ],
+      "stages": {
+        "exploring": "Crushes, college groups and first DMs; the job is learning what you like and how to handle a no without collapsing.",
+        "dating": "A first relationship, often secret from parents; keep it kind, slow and free of pressure on pics or physical stuff.",
+        "settling": "Rarely chosen at 18 in cities; if family is already talking marriage, it is fine to say you want to study or work first, and to ask a trusted adult for backup.",
+        "committed": "Some 18-year-olds, mostly in villages and small towns, are already married; focus on safety, a say in decisions, and continuing study if they want."
+      },
+      "facts": [
+        {
+          "text": "Arnett: 18 to 25 is its own life stage of identity exploration, instability and feeling 'in-between', not a failed version of adulthood.",
+          "sourceIds": ["arnett-2000-emerging-adulthood"]
+        },
+        {
+          "text": "NFHS-5: 23% of women aged 20-24 were married before 18, and 18% of men aged 25-29 before 21, so many people your age, especially in villages, are already married while others are still studying.",
+          "sourceIds": ["nfhs5-2021"]
+        },
+        {
+          "text": "WHO: half of mental health conditions start by 14 and most go undetected into young adulthood.",
+          "sourceIds": ["who-2021-adolescent-mental-health"]
+        }
+      ],
+      "sourceIds": [
+        "arnett-2000-emerging-adulthood",
+        "erikson-1950-childhood-society",
+        "hazan-shaver-1987-attachment",
+        "nfhs5-2021"
+      ]
+    },
+    {
+      "age": 19,
+      "headline": "Figuring out who you are when nobody is watching",
+      "life": "Second year of college or a diploma, or a first job in retail, delivery, a call centre or a family shop. The novelty of hostel life has worn off and identity questions arrive: what am I studying, who am I outside my family's expectations? Friend groups reshape. Many try dating apps for the first time, often lying about age gaps or hiding the app from family. Money is tight; some start freelancing, tuitions or content creation. Sleep, screen time and body image take a hit.",
+      "pressures": [
+        "Feeling stuck in a stream or course chosen by parents",
+        "Comparison with peers' reels: trips, relationships, glow-ups",
+        "Situationships with no labels and lots of anxiety",
+        "Keeping a relationship hidden from family",
+        "Pocket money that doesn't stretch, and borrowing from friends"
+      ],
+      "hopes": [
+        "Discovering a passion or a direction of their own",
+        "A relationship where they can be themselves",
+        "Being taken seriously by parents as an adult"
+      ],
+      "asks": [
+        "We're not official but he gets jealous when I talk to other guys. What are we?",
+        "How do I tell if someone on Bumble is fake?",
+        "My best friend got into a relationship and now ignores me. Am I overreacting?",
+        "Is it okay to want to be single while everyone around me is dating?",
+        "I think I might be bi. Who do I even talk to about this?",
+        "Parents ko kaise bataun ki mujhe ye course nahi karna?"
+      ],
+      "coachFocus": [
+        "Defining the relationship without fear: asking what this is (Stanley: decide, don't slide)",
+        "Jealousy versus care: possessiveness is not proof of love",
+        "Self-worth that doesn't depend on replies or likes",
+        "Honest but kind talks with parents about choices"
+      ],
+      "stages": {
+        "exploring": "Apps, college crushes and situationships; practise asking what you want instead of guessing.",
+        "dating": "Early relationships; learn to name feelings, handle jealousy, and keep your own friends and goals.",
+        "settling": "Usually too early in cities; if family brings up a proposal, you are allowed to say 'not yet' and explain why.",
+        "committed": "A small share are married; protect your studies, health and voice in decisions, and know help lines exist."
+      },
+      "facts": [
+        {
+          "text": "Arnett: 18 to 25 is its own life stage of identity exploration, instability and feeling 'in-between', not a failed version of adulthood.",
+          "sourceIds": ["arnett-2000-emerging-adulthood"]
+        },
+        {
+          "text": "Stanley and colleagues: couples who slide into big transitions (moving in, engagement) without deciding together report lower commitment later than those who decide on purpose.",
+          "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-stanley-2009-cohabitation"]
+        },
+        {
+          "text": "WHO: half of mental health conditions start by 14 and most go undetected into young adulthood.",
+          "sourceIds": ["who-2021-adolescent-mental-health"]
+        }
+      ],
+      "sourceIds": [
+        "arnett-2000-emerging-adulthood",
+        "stanley-2006-sliding-deciding",
+        "levine-heller-2010-attached"
+      ]
+    },
+    {
+      "age": 20,
+      "headline": "Out of the teens, still in-between",
+      "life": "Twenty feels like a milestone but life looks the same: third year of college, an internship hunt, maybe a first gig job. Friends start splitting into those who know their path and those who don't. Some relationships from first year either deepen or end. In smaller towns, family begins casual talk about 'good proposals', especially for daughters. Money anxiety rises with fees, phones and outings. Many feel they are adults on paper but kids at home.",
+      "pressures": [
+        "Internship and placement anxiety starting early",
+        "A first serious breakup, often handled alone",
+        "Family hints about marriage, especially for women in smaller towns",
+        "Body image and gym culture",
+        "Feeling behind peers who seem to have it figured out"
+      ],
+      "hopes": [
+        "Earning their own first money",
+        "A relationship that lasts past college",
+        "Travelling with friends without needing permission"
+      ],
+      "asks": [
+        "How do I get over someone I still see every day in class?",
+        "My partner wants to meet my parents but they don't know I'm dating. Help?",
+        "Is a 'talking stage' of two months normal?",
+        "How do I stop checking his last seen?",
+        "My friends only call when they need notes. How do I find better friends?",
+        "Mujhe lagta hai main sabse peeche hoon. Sab ko pata hai kya karna hai, mujhe nahi."
+      ],
+      "coachFocus": [
+        "Heartbreak recovery: grief is real, contact rules help, it gets better",
+        "Anxious habits like checking last seen, and how to self-soothe",
+        "Repair after a fight: soft start-up and taking breaks (Gottman)",
+        "Building a life you like whether or not you're dating"
+      ],
+      "stages": {
+        "exploring": "Breakups, apps and new crushes; learn to recover well and to stop measuring yourself by who is texting.",
+        "dating": "College relationships face a test: will we last after graduation? Talk about plans early and honestly.",
+        "settling": "Some families start looking; you can engage with what you want and say clearly what you don't.",
+        "committed": "A minority are married, often in smaller towns; look after study, work and a fair say at home."
+      },
+      "facts": [
+        {
+          "text": "Arnett: 18 to 25 is its own life stage of identity exploration, instability and feeling 'in-between', not a failed version of adulthood.",
+          "sourceIds": ["arnett-2000-emerging-adulthood"]
+        },
+        {
+          "text": "NFHS-5: 23% of women aged 20-24 were married before 18, and 18% of men aged 25-29 before 21, so many people your age, especially in villages, are already married while others are still studying.",
+          "sourceIds": ["nfhs5-2021"]
+        },
+        {
+          "text": "CSDS-KAS youth study (2016): 67% of young Indians disapproved of live-in relationships, and a majority disapproved of dating before marriage, so many couples date quietly.",
+          "sourceIds": ["csds-kas-2017-youth-india"]
+        }
+      ],
+      "sourceIds": [
+        "arnett-2000-emerging-adulthood",
+        "gottman-1994-what-predicts-divorce",
+        "levine-heller-2010-attached",
+        "nfhs5-2021"
+      ]
+    },
+    {
+      "age": 21,
+      "headline": "Final year, placements and the first big fork",
+      "life": "Final year of a degree for many: placements, CAT/GATE/UPSC prep, or applying abroad. A job offer, or the lack of one, suddenly shapes everything, including relationships. Couples face 'what happens after college': different cities, different offers, family approval. Friends scatter. Some men hit the legal marriage age of 21 and small-town families notice. Money is still mostly from home, but EMIs on phones and laptops begin.",
+      "pressures": [
+        "Placement season and the shame of not being picked",
+        "Long-distance looming as partners get offers in different cities",
+        "Parents wanting a say in which job, which city, whom to date",
+        "Fear of leaving the safety of college life",
+        "Competitive exam prep and isolation"
+      ],
+      "hopes": [
+        "A first job or a seat in a good programme",
+        "Staying close to college friends after graduation",
+        "Telling parents about a partner and being accepted"
+      ],
+      "asks": [
+        "My girlfriend got placed in Bangalore and I'm in Pune. Should we even try long distance?",
+        "Should I choose a job based on where my partner is?",
+        "I didn't get placed. How do I tell my parents and my partner?",
+        "We've been together three years. When is the right time to tell our families?",
+        "I'm preparing for UPSC and have no time. Is it fair to stay in a relationship?",
+        "Graduation ke baad ye relationship chalega ya nahi, kaise pata chalega?"
+      ],
+      "coachFocus": [
+        "Deciding, not sliding, about the next step: talk about distance and plans on purpose (Stanley)",
+        "Supporting each other's goals: active, constructive responding to good news (Gable)",
+        "Handling rejection and failure without hiding from people who love you",
+        "Telling family about a partner: timing, allies, and staying calm"
+      ],
+      "stages": {
+        "exploring": "Final-year flings and endings; it's fine to leave college single and focus on the next step.",
+        "dating": "College couples decide about distance and career cities; an honest plan beats hoping it works out.",
+        "settling": "Rare but rising questions: telling parents about a long-term partner, or the first proposal from home.",
+        "committed": "A minority are married; balancing early marriage with study or work needs a real say for both."
+      },
+      "facts": [
+        {
+          "text": "CSDS-KAS youth study (2016): 78% of 18-25-year-olds said they were worried about getting a job, and urban, better-educated youth were the most anxious.",
+          "sourceIds": ["csds-kas-2017-youth-india"]
+        },
+        {
+          "text": "Stanley and colleagues: couples who slide into big transitions (moving in, engagement) without deciding together report lower commitment later than those who decide on purpose.",
+          "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-stanley-2009-cohabitation"]
+        },
+        {
+          "text": "Gable: how a partner responds to your good news (with real, active interest) predicts relationship satisfaction as much as how they handle bad news.",
+          "sourceIds": ["gable-2004-capitalization"]
+        }
+      ],
+      "sourceIds": [
+        "stanley-2006-sliding-deciding",
+        "gable-2004-capitalization",
+        "arnett-2000-emerging-adulthood",
+        "csds-kas-2017-youth-india"
+      ]
+    },
+    {
+      "age": 22,
+      "headline": "First salary, first flat, first adult bills",
+      "life": "Many 22-year-olds land a first job: IT services, a startup, a bank branch, sales, teaching, or government exam prep at home. The first salary comes with rent in a shared flat, a food-delivery habit and money sent home. Others are in a master's or still job-hunting, which hurts when friends post offer letters. Dating apps get serious use with a new city and a new salary. Parents start asking 'koi hai kya?' half-joking.",
+      "pressures": [
+        "Low starting pay against metro rent and sending money home",
+        "Loneliness in a new city after college friends scatter",
+        "Long-distance relationship strain after graduation",
+        "Unemployment or underemployment for those still searching",
+        "Toxic first bosses and long hours"
+      ],
+      "hopes": [
+        "Financial independence and buying something for parents",
+        "Making a new city feel like home",
+        "Finding a partner who matches the person they're becoming"
+      ],
+      "asks": [
+        "How do I meet people in a new city when all I do is work?",
+        "Our LDR is just video calls and fights now. How do we fix it?",
+        "Is it okay to ask a date to split the bill?",
+        "My parents expect half my salary. How do I say I need to save too?",
+        "I matched with someone at work on Hinge. Is that a bad idea?",
+        "Pehli salary aayi aur sab khatam ho gayi. Paise kaise sambhalun?"
+      ],
+      "coachFocus": [
+        "Making long distance work: rituals, visits on the calendar, and honest check-ins",
+        "Money basics with a partner and with parents: open, early, without shame",
+        "Building friendships as an adult: repeated, unplanned time (Harvard Study)",
+        "Safe app dating: meet in public, video call first, trust your gut"
+      ],
+      "stages": {
+        "exploring": "New city, new apps; the job is safe dating, real friendships and not letting work be your whole life.",
+        "dating": "LDRs and first live-together-or-not questions; plan visits and talk money early.",
+        "settling": "Some begin thinking about a life partner; it helps to know your non-negotiables before introductions start.",
+        "committed": "Married at 22, often in smaller towns; a fair split of money and housework and a say for both matters most now."
+      },
+      "facts": [
+        {
+          "text": "CSDS-KAS youth study (2016): 78% of 18-25-year-olds said they were worried about getting a job, and urban, better-educated youth were the most anxious.",
+          "sourceIds": ["csds-kas-2017-youth-india"]
+        },
+        {
+          "text": "The Harvard Study of Adult Development: the people most satisfied in their relationships at 50 were the healthiest at 80; warm ties predicted health better than cholesterol.",
+          "sourceIds": ["waldinger-schulz-2023-good-life"]
+        },
+        {
+          "text": "PLFS 2023-24: unemployment among urban women aged 15-29 who were looking for work was 20.1%, far above the rate for rural women of the same age (8.2%).",
+          "sourceIds": ["mospi-2024-plfs-annual"]
+        }
+      ],
+      "sourceIds": [
+        "waldinger-schulz-2023-good-life",
+        "arnett-2000-emerging-adulthood",
+        "ansari-klinenberg-2015-modern-romance",
+        "mospi-2024-plfs-annual"
+      ]
+    },
+    {
+      "age": 23,
+      "headline": "Proving yourself at work, finding yourself after work",
+      "life": "A year or so into work or a master's. People start comparing salaries, appraisals and switching jobs. Some prepare for a second shot at exams. Social life shifts to flatmates, office friends and weekend plans. Dating apps can feel tiring: swipes, chats that die, the talking stage that never becomes a date. In many families, especially for women, the first serious biodata conversations begin.",
+      "pressures": [
+        "Job-switch pressure and comparison of packages",
+        "App fatigue and ghosting",
+        "First marriage conversations at home, often for women before men",
+        "Burnout from long hours or exam repeats",
+        "Hiding a relationship from family as it gets serious"
+      ],
+      "hopes": [
+        "A promotion or a better-paying switch",
+        "A relationship with real commitment, not another situationship",
+        "Travelling solo or with friends"
+      ],
+      "asks": [
+        "I'm tired of chatting on apps for weeks and nothing happening. How do I move to a date?",
+        "My mom made my biodata without asking me. What do I say?",
+        "He says he's not ready for a relationship but acts like my boyfriend. What now?",
+        "Is it bad that I still live with my parents at 23?",
+        "How do I talk about caste with my partner before our parents find out?",
+        "Main uske saath serious hoon, par ghar pe kaise batau?"
+      ],
+      "coachFocus": [
+        "Moving from chat to date: asking clearly, low pressure (Ansari and Klinenberg)",
+        "Naming what you want in a relationship without fear of 'too much'",
+        "Family boundaries with warmth: 'I'll think about it' versus 'not now'",
+        "Spotting avoidant and anxious dances in early dating"
+      ],
+      "stages": {
+        "exploring": "Apps and app fatigue; aim for fewer, better chats that turn into real meetings.",
+        "dating": "Relationships getting serious; talk about families, caste and religion before parents get involved.",
+        "settling": "First biodatas and introductions for some; you can set the pace and ask for what matters to you.",
+        "committed": "Early marriages need the basics: how money, chores and visits to family are decided, together."
+      },
+      "facts": [
+        {
+          "text": "Pew (2021): 64% of Indians said it is very important to stop women in their community marrying into another caste; 62% said the same for men.",
+          "sourceIds": ["pew-2021-religion-india"]
+        },
+        {
+          "text": "IHDS-II: 48% of college-educated women had met their husband before the wedding, against 14% of women with no schooling; about 5% of all women chose their spouse themselves.",
+          "sourceIds": ["ihds-desai-2010"]
+        },
+        {
+          "text": "Hazan and Shaver: adults bring secure, anxious or avoidant patterns into romance; patterns can shift with a steady partner and self-awareness.",
+          "sourceIds": ["hazan-shaver-1987-attachment", "levine-heller-2010-attached"]
+        }
+      ],
+      "sourceIds": [
+        "ansari-klinenberg-2015-modern-romance",
+        "levine-heller-2010-attached",
+        "pew-2021-religion-india",
+        "ihds-desai-2010"
+      ]
+    },
+    {
+      "age": 24,
+      "headline": "The friend-wedding wave begins",
+      "life": "Around 24, the first friends get engaged or married, and each wedding brings aunties asking 'tumhara kab?'. Work is steadier; some move cities or go abroad for a master's. Couples who've dated since college face the 'what next' question and family introductions. For many women in smaller cities, family pressure peaks near the NFHS median for educated women. Others are happily single and building careers.",
+      "pressures": [
+        "Wedding-season questions from relatives",
+        "Parents pushing introductions, especially for daughters",
+        "Partners from different castes, religions or states, and family resistance",
+        "Moving abroad or to another city for study or work",
+        "Money stress from weddings, gifts and trips"
+      ],
+      "hopes": [
+        "Choosing a partner on their own terms, whatever the route",
+        "Getting the family to meet a partner and accept them",
+        "A career that feels like progress"
+      ],
+      "asks": [
+        "My parents want me to meet a guy from Shaadi.com. I don't want to, but how do I say it?",
+        "We've been together since college. How do we tell our parents we want to marry?",
+        "Is it normal to feel jealous of friends getting engaged?",
+        "My partner's family is very traditional and mine isn't. Will this work?",
+        "How do I make the first meeting with a prospective match less awkward?",
+        "Har shaadi mein log poochte hain 'tumhara number kab?' Kya bolun?"
+      ],
+      "coachFocus": [
+        "Knowing your values and deal-breakers before introductions (compatibility over checklists)",
+        "Having the family conversation: allies, timing, calm repetition",
+        "Asking real questions at a first meeting: money, family, careers, kids, chores",
+        "Handling comparison: everyone's timeline is different (Arnett)"
+      ],
+      "stages": {
+        "exploring": "Single while friends marry; it's okay, use this time to know what you want and enjoy your life.",
+        "dating": "Long-term couples talk about the future and families; deciding together beats waiting for a crisis.",
+        "settling": "Introductions and biodatas begin for many; meetings go better with real questions and the right to say no.",
+        "committed": "Newly married couples start building habits: who does what at home, money, and how much family visits."
+      },
+      "facts": [
+        {
+          "text": "NFHS-5: among women aged 25-49, those with 12 or more years of schooling married at a median age of 22.8, against 17.1 for women with no schooling.",
+          "sourceIds": ["nfhs5-2021"]
+        },
+        {
+          "text": "Among women married in the 2000s (IHDS), parents alone chose the husband in about 31% of marriages, the woman and her parents chose together in about 63%, and the woman herself in about 6%.",
+          "sourceIds": ["allendorf-pandian-2016-arranged-marriage", "ihds-desai-2010"]
+        },
+        {
+          "text": "Arnett: 18 to 25 is its own life stage of identity exploration, instability and feeling 'in-between', not a failed version of adulthood.",
+          "sourceIds": ["arnett-2000-emerging-adulthood"]
+        }
+      ],
+      "sourceIds": [
+        "arnett-2000-emerging-adulthood",
+        "allendorf-pandian-2016-arranged-marriage",
+        "nfhs5-2021",
+        "markman-2010-prep"
+      ]
+    },
+    {
+      "age": 25,
+      "headline": "Quarter-life check: am I on track?",
+      "life": "Twenty-five is when many feel the 'quarter-life crisis': comparing jobs, salaries, relationships and marriage status with batchmates. Some are engaged or newly married, others are switching careers, doing an MBA, or moving abroad. For many women in cities this is the age parents push hardest on proposals. Couples debate moving in, though living together still carries stigma in many families.",
+      "pressures": [
+        "Peak comparison with peers' engagements and promotions",
+        "Parents' marriage pressure at its loudest for many",
+        "Career switches, MBA decisions and money worries",
+        "Living together versus family disapproval",
+        "Health habits: weight, sleep, alcohol"
+      ],
+      "hopes": [
+        "A partner who is also a best friend",
+        "Financial security: savings, maybe a car",
+        "Feeling 'settled' in one's own skin, married or not"
+      ],
+      "asks": [
+        "My parents found my Instagram and know I have a girlfriend. Now what?",
+        "Should we move in together before telling our parents?",
+        "How do I know if he's the one or I'm just scared of being alone?",
+        "I'm 25 and never been in a relationship. Is something wrong with me?",
+        "My fiancé wants me to quit my job after marriage. Is that negotiable?",
+        "Arranged match se 3 baar mile, theek lagta hai par spark nahi hai. Kya karun?"
+      ],
+      "coachFocus": [
+        "Sliding versus deciding about moving in or getting engaged (Stanley)",
+        "Choosing with eyes open: compatibility, kindness and how they handle conflict",
+        "Spark versus slow-building love: attraction can grow (Fisher)",
+        "Careers and roles are agreed together, not assumed"
+      ],
+      "stages": {
+        "exploring": "Single at 25 is common in cities; you are not late, and knowing yourself is the work.",
+        "dating": "Couples decide about moving in and meeting families; decide on purpose rather than drifting.",
+        "settling": "Introductions and engagements; ask about careers, money and family roles before saying yes.",
+        "committed": "Early marriage years; small daily moments of turning towards each other build the foundation."
+      },
+      "facts": [
+        {
+          "text": "Stanley and colleagues: couples who slide into big transitions (moving in, engagement) without deciding together report lower commitment later than those who decide on purpose.",
+          "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-stanley-2009-cohabitation"]
+        },
+        {
+          "text": "CSDS-KAS youth study (2016): 67% of young Indians disapproved of live-in relationships, and a majority disapproved of dating before marriage, so many couples date quietly.",
+          "sourceIds": ["csds-kas-2017-youth-india"]
+        },
+        {
+          "text": "NFHS-5 (2019-21): the median age at first marriage was 19.2 for women aged 20-49 and 24.9 for men aged 25-49, with cities and more schooling pushing it later.",
+          "sourceIds": ["nfhs5-2021"]
+        }
+      ],
+      "sourceIds": [
+        "stanley-2006-sliding-deciding",
+        "rhoades-stanley-2009-cohabitation",
+        "fisher-2016-anatomy-of-love",
+        "arnett-2000-emerging-adulthood"
+      ]
+    },
+    {
+      "age": 26,
+      "headline": "Stable job, unsettled heart",
+      "life": "By 26 many have a few years of work, steadier income, and the confidence to switch jobs or cities. Some are studying abroad or returning. Friends' weddings continue; some friends' marriages already wobble. Couples in long relationships face the marriage-or-break-up question, often shaped by family. Arranged introductions are in full swing for many, and the process can feel like a job interview.",
+      "pressures": [
+        "Parents setting deadlines for marriage",
+        "Introductions that feel transactional",
+        "Long relationships that stall without commitment",
+        "Rent, EMIs and saving for big goals",
+        "Friendships thinning as people pair off"
+      ],
+      "hopes": [
+        "A confident decision about a partner",
+        "Buying a first car or investing seriously",
+        "A healthier routine"
+      ],
+      "asks": [
+        "We've dated for 5 years and he keeps saying 'after one more year'. Do I wait?",
+        "How many times should I meet someone from an arranged introduction before deciding?",
+        "My partner and I fight about how much time I spend with my family. Who's right?",
+        "How do I tell my parents I'm gay when they're looking for a bride for me?",
+        "We matched on a matrimony app but he talks only about salary. Red flag?",
+        "Ladke ke ghar wale dowry ki baat kar rahe hain 'indirectly'. Kya karun?"
+      ],
+      "coachFocus": [
+        "Asking for commitment clearly instead of waiting (Stanley; Levine and Heller)",
+        "Dowry and control: never a 'communication problem'; know the law and your exits",
+        "Balancing partner and family without making either the enemy (couple bubble, Tatkin)",
+        "Coming out safely: timing, support, and your own pace"
+      ],
+      "stages": {
+        "exploring": "Single and building a life; find community, friends and dates that fit who you are now.",
+        "dating": "Long couples face the commitment talk; ask clearly and listen to the answer.",
+        "settling": "Introductions in full swing; meet with real questions, and walk away from any dowry demand.",
+        "committed": "Married a year or two; protect couple time from family and work, and repair fights quickly."
+      },
+      "facts": [
+        {
+          "text": "Among women married in the 2000s (IHDS), parents alone chose the husband in about 31% of marriages, the woman and her parents chose together in about 63%, and the woman herself in about 6%.",
+          "sourceIds": ["allendorf-pandian-2016-arranged-marriage", "ihds-desai-2010"]
+        },
+        {
+          "text": "IHDS data: about 64% of women married in the 2000s first met their husband on the wedding day; fewer than 6% of marriages were inter-caste.",
+          "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+        },
+        {
+          "text": "The Protection of Women from Domestic Violence Act, 2005 covers physical, emotional, sexual and economic abuse, including within a live-in relationship.",
+          "sourceIds": ["ipc-498a-dv-act-2005"]
+        }
+      ],
+      "sourceIds": [
+        "stanley-2006-sliding-deciding",
+        "tatkin-2011-wired-for-love",
+        "allendorf-pandian-2016-arranged-marriage",
+        "ipc-498a-dv-act-2005"
+      ]
+    },
+    {
+      "age": 27,
+      "headline": "Biodatas on WhatsApp, decisions in your head",
+      "life": "At 27, parents' biodata forwarding often becomes constant, for women and increasingly for men in cities. Work is demanding: first team-lead roles, higher studies done, or second attempts at exams over. Many are juggling dating apps and matrimony sites at the same time. Married friends talk about in-laws and money. Some begin to see therapy as normal, not shameful.",
+      "pressures": [
+        "Biodata fatigue and family deadlines",
+        "Choosing between love and family approval",
+        "Career growth versus relocation for a partner",
+        "Health checks: thyroid, PCOS, weight, stress",
+        "Friends' marriages showing cracks"
+      ],
+      "hopes": [
+        "A partner who respects their career",
+        "Choosing for themselves, with family support",
+        "Owning a home one day"
+      ],
+      "asks": [
+        "My parents gave me six biodatas this week. How do I slow this down without hurting them?",
+        "I want a partner who will share housework. How do I ask without sounding demanding?",
+        "Is it okay to date on Aisle while my parents look on Shaadi?",
+        "We're from different religions. Is court marriage the only way?",
+        "How do I know if I'm settling or being realistic?",
+        "Shaadi ke baad meri job aur shehar dono badal jayenge. Kaise decide karun?"
+      ],
+      "coachFocus": [
+        "Choosing well: kindness, conflict style and shared values over checklists (Gottman)",
+        "Talking roles before marriage: housework, money, careers, in-laws (PREP)",
+        "Satisficing over maximising: 'good enough' beats endless searching (Schwartz)",
+        "Holding your ground with family with love"
+      ],
+      "stages": {
+        "exploring": "Single with many options; choose fewer, more meaningful meetings and stop endless swiping.",
+        "dating": "Serious couples plan the future; talk about families, roles and careers in detail.",
+        "settling": "Biodatas and meetings; it's your decision, and asking hard questions early saves heartbreak later.",
+        "committed": "A few years married; roles, money and in-laws need regular, kind check-ins, not silent resentment."
+      },
+      "facts": [
+        {
+          "text": "Schwartz: endless options lower satisfaction; people who look for 'good enough' end up happier than those who keep hunting for the best.",
+          "sourceIds": ["schwartz-2004-paradox-of-choice"]
+        },
+        {
+          "text": "Pew (2021): 67% of Hindus and 80% of Muslims said it is very important to stop women in their community marrying outside the religion.",
+          "sourceIds": ["pew-2021-religion-india"]
+        },
+        {
+          "text": "Premarital education programmes such as PREP improve couples' communication skills, with moderate effects in meta-analysis.",
+          "sourceIds": ["carroll-doherty-2003-premarital-education", "markman-2010-prep"]
+        }
+      ],
+      "sourceIds": [
+        "schwartz-2004-paradox-of-choice",
+        "markman-2010-prep",
+        "carroll-doherty-2003-premarital-education",
+        "pew-2021-religion-india"
+      ]
+    },
+    {
+      "age": 28,
+      "headline": "Engagements, weddings and first in-law questions",
+      "life": "At 28 many are engaged, newly married, or deciding. Weddings mean cost, family politics and choices about dowry, rituals and guest lists. Newly-weds negotiate moving in with in-laws or setting up separately, whose city, whose job. Single people feel the shrinking pool and well-meaning relatives. Careers continue to build, and some take breaks to study or rest.",
+      "pressures": [
+        "Wedding planning stress and money",
+        "In-law expectations and where to live",
+        "Singlehood stigma and 'settling' fears",
+        "Balancing two careers and two families",
+        "Questions about kids from day one of marriage"
+      ],
+      "hopes": [
+        "A wedding (or no wedding) that reflects the couple's values",
+        "A home where both feel equal",
+        "Good friends staying close after marriage"
+      ],
+      "asks": [
+        "My in-laws expect me to live with them after the wedding. How do we decide?",
+        "We spend every weekend at his parents'. How do I say I need time for us?",
+        "Wedding budget is causing fights between our families. Help!",
+        "Everyone asks when we'll have kids. How do I answer without being rude?",
+        "I'm 28 and single. How do I stop feeling like I've failed?",
+        "Shaadi ke pehle saal mein itne jhagde normal hain kya?"
+      ],
+      "coachFocus": [
+        "The couple bubble: deciding together first, then telling families (Tatkin)",
+        "Soft start-ups and repair in early marriage (Gottman)",
+        "Saying no to dowry and pressure safely and with allies",
+        "Single by choice or circumstance: building a full life (Harvard Study)"
+      ],
+      "stages": {
+        "exploring": "Single while many friends marry; your life counts now, not after a wedding.",
+        "dating": "Long couples decide about marriage or moving in; talk through families, money and kids first.",
+        "settling": "Engaged or close; plan the wedding as a team, and decide on living arrangements before the day.",
+        "committed": "Newly married; the first year sets habits, so turn towards each other daily and fight fair."
+      },
+      "facts": [
+        {
+          "text": "Gottman: stable couples keep about five positive moments for every negative one during conflict, and harsh start-ups predict how a talk will end.",
+          "sourceIds": ["gottman-1994-what-predicts-divorce"]
+        },
+        {
+          "text": "CSDS-KAS youth study (2016): among married respondents aged 15-34, 84% had an arranged marriage, 6% a love marriage and 4% an inter-caste marriage.",
+          "sourceIds": ["csds-kas-2017-youth-india"]
+        },
+        {
+          "text": "The Harvard Study of Adult Development: the people most satisfied in their relationships at 50 were the healthiest at 80; warm ties predicted health better than cholesterol.",
+          "sourceIds": ["waldinger-schulz-2023-good-life"]
+        }
+      ],
+      "sourceIds": [
+        "tatkin-2011-wired-for-love",
+        "gottman-1999-seven-principles",
+        "waldinger-schulz-2023-good-life",
+        "csds-kas-2017-youth-india"
+      ]
+    },
+    {
+      "age": 29,
+      "headline": "The last year of the twenties feels like a deadline",
+      "life": "Twenty-nine often feels heavier than it should: a sense that 30 is a cliff. Some are married with a toddler; others are single and tired of hearing 'abhi tak?'. Careers are stronger, though layoffs and burnout are real. Couples talk about kids, home loans and parents' health. Many start therapy, gym routines or new hobbies to reset.",
+      "pressures": [
+        "The '30 deadline' in their own heads and families'",
+        "Baby questions and fertility worries",
+        "Home loans, car EMIs and parents' medical costs",
+        "Burnout and layoffs",
+        "Marriages settling into routine"
+      ],
+      "hopes": [
+        "Feeling grown-up and steady, whatever their status",
+        "A clear plan for kids or no kids",
+        "Better health before 30"
+      ],
+      "asks": [
+        "Everyone says I should marry before 30. Is it really that important?",
+        "We can't agree on whether to have kids. Is that a deal-breaker?",
+        "I feel like my marriage became a roommate situation. Is that normal?",
+        "Should we take a home loan together before marriage?",
+        "How do I deal with my partner's mother commenting on my weight?",
+        "Main 29 ki hoon aur single hoon. Ab bhi koi milega kya?"
+      ],
+      "coachFocus": [
+        "Decisions about kids: talk early, with facts not fear",
+        "Keeping friendship and fun alive in routine (Aron's novel activities)",
+        "Money as a team: shared goals, separate dignity",
+        "Rewriting timelines: life does not end at 30"
+      ],
+      "stages": {
+        "exploring": "Single near 30; the fear is loud but common, and there is real time to build a life you like.",
+        "dating": "Long-term dating; talk about the future clearly, including kids and where to live.",
+        "settling": "Searching or engaged; choose kindly but seriously, and take your time.",
+        "committed": "Married or living together; keep doing new things together and talk about kids honestly."
+      },
+      "facts": [
+        {
+          "text": "Aron: couples who do new and exciting things together report a rise in relationship satisfaction.",
+          "sourceIds": ["aron-2000-novel-activities"]
+        },
+        {
+          "text": "NFHS-5: the median age at first birth among women aged 25-49 was 21.2, so city couples who wait longer are making a newer choice, not a wrong one.",
+          "sourceIds": ["nfhs5-2021"]
+        },
+        {
+          "text": "National Mental Health Survey 2015-16: about one in ten Indian adults had a current mental health condition, and most were never treated (gaps of 28% to 83% by condition).",
+          "sourceIds": ["nimhans-2016-national-mental-health-survey"]
+        }
+      ],
+      "sourceIds": [
+        "aron-2000-novel-activities",
+        "finkel-2017-all-or-nothing",
+        "waldinger-schulz-2023-good-life",
+        "nfhs5-2021"
+      ]
+    },
+    {
+      "age": 30,
+      "headline": "Thirty: the 'behind' feeling and a quieter confidence",
+      "life": "Thirty brings a mix of pride and panic. Many have stable jobs, some savings and clearer tastes; others are restarting after a layoff, a breakup or a career change. Married friends have babies; single friends get fewer wedding invites and more 'concern' from relatives. In cities, being unmarried at 30 is increasingly common, though families may not see it that way. Health checks become regular: blood sugar, thyroid, back pain.",
+      "pressures": [
+        "Feeling 'behind' on marriage, kids or property",
+        "Fertility questions, real and imagined",
+        "Parents ageing and needing care",
+        "Work stress at mid-level jobs",
+        "Couples drifting into routine"
+      ],
+      "hopes": [
+        "Peace with their own pace",
+        "A relationship that feels like a team",
+        "Time for health, hobbies and friends"
+      ],
+      "asks": [
+        "I'm 30 and single. My parents are panicking. How do I deal with their stress and mine?",
+        "Should I freeze my eggs? Where do I even start?",
+        "We've been married 4 years and only talk about bills and in-laws. How do we reconnect?",
+        "My partner earns more than me and it's causing tension. How do we talk about it?",
+        "Is it too late to switch careers at 30?",
+        "Tees ki ho gayi, ab compromise karna padega kya?"
+      ],
+      "coachFocus": [
+        "Letting go of the timeline: comparison is not a plan",
+        "Fertility facts without panic: talk to a doctor, not the internet (ACOG)",
+        "Rebuilding friendship in a long relationship: love maps, bids (Gottman)",
+        "Money and power: equal say regardless of who earns more"
+      ],
+      "stages": {
+        "exploring": "Single at 30; build a full life and date with intention, not panic.",
+        "dating": "Dating at 30; be clear early about what you're looking for, including kids and city.",
+        "settling": "Looking seriously; the pool is fine, and choosing with care still beats choosing fast.",
+        "committed": "Several years in; refresh the friendship with new experiences, and talk about kids and money openly."
+      },
+      "facts": [
+        {
+          "text": "Fertility declines gradually from about age 32 and faster after 37; the guidance is for women over 35 to see a doctor after 6 months of trying, not 12.",
+          "sourceIds": ["acog-asrm-2014-age-fertility"]
+        },
+        {
+          "text": "Gottman's newlywed study: couples still married six years later had turned towards each other's small bids for attention about 86% of the time; couples who later divorced, about 33%.",
+          "sourceIds": ["gottman-driver-2004-bids", "gottman-2001-relationship-cure"]
+        },
+        {
+          "text": "NFHS-5 (2019-21): the median age at first marriage was 19.2 for women aged 20-49 and 24.9 for men aged 25-49, with cities and more schooling pushing it later.",
+          "sourceIds": ["nfhs5-2021"]
+        }
+      ],
+      "sourceIds": [
+        "acog-asrm-2014-age-fertility",
+        "gottman-1999-seven-principles",
+        "gottman-driver-2004-bids",
+        "nfhs5-2021"
+      ]
+    },
+    {
+      "age": 31,
+      "headline": "Building a home, or a life, on your own terms",
+      "life": "At 31 many couples have a first child or are trying; others are deciding not to, or not yet. Home loans, car loans and school-fee planning start. Singles may be thriving in careers and friendships, or feeling isolated as friends get busy with family. Some begin to rethink life: moving back to their hometown, starting a business, going abroad.",
+      "pressures": [
+        "New-parent exhaustion and identity shifts",
+        "Fertility treatment stress for some couples",
+        "Friendships thinning with kids and work",
+        "Big EMIs and money arguments",
+        "Single life judged by family"
+      ],
+      "hopes": [
+        "A calm home and a fair split of the load",
+        "Kids, if they want them, raised with love",
+        "Friends who stay"
+      ],
+      "asks": [
+        "Since the baby came we only fight. How do we get back to us?",
+        "We've been trying for a year. How do we talk about IVF without blaming each other?",
+        "My spouse thinks I'm 'helping' with the baby. I want us to share it equally.",
+        "How do I make new friends at 31 when everyone is busy?",
+        "I'm happy single but my family keeps sending proposals. How do I make them understand?",
+        "Bachcha hone ke baad sex life khatam ho gayi hai. Kya ye normal hai?"
+      ],
+      "coachFocus": [
+        "Becoming parents as a team: sharing the load and staying friends (Gottman)",
+        "Talking about infertility without blame; going to doctors together",
+        "Desire after a baby: responsive desire and stress (Nagoski)",
+        "Single and whole: friendships as core relationships (Harvard Study)"
+      ],
+      "stages": {
+        "exploring": "Single at 31; deep friendships and purpose matter as much as any partner.",
+        "dating": "Dating in the 30s; be honest about kids, city and timelines on early dates.",
+        "settling": "Searching or engaged; talk through careers, kids and parents before the wedding, not after.",
+        "committed": "Married, often with a baby; protect sleep, share the load, and keep small moments of affection."
+      },
+      "facts": [
+        {
+          "text": "NFHS-5: India's total fertility rate fell to 2.0 children per woman; 1.6 in urban areas and 2.1 in rural areas.",
+          "sourceIds": ["nfhs5-2021"]
+        },
+        {
+          "text": "Nagoski: many people have responsive rather than spontaneous desire, and stress is one of the biggest brakes on it.",
+          "sourceIds": ["nagoski-2015-come-as-you-are"]
+        },
+        {
+          "text": "Fertility declines gradually from about age 32 and faster after 37; the guidance is for women over 35 to see a doctor after 6 months of trying, not 12.",
+          "sourceIds": ["acog-asrm-2014-age-fertility"]
+        }
+      ],
+      "sourceIds": [
+        "nagoski-2015-come-as-you-are",
+        "gottman-1999-seven-principles",
+        "waldinger-schulz-2023-good-life",
+        "acog-asrm-2014-age-fertility"
+      ]
+    },
+    {
+      "age": 32,
+      "headline": "Parenting, promotions and the mental load",
+      "life": "Thirty-two is often peak juggling: small children for many, bigger roles at work, ageing parents, and less time for each other. Those without children face questions from relatives; those with children fight over who does what. Couples who planned carefully still feel stretched. Many singles report a new kind of calm, or a new urgency.",
+      "pressures": [
+        "Mental load and invisible work at home",
+        "Career breaks, especially after a child",
+        "Ageing parents and sibling responsibilities",
+        "Fewer dates and less intimacy",
+        "Singles dealing with relatives' 'concern'"
+      ],
+      "hopes": [
+        "A partnership where both carry the load",
+        "Career growth without losing family time",
+        "Small daily rituals of connection"
+      ],
+      "asks": [
+        "My husband says he helps a lot but I still do everything. How do I explain mental load?",
+        "My wife took a career break for the baby and now resents it. What do I do?",
+        "We haven't been on a date in a year. Is that bad?",
+        "My parents want to move in with us. How do we decide as a couple?",
+        "How do I date at 32 when most people I meet are divorced or married?",
+        "Ghar ka saara kaam mujh par hai aur woh bolte hain 'bas bata dena'."
+      ],
+      "coachFocus": [
+        "Owning whole tasks, planning included, instead of 'helping' (agreed roles, both with a say)",
+        "Rituals of connection: 10 minutes a day, a weekly date at home",
+        "Making family decisions as a couple first (Tatkin)",
+        "Career breaks and re-entry: planning together"
+      ],
+      "stages": {
+        "exploring": "Single at 32; dating apps and friends' introductions work; be open, be clear, look after yourself.",
+        "dating": "Dating in your 30s; talk about past relationships and future plans early.",
+        "settling": "Choosing a partner later; family may press, but the decision is yours and pace is fine.",
+        "committed": "Married with young kids; share the full load, keep small daily rituals, and plan time for each other."
+      },
+      "facts": [
+        {
+          "text": "NFHS-5: the median age at first birth among women aged 25-49 was 21.2, so city couples who wait longer are making a newer choice, not a wrong one.",
+          "sourceIds": ["nfhs5-2021"]
+        },
+        {
+          "text": "Gottman and Levenson: couples who divorced early showed more criticism and contempt in conflict, while later divorces were predicted more by a lack of positive emotion.",
+          "sourceIds": ["gottman-levenson-2000-timing-divorce"]
+        },
+        {
+          "text": "PLFS 2023-24: unemployment among urban women aged 15-29 who were looking for work was 20.1%, far above the rate for rural women of the same age (8.2%).",
+          "sourceIds": ["mospi-2024-plfs-annual"]
+        }
+      ],
+      "sourceIds": [
+        "tatkin-2011-wired-for-love",
+        "gottman-2006-ten-lessons",
+        "finkel-2017-all-or-nothing",
+        "nfhs5-2021"
+      ]
+    },
+    {
+      "age": 33,
+      "headline": "Steady on the outside, questions on the inside",
+      "life": "At 33, life often looks settled: job, home, maybe kids. Underneath, many ask 'is this it?'. Some marriages hit a rough patch; affairs, emotional or online, begin for a few. Singles and divorced people meet on apps again. Health becomes non-negotiable after scares in the family.",
+      "pressures": [
+        "Routine and boredom in long relationships",
+        "Emotional affairs and online temptation",
+        "Divorce consideration and stigma",
+        "Parents' illness and caregiving",
+        "Work plateau"
+      ],
+      "hopes": [
+        "Rekindling passion",
+        "Clarity about whether to stay or go",
+        "Better physical and mental health"
+      ],
+      "asks": [
+        "I feel attracted to a colleague. How do I stop this before it becomes something?",
+        "My marriage feels dead. Is counselling worth it?",
+        "My partner found my old chats. How do we rebuild trust?",
+        "I'm separated and scared to tell my extended family. How do I start?",
+        "How do we bring excitement back without spending a lot?",
+        "Shaadi mein sab theek hai par kuch feel nahi hota. Kya karun?"
+      ],
+      "coachFocus": [
+        "Desire in long relationships: novelty and separateness (Perel)",
+        "Affair-proofing: boundaries with colleagues and exes, and honesty",
+        "Repairing trust after a breach: transparency and time (Perel, Gottman)",
+        "When to see a couples counsellor: earlier is better"
+      ],
+      "stages": {
+        "exploring": "Single or newly single; dating again is normal, and taking time to heal first is too.",
+        "dating": "Dating after 30; ask about past marriages or relationships kindly, without judgement.",
+        "settling": "Remarriage or late first marriage; be honest about history and expectations.",
+        "committed": "Long relationships; add novelty, protect boundaries, and seek counselling before resentment hardens."
+      },
+      "facts": [
+        {
+          "text": "Perel: desire needs some separateness and novelty; the security that long relationships build can quietly dampen it.",
+          "sourceIds": ["perel-2006-mating-in-captivity"]
+        },
+        {
+          "text": "Census 2011: about 13.6 lakh Indians were divorced and 35.4 lakh separated; about two-thirds of them were women, which is part of why divorce still carries more stigma for women.",
+          "sourceIds": ["census-2011-india"]
+        },
+        {
+          "text": "Gottman and Levenson: couples who divorced early showed more criticism and contempt in conflict, while later divorces were predicted more by a lack of positive emotion.",
+          "sourceIds": ["gottman-levenson-2000-timing-divorce"]
+        }
+      ],
+      "sourceIds": [
+        "perel-2006-mating-in-captivity",
+        "perel-2017-state-of-affairs",
+        "gottman-levenson-2000-timing-divorce",
+        "census-2011-india"
+      ]
+    },
+    {
+      "age": 34,
+      "headline": "Two careers, kids, parents, and a partner somewhere in there",
+      "life": "By 34 many couples are deep in the sandwich years: children in school, parents needing help. Promotions mean travel and long calls. Some live apart for work. Singles may be dating seriously again, often people with a past. Fertility questions sharpen for those who want kids.",
+      "pressures": [
+        "Scheduling time together around everything else",
+        "Living apart for work",
+        "Fertility decisions with a closing window",
+        "Schools, admissions and money",
+        "Exhaustion and short tempers"
+      ],
+      "hopes": [
+        "A marriage that survives the busy years",
+        "Clarity on kids: yes, no, or one more",
+        "Weekends that feel like rest"
+      ],
+      "asks": [
+        "We only talk about logistics now. How do we have real conversations again?",
+        "Should I accept a job in another city if it means living apart from my family?",
+        "We want a second child but can't agree. How do we decide?",
+        "I'm 34 and want a baby but I'm single. What are my options?",
+        "My partner snaps at me after work. How do I bring it up without a fight?",
+        "Office ke chakkar mein ghar pe time hi nahi hai. Partner naraz hai."
+      ],
+      "coachFocus": [
+        "Stress-reducing conversations: 20 minutes about the day, not about each other (Gottman)",
+        "Long-distance in marriage: rituals and decisions made together",
+        "Fertility planning with real information and a doctor",
+        "Soft start-up for complaints"
+      ],
+      "stages": {
+        "exploring": "Single at 34; options for parenting and partnership exist, so explore with facts and good doctors.",
+        "dating": "Dating in the mid-30s; be clear about kids and timelines early.",
+        "settling": "Seeking a partner; introductions through friends or apps both work; look for steady kindness.",
+        "committed": "Busy couples; daily check-ins and weekly time alone are the guardrails that keep you close."
+      },
+      "facts": [
+        {
+          "text": "Fertility declines gradually from about age 32 and faster after 37; the guidance is for women over 35 to see a doctor after 6 months of trying, not 12.",
+          "sourceIds": ["acog-asrm-2014-age-fertility"]
+        },
+        {
+          "text": "Gottman: stable couples keep about five positive moments for every negative one during conflict, and harsh start-ups predict how a talk will end.",
+          "sourceIds": ["gottman-1994-what-predicts-divorce"]
+        },
+        {
+          "text": "NFHS-5: India's total fertility rate fell to 2.0 children per woman; 1.6 in urban areas and 2.1 in rural areas.",
+          "sourceIds": ["nfhs5-2021"]
+        }
+      ],
+      "sourceIds": [
+        "gottman-2006-ten-lessons",
+        "acog-asrm-2014-age-fertility",
+        "finkel-2017-all-or-nothing",
+        "gottman-1994-what-predicts-divorce"
+      ]
+    },
+    {
+      "age": 35,
+      "headline": "Halfway point thinking",
+      "life": "Thirty-five is a marker: health checks, fertility guidance changes, and many look back on their choices. Some couples are thriving; others consider separation. Singles may decide to freeze eggs, adopt, or let the idea of children go. Careers peak or plateau. Many begin to value peace over drama.",
+      "pressures": [
+        "Fertility guidance and the 35 marker",
+        "Life review: choices about career and partner",
+        "Health issues like BP, diabetes and back pain",
+        "Kids' schooling and money",
+        "Marriages under strain"
+      ],
+      "hopes": [
+        "Health and energy for the next decade",
+        "Making peace with past choices",
+        "Deeper friendship with a partner"
+      ],
+      "asks": [
+        "I'm 35 and we've been trying for 6 months. Should we see a doctor already?",
+        "My marriage feels like a habit. Is this midlife crisis or real?",
+        "Is it okay to want to leave after 10 years?",
+        "My spouse and I want different things now. How do we talk about it?",
+        "Should I adopt as a single parent?",
+        "Pehle jaise pyaar nahi raha. Kya ye wapas aa sakta hai?"
+      ],
+      "coachFocus": [
+        "Fertility facts: see a doctor after 6 months of trying from 35 (ACOG)",
+        "Deciding about a long marriage: discernment, counselling, both voices",
+        "Building positive moments to outweigh negative ones (Gottman's 5 to 1)",
+        "Self-compassion over regret"
+      ],
+      "stages": {
+        "exploring": "Single at 35; choices about parenting and partnership are yours, with good information and support.",
+        "dating": "Dating in the late 30s; be upfront about what you want, including kids and families.",
+        "settling": "Seeking a partner; introductions with honesty about pasts and plans go better.",
+        "committed": "Long marriages; add positive moments, address resentment early, and get counselling if stuck."
+      },
+      "facts": [
+        {
+          "text": "Fertility declines gradually from about age 32 and faster after 37; the guidance is for women over 35 to see a doctor after 6 months of trying, not 12.",
+          "sourceIds": ["acog-asrm-2014-age-fertility"]
+        },
+        {
+          "text": "The Harvard Study of Adult Development: the people most satisfied in their relationships at 50 were the healthiest at 80; warm ties predicted health better than cholesterol.",
+          "sourceIds": ["waldinger-schulz-2023-good-life"]
+        },
+        {
+          "text": "Gottman: stable couples keep about five positive moments for every negative one during conflict, and harsh start-ups predict how a talk will end.",
+          "sourceIds": ["gottman-1994-what-predicts-divorce"]
+        }
+      ],
+      "sourceIds": [
+        "acog-asrm-2014-age-fertility",
+        "waldinger-schulz-2023-good-life",
+        "gottman-1994-what-predicts-divorce",
+        "johnson-2008-hold-me-tight"
+      ]
+    },
+    {
+      "age": 36,
+      "headline": "Teens at home, parents at hospitals, love in the gaps",
+      "life": "At 36 some have children nearing their teens, others have toddlers, and some are child-free by choice. Ageing parents need more care, and siblings argue about responsibility. Couples have long patterns, good and bad. Many single or divorced people date again with more self-knowledge.",
+      "pressures": [
+        "Caregiving for parents and children at once",
+        "Old fights that never end",
+        "Body changes and self-image",
+        "Money for kids' education and parents' health",
+        "Friendships fading under pressure"
+      ],
+      "hopes": ["Calmer conflicts", "A home kids feel safe in", "Rediscovering each other"],
+      "asks": [
+        "We have the same fight every month. How do we stop?",
+        "My partner never says thank you for anything I do.",
+        "My parents need care and my spouse feels ignored.",
+        "Dating after divorce with a child: when do I introduce someone?",
+        "Is it normal that we don't have sex much anymore?",
+        "Har baar wahi jhagda, wahi baat. Kaise todun ye cycle?"
+      ],
+      "coachFocus": [
+        "Gridlocked problems: understand the dream underneath (Gottman)",
+        "Appreciation and fondness as daily habits",
+        "Caregiving as a team with boundaries",
+        "Intimacy in long relationships: talk, plan, and reduce stress (Nagoski)"
+      ],
+      "stages": {
+        "exploring": "Single or divorced at 36; date with self-knowledge, and introduce kids slowly if you have them.",
+        "dating": "Dating in the late 30s; bring your history openly and ask about theirs kindly.",
+        "settling": "Seeking a partner again; say clearly to family and matches what you want this time, including how kids or a past marriage fit in.",
+        "committed": "Long relationships; break repeating fights by understanding the dream underneath, and keep appreciation alive."
+      },
+      "facts": [
+        {
+          "text": "Gottman and Levenson: couples who divorced early showed more criticism and contempt in conflict, while later divorces were predicted more by a lack of positive emotion.",
+          "sourceIds": ["gottman-levenson-2000-timing-divorce"]
+        },
+        {
+          "text": "Nagoski: many people have responsive rather than spontaneous desire, and stress is one of the biggest brakes on it.",
+          "sourceIds": ["nagoski-2015-come-as-you-are"]
+        },
+        {
+          "text": "Census 2011: about 13.6 lakh Indians were divorced and 35.4 lakh separated; about two-thirds of them were women, which is part of why divorce still carries more stigma for women.",
+          "sourceIds": ["census-2011-india"]
+        }
+      ],
+      "sourceIds": [
+        "gottman-1999-seven-principles",
+        "nagoski-2015-come-as-you-are",
+        "johnson-2008-hold-me-tight",
+        "census-2011-india"
+      ]
+    },
+    {
+      "age": 37,
+      "headline": "Choosing your marriage again",
+      "life": "Thirty-seven often brings a sense of 'choosing again': in marriage, career or city. Some reinvent themselves. Some separate. Fertility decisions often feel final now. Teenage kids, in-law health and money stress continue.",
+      "pressures": [
+        "Feeling unseen in a long marriage",
+        "Final fertility decisions",
+        "Ageing in-laws and parents",
+        "Teenagers' independence",
+        "Work uncertainty"
+      ],
+      "hopes": [
+        "Deeper emotional connection",
+        "A second wind in career or hobbies",
+        "Peace with family"
+      ],
+      "asks": [
+        "How do I tell my partner I feel lonely in our marriage?",
+        "We're thinking of separating. How do we tell the kids?",
+        "My teenager says she's dating. How do I react?",
+        "I'm 37 and want to try IVF. Is it too late?",
+        "How do we make time for us with teens at home?",
+        "Lagta hai main sirf ghar chalane ke liye hoon. Koi dekhta hi nahi."
+      ],
+      "coachFocus": [
+        "Hold Me Tight conversations: naming loneliness as a bid, not an attack (Johnson)",
+        "Separating with care for children",
+        "Parenting teens about love and safety",
+        "Choosing each other on purpose (Stanley)"
+      ],
+      "stages": {
+        "exploring": "Single at 37; build community and purpose, and date only if and when you want to.",
+        "dating": "Dating at 37; slow and honest, with clarity about kids and families.",
+        "settling": "Seeking partnership later; it's valid, and steady kindness matters more than speed.",
+        "committed": "Long marriages; reconnect through vulnerable conversations, or separate with care if that is the honest answer."
+      },
+      "facts": [
+        {
+          "text": "Fertility declines gradually from about age 32 and faster after 37; the guidance is for women over 35 to see a doctor after 6 months of trying, not 12.",
+          "sourceIds": ["acog-asrm-2014-age-fertility"]
+        },
+        {
+          "text": "Stanley and colleagues: couples who slide into big transitions (moving in, engagement) without deciding together report lower commitment later than those who decide on purpose.",
+          "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-stanley-2009-cohabitation"]
+        },
+        {
+          "text": "The Harvard Study of Adult Development: the people most satisfied in their relationships at 50 were the healthiest at 80; warm ties predicted health better than cholesterol.",
+          "sourceIds": ["waldinger-schulz-2023-good-life"]
+        }
+      ],
+      "sourceIds": [
+        "johnson-2008-hold-me-tight",
+        "stanley-2006-sliding-deciding",
+        "acog-asrm-2014-age-fertility",
+        "waldinger-schulz-2023-good-life"
+      ]
+    },
+    {
+      "age": 38,
+      "headline": "A decade in, or a new start",
+      "life": "Thirty-eight often marks ten or more years of marriage for many, or a new chapter after divorce. Kids may be in middle school; parents in their late 60s. Couples who kept friendships thrive; others feel like co-managers. Health checks become essential.",
+      "pressures": [
+        "Ten-year itch and routine",
+        "Teen kids and screen battles",
+        "Health issues showing up",
+        "Career plateau or leadership pressure",
+        "Second marriages and blended families"
+      ],
+      "hopes": [
+        "A renewed commitment, maybe an anniversary trip",
+        "Strong family ties without control",
+        "Health habits that stick"
+      ],
+      "asks": [
+        "We've been married 10 years. How do we make the next 10 better?",
+        "My second marriage has step-kids. How do we blend families?",
+        "My spouse checks my phone. How do I talk about privacy?",
+        "We argue about money for our kids' future versus enjoying now.",
+        "Is it okay to take a solo trip as a married person?",
+        "Dus saal ho gaye shaadi ko. Ab bas routine hai. Kya karein?"
+      ],
+      "coachFocus": [
+        "Renewing love maps: you change, and so does your partner (Gottman)",
+        "Blended families: patience, roles, and couple time",
+        "Privacy and trust without surveillance",
+        "Money values: present joy and future security"
+      ],
+      "stages": {
+        "exploring": "Single or divorced at 38; your life can be full, and love can come later too.",
+        "dating": "Dating at 38; be honest about kids, exes and plans.",
+        "settling": "Remarriage or late first marriage; talk through finances and step-family roles.",
+        "committed": "Ten-plus years in; update love maps, plan novelty, and respect each other's privacy."
+      },
+      "facts": [
+        {
+          "text": "Gottman's newlywed study: couples still married six years later had turned towards each other's small bids for attention about 86% of the time; couples who later divorced, about 33%.",
+          "sourceIds": ["gottman-driver-2004-bids", "gottman-2001-relationship-cure"]
+        },
+        {
+          "text": "Aron: couples who do new and exciting things together report a rise in relationship satisfaction.",
+          "sourceIds": ["aron-2000-novel-activities"]
+        },
+        {
+          "text": "Census 2011: about 13.6 lakh Indians were divorced and 35.4 lakh separated; about two-thirds of them were women, which is part of why divorce still carries more stigma for women.",
+          "sourceIds": ["census-2011-india"]
+        }
+      ],
+      "sourceIds": [
+        "gottman-1999-seven-principles",
+        "aron-2000-novel-activities",
+        "perel-2006-mating-in-captivity",
+        "census-2011-india"
+      ]
+    },
+    {
+      "age": 39,
+      "headline": "The last year of the thirties",
+      "life": "Thirty-nine can feel like 40 is coming fast. Many review health, money and relationships. Teen kids push for independence; parents may need full-time care. Some start new businesses or go back to study. For couples, it can be a turning point toward deeper partnership or slow drifting.",
+      "pressures": [
+        "Midlife reflection",
+        "Parents' health crises",
+        "Teenagers' first relationships",
+        "Retirement savings and money worries",
+        "Marriages drifting"
+      ],
+      "hopes": [
+        "A healthier second half",
+        "Emotional closeness with a partner",
+        "Raising kids who trust them"
+      ],
+      "asks": [
+        "How do I talk to my teen about love and sex?",
+        "My parents need full-time care. My spouse says it's too much. What do we do?",
+        "I feel like I wasted my 30s. How do I move on?",
+        "We want to rekindle romance. Where do we start?",
+        "Is it normal to feel more like friends than lovers?",
+        "Chaalis ke pehle sab theek karna hai. Kahan se shuru karun?"
+      ],
+      "coachFocus": [
+        "Talking with teens about relationships and consent",
+        "Caregiving decisions as a couple",
+        "Midlife meaning and connection (Harvard Study)",
+        "Rekindling: small daily rituals and new experiences"
+      ],
+      "stages": {
+        "exploring": "Single at 39; friends, purpose and health come first, and love can follow.",
+        "dating": "Dating near 40; honesty, patience and clear values.",
+        "settling": "Seeking a partner later; it is a valid choice, and honesty about your life so far makes introductions easier.",
+        "committed": "Long relationships; small rituals and new experiences restore warmth."
+      },
+      "facts": [
+        {
+          "text": "The Harvard Study of Adult Development: the people most satisfied in their relationships at 50 were the healthiest at 80; warm ties predicted health better than cholesterol.",
+          "sourceIds": ["waldinger-schulz-2023-good-life"]
+        },
+        {
+          "text": "Aron: couples who do new and exciting things together report a rise in relationship satisfaction.",
+          "sourceIds": ["aron-2000-novel-activities"]
+        },
+        {
+          "text": "National Mental Health Survey 2015-16: about one in ten Indian adults had a current mental health condition, and most were never treated (gaps of 28% to 83% by condition).",
+          "sourceIds": ["nimhans-2016-national-mental-health-survey"]
+        }
+      ],
+      "sourceIds": [
+        "waldinger-schulz-2023-good-life",
+        "aron-2000-novel-activities",
+        "gottman-2018-eight-dates",
+        "nimhans-2016-national-mental-health-survey"
+      ]
+    },
+    {
+      "age": 40,
+      "headline": "Forty: midlife, meaning and the people who matter",
+      "life": "At 40 many have teenagers, ageing parents and decades of shared history with a partner, or a new start after divorce or loss. Health becomes central. Careers are settled or changing. The research is clear: relationships predict a good life more than money or status.",
+      "pressures": [
+        "Midlife questions about meaning",
+        "Health and energy decline",
+        "Parents' health and death",
+        "Teens leaving home soon",
+        "Marriages at a crossroads"
+      ],
+      "hopes": [
+        "Peace and purpose",
+        "Closeness with partner and kids",
+        "Good health for the next decades"
+      ],
+      "asks": [
+        "Is it too late to fix my marriage at 40?",
+        "My partner and I are strangers. How do we start talking again?",
+        "I'm divorced and 40. Will I ever find love again?",
+        "How do I handle my midlife crisis without hurting my family?",
+        "Our kids are leaving soon. What will hold us together?",
+        "Chaalis ki umar mein naya pyaar? Log kya kahenge?"
+      ],
+      "coachFocus": [
+        "It's never too late: repair, gratitude and turning towards (Gottman)",
+        "Relationships as health: invest in them like exercise (Harvard Study)",
+        "Midlife reinvention without blowing up your life",
+        "Preparing for the empty nest as a couple"
+      ],
+      "stages": {
+        "exploring": "Single at 40; love is possible, and so is a deeply full single life.",
+        "dating": "Dating at 40; go slow, be honest, and enjoy it.",
+        "settling": "Partnering later in life; honesty about past and future makes it work.",
+        "committed": "Long relationships at 40; invest in each other as you would in health."
+      },
+      "facts": [
+        {
+          "text": "The Harvard Study of Adult Development: the people most satisfied in their relationships at 50 were the healthiest at 80; warm ties predicted health better than cholesterol.",
+          "sourceIds": ["waldinger-schulz-2023-good-life"]
+        },
+        {
+          "text": "Gottman's newlywed study: couples still married six years later had turned towards each other's small bids for attention about 86% of the time; couples who later divorced, about 33%.",
+          "sourceIds": ["gottman-driver-2004-bids", "gottman-2001-relationship-cure"]
+        },
+        {
+          "text": "National Mental Health Survey 2015-16: about one in ten Indian adults had a current mental health condition, and most were never treated (gaps of 28% to 83% by condition).",
+          "sourceIds": ["nimhans-2016-national-mental-health-survey"]
+        }
+      ],
+      "sourceIds": [
+        "waldinger-schulz-2023-good-life",
+        "gottman-1999-seven-principles",
+        "erikson-1950-childhood-society",
+        "nimhans-2016-national-mental-health-survey"
+      ]
+    }
+  ]
+}
