@@ -1,6 +1,7 @@
 import { router, type Href } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
+import { Icon, type IconName } from "@/components/icons";
 import { Screen, Small, Title, styles } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
 import { dayOffset, today } from "./content";
@@ -50,11 +51,11 @@ export function PreviewScreen(props: {
 }) {
   const who =
     props.who === "private"
-      ? "🔒 Only you see this"
+      ? "Only you see this"
       : props.who === "shared"
-        ? "👥 You both see this"
+        ? "You both see this"
         : props.who === "circle"
-          ? "👥 Everyone in this circle sees this"
+          ? "Everyone in this circle sees this"
           : null;
   return (
     <Screen>
@@ -62,7 +63,12 @@ export function PreviewScreen(props: {
       <Title>{props.title}</Title>
       <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap", alignItems: "center" }}>
         <PreviewNote />
-        {who && <Small>{who}</Small>}
+        {who && (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <Icon name={props.who === "private" ? "lock" : "people"} size={14} color={colors.textSecondary} />
+            <Small>{who}</Small>
+          </View>
+        )}
       </View>
       {props.intro && <Small>{props.intro}</Small>}
       {props.children}
@@ -71,8 +77,37 @@ export function PreviewScreen(props: {
   );
 }
 
-/** A row that opens another screen. */
-export function LinkRow(props: { icon: string; title: string; detail?: string; href: Href }) {
+const glyphs: Record<string, IconName> = {
+  "♡": "heart",
+  "⌂": "home",
+  "❦": "flower",
+  "✎": "letter",
+  "◷": "clock",
+  "≋": "wind",
+  "🎲": "dice",
+  "🎙": "mic",
+  "⧉": "quote",
+  "➝": "target",
+  "✺": "compass",
+  "✧": "sparkle",
+  "✦": "compass",
+  "★": "flame",
+  "☁": "moon",
+  "◔": "clock",
+  "◐": "moon",
+  "◉": "people",
+  "▤": "book",
+  "▣": "deal",
+  "⇢": "trip",
+  "↺": "calendar",
+};
+
+function iconOf(icon: string): IconName {
+  return glyphs[icon] ?? (icon as IconName);
+}
+
+/** A row that opens another screen: an icon tile, a title and one line. */
+export function LinkRow(props: { icon: IconName | string; title: string; detail?: string; href: Href }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -86,16 +121,25 @@ export function LinkRow(props: { icon: string; title: string; detail?: string; h
         opacity: pressed ? 0.6 : 1,
       })}
     >
-      <Text style={{ fontSize: 20, width: 28, textAlign: "center", color: colors.primary }}>
-        {props.icon}
-      </Text>
+      <View
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 12,
+          backgroundColor: colors.surfaceRaised,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Icon name={iconOf(props.icon)} size={20} color={colors.primary} />
+      </View>
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: font.bodySemibold, fontSize: 16, color: colors.text }}>
           {props.title}
         </Text>
         {props.detail && <Small>{props.detail}</Small>}
       </View>
-      <Text style={{ color: colors.textSecondary, fontSize: 18 }}>›</Text>
+      <Icon name="chevron" size={18} color={colors.textSecondary} />
     </Pressable>
   );
 }
@@ -250,11 +294,22 @@ export function Callout(props: { title?: string; children: ReactNode; color?: st
     <View
       style={[
         styles.card,
-        { borderLeftWidth: 4, borderLeftColor: props.color ?? colors.aligned, gap: space.sm },
+        {
+          backgroundColor: colors.surfaceRaised,
+          gap: space.sm,
+        },
       ]}
     >
       {props.title && (
-        <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: colors.textSecondary }}>
+        <Text
+          style={{
+            fontFamily: font.bodySemibold,
+            fontSize: 12,
+            letterSpacing: 1,
+            textTransform: "uppercase",
+            color: props.color ?? colors.aligned,
+          }}
+        >
           {props.title}
         </Text>
       )}

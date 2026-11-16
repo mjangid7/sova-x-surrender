@@ -16,12 +16,20 @@ import {
   Small,
   Title,
 } from "@/components/ui";
+import { type IconName } from "@/components/icons";
+import { Kicker, OptionCard, Serif } from "@/components/kit";
 import { useApi, type ExpectationAnswerData } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { keys, useExpectations } from "@/lib/queries";
 
 const LEAD_STANCES = ["i_lead", "partner_leads", "shared"] as const;
 const FEELINGS = ["space_first", "talk_now", "reassurance"] as const;
+type LeadArea = Exclude<ExpectationArea, "emotional_needs">;
+const stanceIcons: Record<(typeof LEAD_STANCES)[number], IconName> = {
+  i_lead: "compass",
+  partner_leads: "heart",
+  shared: "people",
+};
 
 /**
  * The expectations profile: seven areas, one at a time. Every answer is saved as soon as
@@ -118,9 +126,9 @@ export default function Expectations() {
       <Small>
         {format(m.me.step, { current: expectationAreas.indexOf(draft.area) + 1, total: 7 })}
       </Small>
-      <Title>{m.quiz.areas[draft.area]}</Title>
-      <Body muted>{answered.size === 0 ? t.intro : m.quiz.hint}</Body>
-      <Heading>{m.quiz.questions[draft.area]}</Heading>
+      <Kicker>{m.quiz.areas[draft.area]}</Kicker>
+      <Serif size={26}>{m.quiz.scenarios[draft.area]}</Serif>
+      <Small>{m.quiz.questions[draft.area]}</Small>
       {isDescribed ? (
         <>
           <Small>{t.describeHint}</Small>
@@ -145,10 +153,12 @@ export default function Expectations() {
       ) : (
         <>
           {LEAD_STANCES.map((s) => (
-            <Choice
+            <OptionCard
               key={s}
-              label={m.quiz.choices[s].label}
-              detail={m.quiz.choices[s].detail}
+              wide
+              icon={stanceIcons[s]}
+              label={m.quiz.scenarioChoices[draft.area as LeadArea][s]}
+              detail={m.quiz.choices[s].label}
               selected={draft.stance === s}
               onPress={() => setDraft({ ...draft, stance: s })}
             />

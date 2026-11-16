@@ -4,6 +4,7 @@ import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
 import { PARTNER, voiceScript } from "@/preview/content";
 import { Callout, PreviewScreen } from "@/preview/ui";
+import { Icon } from "@/components/icons";
 
 /** A live voice session on two phones with one mediator who takes no sides (Coupla). */
 export default function Voice() {
@@ -56,7 +57,7 @@ export default function Voice() {
                   backgroundColor: speaking === who ? colors.primary : colors.surface,
                 }}
               >
-                <Text style={{ fontSize: 22 }}>{who === "Mediator" ? "◎" : "🎙"}</Text>
+                <Icon name={who === "Mediator" ? "sparkle" : "mic"} size={22} color={speaking === who ? colors.onPrimary : colors.primary} />
                 <Text
                   style={{
                     fontFamily: font.bodySemibold,

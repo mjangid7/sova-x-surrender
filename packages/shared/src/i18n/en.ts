@@ -63,6 +63,47 @@ export const en = {
       talk_now: { label: "Talk it out now", detail: "I want to resolve it straight away" },
       reassurance: { label: "Reassurance", detail: "Remind me we are on the same side" },
     },
+    scenarios: {
+      money: "Payday. Both salaries land the same week. What happens next?",
+      career: "A dream job offer comes, but it is in another city.",
+      children: "It is 2 a.m. and the baby is crying. Again.",
+      household: "Sunday. The flat is a mess, the fridge is empty and the help is on leave.",
+      in_laws: "A parent calls. They want to come and stay for a month.",
+      big_decisions: "You find the right flat. The deposit is due by Friday.",
+      emotional_needs: "A bad day. You snapped at your partner. What helps most now?",
+    },
+    scenarioChoices: {
+      money: {
+        i_lead: "I make the budget, pay the bills and show you where it went.",
+        partner_leads: "You are better with numbers. You run it; I ask when I need something.",
+        shared: "We sit down together with chai and split it up.",
+      },
+      career: {
+        i_lead: "If the offer is mine, we move. My career sets where we live.",
+        partner_leads: "Your career comes first. I will find work where you go.",
+        shared: "We weigh both careers every time. No one's job wins by default.",
+      },
+      children: {
+        i_lead: "That is mostly me. I want to be the main carer.",
+        partner_leads: "I would like you to lead with the children, and I back you up.",
+        shared: "We take turns, nights and school runs both.",
+      },
+      household: {
+        i_lead: "I run the house. I make the list and hand out the jobs.",
+        partner_leads: "You run the house. Tell me what to do and it gets done.",
+        shared: "We split it by who is free, and swap when it feels unfair.",
+      },
+      in_laws: {
+        i_lead: "I talk to the parents, decide, and then tell you.",
+        partner_leads: "You decide how much family time we take on. I go along.",
+        shared: "Nothing is promised to parents until we have talked.",
+      },
+      big_decisions: {
+        i_lead: "I research, decide and give you the short version.",
+        partner_leads: "You choose. I trust your judgement on the big calls.",
+        shared: "We see it together, and both say yes or we do not sign.",
+      },
+    },
   },
   result: {
     title: "Your expectations profile",

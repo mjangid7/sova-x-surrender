@@ -362,131 +362,6 @@ export const struggles = [
 ] as const;
 export type StruggleId = (typeof struggles)[number]["id"];
 
-export const loveQuestions = [
-  {
-    group: "attachment",
-    text: "When your partner goes quiet for a day, you usually…",
-    options: [
-      { label: "Assume they're busy and carry on", value: "secure" },
-      { label: "Worry something is wrong between you", value: "anxious" },
-      { label: "Feel relieved to have some space", value: "avoidant" },
-    ],
-  },
-  {
-    group: "attachment",
-    text: "After a fight, you want to…",
-    options: [
-      { label: "Talk it through once you've both cooled down", value: "secure" },
-      { label: "Fix it right away, before sleeping", value: "anxious" },
-      { label: "Be left alone until it passes", value: "avoidant" },
-    ],
-  },
-  {
-    group: "attachment",
-    text: "Depending on a partner feels…",
-    options: [
-      { label: "Natural, in both directions", value: "secure" },
-      { label: "Necessary, but I fear they'll pull away", value: "anxious" },
-      { label: "Uncomfortable. I prefer to manage myself", value: "avoidant" },
-    ],
-  },
-  {
-    group: "language",
-    text: "You feel most loved when your partner…",
-    options: [
-      { label: "Takes a task off your plate without being asked", value: "acts" },
-      { label: "Tells you what they admire in you", value: "words" },
-      { label: "Gives you their full, unhurried attention", value: "time" },
-      { label: "Holds your hand or hugs you", value: "touch" },
-      { label: "Brings you a small thoughtful thing", value: "gifts" },
-    ],
-  },
-  {
-    group: "language",
-    text: "What hurts most is when your partner…",
-    options: [
-      { label: "Leaves the work to you", value: "acts" },
-      { label: "Speaks harshly or forgets to say thank you", value: "words" },
-      { label: "Is on the phone when you're together", value: "time" },
-      { label: "Pulls away physically", value: "touch" },
-      { label: "Forgets an occasion", value: "gifts" },
-    ],
-  },
-  {
-    group: "conflict",
-    text: "In a disagreement, you tend to…",
-    options: [
-      { label: "Say it straight away", value: "direct" },
-      { label: "Think it over and raise it later", value: "reflective" },
-      { label: "Keep the peace and let it go", value: "avoiding" },
-    ],
-  },
-  {
-    group: "conflict",
-    text: "When your partner raises a problem, you first…",
-    options: [
-      { label: "Look for a solution", value: "direct" },
-      { label: "Want to understand how they feel", value: "reflective" },
-      { label: "Feel blamed and want it to stop", value: "avoiding" },
-    ],
-  },
-] as const;
-
-export const loveLanguages: Record<string, string> = {
-  acts: "Acts of service",
-  words: "Words of appreciation",
-  time: "Quality time",
-  touch: "Physical closeness",
-  gifts: "Thoughtful gifts",
-};
-export const attachmentNames: Record<string, string> = {
-  secure: "Steady",
-  anxious: "Seeks reassurance",
-  avoidant: "Needs space",
-};
-export const conflictNames: Record<string, string> = {
-  direct: "Direct",
-  reflective: "Reflective",
-  avoiding: "Peace-keeping",
-};
-
-function top(values: string[]): string {
-  const counts = new Map<string, number>();
-  for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
-  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? values[0] ?? "";
-}
-
-/** The three parts of a love profile from the test answers. */
-export function profileOf(answers: string[]) {
-  const by = (group: string) => answers.filter((_, i) => loveQuestions[i]?.group === group);
-  return {
-    attachment: top(by("attachment")),
-    language: top(by("language")),
-    conflict: top(by("conflict")),
-  };
-}
-
-export const partnerLove = { attachment: "anxious", language: "time", conflict: "reflective" };
-
-export const manualLines: Record<string, string[]> = {
-  secure: ["Tell me plainly what's going on. I can take it."],
-  anxious: [
-    "If you need space, tell me it's space and not distance, and when you'll be back.",
-    "A short message on a busy day goes a long way.",
-  ],
-  avoidant: [
-    "Give me an hour before we talk it through. I will come back to it.",
-    "Pressure makes me shut down. A calm question opens me up.",
-  ],
-  acts: ["Taking one thing off my list says “I love you” louder than words."],
-  words: ["Say thank you out loud. I notice."],
-  time: ["Twenty minutes with your phone away matters more than a big plan."],
-  touch: ["A hand on my shoulder when I'm stressed helps more than advice."],
-  gifts: ["Small things that show you were thinking of me mean a lot."],
-  direct: ["I raise things quickly. It isn't an attack, I just don't like it to fester."],
-  reflective: ["I need a little time to find my words. Ask me again after dinner."],
-  avoiding: ["I may say “it's fine” when it isn't. Ask me twice."],
-};
 
 export const values = [
   "Family",
@@ -547,7 +422,7 @@ export const cyclePhases = [
     to: 13,
     plain: "Energy is rebuilding. A good time for plans and new things.",
     cue: "A low-pressure check-in later will feel supportive. A plan for the weekend may be welcome.",
-    color: "#0F766E",
+    color: "#7CC6A6",
   },
   {
     name: "Ovulation",
@@ -563,7 +438,7 @@ export const cyclePhases = [
     to: 28,
     plain: "Energy winds down. Feelings can run closer to the surface.",
     cue: "Patience and small comforts help. Save hard topics for later if you can.",
-    color: "#7A4E00",
+    color: "#E9C85A",
   },
 ] as const;
 export function cyclePhase(day: number) {
@@ -589,19 +464,38 @@ export const milestones = [
 
 // ---------- Us ----------
 
+/** Daily questions: specific, about real moments, easy to answer out loud in a minute. */
 export const questions = [
-  "What is one quiet way I support you that you'd miss if I stopped?",
-  "What did your family do at dinner that you want us to keep?",
-  "When did you feel closest to me this month?",
-  "What is one thing I could take off your mind this week?",
-  "What's a small dream you haven't told me yet?",
+  "What's one small thing I did this week that you never thanked me for, or I never thanked you for?",
+  "Which habit from your parents' marriage do you want us to keep, and which one to drop?",
+  "When did you last feel really proud of me? What was I doing?",
+  "What's one thing on your mind that I could take off it this week?",
+  "What's a dream you've never said out loud because it sounded silly?",
+  "Finish this: I feel most loved by you when you…",
+  "What's one argument we keep having that you'd like us to solve differently?",
+  "If we had a free Sunday with no family and no chores, what would you want us to do?",
+  "What's something about your childhood you wish I understood better?",
+  "Which moment from our wedding or our first year do you replay the most?",
+  "What's one thing I say when I'm stressed that hurts more than I realise?",
+  "What would make our mornings five minutes nicer?",
+  "Who in our families do you think has a good marriage, and why?",
+  "What's one thing you'd like me to ask you about more often?",
 ];
 export const partnerAnswers = [
-  "When you make my tea without asking on a busy morning. I'd notice the very first day.",
-  "Everyone at the table, no TV, and someone always telling a story from their day.",
-  "The drive back from Jaipur, when we talked for three hours and didn't touch our phones.",
+  "When you made tea without asking on Tuesday. I was running late and it saved my morning.",
+  "Keep: everyone at the table, no TV. Drop: never talking about money until it's a fight.",
+  "At Riya's wedding, when you calmed my uncle down without making him feel small.",
   "Booking the gas cylinder and the car service. I keep forgetting and then feel bad.",
   "Learning to paint properly. Even one weekend class.",
+  "…put your phone face down when I start talking. It's such a small thing.",
+  "Your mother's calls during dinner. I don't want you to stop, just not at 9.",
+  "Long breakfast, the old bookshop, then a nap. No plans after 4.",
+  "That my dad's silence wasn't calm. I learnt to read moods before I learnt to read.",
+  "Dancing badly at the sangeet, and you not caring who was watching.",
+  "“Not now.” I know you mean later, but it sounds like never.",
+  "Five minutes of chai on the balcony before the phones come out.",
+  "Your Nani and Nana. They still argue about cricket and hold hands after.",
+  "My painting. And how I'm actually doing, not just my day.",
 ];
 
 export const pastAnswers = [
@@ -1084,7 +978,6 @@ export interface PreviewState {
   goal: { target: string; start: string; answers: Record<string, boolean> } | null;
   emotions: EmotionEntry[];
   path: { struggle: StruggleId; start: string; done: number[] } | null;
-  love: { answers: string[]; shared: boolean } | null;
   direction: { values: string[]; northStar: string; identity: string; action: string };
   people: Person[];
   visits: Visit[];
@@ -1105,6 +998,11 @@ export interface PreviewState {
   ratings: Record<string, number>;
   attachments: Record<string, string[]>;
   memoryHidden: string[];
+  /** Coach › Learn: stories finished and practised. */
+  storiesRead: string[];
+  practiced: string[];
+  /** The love profile questionnaire. */
+  profile: { answers: Record<string, string | number>; shared: boolean } | null;
 }
 
 export function initialPreview(): PreviewState {
@@ -1143,7 +1041,6 @@ export function initialPreview(): PreviewState {
       },
     ],
     path: { struggle: "anger", start: dayOffset(-2), done: [0, 1] },
-    love: null,
     direction: {
       values: ["Family", "Honesty", "Growth"],
       northStar: "A calm, honest home where both of us keep growing and our parents feel welcome.",
@@ -1177,5 +1074,8 @@ export function initialPreview(): PreviewState {
     ratings: {},
     attachments: { sample: ["Monthly budget.pdf"] },
     memoryHidden: [],
+    storiesRead: ["same-fight", "fine"],
+    practiced: [],
+    profile: null,
   };
 }

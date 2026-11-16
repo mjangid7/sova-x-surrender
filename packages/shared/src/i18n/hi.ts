@@ -65,6 +65,47 @@ export const hi: Messages = {
       talk_now: { label: "Abhi baat karo", detail: "Main turant suljhana chahta/chahti hoon" },
       reassurance: { label: "Bharosa dilao", detail: "Yaad dilao ki hum ek hi team hain" },
     },
+    scenarios: {
+      money: "Salary day. Dono ki salary ek hi hafte aati hai. Ab kya?",
+      career: "Dream job ka offer aaya, par doosre shehar mein.",
+      children: "Raat ke 2 baje hain aur baby phir se ro raha hai.",
+      household: "Sunday. Ghar bikhra hai, fridge khaali, aur didi chhutti par.",
+      in_laws: "Mummy-Papa ka phone: ek mahina rehne aana chahte hain.",
+      big_decisions: "Sahi flat mil gaya. Deposit Friday tak dena hai.",
+      emotional_needs: "Bura din tha. Partner par gussa nikal gaya. Ab sabse zyada kya madad karega?",
+    },
+    scenarioChoices: {
+      money: {
+        i_lead: "Budget, bills aur hisaab: sab meri zimmedari.",
+        partner_leads: "Numbers mein tum behtar ho. Tum sambhalo, zaroorat ho toh main pooch loon.",
+        shared: "Chai ke saath baith kar dono milke baant lete hain.",
+      },
+      career: {
+        i_lead: "Offer mera hai toh shift karenge. Mera career tay karega kahan rahenge.",
+        partner_leads: "Tumhara career pehle. Jahan tum, wahan mujhe bhi kaam mil jayega.",
+        shared: "Har baar dono careers tolenge. Kisi ka job apne aap nahi jeetega.",
+      },
+      children: {
+        i_lead: "Bachchon ki main zimmedari meri ho, yahi chahiye.",
+        partner_leads: "Bachchon mein tum lead karo, mera poora saath hai.",
+        shared: "Baari baari: raat bhi, school drop bhi.",
+      },
+      household: {
+        i_lead: "Ghar main chalaoon: list, kaam ka bantwara, sab.",
+        partner_leads: "Ghar tum chalao. Batao kya karna hai, ho jayega.",
+        shared: "Jo free ho woh karega, aur unfair lage toh badal lenge.",
+      },
+      in_laws: {
+        i_lead: "Parents se baat karke faisla main karoon, phir tumhe bataoon.",
+        partner_leads: "Family time kitna ho, tum tay karo. Main saath hoon.",
+        shared: "Jab tak hum baat na kar lein, parents se koi waada nahi.",
+      },
+      big_decisions: {
+        i_lead: "Research aur faisla mera, tumhe short mein bata doon.",
+        partner_leads: "Tum chuno. Bade faislon par tumpe bharosa hai.",
+        shared: "Saath dekhenge, dono haan bolenge tabhi sign karenge.",
+      },
+    },
   },
   result: {
     title: "Aapki expectations profile",

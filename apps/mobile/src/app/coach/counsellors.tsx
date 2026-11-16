@@ -14,7 +14,7 @@ export default function Counsellors() {
       who="private"
       intro="The coach is not a therapist. When you need more, a trained person can help."
     >
-      <Callout title="If you feel unsafe right now" color="#7A1F3D">
+      <Callout title="If you feel unsafe right now" color="#E36F5F">
         <Body>
           Tele-MANAS on 14416 is free and open day and night. The Women Helpline is 181. In danger,
           call 112.

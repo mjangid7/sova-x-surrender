@@ -1,3 +1,4 @@
+import { Fraunces_500Medium } from "@expo-google-fonts/fraunces";
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from "@expo-google-fonts/inter";
 import {
   PlusJakartaSans_700Bold,
@@ -32,6 +33,7 @@ export default function RootLayout() {
     Inter_600SemiBold,
     PlusJakartaSans_700Bold,
     PlusJakartaSans_800ExtraBold,
+    Fraunces_500Medium,
   });
   // If fonts fail to load, carry on with system fonts rather than block the app.
   if (!fontsLoaded && !fontError) return null;
@@ -43,7 +45,7 @@ export default function RootLayout() {
           <AuthProvider>
             <LockProvider>
               <PreviewProvider>
-                <StatusBar style="dark" />
+                <StatusBar style="light" />
                 <View style={{ flex: 1, backgroundColor: colors.ground }}>
                   <View style={webFrame}>
                     <Stack

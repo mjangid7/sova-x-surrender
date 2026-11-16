@@ -36,7 +36,7 @@ export default function Templates() {
           Add a budget, a rota or a schedule to an agreement, so it's clear what you agreed to.
         </Small>
         {files.map((f) => (
-          <Body key={f}>📎 {f}</Body>
+          <Body key={f}>· {f}</Body>
         ))}
         <Button
           label="Attach a file"

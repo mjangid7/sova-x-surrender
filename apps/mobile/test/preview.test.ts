@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { profileOf, visitsLeft, cyclePhase, dayOffset, daysBetween } from "../src/preview/content";
+import { visitsLeft, cyclePhase, dayOffset, daysBetween } from "../src/preview/content";
+import { oneThing, partnerProfile, profileFrom, questions } from "../src/learn/questionnaire";
+import { practiceFeedback, stories, storyOfTheDay, tracks } from "../src/learn/stories";
 import { rewrite, tagsFor, temperatureOf } from "../src/preview/cooling";
 
 describe("preview cooling-off", () => {
@@ -36,11 +38,65 @@ describe("preview content helpers", () => {
   });
 
   it("builds a love profile from the most common answer in each part", () => {
-    const answers = ["anxious", "anxious", "secure", "time", "time", "reflective", "direct"];
-    expect(profileOf(answers)).toEqual({
-      attachment: "anxious",
-      language: "time",
-      conflict: "reflective",
+    const p = profileFrom({
+      quiet: "lastseen",
+      "late-fight": "breakfast",
+      "rough-week": "tap",
+      "weekend-away": "left-out",
+      birthday: "day",
+      salary: "parents",
+      welcome: "listen",
+      "whats-wrong": "later",
+      thanks: "done",
+      honesty: 4,
+      load: 0,
     });
+    expect(p.attachment).toBe("anxious");
+    expect(p.conflict).toBe("reflective");
+    expect(p.money).toBe("family");
+    expect(["acts", "time"]).toContain(p.language);
+    expect(p.areas[0]).toBe(1);
+    expect(p.areas[3]).toBe(0.2);
+    expect(p.areas[1]).toBe(0.5);
+  });
+
+  it("gives every questionnaire answer its own meaning", () => {
+    for (const q of questions) {
+      if (q.kind === "scale") continue;
+      const labels = q.options.map((o) => o.label);
+      expect(new Set(labels).size).toBe(labels.length);
+    }
+  });
+
+  it("suggests one thing from the biggest difference", () => {
+    const me = profileFrom({ "rough-week": "tap", thanks: "done" });
+    expect(oneThing(me, partnerProfile, "Meera")).toMatch(/time together/);
+  });
+});
+
+describe("coach stories", () => {
+  it("has six stories in every track, each with a lesson and a practice", () => {
+    for (const t of tracks) expect(stories.filter((s) => s.track === t.id)).toHaveLength(6);
+    const ids = new Set(stories.map((s) => s.id));
+    expect(ids.size).toBe(stories.length);
+    for (const s of stories) {
+      expect(s.frames.length).toBeGreaterThanOrEqual(3);
+      for (const f of s.frames) expect(f.caption.length).toBeGreaterThan(0);
+      expect(s.lesson.meant).not.toBe("");
+      expect(s.practice.line).not.toBe("");
+    }
+  });
+
+  it("picks the same story all day", () => {
+    expect(storyOfTheDay("2026-11-16").id).toBe(storyOfTheDay("2026-11-16").id);
+    expect(storyOfTheDay("2026-11-16").id).not.toBe(storyOfTheDay("2026-11-17").id);
+  });
+
+  it("spots turning toward and defending in practice replies", () => {
+    const good = practiceFeedback("Sorry, that sounds frustrating. What happened with your manager?");
+    expect(good.good).toEqual(expect.arrayContaining(["Asked a question", "Owned it", "Named their feeling"]));
+    expect(good.watch).toEqual([]);
+    const bad = practiceFeedback("You always overreact, but I was busy");
+    expect(bad.watch).toEqual(expect.arrayContaining(["Always or never", "Dismissing"]));
   });
 });
