@@ -97,7 +97,9 @@ export function Quiz({ m }: { m: Messages }) {
           const scenario =
             area === "emotional_needs"
               ? null
-              : m.quiz.scenarioChoices[area][choice as keyof Messages["quiz"]["scenarioChoices"]["money"]];
+              : m.quiz.scenarioChoices[area][
+                  choice as keyof Messages["quiz"]["scenarioChoices"]["money"]
+                ];
           return (
             <label
               key={choice}

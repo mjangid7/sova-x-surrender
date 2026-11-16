@@ -26,13 +26,7 @@ import { partOfDay } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 import { keys, useCheckins, useExpectations, useProfile, useSafetyNotes } from "@/lib/queries";
 import { colors, font, space } from "@/lib/theme";
-import {
-  PARTNER,
-  daysBetween,
-  defaultRituals,
-  questions,
-  today,
-} from "@/preview/content";
+import { PARTNER, daysBetween, defaultRituals, questions, today } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { forgivingStreak } from "@/preview/ui";
 
@@ -55,19 +49,47 @@ export default function Today() {
   const firstName = profile?.display_name.split(/\s+/)[0] ?? "";
   const answeredAreas = expectations?.length ?? 0;
   const story = storyOfTheDay(today());
-  const dateLine = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" });
+  const dateLine = new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+  });
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }} edges={["left", "right"]}>
       <ScrollView contentContainerStyle={{ paddingBottom: space.xxl }}>
         <View style={{ minHeight: 210 }}>
           <Sky part={part} width={w} height={230} />
-          <SafeAreaView edges={["top"]} style={{ paddingHorizontal: space.lg, paddingTop: space.md, gap: 4 }}>
-            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-              <Text style={{ fontFamily: font.bodyMedium, fontSize: 13, color: "#E1D8EC" }}>{dateLine}</Text>
-              <IconButton icon="settings" label={m.app.settings} onPress={() => router.push("/settings")} color="#E1D8EC" />
+          <SafeAreaView
+            edges={["top"]}
+            style={{ paddingHorizontal: space.lg, paddingTop: space.md, gap: 4 }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <Text style={{ fontFamily: font.bodyMedium, fontSize: 13, color: "#E1D8EC" }}>
+                {dateLine}
+              </Text>
+              <IconButton
+                icon="settings"
+                label={m.app.settings}
+                onPress={() => router.push("/settings")}
+                color="#E1D8EC"
+              />
             </View>
-            <Text accessibilityRole="header" style={{ fontFamily: font.heading, fontSize: 28, letterSpacing: -0.5, color: colors.text }}>
+            <Text
+              accessibilityRole="header"
+              style={{
+                fontFamily: font.heading,
+                fontSize: 28,
+                letterSpacing: -0.5,
+                color: colors.text,
+              }}
+            >
               {t[part]}
               {firstName ? `, ${firstName}` : ""}
             </Text>
@@ -82,7 +104,17 @@ export default function Today() {
 
         <View style={{ paddingHorizontal: space.lg, gap: space.md, marginTop: space.md }}>
           {(notes ?? []).map((note) => (
-            <View key={note.id} style={{ backgroundColor: colors.surface, borderRadius: 24, padding: space.lg, gap: space.sm, borderWidth: 1.5, borderColor: colors.rose }}>
+            <View
+              key={note.id}
+              style={{
+                backgroundColor: colors.surface,
+                borderRadius: 24,
+                padding: space.lg,
+                gap: space.sm,
+                borderWidth: 1.5,
+                borderColor: colors.rose,
+              }}
+            >
               <Kicker color={colors.rose}>{t.safetyTitle}</Kicker>
               <Body>{note.category === "self_harm" ? t.safetySelfHarm : t.safetyUnsafe}</Body>
               <Button
@@ -99,12 +131,24 @@ export default function Today() {
 
           <Card>
             {checkins?.doneToday ? (
-              <Pressable accessibilityRole="button" onPress={() => router.push("/checkin")} style={{ gap: space.xs }}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push("/checkin")}
+                style={{ gap: space.xs }}
+              >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                   <Icon name="check" size={16} color={colors.jade} stroke={3} />
                   <Kicker color={colors.jade}>{t.checkedIn}</Kicker>
                 </View>
-                <Text numberOfLines={3} style={{ fontFamily: font.serif, fontSize: 17, lineHeight: 24, color: colors.text }}>
+                <Text
+                  numberOfLines={3}
+                  style={{
+                    fontFamily: font.serif,
+                    fontSize: 17,
+                    lineHeight: 24,
+                    color: colors.text,
+                  }}
+                >
                   {checkins.checkins[0]?.reply ?? t.checkedIn}
                 </Text>
               </Pressable>
@@ -115,7 +159,9 @@ export default function Today() {
                 <MoodDots
                   value={null}
                   labels={m.me.checkin.moods}
-                  onChange={(v) => router.push({ pathname: "/checkin", params: { mood: String(v) } })}
+                  onChange={(v) =>
+                    router.push({ pathname: "/checkin", params: { mood: String(v) } })
+                  }
                 />
               </>
             )}
@@ -130,7 +176,13 @@ export default function Today() {
             detail={story.hook}
             left={
               <View style={{ width: 72, height: 72, borderRadius: 16, overflow: "hidden" }}>
-                <Scene width={72} height={72} left={colors.rose} right={colors.gold} prop={story.frames[0]?.prop} />
+                <Scene
+                  width={72}
+                  height={72}
+                  left={colors.rose}
+                  right={colors.gold}
+                  prop={story.frames[0]?.prop}
+                />
               </View>
             }
             onPress={() => router.push({ pathname: "/story/[id]", params: { id: story.id } })}
@@ -145,7 +197,9 @@ export default function Today() {
               detail="Real moments: money, career, family, home"
               left={
                 <Ring value={answeredAreas / 7} size={48} width={5} color={colors.gold}>
-                  <Text style={{ fontFamily: font.heading, fontSize: 14, color: colors.text }}>{answeredAreas}</Text>
+                  <Text style={{ fontFamily: font.heading, fontSize: 14, color: colors.text }}>
+                    {answeredAreas}
+                  </Text>
                 </Ring>
               }
               onPress={() => router.push("/expectations")}
@@ -160,7 +214,18 @@ export default function Today() {
 }
 
 function Card({ children }: { children: ReactNode }) {
-  return <View style={{ backgroundColor: colors.surface, borderRadius: 24, padding: space.lg, gap: space.md }}>{children}</View>;
+  return (
+    <View
+      style={{
+        backgroundColor: colors.surface,
+        borderRadius: 24,
+        padding: space.lg,
+        gap: space.md,
+      }}
+    >
+      {children}
+    </View>
+  );
 }
 
 function PartnerMood() {
@@ -185,7 +250,9 @@ function PartnerMood() {
         <Initial name={PARTNER} color={colors.rose} size={44} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>{PARTNER} is drained</Text>
+        <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>
+          {PARTNER} is drained
+        </Text>
         <Text style={{ fontFamily: font.body, fontSize: 13, color: "#C9C2D6" }}>
           Wants a quiet night · {state.myMood ? `you: ${state.myMood.label}` : "set yours"}
         </Text>
@@ -205,21 +272,50 @@ function TonightsQuestion() {
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <Kicker>Tonight's question</Kicker>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Icon name={answered && state.partnerAnswered ? "check" : "lock"} size={14} color={colors.textSecondary} />
+          <Icon
+            name={answered && state.partnerAnswered ? "check" : "lock"}
+            size={14}
+            color={colors.textSecondary}
+          />
           <Text style={{ fontFamily: font.body, fontSize: 12, color: colors.textSecondary }}>
-            {answered ? (state.partnerAnswered ? "Both answered" : `Waiting for ${PARTNER}`) : `${PARTNER} answered`}
+            {answered
+              ? state.partnerAnswered
+                ? "Both answered"
+                : `Waiting for ${PARTNER}`
+              : `${PARTNER} answered`}
           </Text>
         </View>
       </View>
       <Serif size={20}>{questions[index]}</Serif>
       {answered ? (
-        <Button label={state.partnerAnswered ? `See ${PARTNER}'s answer` : "See your answer"} variant="quiet" onPress={() => router.push("/us/question")} />
+        <Button
+          label={state.partnerAnswered ? `See ${PARTNER}'s answer` : "See your answer"}
+          variant="quiet"
+          onPress={() => router.push("/us/question")}
+        />
       ) : (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, marginLeft: -12, marginVertical: -12 }}>
-          <MicButton listening={false} size={56} label="Answer by voice" onPress={() => router.push({ pathname: "/us/question", params: { voice: "1" } })} />
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: space.sm,
+            marginLeft: -12,
+            marginVertical: -12,
+          }}
+        >
+          <MicButton
+            listening={false}
+            size={56}
+            label="Answer by voice"
+            onPress={() => router.push({ pathname: "/us/question", params: { voice: "1" } })}
+          />
           <Pressable accessibilityRole="button" onPress={() => router.push("/us/question")}>
-            <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>Tap to answer out loud</Text>
-            <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>or type it</Text>
+            <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>
+              Tap to answer out loud
+            </Text>
+            <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>
+              or type it
+            </Text>
           </Pressable>
         </View>
       )}
@@ -258,7 +354,8 @@ function Ritual() {
       </View>
       <View style={{ flexDirection: "row", gap: space.sm }}>
         {shown.map((r) => {
-          const on = done.includes(r.id) || (r.id === "review" && state.reviews.some((x) => x.day === day));
+          const on =
+            done.includes(r.id) || (r.id === "review" && state.reviews.some((x) => x.day === day));
           return (
             <Pressable
               key={r.id}
@@ -276,17 +373,37 @@ function Ritual() {
                 backgroundColor: on ? "rgba(124,198,166,0.12)" : "transparent",
               }}
             >
-              <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: on ? colors.jade : colors.line, alignItems: "center", justifyContent: "center" }}>
+              <View
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: 11,
+                  backgroundColor: on ? colors.jade : colors.line,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
                 {on && <Icon name="check" size={13} color={colors.ground} stroke={3} />}
               </View>
-              <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, lineHeight: 16, color: colors.text }}>{r.label}</Text>
+              <Text
+                style={{
+                  fontFamily: font.bodySemibold,
+                  fontSize: 13,
+                  lineHeight: 16,
+                  color: colors.text,
+                }}
+              >
+                {r.label}
+              </Text>
             </Pressable>
           );
         })}
       </View>
       <DayGrid days={state.practiceDays} today={day} />
       <Pressable accessibilityRole="button" onPress={() => router.push("/today/rituals")}>
-        <Text style={{ fontFamily: font.bodySemibold, fontSize: 14, color: colors.primary }}>Rituals and progress</Text>
+        <Text style={{ fontFamily: font.bodySemibold, fontSize: 14, color: colors.primary }}>
+          Rituals and progress
+        </Text>
       </Pressable>
     </Card>
   );
@@ -318,10 +435,28 @@ function QuickTiles() {
             opacity: pressed ? 0.8 : 1,
           })}
         >
-          <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: `${t.color}22`, alignItems: "center", justifyContent: "center" }}>
+          <View
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 14,
+              backgroundColor: `${t.color}22`,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
             <Icon name={t.icon} color={t.color} />
           </View>
-          <Text style={{ fontFamily: font.bodySemibold, fontSize: 12, color: colors.text, textAlign: "center" }}>{t.label}</Text>
+          <Text
+            style={{
+              fontFamily: font.bodySemibold,
+              fontSize: 12,
+              color: colors.text,
+              textAlign: "center",
+            }}
+          >
+            {t.label}
+          </Text>
         </Pressable>
       ))}
     </View>

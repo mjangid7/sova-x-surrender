@@ -31,7 +31,9 @@ export function GrowSections() {
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={state.goal ? `21-day goal, day ${goalDay}. ${state.goal.target}` : "Set a 21-day goal"}
+        accessibilityLabel={
+          state.goal ? `21-day goal, day ${goalDay}. ${state.goal.target}` : "Set a 21-day goal"
+        }
         onPress={() => router.push("/grow/goal")}
         style={{
           flexDirection: "row",
@@ -42,13 +44,24 @@ export function GrowSections() {
           padding: space.lg,
         }}
       >
-        <Ring value={state.goal ? Math.min(1, goalDay / 21) : 0} size={92} width={9} color={colors.primary}>
-          <Text style={{ fontFamily: font.heading, fontSize: 24, color: colors.text }}>{goalDay}</Text>
-          <Text style={{ fontFamily: font.body, fontSize: 11, color: colors.textSecondary }}>of 21</Text>
+        <Ring
+          value={state.goal ? Math.min(1, goalDay / 21) : 0}
+          size={92}
+          width={9}
+          color={colors.primary}
+        >
+          <Text style={{ fontFamily: font.heading, fontSize: 24, color: colors.text }}>
+            {goalDay}
+          </Text>
+          <Text style={{ fontFamily: font.body, fontSize: 11, color: colors.textSecondary }}>
+            of 21
+          </Text>
         </Ring>
         <View style={{ flex: 1, gap: 4 }}>
           <Kicker>21-day goal · {yes} yes</Kicker>
-          <Serif size={18}>{state.goal?.target ?? "Pick one yes-or-no thing to do for 21 days"}</Serif>
+          <Serif size={18}>
+            {state.goal?.target ?? "Pick one yes-or-no thing to do for 21 days"}
+          </Serif>
         </View>
       </Pressable>
 
@@ -57,7 +70,12 @@ export function GrowSections() {
           accessibilityRole="button"
           accessibilityLabel={`${visitsLabel(mom)}. Open visits`}
           onPress={() => router.push("/grow/visits")}
-          style={{ backgroundColor: colors.toDiscussBackground, borderRadius: 24, padding: space.lg, gap: 6 }}
+          style={{
+            backgroundColor: colors.toDiscussBackground,
+            borderRadius: 24,
+            padding: space.lg,
+            gap: 6,
+          }}
         >
           <View style={{ flexDirection: "row", alignItems: "baseline", gap: space.sm }}>
             <Text style={{ fontFamily: font.heading, fontSize: 40, color: colors.primary }}>
@@ -92,7 +110,12 @@ export function GrowSections() {
         accessibilityRole="button"
         accessibilityLabel={path ? `${path.name}, day ${pathDay} of 7` : "Start a 7-day path"}
         onPress={() => router.push(path ? "/grow/path" : "/grow/paths")}
-        style={{ backgroundColor: colors.surface, borderRadius: 24, padding: space.lg, gap: space.sm }}
+        style={{
+          backgroundColor: colors.surface,
+          borderRadius: 24,
+          padding: space.lg,
+          gap: space.sm,
+        }}
       >
         <Kicker color={colors.sky}>{path ? `7-day path · day ${pathDay}` : "7-day paths"}</Kicker>
         <Text style={{ fontFamily: font.bodySemibold, fontSize: 17, color: colors.text }}>
@@ -113,7 +136,11 @@ export function GrowSections() {
                       borderRadius: 10,
                       alignItems: "center",
                       justifyContent: "center",
-                      backgroundColor: done ? colors.alignedBackground : now ? colors.sky : colors.surfaceRaised,
+                      backgroundColor: done
+                        ? colors.alignedBackground
+                        : now
+                          ? colors.sky
+                          : colors.surfaceRaised,
                     }}
                   >
                     {done ? (

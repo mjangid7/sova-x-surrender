@@ -65,7 +65,11 @@ export function PreviewScreen(props: {
         <PreviewNote />
         {who && (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <Icon name={props.who === "private" ? "lock" : "people"} size={14} color={colors.textSecondary} />
+            <Icon
+              name={props.who === "private" ? "lock" : "people"}
+              size={14}
+              color={colors.textSecondary}
+            />
             <Small>{who}</Small>
           </View>
         )}
@@ -107,7 +111,12 @@ function iconOf(icon: string): IconName {
 }
 
 /** A row that opens another screen: an icon tile, a title and one line. */
-export function LinkRow(props: { icon: IconName | string; title: string; detail?: string; href: Href }) {
+export function LinkRow(props: {
+  icon: IconName | string;
+  title: string;
+  detail?: string;
+  href: Href;
+}) {
   return (
     <Pressable
       accessibilityRole="button"

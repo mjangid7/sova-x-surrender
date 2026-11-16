@@ -43,7 +43,11 @@ export default function Vent() {
           justifyContent: "center",
         }}
       >
-        <Icon name={state === "recording" ? "stop" : "mic"} size={40} color={state === "recording" ? colors.onPrimary : colors.primary} />
+        <Icon
+          name={state === "recording" ? "stop" : "mic"}
+          size={40}
+          color={state === "recording" ? colors.onPrimary : colors.primary}
+        />
         <Text
           style={{
             fontFamily: font.bodySemibold,

@@ -2,7 +2,15 @@ import { router, type Href } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Icon, type IconName } from "@/components/icons";
-import { Dial, Initial, Kicker, Pill, RowCard, Segmented, type Temperature } from "@/components/kit";
+import {
+  Dial,
+  Initial,
+  Kicker,
+  Pill,
+  RowCard,
+  Segmented,
+  type Temperature,
+} from "@/components/kit";
 import { Button, Card, Heading } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
 import { PARTNER, daysBetween, questions, today } from "./content";
@@ -74,10 +82,20 @@ export function UsTop() {
             Stressed, be gentle
           </Text>
         </View>
-        <Pill label={state.myMood ? `You: ${state.myMood.label}` : "Set yours"} color={colors.primary} />
+        <Pill
+          label={state.myMood ? `You: ${state.myMood.label}` : "Set yours"}
+          color={colors.primary}
+        />
       </Pressable>
 
-      <View style={{ backgroundColor: colors.surface, borderRadius: 24, padding: space.lg, gap: space.md }}>
+      <View
+        style={{
+          backgroundColor: colors.surface,
+          borderRadius: 24,
+          padding: space.lg,
+          gap: space.md,
+        }}
+      >
         <Kicker>How hot is it between you?</Kicker>
         <View style={{ alignItems: "center" }}>
           <Dial value={temp} label={current.label} />
@@ -87,7 +105,14 @@ export function UsTop() {
           value={temp}
           onChange={setTemp}
         />
-        <Text style={{ fontFamily: font.body, fontSize: 15, color: colors.textSecondary, textAlign: "center" }}>
+        <Text
+          style={{
+            fontFamily: font.body,
+            fontSize: 15,
+            color: colors.textSecondary,
+            textAlign: "center",
+          }}
+        >
           {current.detail}
         </Text>
         <Button label={current.cta} onPress={() => router.push(current.href)} />
@@ -105,7 +130,10 @@ export function UsTop() {
         }
         icon="mic"
         onPress={() =>
-          router.push({ pathname: "/us/question", params: state.questionAnswer ? {} : { voice: "1" } })
+          router.push({
+            pathname: "/us/question",
+            params: state.questionAnswer ? {} : { voice: "1" },
+          })
         }
       />
 
@@ -138,7 +166,9 @@ function Tile(props: { icon: IconName; label: string; color: string; href: Href 
       })}
     >
       <Icon name={props.icon} size={22} color={props.color} />
-      <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>{props.label}</Text>
+      <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>
+        {props.label}
+      </Text>
     </Pressable>
   );
 }

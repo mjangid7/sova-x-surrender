@@ -76,21 +76,58 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
   const back = () => (index === 0 ? leave() : setIndex(index - 1));
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }} edges={["top", "left", "right", "bottom"]}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.sm, paddingTop: space.sm }}>
-        <IconButton icon={index === 0 ? "close" : "back"} label={index === 0 ? "Close" : "Back"} onPress={back} />
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: colors.ground }}
+      edges={["top", "left", "right", "bottom"]}
+    >
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          gap: space.md,
+          paddingHorizontal: space.sm,
+          paddingTop: space.sm,
+        }}
+      >
+        <IconButton
+          icon={index === 0 ? "close" : "back"}
+          label={index === 0 ? "Close" : "Back"}
+          onPress={back}
+        />
         <View style={{ flex: 1, height: 6, borderRadius: 6, backgroundColor: colors.line }}>
-          <View style={{ width: `${((index + 1) / questions.length) * 100}%`, height: 6, borderRadius: 6, backgroundColor: colors.primary }} />
+          <View
+            style={{
+              width: `${((index + 1) / questions.length) * 100}%`,
+              height: 6,
+              borderRadius: 6,
+              backgroundColor: colors.primary,
+            }}
+          />
         </View>
-        <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary, paddingRight: space.md }}>
+        <Text
+          style={{
+            fontFamily: font.body,
+            fontSize: 13,
+            color: colors.textSecondary,
+            paddingRight: space.md,
+          }}
+        >
           {index + 1} of {questions.length}
         </Text>
       </View>
       <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg }}>
         <View style={{ gap: space.sm }}>
-          <Kicker color={q.kind === "pair" ? colors.rose : q.kind === "scale" ? colors.jade : colors.primary}>
+          <Kicker
+            color={
+              q.kind === "pair" ? colors.rose : q.kind === "scale" ? colors.jade : colors.primary
+            }
+          >
             {q.topic}
-            {q.kind === "pair" ? " · this or that" : q.kind === "scale" ? " · how true for you two?" : ""}
+            {q.kind === "pair"
+              ? " · this or that"
+              : q.kind === "scale"
+                ? " · how true for you two?"
+                : ""}
           </Kicker>
           <Serif size={25}>{q.text}</Serif>
         </View>
@@ -114,11 +151,20 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
               <Pressable
                 accessibilityRole="button"
                 onPress={() => setOwn("")}
-                style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: space.sm }}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                  paddingVertical: space.sm,
+                }}
               >
                 <Icon name="mic" size={16} color={colors.primary} />
                 <Text style={{ fontFamily: font.body, fontSize: 14, color: "#C9CFDA" }}>
-                  None of these? <Text style={{ fontFamily: font.bodySemibold, color: colors.primary }}>Say it in your words</Text>
+                  None of these?{" "}
+                  <Text style={{ fontFamily: font.bodySemibold, color: colors.primary }}>
+                    Say it in your words
+                  </Text>
                 </Text>
               </Pressable>
             ) : (
@@ -145,8 +191,23 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
               onPress={() => pick(q.options[0].id)}
             />
             <View style={{ alignItems: "center", marginVertical: -26, zIndex: 2 }}>
-              <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: colors.ground, borderWidth: 2, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}>
-                <Text style={{ fontFamily: font.heading, fontSize: 13, color: colors.textSecondary }}>OR</Text>
+              <View
+                style={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: 23,
+                  backgroundColor: colors.ground,
+                  borderWidth: 2,
+                  borderColor: colors.line,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text
+                  style={{ fontFamily: font.heading, fontSize: 13, color: colors.textSecondary }}
+                >
+                  OR
+                </Text>
               </View>
             </View>
             <OptionCard
@@ -158,7 +219,14 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
               selected={answer === q.options[1].id}
               onPress={() => pick(q.options[1].id)}
             />
-            <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary, textAlign: "center" }}>
+            <Text
+              style={{
+                fontFamily: font.body,
+                fontSize: 13,
+                color: colors.textSecondary,
+                textAlign: "center",
+              }}
+            >
               Pick one. Both isn't an option, on purpose.
             </Text>
           </View>
@@ -187,10 +255,20 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
                 >
                   <View style={{ flexDirection: "row", gap: 4 }}>
                     {[0, 1, 2, 3, 4].map((d) => (
-                      <View key={d} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: d <= i ? colors.jade : colors.line }} />
+                      <View
+                        key={d}
+                        style={{
+                          width: 14,
+                          height: 14,
+                          borderRadius: 7,
+                          backgroundColor: d <= i ? colors.jade : colors.line,
+                        }}
+                      />
                     ))}
                   </View>
-                  <Text style={{ fontFamily: font.bodySemibold, fontSize: 16, color: colors.text }}>{label}</Text>
+                  <Text style={{ fontFamily: font.bodySemibold, fontSize: 16, color: colors.text }}>
+                    {label}
+                  </Text>
                 </Pressable>
               );
             })}
@@ -198,10 +276,21 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
         )}
       </ScrollView>
       <View style={{ padding: space.lg, gap: space.xs }}>
-        <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary, textAlign: "center" }}>
+        <Text
+          style={{
+            fontFamily: font.body,
+            fontSize: 13,
+            color: colors.textSecondary,
+            textAlign: "center",
+          }}
+        >
           No right answers. {PARTNER} answers too, and you compare at the end.
         </Text>
-        <Button label={last ? "See my profile" : "Next"} onPress={next} disabled={answer === undefined && !own?.trim()} />
+        <Button
+          label={last ? "See my profile" : "Next"}
+          onPress={next}
+          disabled={answer === undefined && !own?.trim()}
+        />
       </View>
     </SafeAreaView>
   );
@@ -216,19 +305,56 @@ function Result({ onRetake }: { onRetake(): void }) {
   const shared = !!state.profile?.shared;
   const chips = [attachmentChip[me.attachment], conflictChip[me.conflict], moneyChip[me.money]];
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }} edges={["top", "left", "right"]}>
-      <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}>
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: colors.ground }}
+      edges={["top", "left", "right"]}
+    >
+      <ScrollView
+        contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}
+      >
         <IconButton icon="back" label="Back" onPress={leave} />
-        <View style={{ borderRadius: 26, padding: space.xl, backgroundColor: "#2E2614", overflow: "hidden", gap: 6 }}>
-          <View style={{ position: "absolute", right: -30, top: -30, width: 140, height: 140, borderRadius: 70, backgroundColor: type.color, opacity: 0.18 }} />
+        <View
+          style={{
+            borderRadius: 26,
+            padding: space.xl,
+            backgroundColor: "#2E2614",
+            overflow: "hidden",
+            gap: 6,
+          }}
+        >
+          <View
+            style={{
+              position: "absolute",
+              right: -30,
+              top: -30,
+              width: 140,
+              height: 140,
+              borderRadius: 70,
+              backgroundColor: type.color,
+              opacity: 0.18,
+            }}
+          />
           <Kicker color="#E9C85A">You are</Kicker>
-          <Text style={{ fontFamily: font.heading, fontSize: 28, color: colors.text }}>{type.name}</Text>
-          <Text style={{ fontFamily: font.serif, fontSize: 18, lineHeight: 25, color: "#F4E7BC" }}>{type.line}</Text>
+          <Text style={{ fontFamily: font.heading, fontSize: 28, color: colors.text }}>
+            {type.name}
+          </Text>
+          <Text style={{ fontFamily: font.serif, fontSize: 18, lineHeight: 25, color: "#F4E7BC" }}>
+            {type.line}
+          </Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: space.sm }}>
             {chips.map((c) => (
               <Text
                 key={c}
-                style={{ fontFamily: font.body, fontSize: 13, color: colors.text, backgroundColor: "rgba(244,239,233,0.1)", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 6, overflow: "hidden" }}
+                style={{
+                  fontFamily: font.body,
+                  fontSize: 13,
+                  color: colors.text,
+                  backgroundColor: "rgba(244,239,233,0.1)",
+                  borderRadius: 999,
+                  paddingHorizontal: 10,
+                  paddingVertical: 6,
+                  overflow: "hidden",
+                }}
               >
                 {c}
               </Text>
@@ -253,29 +379,72 @@ function Result({ onRetake }: { onRetake(): void }) {
             { values: partnerProfile.areas, color: colors.rose, visible: view !== "me" },
           ]}
         />
-        <View style={{ flexDirection: "row", justifyContent: "center", gap: space.lg, marginTop: -space.md }}>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "center",
+            gap: space.lg,
+            marginTop: -space.md,
+          }}
+        >
           <Legend color={colors.gold} label="You" />
           <Legend color={colors.rose} label={`${PARTNER} (sample)`} />
         </View>
 
-        <View style={{ backgroundColor: colors.surface, borderRadius: 22, padding: space.lg, flexDirection: "row", gap: space.md }}>
-          <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: `${colors.jade}29`, alignItems: "center", justifyContent: "center" }}>
+        <View
+          style={{
+            backgroundColor: colors.surface,
+            borderRadius: 22,
+            padding: space.lg,
+            flexDirection: "row",
+            gap: space.md,
+          }}
+        >
+          <View
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 12,
+              backgroundColor: `${colors.jade}29`,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
             <Icon name="target" size={20} color={colors.jade} />
           </View>
           <View style={{ flex: 1, gap: 2 }}>
             <Kicker color={colors.jade}>One thing this week</Kicker>
-            <Text style={{ fontFamily: font.body, fontSize: 15, lineHeight: 21, color: colors.text }}>
+            <Text
+              style={{ fontFamily: font.body, fontSize: 15, lineHeight: 21, color: colors.text }}
+            >
               {oneThing(me, partnerProfile, PARTNER)}
             </Text>
           </View>
         </View>
 
-        <View style={{ backgroundColor: colors.surface, borderRadius: 22, padding: space.lg, gap: space.sm }}>
+        <View
+          style={{
+            backgroundColor: colors.surface,
+            borderRadius: 22,
+            padding: space.lg,
+            gap: space.sm,
+          }}
+        >
           <Kicker>How to love me</Kicker>
           {[manual[me.attachment], manual[me.language], manual[me.conflict]].map((line) => (
             <View key={line} style={{ flexDirection: "row", gap: space.sm }}>
               <Icon name="heart" size={16} color={colors.rose} />
-              <Text style={{ flex: 1, fontFamily: font.body, fontSize: 15, lineHeight: 21, color: colors.text }}>{line}</Text>
+              <Text
+                style={{
+                  flex: 1,
+                  fontFamily: font.body,
+                  fontSize: 15,
+                  lineHeight: 21,
+                  color: colors.text,
+                }}
+              >
+                {line}
+              </Text>
             </View>
           ))}
         </View>
@@ -283,10 +452,16 @@ function Result({ onRetake }: { onRetake(): void }) {
         <Button
           label={shared ? `Shared with ${PARTNER}` : `Share “How to love me” with ${PARTNER}`}
           variant={shared ? "quiet" : "primary"}
-          onPress={() => update((s) => (s.profile ? { ...s, profile: { ...s.profile, shared: !shared } } : s))}
+          onPress={() =>
+            update((s) => (s.profile ? { ...s, profile: { ...s.profile, shared: !shared } } : s))
+          }
         />
         <Button label="Take it again" variant="quiet" onPress={onRetake} />
-        <Button label="Read stories for this" variant="quiet" onPress={() => router.replace("/coach")} />
+        <Button
+          label="Read stories for this"
+          variant="quiet"
+          onPress={() => router.replace("/coach")}
+        />
       </ScrollView>
     </SafeAreaView>
   );
@@ -296,7 +471,9 @@ function Legend({ color, label }: { color: string; label: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-      <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>{label}</Text>
+      <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>
+        {label}
+      </Text>
     </View>
   );
 }

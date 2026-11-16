@@ -36,7 +36,9 @@ function close() {
 
 function Missing() {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground, padding: space.xl, gap: space.lg }}>
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: colors.ground, padding: space.xl, gap: space.lg }}
+    >
       <Serif>That story isn't here any more.</Serif>
       <Button label="Back to Coach" onPress={close} />
     </SafeAreaView>
@@ -65,7 +67,14 @@ function Frames(props: { story: Story; step: number; onStep(n: number): void; on
           third={frame.third ? colors.sky : undefined}
         />
         <SafeAreaView edges={["top"]} style={{ position: "absolute", left: 0, right: 0, top: 0 }}>
-          <View style={{ flexDirection: "row", gap: 4, paddingHorizontal: space.md, paddingTop: space.sm }}>
+          <View
+            style={{
+              flexDirection: "row",
+              gap: 4,
+              paddingHorizontal: space.md,
+              paddingTop: space.sm,
+            }}
+          >
             {story.frames.map((_, i) => (
               <View
                 key={i}
@@ -127,17 +136,33 @@ function Frames(props: { story: Story; step: number; onStep(n: number): void; on
                   gap: 2,
                 }}
               >
-                <Text style={{ fontFamily: font.bodySemibold, fontSize: 12, color: mine ? "#E9D9A8" : "#F2C9C1" }}>
+                <Text
+                  style={{
+                    fontFamily: font.bodySemibold,
+                    fontSize: 12,
+                    color: mine ? "#E9D9A8" : "#F2C9C1",
+                  }}
+                >
                   {l.who}
                 </Text>
-                <Text style={{ fontFamily: font.body, fontSize: 16, lineHeight: 22, color: mine ? "#F4E7BC" : "#F6D9D3" }}>
+                <Text
+                  style={{
+                    fontFamily: font.body,
+                    fontSize: 16,
+                    lineHeight: 22,
+                    color: mine ? "#F4E7BC" : "#F6D9D3",
+                  }}
+                >
                   {l.text}
                 </Text>
               </View>
             );
           })}
         </ScrollView>
-        <SafeAreaView edges={["bottom"]} style={{ flexDirection: "row", gap: space.sm, paddingBottom: space.lg }}>
+        <SafeAreaView
+          edges={["bottom"]}
+          style={{ flexDirection: "row", gap: space.sm, paddingBottom: space.lg }}
+        >
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Previous"
@@ -186,8 +211,13 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
   const inTrack = storiesIn(story.track);
   const next = inTrack[inTrack.findIndex((s) => s.id === story.id) + 1];
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }} edges={["top", "left", "right", "bottom"]}>
-      <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}>
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: colors.ground }}
+      edges={["top", "left", "right", "bottom"]}
+    >
+      <ScrollView
+        contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}
+      >
         <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
           <IconButton icon="back" label="Back to the story" onPress={props.onBack} />
           <Kicker color={track.color}>The lesson · 1 min</Kicker>
@@ -216,14 +246,24 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
           <View style={{ height: 2, backgroundColor: "#9FD3F0", opacity: 0.6 }} />
           <View style={{ padding: space.xl, alignItems: "center", gap: space.sm }}>
             <Kicker color="#9FD3F0">What it meant</Kicker>
-            <Text style={{ fontFamily: font.serif, fontSize: 22, lineHeight: 30, color: colors.text, textAlign: "center" }}>
+            <Text
+              style={{
+                fontFamily: font.serif,
+                fontSize: 22,
+                lineHeight: 30,
+                color: colors.text,
+                textAlign: "center",
+              }}
+            >
               “{lesson.meant}”
             </Text>
           </View>
         </View>
 
         <View style={{ gap: space.xs }}>
-          <Text style={{ fontFamily: font.heading, fontSize: 24, lineHeight: 30, color: colors.text }}>
+          <Text
+            style={{ fontFamily: font.heading, fontSize: 24, lineHeight: 30, color: colors.text }}
+          >
             {lesson.title}
           </Text>
           <Text style={{ fontFamily: font.body, fontSize: 16, lineHeight: 23, color: "#C9CFDA" }}>
@@ -245,13 +285,32 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
           </Text>
         )}
 
-        <View style={{ backgroundColor: colors.surface, borderRadius: 22, padding: space.lg, flexDirection: "row", gap: space.md }}>
-          <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: `${colors.jade}29`, alignItems: "center", justifyContent: "center" }}>
+        <View
+          style={{
+            backgroundColor: colors.surface,
+            borderRadius: 22,
+            padding: space.lg,
+            flexDirection: "row",
+            gap: space.md,
+          }}
+        >
+          <View
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 12,
+              backgroundColor: `${colors.jade}29`,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
             <Icon name="target" size={20} color={colors.jade} />
           </View>
           <View style={{ flex: 1, gap: 2 }}>
             <Kicker color={colors.jade}>Try this week</Kicker>
-            <Text style={{ fontFamily: font.body, fontSize: 15, lineHeight: 21, color: colors.text }}>
+            <Text
+              style={{ fontFamily: font.body, fontSize: 15, lineHeight: 21, color: colors.text }}
+            >
               {lesson.tryThis}
             </Text>
           </View>
@@ -295,9 +354,19 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
 
 function Fact({ value, text, color }: { value: string; text: string; color: string }) {
   return (
-    <View style={{ flex: 1, backgroundColor: colors.surface, borderRadius: 20, padding: space.lg, gap: 4 }}>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: colors.surface,
+        borderRadius: 20,
+        padding: space.lg,
+        gap: 4,
+      }}
+    >
       <Text style={{ fontFamily: font.heading, fontSize: 32, color }}>{value}</Text>
-      <Text style={{ fontFamily: font.body, fontSize: 13, lineHeight: 18, color: "#C9CFDA" }}>{text}</Text>
+      <Text style={{ fontFamily: font.body, fontSize: 13, lineHeight: 18, color: "#C9CFDA" }}>
+        {text}
+      </Text>
     </View>
   );
 }

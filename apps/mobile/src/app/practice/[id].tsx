@@ -47,7 +47,9 @@ export default function Practice() {
     update((s) => ({
       ...s,
       practiced: s.practiced.includes(story.id) ? s.practiced : [...s.practiced, story.id],
-      practiceDays: s.practiceDays.includes(today()) ? s.practiceDays : [...s.practiceDays, today()],
+      practiceDays: s.practiceDays.includes(today())
+        ? s.practiceDays
+        : [...s.practiceDays, today()],
     }));
   }
 
@@ -72,19 +74,40 @@ export default function Practice() {
   const live = voice.listening ? appendSpoken(said, voice.interim) : said;
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }} edges={["top", "left", "right", "bottom"]}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.sm }}>
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: colors.ground }}
+      edges={["top", "left", "right", "bottom"]}
+    >
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingHorizontal: space.sm,
+        }}
+      >
         <IconButton
           icon="close"
           label="Close practice"
           onPress={() => (router.canGoBack() ? router.back() : router.replace("/coach"))}
         />
         <Kicker color={track.color}>Practice · {p.skill}</Kicker>
-        <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary, width: 70, textAlign: "right", paddingRight: space.sm }}>
+        <Text
+          style={{
+            fontFamily: font.body,
+            fontSize: 13,
+            color: colors.textSecondary,
+            width: 70,
+            textAlign: "right",
+            paddingRight: space.sm,
+          }}
+        >
           Try {attempt} of 3
         </Text>
       </View>
-      <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, alignItems: "stretch" }}>
+      <ScrollView
+        contentContainerStyle={{ padding: space.lg, gap: space.lg, alignItems: "stretch" }}
+      >
         <View style={{ alignItems: "center", gap: space.sm }}>
           <View style={{ padding: 10, borderRadius: 70, backgroundColor: `${colors.rose}22` }}>
             <Initial name={p.as} color={colors.rose} size={84} />
@@ -102,7 +125,15 @@ export default function Practice() {
               maxWidth: 420,
             }}
           >
-            <Text style={{ fontFamily: font.serif, fontSize: 20, lineHeight: 27, color: "#F6D9D3", textAlign: "center" }}>
+            <Text
+              style={{
+                fontFamily: font.serif,
+                fontSize: 20,
+                lineHeight: 27,
+                color: "#F6D9D3",
+                textAlign: "center",
+              }}
+            >
               “{p.line}”
             </Text>
           </View>
@@ -110,17 +141,38 @@ export default function Practice() {
 
         {!!live && (
           <View style={{ alignItems: "flex-end", gap: 4 }}>
-            <Text style={{ fontFamily: font.bodySemibold, fontSize: 12, color: colors.textSecondary }}>
+            <Text
+              style={{ fontFamily: font.bodySemibold, fontSize: 12, color: colors.textSecondary }}
+            >
               {voice.listening ? "Listening…" : "You said"}
             </Text>
-            <View style={{ maxWidth: "88%", backgroundColor: "#3A3218", borderRadius: 20, borderBottomRightRadius: 6, padding: space.md }}>
-              <Text style={{ fontFamily: font.body, fontSize: 16, lineHeight: 22, color: "#F4E7BC" }}>{live}</Text>
+            <View
+              style={{
+                maxWidth: "88%",
+                backgroundColor: "#3A3218",
+                borderRadius: 20,
+                borderBottomRightRadius: 6,
+                padding: space.md,
+              }}
+            >
+              <Text
+                style={{ fontFamily: font.body, fontSize: 16, lineHeight: 22, color: "#F4E7BC" }}
+              >
+                {live}
+              </Text>
             </View>
           </View>
         )}
 
         {feedback && (
-          <View style={{ backgroundColor: colors.surface, borderRadius: 22, padding: space.lg, gap: space.sm }}>
+          <View
+            style={{
+              backgroundColor: colors.surface,
+              borderRadius: 22,
+              padding: space.lg,
+              gap: space.sm,
+            }}
+          >
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
               {feedback.good.map((g) => (
                 <Pill key={g} label={g} color={colors.jade} />
@@ -129,22 +181,46 @@ export default function Practice() {
                 <Pill key={w} label={w} color={colors.toDiscuss} />
               ))}
             </View>
-            <Text style={{ fontFamily: font.body, fontSize: 15, lineHeight: 22, color: "#DDE2EA" }}>{feedback.note}</Text>
-            <Text style={{ fontFamily: font.body, fontSize: 14, lineHeight: 20, color: colors.textSecondary }}>
+            <Text style={{ fontFamily: font.body, fontSize: 15, lineHeight: 22, color: "#DDE2EA" }}>
+              {feedback.note}
+            </Text>
+            <Text
+              style={{
+                fontFamily: font.body,
+                fontSize: 14,
+                lineHeight: 20,
+                color: colors.textSecondary,
+              }}
+            >
               Tip: {p.tip}
             </Text>
           </View>
         )}
 
         {!feedback && !voice.listening && !said && (
-          <Text style={{ fontFamily: font.body, fontSize: 14, lineHeight: 20, color: colors.textSecondary, textAlign: "center" }}>
+          <Text
+            style={{
+              fontFamily: font.body,
+              fontSize: 14,
+              lineHeight: 20,
+              color: colors.textSecondary,
+              textAlign: "center",
+            }}
+          >
             {p.tip}
           </Text>
         )}
 
         {typing && !feedback && (
           <View style={{ gap: space.sm }}>
-            <VoiceField label="Your reply" hideLabel value={said} onChangeText={setSaid} multiline placeholder="What would you say?" />
+            <VoiceField
+              label="Your reply"
+              hideLabel
+              value={said}
+              onChangeText={setSaid}
+              multiline
+              placeholder="What would you say?"
+            />
             <Button label="Check my reply" onPress={() => check(said)} disabled={!said.trim()} />
           </View>
         )}
@@ -154,20 +230,37 @@ export default function Practice() {
         {feedback ? (
           <View style={{ width: "100%", paddingHorizontal: space.lg, gap: space.sm }}>
             <Button label={attempt < 3 ? "Try again" : "Once more"} onPress={again} />
-            <Button label="Done" variant="quiet" onPress={() => (router.canGoBack() ? router.back() : router.replace("/coach"))} />
+            <Button
+              label="Done"
+              variant="quiet"
+              onPress={() => (router.canGoBack() ? router.back() : router.replace("/coach"))}
+            />
           </View>
         ) : (
           !typing && (
             <>
-              {voice.listening ? <VoiceLanguages value={lang} onChange={(k) => setLang(k)} /> : null}
+              {voice.listening ? (
+                <VoiceLanguages value={lang} onChange={(k) => setLang(k)} />
+              ) : null}
               <Waveform active={voice.listening} />
               <MicButton listening={voice.listening} onPress={toggleMic} size={76} />
               <Text style={{ fontFamily: font.bodySemibold, fontSize: 14, color: "#C9CFDA" }}>
                 {voice.listening ? "Tap when you're done" : "Tap and say it out loud"}
               </Text>
               {voice.error && (
-                <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary, textAlign: "center", paddingHorizontal: space.xl }}>
-                  {voice.error === "keyboard" ? "Voice works in Chrome, Edge and Safari." : "Couldn't use the microphone."} You can type instead.
+                <Text
+                  style={{
+                    fontFamily: font.body,
+                    fontSize: 13,
+                    color: colors.textSecondary,
+                    textAlign: "center",
+                    paddingHorizontal: space.xl,
+                  }}
+                >
+                  {voice.error === "keyboard"
+                    ? "Voice works in Chrome, Edge and Safari."
+                    : "Couldn't use the microphone."}{" "}
+                  You can type instead.
                 </Text>
               )}
               <Button label="Type instead" variant="quiet" onPress={() => setTyping(true)} />

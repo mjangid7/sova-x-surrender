@@ -362,7 +362,6 @@ export const struggles = [
 ] as const;
 export type StruggleId = (typeof struggles)[number]["id"];
 
-
 export const values = [
   "Family",
   "Honesty",

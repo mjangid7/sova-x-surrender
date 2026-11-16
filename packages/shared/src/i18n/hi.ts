@@ -72,7 +72,8 @@ export const hi: Messages = {
       household: "Sunday. Ghar bikhra hai, fridge khaali, aur didi chhutti par.",
       in_laws: "Mummy-Papa ka phone: ek mahina rehne aana chahte hain.",
       big_decisions: "Sahi flat mil gaya. Deposit Friday tak dena hai.",
-      emotional_needs: "Bura din tha. Partner par gussa nikal gaya. Ab sabse zyada kya madad karega?",
+      emotional_needs:
+        "Bura din tha. Partner par gussa nikal gaya. Ab sabse zyada kya madad karega?",
     },
     scenarioChoices: {
       money: {

@@ -93,8 +93,12 @@ describe("coach stories", () => {
   });
 
   it("spots turning toward and defending in practice replies", () => {
-    const good = practiceFeedback("Sorry, that sounds frustrating. What happened with your manager?");
-    expect(good.good).toEqual(expect.arrayContaining(["Asked a question", "Owned it", "Named their feeling"]));
+    const good = practiceFeedback(
+      "Sorry, that sounds frustrating. What happened with your manager?",
+    );
+    expect(good.good).toEqual(
+      expect.arrayContaining(["Asked a question", "Owned it", "Named their feeling"]),
+    );
     expect(good.watch).toEqual([]);
     const bad = practiceFeedback("You always overreact, but I was busy");
     expect(bad.watch).toEqual(expect.arrayContaining(["Always or never", "Dismissing"]));

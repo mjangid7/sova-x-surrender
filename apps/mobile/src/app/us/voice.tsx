@@ -57,7 +57,11 @@ export default function Voice() {
                   backgroundColor: speaking === who ? colors.primary : colors.surface,
                 }}
               >
-                <Icon name={who === "Mediator" ? "sparkle" : "mic"} size={22} color={speaking === who ? colors.onPrimary : colors.primary} />
+                <Icon
+                  name={who === "Mediator" ? "sparkle" : "mic"}
+                  size={22}
+                  color={speaking === who ? colors.onPrimary : colors.primary}
+                />
                 <Text
                   style={{
                     fontFamily: font.bodySemibold,

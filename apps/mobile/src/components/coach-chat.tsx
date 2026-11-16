@@ -1,6 +1,14 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { Icon } from "@/components/icons";
 import { appendSpoken, useVoice } from "@/lib/voice";
 import { format } from "@surrender/shared";
@@ -93,101 +101,110 @@ export function CoachChat({ empty }: { empty?: ReactNode }) {
       : lines;
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <FlatList
-          ref={list}
-          data={shown}
-          keyExtractor={(line) => line.id}
-          contentContainerStyle={{ padding: space.xl, gap: space.md, flexGrow: 1 }}
-          onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
-          ListEmptyComponent={empty ? <>{empty}</> : <Body muted>{t.empty}</Body>}
-          renderItem={({ item }) => (
-            <View
-              accessible
-              accessibilityLabel={`${item.role === "member" ? t.you : t.coach}: ${item.text}`}
-              accessibilityLiveRegion={item.id === "streaming" ? "polite" : "none"}
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
+      <FlatList
+        ref={list}
+        data={shown}
+        keyExtractor={(line) => line.id}
+        contentContainerStyle={{ padding: space.xl, gap: space.md, flexGrow: 1 }}
+        onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
+        ListEmptyComponent={empty ? <>{empty}</> : <Body muted>{t.empty}</Body>}
+        renderItem={({ item }) => (
+          <View
+            accessible
+            accessibilityLabel={`${item.role === "member" ? t.you : t.coach}: ${item.text}`}
+            accessibilityLiveRegion={item.id === "streaming" ? "polite" : "none"}
+            style={{
+              alignSelf: item.role === "member" ? "flex-end" : "flex-start",
+              maxWidth: "85%",
+              backgroundColor: item.role === "member" ? "#3A3218" : colors.surface,
+              borderRadius: radius.lg,
+              padding: space.lg,
+            }}
+          >
+            <Text
               style={{
-                alignSelf: item.role === "member" ? "flex-end" : "flex-start",
-                maxWidth: "85%",
-                backgroundColor: item.role === "member" ? "#3A3218" : colors.surface,
-                borderRadius: radius.lg,
-                padding: space.lg,
+                fontFamily: font.body,
+                fontSize: 16,
+                lineHeight: 23,
+                color: item.role === "member" ? "#F4E7BC" : colors.text,
               }}
             >
-              <Text
-                style={{
-                  fontFamily: font.body,
-                  fontSize: 16,
-                  lineHeight: 23,
-                  color: item.role === "member" ? "#F4E7BC" : colors.text,
-                }}
-              >
-                {item.text}
-              </Text>
-            </View>
-          )}
-        />
-        <View style={{ padding: space.lg, gap: space.sm, backgroundColor: colors.ground }}>
-          {notice && <ErrorText>{notice}</ErrorText>}
-          {stopped ? (
-            <>
-              <Body muted>{t.stopped}</Body>
-              <Button label={t.newConversation} onPress={startNew} />
-            </>
-          ) : (
-            <View style={{ flexDirection: "row", gap: space.sm, alignItems: "flex-end" }}>
-              <TextInput
-                accessibilityLabel={t.placeholder}
-                placeholder={voice.listening ? "Listening…" : t.placeholder}
-                placeholderTextColor={colors.textSecondary}
-                value={voice.listening ? appendSpoken(input, voice.interim) : input}
-                onChangeText={setInput}
-                editable={!voice.listening}
-                multiline
-                maxLength={4000}
-                style={[styles.input, { flex: 1, maxHeight: 140, paddingTop: 14, fontSize: 16, borderRadius: 24 }]}
+              {item.text}
+            </Text>
+          </View>
+        )}
+      />
+      <View style={{ padding: space.lg, gap: space.sm, backgroundColor: colors.ground }}>
+        {notice && <ErrorText>{notice}</ErrorText>}
+        {stopped ? (
+          <>
+            <Body muted>{t.stopped}</Body>
+            <Button label={t.newConversation} onPress={startNew} />
+          </>
+        ) : (
+          <View style={{ flexDirection: "row", gap: space.sm, alignItems: "flex-end" }}>
+            <TextInput
+              accessibilityLabel={t.placeholder}
+              placeholder={voice.listening ? "Listening…" : t.placeholder}
+              placeholderTextColor={colors.textSecondary}
+              value={voice.listening ? appendSpoken(input, voice.interim) : input}
+              onChangeText={setInput}
+              editable={!voice.listening}
+              multiline
+              maxLength={4000}
+              style={[
+                styles.input,
+                { flex: 1, maxHeight: 140, paddingTop: 14, fontSize: 16, borderRadius: 24 },
+              ]}
+            />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={voice.listening ? "Stop listening" : "Speak instead of typing"}
+              onPress={() => (voice.listening ? voice.stop() : voice.start())}
+              style={{
+                width: 52,
+                height: 52,
+                borderRadius: 26,
+                backgroundColor: voice.listening ? colors.primary : colors.surfaceRaised,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Icon
+                name={voice.listening ? "stop" : "mic"}
+                color={voice.listening ? colors.onPrimary : colors.primary}
               />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={voice.listening ? "Stop listening" : "Speak instead of typing"}
-                onPress={() => (voice.listening ? voice.stop() : voice.start())}
-                style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 26,
-                  backgroundColor: voice.listening ? colors.primary : colors.surfaceRaised,
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Icon name={voice.listening ? "stop" : "mic"} color={voice.listening ? colors.onPrimary : colors.primary} />
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t.send}
-                disabled={!input.trim() || remaining === 0 || streaming !== null}
-                onPress={() => void send()}
-                style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 26,
-                  backgroundColor: colors.primary,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  opacity: !input.trim() || remaining === 0 || streaming !== null ? 0.4 : 1,
-                }}
-              >
-                <Icon name="chevron" color={colors.onPrimary} stroke={2.6} />
-              </Pressable>
-            </View>
-          )}
-          {remaining !== null && remaining <= 6 && remaining > 0 && (
-            <Small>{format(t.remaining, { count: remaining })}</Small>
-          )}
-          {lines.length > 0 && !stopped && (
-            <Button label={t.newConversation} variant="quiet" onPress={startNew} />
-          )}
-        </View>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t.send}
+              disabled={!input.trim() || remaining === 0 || streaming !== null}
+              onPress={() => void send()}
+              style={{
+                width: 52,
+                height: 52,
+                borderRadius: 26,
+                backgroundColor: colors.primary,
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: !input.trim() || remaining === 0 || streaming !== null ? 0.4 : 1,
+              }}
+            >
+              <Icon name="chevron" color={colors.onPrimary} stroke={2.6} />
+            </Pressable>
+          </View>
+        )}
+        {remaining !== null && remaining <= 6 && remaining > 0 && (
+          <Small>{format(t.remaining, { count: remaining })}</Small>
+        )}
+        {lines.length > 0 && !stopped && (
+          <Button label={t.newConversation} variant="quiet" onPress={startNew} />
+        )}
+      </View>
     </KeyboardAvoidingView>
   );
 }

@@ -36,7 +36,9 @@ export default function TabsLayout() {
           ...(Platform.OS === "web" ? { height: 64, paddingBottom: 8, paddingTop: 6 } : {}),
         },
         tabBarLabelStyle: { fontFamily: font.bodySemibold, fontSize: 12 },
-        tabBarIcon: ({ color }) => <Icon name={icons[route.name] ?? "sparkle"} color={String(color)} />,
+        tabBarIcon: ({ color }) => (
+          <Icon name={icons[route.name] ?? "sparkle"} color={String(color)} />
+        ),
       })}
     >
       <Tabs.Screen name="today" options={{ title: m.app.tabs.today }} />

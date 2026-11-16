@@ -11,7 +11,9 @@ export function SharedBadge({ label }: { label: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
       <Icon name="people" size={15} color={colors.textSecondary} />
-      <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: colors.textSecondary }}>{label}</Text>
+      <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: colors.textSecondary }}>
+        {label}
+      </Text>
     </View>
   );
 }
