@@ -5,7 +5,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon } from "@/components/icons";
 import { IconButton, Kicker, Scene, Serif } from "@/components/kit";
 import { Button } from "@/components/ui";
-import { storiesIn, storyById, trackOf, type Story } from "@/learn/stories";
+import { GuidePlan } from "@/components/guide-plan";
+import { nextStory, storyById, trackOf, type Story } from "@/learn/stories";
+import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 import { usePreview } from "@/preview/store";
 import { at } from "@/lib/at";
@@ -54,14 +56,16 @@ function Frames(props: { story: Story; step: number; onStep(n: number): void; on
   const track = trackOf(story.track);
   const last = step === story.frames.length - 1;
   const [left, right] = story.couple;
+  const { look } = useLifeStage();
+  const [leftColor, rightColor] = story.forStages ? look.scene : [colors.rose, colors.gold];
   return (
     <View style={{ flex: 1, backgroundColor: colors.duskDeep }}>
       <View style={{ height: sceneH }}>
         <Scene
           width={width}
           height={sceneH}
-          left={colors.rose}
-          right={colors.gold}
+          left={leftColor}
+          right={rightColor}
           prop={frame.prop}
           mood={frame.mood}
           third={frame.third ? colors.sky : undefined}
@@ -208,8 +212,8 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
   const { story } = props;
   const { lesson } = story;
   const track = trackOf(story.track);
-  const inTrack = storiesIn(story.track);
-  const next = inTrack[inTrack.findIndex((s) => s.id === story.id) + 1];
+  const next = nextStory(story);
+  const { look } = useLifeStage();
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: colors.ground }}
@@ -315,6 +319,18 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
             </Text>
           </View>
         </View>
+
+        {story.guide && (
+          <View style={{ gap: space.sm }}>
+            <Text style={{ fontFamily: font.heading, fontSize: 22, color: colors.text }}>
+              If this is you
+            </Text>
+            <Text style={{ fontFamily: font.body, fontSize: 15, lineHeight: 22, color: "#C9CFDA" }}>
+              {story.guide.short}
+            </Text>
+            <GuidePlan advice={story.guide} accent={look.accent} />
+          </View>
+        )}
 
         <Pressable
           accessibilityRole="button"

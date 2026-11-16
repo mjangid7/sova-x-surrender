@@ -19,7 +19,10 @@ import {
   Sky,
 } from "@/components/kit";
 import { Body, Button } from "@/components/ui";
-import { storyMinutes, storyOfTheDay, trackOf } from "@/learn/stories";
+import { GuideRow, QuestionCard, StageCheckBanner, StageChip } from "@/components/stage-feed";
+import { useFeed } from "@/learn/feed";
+import { fromEngine, storyMinutes, storyOfTheDay, trackOf } from "@/learn/stories";
+import { useLifeStage } from "@/lib/stage";
 import { useApi } from "@/lib/api";
 import { config } from "@/lib/config";
 import { partOfDay } from "@/lib/dates";
@@ -48,7 +51,12 @@ export default function Today() {
   const part = partOfDay();
   const firstName = profile?.display_name.split(/\s+/)[0] ?? "";
   const answeredAreas = expectations?.length ?? 0;
-  const story = storyOfTheDay(today());
+  const { stage, look } = useLifeStage();
+  const feed = useFeed();
+  const { state } = usePreview();
+  const coupled = stage === "dating" || stage === "committed";
+  const story = feed.storyOfDay ? fromEngine(feed.storyOfDay) : storyOfTheDay(today());
+  const fromFeed = !!feed.storyOfDay;
   const dateLine = new Date().toLocaleDateString("en-IN", {
     weekday: "long",
     day: "numeric",
@@ -59,7 +67,7 @@ export default function Today() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }} edges={["left", "right"]}>
       <ScrollView contentContainerStyle={{ paddingBottom: space.xxl }}>
         <View style={{ minHeight: 210 }}>
-          <Sky part={part} width={w} height={230} />
+          <Sky part={part} width={w} height={230} stops={look.sky} />
           <SafeAreaView
             edges={["top"]}
             style={{ paddingHorizontal: space.lg, paddingTop: space.md, gap: 4 }}
@@ -98,7 +106,13 @@ export default function Today() {
                 {format(t.streak, { days: checkins.streak })}
               </Text>
             )}
-            {config.previewEnabled && <PartnerMood />}
+            <Text style={{ fontFamily: font.body, fontSize: 14, color: "#E1D8EC" }}>
+              {look.line[stage]}
+            </Text>
+            <View style={{ marginTop: 6 }}>
+              <StageChip />
+            </View>
+            {config.previewEnabled && coupled && <PartnerMood />}
           </SafeAreaView>
         </View>
 
@@ -167,11 +181,25 @@ export default function Today() {
             )}
           </Card>
 
-          {config.previewEnabled && <TonightsQuestion />}
+          <StageCheckBanner />
+
+          {feed.questionOfDay && (
+            <View style={{ gap: 8 }}>
+              <Kicker color={look.accent}>Your question today</Kicker>
+              <QuestionCard
+                question={feed.questionOfDay}
+                look={look}
+                answered={!!state.reflections[feed.questionOfDay.id]}
+                wide
+              />
+            </View>
+          )}
+
+          {config.previewEnabled && coupled && <TonightsQuestion />}
 
           <RowCard
-            kicker={`Story · ${storyMinutes(story)} min · ${trackOf(story.track).name}`}
-            kickerColor={colors.rose}
+            kicker={`Story · ${storyMinutes(story)} min · ${fromFeed ? "For you" : trackOf(story.track).name}`}
+            kickerColor={look.accent}
             title={story.title}
             detail={story.hook}
             left={
@@ -179,14 +207,16 @@ export default function Today() {
                 <Scene
                   width={72}
                   height={72}
-                  left={colors.rose}
-                  right={colors.gold}
+                  left={fromFeed ? look.scene[0] : colors.rose}
+                  right={fromFeed ? look.scene[1] : colors.gold}
                   prop={story.frames[0]?.prop}
                 />
               </View>
             }
             onPress={() => router.push({ pathname: "/story/[id]", params: { id: story.id } })}
           />
+
+          {feed.guideOfDay && <GuideRow guide={feed.guideOfDay} look={look} />}
 
           {config.previewEnabled && <Ritual />}
 

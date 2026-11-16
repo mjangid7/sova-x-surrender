@@ -1,0 +1,443 @@
+{
+  "sources": [
+    {
+      "id": "gottman-1999-seven-principles",
+      "kind": "book",
+      "author": "John M. Gottman and Nan Silver",
+      "title": "The Seven Principles for Making Marriage Work",
+      "year": 1999,
+      "note": "Love maps, fondness and admiration, turning toward bids, solvable versus perpetual problems, accepting influence.",
+      "publisher": "Crown"
+    },
+    {
+      "id": "gottman-1994-what-predicts-divorce",
+      "kind": "book",
+      "author": "John M. Gottman",
+      "title": "What Predicts Divorce? The Relationship Between Marital Processes and Marital Outcomes",
+      "year": 1994,
+      "note": "The four horsemen (criticism, contempt, defensiveness, stonewalling) and the 5:1 ratio of positive to negative moments in conflict.",
+      "publisher": "Lawrence Erlbaum"
+    },
+    {
+      "id": "gottman-levenson-2000-timing-divorce",
+      "kind": "paper",
+      "author": "John M. Gottman and Robert W. Levenson",
+      "title": "The timing of divorce: predicting when a couple will divorce over a 14-year period",
+      "year": 2000,
+      "note": "Contempt and stonewalling predict early divorce; absence of positive affect predicts later divorce.",
+      "publisher": "Journal of Marriage and Family 62(3)"
+    },
+    {
+      "id": "gottman-driver-2004-bids",
+      "kind": "paper",
+      "author": "Janice L. Driver and John M. Gottman",
+      "title": "Daily marital interactions and positive affect during marital conflict among newlywed couples",
+      "year": 2004,
+      "note": "Turning toward small bids for connection in everyday life builds goodwill that shows up during conflict.",
+      "publisher": "Family Process 43(3)"
+    },
+    {
+      "id": "gottman-2001-relationship-cure",
+      "kind": "book",
+      "author": "John M. Gottman and Joan DeClaire",
+      "title": "The Relationship Cure",
+      "year": 2001,
+      "note": "Bids for connection in every relationship (partners, friends, family, colleagues) and how to turn toward them.",
+      "publisher": "Crown"
+    },
+    {
+      "id": "gottman-2006-ten-lessons",
+      "kind": "book",
+      "author": "John Gottman, Julie Schwartz Gottman and Joan DeClaire",
+      "title": "10 Lessons to Transform Your Marriage",
+      "year": 2006,
+      "note": "Worked examples of couples using softened start-up, repair and dreams-within-conflict.",
+      "publisher": "Crown"
+    },
+    {
+      "id": "gottman-2018-eight-dates",
+      "kind": "book",
+      "author": "John Gottman, Julie Schwartz Gottman, Doug Abrams and Rachel Carlton Abrams",
+      "title": "Eight Dates: Essential Conversations for a Lifetime of Love",
+      "year": 2018,
+      "note": "Structured conversations on trust, conflict, sex, money, family, fun, growth and dreams.",
+      "publisher": "Workman"
+    },
+    {
+      "id": "hazan-shaver-1987-attachment",
+      "kind": "paper",
+      "author": "Cindy Hazan and Phillip Shaver",
+      "title": "Romantic love conceptualized as an attachment process",
+      "year": 1987,
+      "note": "Adult romantic love follows the secure, anxious and avoidant patterns first seen in infant attachment.",
+      "publisher": "Journal of Personality and Social Psychology 52(3)"
+    },
+    {
+      "id": "levine-heller-2010-attached",
+      "kind": "book",
+      "author": "Amir Levine and Rachel Heller",
+      "title": "Attached: The New Science of Adult Attachment and How It Can Help You Find and Keep Love",
+      "year": 2010,
+      "note": "Recognising anxious and avoidant patterns in dating, the anxious-avoidant trap, and effective communication of needs.",
+      "publisher": "TarcherPerigee"
+    },
+    {
+      "id": "johnson-2008-hold-me-tight",
+      "kind": "book",
+      "author": "Sue Johnson",
+      "title": "Hold Me Tight: Seven Conversations for a Lifetime of Love",
+      "year": 2008,
+      "note": "Emotionally Focused Therapy: fights are protests against disconnection; A.R.E. (accessible, responsive, engaged).",
+      "publisher": "Little, Brown"
+    },
+    {
+      "id": "chapman-1992-five-love-languages",
+      "kind": "book",
+      "author": "Gary Chapman",
+      "title": "The Five Love Languages",
+      "year": 1992,
+      "note": "People express and feel love differently: words, acts, gifts, time, touch. Used as a conversation tool, not a diagnosis.",
+      "publisher": "Northfield"
+    },
+    {
+      "id": "impett-2024-love-languages-critique",
+      "kind": "paper",
+      "author": "Emily A. Impett, Haeyoung Gideon Park and Amy Muise",
+      "title": "Popular psychology through a scientific lens: Evaluating love languages from a relationship science perspective",
+      "year": 2024,
+      "note": "Little evidence that matching love languages matters; responsiveness across all kinds of care matters more.",
+      "publisher": "Current Directions in Psychological Science"
+    },
+    {
+      "id": "arnett-2000-emerging-adulthood",
+      "kind": "paper",
+      "author": "Jeffrey Jensen Arnett",
+      "title": "Emerging adulthood: A theory of development from the late teens through the twenties",
+      "year": 2000,
+      "note": "18 to 25 as a distinct life stage of identity exploration, instability, self-focus and feeling in-between.",
+      "publisher": "American Psychologist 55(5)"
+    },
+    {
+      "id": "erikson-1950-childhood-society",
+      "kind": "book",
+      "author": "Erik H. Erikson",
+      "title": "Childhood and Society",
+      "year": 1950,
+      "note": "Identity versus role confusion, then intimacy versus isolation, as the central tasks of young adulthood.",
+      "publisher": "W. W. Norton"
+    },
+    {
+      "id": "perel-2006-mating-in-captivity",
+      "kind": "book",
+      "author": "Esther Perel",
+      "title": "Mating in Captivity",
+      "year": 2006,
+      "note": "Desire needs some separateness and novelty; security and passion pull in different directions.",
+      "publisher": "Harper"
+    },
+    {
+      "id": "perel-2017-state-of-affairs",
+      "kind": "book",
+      "author": "Esther Perel",
+      "title": "The State of Affairs: Rethinking Infidelity",
+      "year": 2017,
+      "note": "Why people stray, and how couples can recover meaning and trust after an affair.",
+      "publisher": "Harper"
+    },
+    {
+      "id": "nagoski-2015-come-as-you-are",
+      "kind": "book",
+      "author": "Emily Nagoski",
+      "title": "Come As You Are",
+      "year": 2015,
+      "note": "Responsive versus spontaneous desire; context and stress shape arousal.",
+      "publisher": "Simon & Schuster"
+    },
+    {
+      "id": "rosenberg-2003-nvc",
+      "kind": "book",
+      "author": "Marshall B. Rosenberg",
+      "title": "Nonviolent Communication: A Language of Life",
+      "year": 2003,
+      "note": "Observation, feeling, need, request: saying hard things without blame.",
+      "publisher": "PuddleDancer Press"
+    },
+    {
+      "id": "fisher-2016-anatomy-of-love",
+      "kind": "book",
+      "author": "Helen Fisher",
+      "title": "Anatomy of Love (revised edition)",
+      "year": 2016,
+      "note": "Lust, romantic attraction and attachment as distinct brain systems; slow love and longer courtship.",
+      "publisher": "W. W. Norton"
+    },
+    {
+      "id": "aron-1997-36-questions",
+      "kind": "paper",
+      "author": "Arthur Aron, Edward Melinat, Elaine N. Aron, Robert Darrin Vallone and Renee J. Bator",
+      "title": "The experimental generation of interpersonal closeness: A procedure and some preliminary findings",
+      "year": 1997,
+      "note": "Gradual, reciprocal self-disclosure through escalating questions builds closeness between strangers.",
+      "publisher": "Personality and Social Psychology Bulletin 23(4)"
+    },
+    {
+      "id": "aron-2000-novel-activities",
+      "kind": "paper",
+      "author": "Arthur Aron, Christina C. Norman, Elaine N. Aron, Colin McKenna and Richard E. Heyman",
+      "title": "Couples' shared participation in novel and arousing activities and experienced relationship quality",
+      "year": 2000,
+      "note": "Doing new, mildly challenging things together raises relationship satisfaction.",
+      "publisher": "Journal of Personality and Social Psychology 78(2)"
+    },
+    {
+      "id": "gable-2004-capitalization",
+      "kind": "paper",
+      "author": "Shelly L. Gable, Harry T. Reis, Emily A. Impett and Evan R. Asher",
+      "title": "What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events",
+      "year": 2004,
+      "note": "Active-constructive responses to a partner's good news predict relationship quality.",
+      "publisher": "Journal of Personality and Social Psychology 87(2)"
+    },
+    {
+      "id": "rhoades-stanley-2009-cohabitation",
+      "kind": "paper",
+      "author": "Galena K. Rhoades, Scott M. Stanley and Howard J. Markman",
+      "title": "The pre-engagement cohabitation effect: A replication and extension of previous findings",
+      "year": 2009,
+      "note": "Couples who move in before clear mutual commitment report lower quality; 'sliding versus deciding'.",
+      "publisher": "Journal of Family Psychology 23(1)"
+    },
+    {
+      "id": "stanley-2006-sliding-deciding",
+      "kind": "paper",
+      "author": "Scott M. Stanley, Galena K. Rhoades and Howard J. Markman",
+      "title": "Sliding versus deciding: Inertia and the premarital cohabitation effect",
+      "year": 2006,
+      "note": "Making relationship transitions on purpose, rather than sliding into them, protects commitment.",
+      "publisher": "Family Relations 55(4)"
+    },
+    {
+      "id": "markman-2010-prep",
+      "kind": "book",
+      "author": "Howard J. Markman, Scott M. Stanley and Susan L. Blumberg",
+      "title": "Fighting for Your Marriage (3rd edition)",
+      "year": 2010,
+      "note": "PREP: speaker-listener technique, time-outs, ground rules for conflict.",
+      "publisher": "Jossey-Bass"
+    },
+    {
+      "id": "carroll-doherty-2003-premarital-education",
+      "kind": "paper",
+      "author": "Jason S. Carroll and William J. Doherty",
+      "title": "Evaluating the effectiveness of premarital prevention programs: A meta-analytic review of outcome research",
+      "year": 2003,
+      "note": "Premarital education produces immediate and short-term gains in communication and relationship quality.",
+      "publisher": "Family Relations 52(2)"
+    },
+    {
+      "id": "finkel-2017-all-or-nothing",
+      "kind": "book",
+      "author": "Eli J. Finkel",
+      "title": "The All-or-Nothing Marriage",
+      "year": 2017,
+      "note": "Modern partners expect self-growth from marriage; meeting that needs time and attention invested.",
+      "publisher": "Dutton"
+    },
+    {
+      "id": "waldinger-schulz-2023-good-life",
+      "kind": "book",
+      "author": "Robert Waldinger and Marc Schulz",
+      "title": "The Good Life: Lessons from the World's Longest Scientific Study of Happiness",
+      "year": 2023,
+      "note": "The Harvard Study of Adult Development: warm relationships predict health and happiness more than wealth or fame.",
+      "publisher": "Simon & Schuster"
+    },
+    {
+      "id": "brown-2012-daring-greatly",
+      "kind": "book",
+      "author": "Brené Brown",
+      "title": "Daring Greatly",
+      "year": 2012,
+      "note": "Vulnerability and shame resilience underlie connection.",
+      "publisher": "Gotham"
+    },
+    {
+      "id": "tatkin-2011-wired-for-love",
+      "kind": "book",
+      "author": "Stan Tatkin",
+      "title": "Wired for Love",
+      "year": 2011,
+      "note": "Couple bubble: partners protect each other first, including from family and outsiders.",
+      "publisher": "New Harbinger"
+    },
+    {
+      "id": "lerner-1985-dance-of-anger",
+      "kind": "book",
+      "author": "Harriet Lerner",
+      "title": "The Dance of Anger",
+      "year": 1985,
+      "note": "Anger as a signal; changing your own steps in a repeating pattern without blaming.",
+      "publisher": "Harper & Row"
+    },
+    {
+      "id": "cloud-townsend-1992-boundaries",
+      "kind": "book",
+      "author": "Henry Cloud and John Townsend",
+      "title": "Boundaries",
+      "year": 1992,
+      "note": "Owning what is yours to manage; saying no without guilt.",
+      "publisher": "Zondervan"
+    },
+    {
+      "id": "dunbar-2012-science-of-love",
+      "kind": "book",
+      "author": "Robin Dunbar",
+      "title": "The Science of Love and Betrayal",
+      "year": 2012,
+      "note": "Evolutionary view of pair-bonding, friendships and the limits on close relationships.",
+      "publisher": "Faber and Faber"
+    },
+    {
+      "id": "ansari-klinenberg-2015-modern-romance",
+      "kind": "book",
+      "author": "Aziz Ansari and Eric Klinenberg",
+      "title": "Modern Romance",
+      "year": 2015,
+      "note": "Dating apps, choice overload, texting norms and how romance changed with smartphones, from interviews in cities around the world.",
+      "publisher": "Penguin Press"
+    },
+    {
+      "id": "schwartz-2004-paradox-of-choice",
+      "kind": "book",
+      "author": "Barry Schwartz",
+      "title": "The Paradox of Choice",
+      "year": 2004,
+      "note": "Too many options lowers satisfaction; satisficers are happier than maximisers.",
+      "publisher": "Ecco"
+    },
+    {
+      "id": "rosenfeld-2019-how-couples-meet",
+      "kind": "paper",
+      "author": "Michael J. Rosenfeld, Reuben J. Thomas and Sonia Hausen",
+      "title": "Disintermediating your friends: How online dating in the United States displaces other ways of meeting",
+      "year": 2019,
+      "note": "Meeting online became the most common way couples meet in the US, displacing friends and family.",
+      "publisher": "PNAS 116(36)"
+    },
+    {
+      "id": "ncrb-crime-in-india",
+      "kind": "report",
+      "author": "National Crime Records Bureau",
+      "title": "Crime in India",
+      "year": 2022,
+      "note": "Official data on dowry deaths, cruelty by husband or relatives, and cybercrime.",
+      "publisher": "Ministry of Home Affairs, Government of India"
+    },
+    {
+      "id": "nfhs5-2021",
+      "kind": "survey",
+      "author": "International Institute for Population Sciences and ICF",
+      "title": "National Family Health Survey (NFHS-5), 2019-21: India",
+      "year": 2021,
+      "note": "Age at marriage, spousal violence, women's decision-making and family planning across India.",
+      "publisher": "Ministry of Health and Family Welfare"
+    },
+    {
+      "id": "pew-2021-religion-india",
+      "kind": "survey",
+      "author": "Pew Research Center",
+      "title": "Religion in India: Tolerance and Segregation",
+      "year": 2021,
+      "note": "Most Indians say it is very important to stop inter-religious and inter-caste marriage; inter-caste marriage is rare.",
+      "publisher": "Pew Research Center"
+    },
+    {
+      "id": "ihds-desai-2010",
+      "kind": "survey",
+      "author": "Sonalde Desai, Reeve Vanneman and others",
+      "title": "India Human Development Survey (IHDS-II)",
+      "year": 2012,
+      "note": "Most marriages are arranged with growing say from the couple; few women meet husbands long before marriage.",
+      "publisher": "University of Maryland and NCAER"
+    },
+    {
+      "id": "allendorf-pandian-2016-arranged-marriage",
+      "kind": "paper",
+      "author": "Keera Allendorf and Roshan K. Pandian",
+      "title": "The decline of arranged marriage? Marital change and continuity in India",
+      "year": 2016,
+      "note": "Self-arranged and joint (semi-arranged) marriages are rising; parents still involved in most matches.",
+      "publisher": "Population and Development Review 42(3)"
+    },
+    {
+      "id": "who-2021-adolescent-mental-health",
+      "kind": "report",
+      "author": "World Health Organization",
+      "title": "Mental health of adolescents and young adults",
+      "year": 2021,
+      "note": "Half of mental health conditions start by age 14; most remain undetected into young adulthood.",
+      "publisher": "WHO"
+    },
+    {
+      "id": "tele-manas",
+      "kind": "report",
+      "author": "Ministry of Health and Family Welfare, Government of India",
+      "title": "Tele MANAS: National Tele Mental Health Programme (14416)",
+      "year": 2022,
+      "note": "Free 24x7 mental health support in Indian languages on 14416 or 1-800-891-4416.",
+      "publisher": "Government of India"
+    },
+    {
+      "id": "ipc-498a-dv-act-2005",
+      "kind": "report",
+      "author": "Government of India",
+      "title": "Protection of Women from Domestic Violence Act, 2005",
+      "year": 2005,
+      "note": "Civil protection against physical, emotional, sexual and economic abuse, including by a partner or in-laws.",
+      "publisher": "Ministry of Law and Justice"
+    },
+    {
+      "id": "bhagavad-gita",
+      "kind": "tradition",
+      "author": "Vyasa (attributed)",
+      "title": "Bhagavad Gita",
+      "year": -200,
+      "note": "Act on what is yours to do and let go of what is not; steadiness in praise and blame."
+    },
+    {
+      "id": "thirukkural",
+      "kind": "tradition",
+      "author": "Thiruvalluvar",
+      "title": "Thirukkural (book on love, Kamattuppal)",
+      "year": -100,
+      "note": "Classical Tamil couplets on love, longing, sulking and reconciliation."
+    },
+    {
+      "id": "kamasutra-doniger-2002",
+      "kind": "book",
+      "author": "Vatsyayana, translated by Wendy Doniger and Sudhir Kakar",
+      "title": "Kamasutra",
+      "year": 2002,
+      "note": "Classical Indian text treating courtship, mutual pleasure and consent-like attentiveness as arts to learn.",
+      "publisher": "Oxford World's Classics"
+    },
+    {
+      "id": "kakar-1989-intimate-relations",
+      "kind": "book",
+      "author": "Sudhir Kakar",
+      "title": "Intimate Relations: Exploring Indian Sexuality",
+      "year": 1989,
+      "note": "How Indian joint families, mothers and in-laws shape intimacy between spouses.",
+      "publisher": "University of Chicago Press"
+    },
+    {
+      "id": "kakar-2007-the-indians",
+      "kind": "book",
+      "author": "Sudhir Kakar and Katharina Kakar",
+      "title": "The Indians: Portrait of a People",
+      "year": 2007,
+      "note": "Family-centred identity, the place of marriage, and generational change in Indian life.",
+      "publisher": "Penguin India"
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 import type { Prop } from "@/components/kit";
 import type { IconName } from "@/components/icons";
+import {
+  citeSources,
+  engine,
+  engineStory,
+  type Advice,
+  type Stage,
+  type Story as EngineStory,
+  type Topic,
+} from "@surrender/shared/engine";
 import { at } from "../lib/at";
 
 /**
@@ -94,6 +103,10 @@ export interface Story {
     skill: string;
     tip: string;
   };
+  /** Stories from the life-stage engine carry a "what to do" plan and who they're for. */
+  guide?: Advice;
+  forStages?: Stage[];
+  ages?: [number, number];
 }
 
 const L = "left" as const;
@@ -1815,8 +1828,85 @@ export function storiesIn(track: TrackId): Story[] {
   return stories.filter((s) => s.track === track);
 }
 
+const topicTrack: Record<Topic, TrackId> = {
+  self: "talk",
+  apps: "talk",
+  attraction: "talk",
+  communication: "talk",
+  conflict: "talk",
+  boundaries: "trust",
+  consent: "intimacy",
+  safety: "trust",
+  breakup: "talk",
+  attachment: "talk",
+  family: "family",
+  inlaws: "family",
+  money: "money",
+  career: "money",
+  friends: "talk",
+  intimacy: "intimacy",
+  trust: "trust",
+  commitment: "talk",
+  compatibility: "family",
+  home: "home",
+  parenting: "family",
+  wellbeing: "talk",
+  distance: "talk",
+};
+
+/** An engine story in the shape the story, lesson and practice screens use. */
+export function fromEngine(e: EngineStory): Story {
+  const cited = citeSources(e.sourceIds);
+  return {
+    id: e.id,
+    track: topicTrack[e.topic],
+    title: e.title,
+    hook: e.hook,
+    couple: e.cast,
+    frames: e.frames.map((f) => ({
+      kicker: f.kicker,
+      caption: f.caption,
+      ...(f.lines ? { lines: f.lines } : {}),
+      ...(f.prop ? { prop: f.prop } : {}),
+      ...(f.mood ? { mood: f.mood } : {}),
+      ...(f.third ? { third: f.third } : {}),
+    })),
+    lesson: {
+      heard: e.lesson.heard,
+      meant: e.lesson.meant,
+      title: e.lesson.title,
+      insight: e.lesson.insight,
+      ...(e.lesson.fact ? { fact: e.lesson.fact } : {}),
+      ...(cited.length ? { source: `From ${cited.slice(0, 2).join("; ")}` } : {}),
+      tryThis: e.lesson.tryThis,
+    },
+    practice: e.practice,
+    guide: e.guide,
+    forStages: e.stages,
+    ages: e.ages,
+  };
+}
+
 export function storyById(id: string): Story | undefined {
-  return stories.find((s) => s.id === id);
+  const own = stories.find((s) => s.id === id);
+  if (own) return own;
+  const e = engineStory(id);
+  return e ? fromEngine(e) : undefined;
+}
+
+/** The story to offer after this one: the next in its track, or the next for the same stage. */
+export function nextStory(story: Story): Story | undefined {
+  if (!story.forStages) {
+    const inTrack = storiesIn(story.track);
+    return inTrack[inTrack.findIndex((s) => s.id === story.id) + 1];
+  }
+  const stage = story.forStages[0];
+  const [lo, hi] = story.ages ?? [18, 40];
+  const list = engine.stories.filter(
+    (s) => stage && s.stages.includes(stage) && s.ages[0] <= hi && s.ages[1] >= lo,
+  );
+  const next = list[list.findIndex((s) => s.id === story.id) + 1];
+  return next ? fromEngine(next) : undefined;
 }
 
 export function trackOf(id: TrackId): Track {

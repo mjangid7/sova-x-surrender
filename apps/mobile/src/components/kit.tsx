@@ -411,6 +411,8 @@ export function Segmented<T extends string>(props: {
   options: { id: T; label: string }[];
   value: T;
   onChange(v: T): void;
+  color?: string;
+  onColor?: string;
 }) {
   return (
     <View
@@ -437,14 +439,14 @@ export function Segmented<T extends string>(props: {
               borderRadius: 10,
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: on ? colors.primary : "transparent",
+              backgroundColor: on ? (props.color ?? colors.primary) : "transparent",
             }}
           >
             <Text
               style={{
                 fontFamily: font.bodySemibold,
                 fontSize: 14,
-                color: on ? colors.onPrimary : colors.textSecondary,
+                color: on ? (props.onColor ?? colors.onPrimary) : colors.textSecondary,
               }}
             >
               {o.label}
@@ -1094,13 +1096,16 @@ export function Sky(props: {
   part: "morning" | "afternoon" | "evening";
   height: number;
   width: number;
+  /** Colours for the age band; the time of day still sets the sun. */
+  stops?: readonly [string, string, string];
 }) {
   const stops =
-    props.part === "morning"
+    props.stops ??
+    (props.part === "morning"
       ? ["#3B4A75", "#B9876F", colors.ground]
       : props.part === "afternoon"
         ? ["#2F5D7C", "#6E8FA8", colors.ground]
-        : ["#2B2347", "#4A3358", colors.ground];
+        : ["#2B2347", "#4A3358", colors.ground]);
   return (
     <Svg
       width={props.width}

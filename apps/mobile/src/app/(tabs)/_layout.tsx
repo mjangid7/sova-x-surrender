@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { config } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { useProfile } from "@/lib/queries";
+import { useLifeStage } from "@/lib/stage";
 import { colors, font } from "@/lib/theme";
 
 const icons: Record<string, IconName> = {
@@ -20,6 +21,7 @@ export default function TabsLayout() {
   const { session } = useAuth();
   const { m } = useI18n();
   const profile = useProfile();
+  const { look } = useLifeStage();
   if (session === null) return <Redirect href="/welcome" />;
   // A new member finishes onboarding first.
   if (profile.isSuccess && profile.data === null) return <Redirect href="/onboarding" />;
@@ -27,7 +29,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: look.accent,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
           backgroundColor: "#141A24",

@@ -22,7 +22,9 @@ import { parseTime } from "@/lib/dates";
 import { pushToken, saveExport } from "@/lib/device";
 import { useI18n } from "@/lib/i18n";
 import { useLock } from "@/lib/lock";
+import { stageInfo } from "@/lib/look";
 import { keys, useMemory, useProfile } from "@/lib/queries";
+import { useLifeStage } from "@/lib/stage";
 
 export default function Settings() {
   const { m, locale, setLocale } = useI18n();
@@ -33,6 +35,7 @@ export default function Settings() {
   const lock = useLock();
   const { data: profile } = useProfile();
   const { data: memory } = useMemory();
+  const life = useLifeStage();
   const [reminder, setReminder] = useState("");
   const [confirming, setConfirming] = useState<"export" | "delete" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -68,6 +71,14 @@ export default function Settings() {
       )}
       {message && <Body muted>{message}</Body>}
       {error && <ErrorText>{error}</ErrorText>}
+
+      <Card>
+        <Heading>Your stage</Heading>
+        <Body
+          muted
+        >{`${stageInfo[life.stage].label}, ${life.age} (${life.look.name}). Coach's stories, questions and guides follow this.`}</Body>
+        <Button label="Change my stage" variant="quiet" onPress={() => router.push("/stage")} />
+      </Card>
 
       <Card>
         <Heading>{t.reminderTitle}</Heading>
