@@ -46,7 +46,7 @@ export default function Calm() {
   }
 
   return (
-    <PreviewScreen title="Calm down" who="private" intro={`Step ${step + 1} of 5`}>
+    <PreviewScreen title="Calm down" who="private" steps={{ current: step + 1, total: 5 }}>
       {step === 0 && (
         <>
           <Heading>What's strongest right now?</Heading>

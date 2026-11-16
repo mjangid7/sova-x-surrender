@@ -1,4 +1,5 @@
-import { Body, Card, Heading, PrivateBadge, Screen, Title } from "@/components/ui";
+import { PageHero } from "@/components/page";
+import { Body, Card, Heading, Screen } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
 import { useReflections } from "@/lib/queries";
 
@@ -14,8 +15,7 @@ export default function Reflections() {
     });
   return (
     <Screen>
-      <Title>{m.me.settings.reflectionsTitle}</Title>
-      <PrivateBadge label={m.me.onlyYou} />
+      <PageHero title={m.me.settings.reflectionsTitle} who="private" />
       {data && !data.length && <Body muted>{m.me.settings.reflectionsEmpty}</Body>}
       {(data ?? []).map((r) => (
         <Card key={r.period}>

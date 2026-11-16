@@ -22,7 +22,11 @@ import Svg, {
 } from "react-native-svg";
 import { Icon, type IconName } from "@/components/icons";
 import { colors, font, radius, space } from "@/lib/theme";
+import { useLook } from "@/lib/look-context";
 import { appendSpoken, useVoice, voiceLanguages, type VoiceLanguage } from "@/lib/voice";
+
+/** Browsers draw their own focus box on text fields; ours is the coloured border. */
+export const noOutline = (Platform.OS === "web" ? { outlineStyle: "none" } : {}) as object;
 
 /**
  * The building blocks of the redesign: one picture and one action per card, a microphone
@@ -414,6 +418,7 @@ export function Segmented<T extends string>(props: {
   color?: string;
   onColor?: string;
 }) {
+  const look = useLook();
   return (
     <View
       accessibilityRole="tablist"
@@ -439,14 +444,14 @@ export function Segmented<T extends string>(props: {
               borderRadius: 10,
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: on ? (props.color ?? colors.primary) : "transparent",
+              backgroundColor: on ? (props.color ?? look.accent) : "transparent",
             }}
           >
             <Text
               style={{
                 fontFamily: font.bodySemibold,
                 fontSize: 14,
-                color: on ? (props.onColor ?? colors.onPrimary) : colors.textSecondary,
+                color: on ? (props.onColor ?? look.onAccent) : colors.textSecondary,
               }}
             >
               {o.label}
@@ -470,7 +475,8 @@ export function OptionCard(props: {
   /** One option per row: icon on the left, words on the right. */
   wide?: boolean;
 }) {
-  const c = props.color ?? colors.primary;
+  const look = useLook();
+  const c = props.color ?? look.accent;
   return (
     <Pressable
       accessibilityRole="radio"
@@ -567,6 +573,7 @@ export function MicButton(props: {
   size?: number;
   label?: string;
 }) {
+  const look = useLook();
   const size = props.size ?? 72;
   const pulse = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -607,7 +614,7 @@ export function MicButton(props: {
           width: size,
           height: size,
           borderRadius: size / 2,
-          backgroundColor: colors.primary,
+          backgroundColor: look.accent,
           opacity: props.listening ? 0.22 : 0.12,
           transform: [{ scale: props.listening ? ring : 1.2 }],
         }}
@@ -623,7 +630,7 @@ export function MicButton(props: {
           width: size,
           height: size,
           borderRadius: size / 2,
-          backgroundColor: props.listening ? colors.primary : colors.primary,
+          backgroundColor: props.listening ? look.accent : look.accent,
           alignItems: "center",
           justifyContent: "center",
           opacity: pressed ? 0.85 : 1,
@@ -632,7 +639,7 @@ export function MicButton(props: {
         <Icon
           name={props.listening ? "stop" : "mic"}
           size={size * 0.42}
-          color={colors.onPrimary}
+          color={look.onAccent}
           stroke={2.2}
         />
       </Pressable>
@@ -676,6 +683,7 @@ const voiceErrors: Record<string, string> = {
 
 /** Language chips for speaking. */
 export function VoiceLanguages(props: { value: string; onChange(key: string): void }) {
+  const look = useLook();
   return (
     <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap" }}>
       {voiceLanguages.map((l) => {
@@ -691,15 +699,15 @@ export function VoiceLanguages(props: { value: string; onChange(key: string): vo
               paddingHorizontal: 12,
               paddingVertical: 6,
               borderWidth: 1,
-              borderColor: on ? colors.primary : colors.line,
-              backgroundColor: on ? colors.primary : "transparent",
+              borderColor: on ? look.accent : colors.line,
+              backgroundColor: on ? look.accent : "transparent",
             }}
           >
             <Text
               style={{
                 fontFamily: font.bodySemibold,
                 fontSize: 13,
-                color: on ? colors.onPrimary : colors.text,
+                color: on ? look.onAccent : colors.text,
               }}
             >
               {l.label}
@@ -727,6 +735,7 @@ export function VoiceField(
     hideLabel?: boolean;
   },
 ) {
+  const look = useLook();
   const { label, value, onChangeText, hideLabel, style, ...input } = props;
   const [lang, setLang] = useState("en");
   const latest = useRef(value);
@@ -747,7 +756,7 @@ export function VoiceField(
           gap: space.sm,
           borderRadius: 18,
           borderWidth: 1.5,
-          borderColor: voice.listening ? colors.primary : colors.line,
+          borderColor: voice.listening ? look.accent : colors.line,
           backgroundColor: colors.surface,
           padding: 6,
           paddingLeft: space.lg,
@@ -767,6 +776,7 @@ export function VoiceField(
               fontSize: 17,
               color: colors.text,
               paddingVertical: 10,
+              ...noOutline,
             },
             style,
           ]}
@@ -782,7 +792,7 @@ export function VoiceField(
             width: 44,
             height: 44,
             borderRadius: 22,
-            backgroundColor: voice.listening ? colors.primary : colors.surfaceRaised,
+            backgroundColor: voice.listening ? look.accent : colors.surfaceRaised,
             alignItems: "center",
             justifyContent: "center",
           }}
@@ -790,7 +800,7 @@ export function VoiceField(
           <Icon
             name={voice.listening ? "stop" : "mic"}
             size={20}
-            color={voice.listening ? colors.onPrimary : colors.primary}
+            color={voice.listening ? look.onAccent : look.accent}
           />
         </Pressable>
       </View>
@@ -1038,20 +1048,21 @@ function PropShape({
 
 const moodColors = ["#6F7FA8", "#8B9CC4", "#C9B98F", "#9CCFB6", "#7CC6A6"];
 
-/** Five circles from very low to great, for the daily check-in. */
+/** Five faces from very low to great, for the daily check-in. The chosen one grows. */
 export function MoodDots(props: {
   value: number | null;
   onChange(v: number): void;
   labels: Record<string, string>;
+  size?: number;
 }) {
+  const size = props.size ?? 46;
   return (
     <View
       accessibilityRole="radiogroup"
-      style={{ flexDirection: "row", justifyContent: "space-between", gap: 6 }}
+      style={{ flexDirection: "row", justifyContent: "space-between", gap: 4 }}
     >
       {[1, 2, 3, 4, 5].map((v) => {
         const on = props.value === v;
-        const size = 30 + v * 4;
         return (
           <Pressable
             key={v}
@@ -1059,26 +1070,27 @@ export function MoodDots(props: {
             accessibilityState={{ selected: on }}
             accessibilityLabel={props.labels[String(v)]}
             onPress={() => props.onChange(v)}
-            style={{ flex: 1, alignItems: "center", gap: 6 }}
+            style={({ pressed }) => ({
+              flex: 1,
+              alignItems: "center",
+              gap: 8,
+              opacity: pressed ? 0.7 : 1,
+            })}
           >
-            <View style={{ height: 52, justifyContent: "center" }}>
-              <View
-                style={{
-                  width: size,
-                  height: size,
-                  borderRadius: size / 2,
-                  backgroundColor: moodColors[v - 1],
-                  opacity: props.value === null || on ? 1 : 0.35,
-                  borderWidth: on ? 3 : 0,
-                  borderColor: colors.text,
-                }}
-              />
+            <View
+              style={{
+                height: size * 1.3,
+                justifyContent: "center",
+                transform: [{ scale: on ? 1.22 : 1 }],
+              }}
+            >
+              <Face mood={v} size={size} dim={props.value !== null && !on} ring={on} />
             </View>
             <Text
               numberOfLines={1}
               style={{
                 fontFamily: on ? font.bodySemibold : font.body,
-                fontSize: 11,
+                fontSize: 12,
                 color: on ? colors.text : colors.textSecondary,
               }}
             >
@@ -1088,6 +1100,30 @@ export function MoodDots(props: {
         );
       })}
     </View>
+  );
+}
+
+/** A small drawn face: the mouth goes from a frown at 1 to a wide smile at 5. */
+export function Face(props: { mood: number; size: number; dim?: boolean; ring?: boolean }) {
+  const { mood, size } = props;
+  const fill = moodColors[mood - 1] ?? moodColors[2];
+  const bend = [-5, -2.5, 0, 3.5, 6.5][mood - 1] ?? 0;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 48 48" opacity={props.dim ? 0.38 : 1}>
+      {props.ring && (
+        <Circle cx={24} cy={24} r={23} fill="none" stroke={colors.text} strokeWidth={2} />
+      )}
+      <Circle cx={24} cy={24} r={20} fill={fill} />
+      <Circle cx={17} cy={20} r={2.4} fill="#1B2230" />
+      <Circle cx={31} cy={20} r={2.4} fill="#1B2230" />
+      <Path
+        d={`M15 ${30 - bend / 2} Q24 ${30 + bend} 33 ${30 - bend / 2}`}
+        stroke="#1B2230"
+        strokeWidth={2.6}
+        strokeLinecap="round"
+        fill="none"
+      />
+    </Svg>
   );
 }
 
@@ -1227,6 +1263,7 @@ export function VoiceAnswer(props: {
           color: colors.text,
           textAlign: "center",
           textAlignVertical: "center",
+          ...noOutline,
         }}
       />
       <Waveform active={voice.listening} />

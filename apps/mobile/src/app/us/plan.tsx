@@ -1,6 +1,7 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Body, Button, Card, ErrorText, Heading, Screen, Small, Title } from "@/components/ui";
+import { Body, Button, Card, ErrorText, Heading, Screen, Small } from "@/components/ui";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { purchasesFor } from "@/lib/purchases";
@@ -28,8 +29,7 @@ export default function Plan() {
 
   return (
     <Screen>
-      <Title>{t.title}</Title>
-      <Body>{t.detail}</Body>
+      <PageHero title={t.title} intro={t.detail} />
       <Card>
         <Heading>{t.price}</Heading>
         {Object.values(t.features).map((f) => (

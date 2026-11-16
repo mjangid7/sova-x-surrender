@@ -1,7 +1,8 @@
+import { PageHero } from "@/components/page";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { displayIndianMobile, format, isLoginCode } from "@surrender/shared";
-import { Body, Button, ErrorText, Field, Screen, Title } from "@/components/ui";
+import { Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { authErrorMessage } from "@/lib/auth/messages";
 import { useI18n } from "@/lib/i18n";
@@ -42,8 +43,10 @@ export default function CodeScreen() {
 
   return (
     <Screen>
-      <Title>{m.app.codeTitle}</Title>
-      <Body muted>{format(m.app.codeDetail, { phone: displayIndianMobile(phone ?? "") })}</Body>
+      <PageHero
+        title={m.app.codeTitle}
+        intro={format(m.app.codeDetail, { phone: displayIndianMobile(phone ?? "") })}
+      />
       <Field
         label={m.app.codeLabel}
         value={code}

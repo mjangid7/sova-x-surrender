@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
@@ -13,7 +14,6 @@ import {
   PrivateBadge,
   Screen,
   Small,
-  Title,
 } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
@@ -66,7 +66,7 @@ export default function LessonScreen() {
         {format(t.module, { number: lesson.position })} ·{" "}
         {format(m.me.step, { current: step + 1, total })}
       </Small>
-      <Title>{lesson.title}</Title>
+      <PageHero title={lesson.title} />
       {section && (
         <Card>
           {section.heading && <Heading>{last ? t.yourTurn : section.heading}</Heading>}

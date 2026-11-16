@@ -1,12 +1,13 @@
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Pressable, Text, View } from "react-native";
 import { ageOn } from "@surrender/shared";
 import { bandOf, clampAge, MAX_AGE, MIN_AGE, stages, type Stage } from "@surrender/shared/engine";
 import { Icon } from "@/components/icons";
-import { IconButton, Kicker, OptionCard, Serif } from "@/components/kit";
-import { Button } from "@/components/ui";
+import { Kicker, OptionCard } from "@/components/kit";
+import { useCelebrate } from "@/components/celebrate";
+import { PageHero } from "@/components/page";
+import { Button, Screen } from "@/components/ui";
 import { looks, stageInfo } from "@/lib/look";
 import { useProfile } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
@@ -21,6 +22,7 @@ import { usePreview } from "@/preview/store";
 export default function StageCheck() {
   const current = useLifeStage();
   const { update } = usePreview();
+  const { toast } = useCelebrate();
   const { data: profile } = useProfile();
   const profileAge = profile?.date_of_birth ? ageOn(profile.date_of_birth, new Date()) : null;
   const [stage, setStageState] = useState<Stage>(current.stage);
@@ -51,104 +53,89 @@ export default function StageCheck() {
         askedAt: today(),
       },
     }));
+    toast(`Your feed is now ${stageInfo[stage].short.toLowerCase()} at ${age}`);
     if (router.canGoBack()) router.back();
     else router.replace("/coach");
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }}>
-      <ScrollView
-        contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}
+    <Screen>
+      <PageHero
+        kicker="Quick check-in"
+        title="Where are you right now?"
+        intro="Your stories, questions and guides follow this. Life moves, so we'll ask again in a month."
+        who="private"
+        icon={stageInfo[stage].icon}
+        color={look.accent}
+      />
+
+      <View style={{ gap: 10 }}>
+        {stages.map((s) => (
+          <OptionCard
+            key={s}
+            wide
+            label={stageInfo[s].label}
+            detail={stageInfo[s].detail}
+            icon={stageInfo[s].icon}
+            color={look.accent}
+            selected={stage === s}
+            onPress={() => setStage(s)}
+          />
+        ))}
+      </View>
+
+      <View
+        style={{
+          backgroundColor: colors.surface,
+          borderRadius: 22,
+          padding: space.lg,
+          gap: space.sm,
+        }}
       >
-        <IconButton
-          icon="back"
-          label="Back"
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/today"))}
-        />
-        <View style={{ gap: space.xs }}>
-          <Kicker color={look.accent}>Quick check-in</Kicker>
-          <Serif size={26}>Where are you right now?</Serif>
+        <Kicker color={look.accent2}>Your age</Kicker>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space.lg }}>
+          <Step
+            label="Younger"
+            icon="back"
+            disabled={age <= MIN_AGE}
+            onPress={() => setAge(age - 1)}
+          />
           <Text
+            accessibilityLiveRegion="polite"
             style={{
-              fontFamily: font.body,
-              fontSize: 14,
-              lineHeight: 20,
-              color: colors.textSecondary,
+              fontFamily: font.heading,
+              fontSize: 40,
+              color: colors.text,
+              minWidth: 64,
+              textAlign: "center",
             }}
           >
-            Your stories, questions and guides follow this. Life moves, so we'll ask again in a
-            month. Only you see it.
+            {age}
           </Text>
-        </View>
-
-        <View style={{ gap: 10 }}>
-          {stages.map((s) => (
-            <OptionCard
-              key={s}
-              wide
-              label={stageInfo[s].label}
-              detail={stageInfo[s].detail}
-              icon={stageInfo[s].icon}
-              color={look.accent}
-              selected={stage === s}
-              onPress={() => setStage(s)}
-            />
-          ))}
-        </View>
-
-        <View
-          style={{
-            backgroundColor: colors.surface,
-            borderRadius: 22,
-            padding: space.lg,
-            gap: space.sm,
-          }}
-        >
-          <Kicker color={look.accent2}>Your age</Kicker>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: space.lg }}>
-            <Step
-              label="Younger"
-              icon="back"
-              disabled={age <= MIN_AGE}
-              onPress={() => setAge(age - 1)}
-            />
-            <Text
-              accessibilityLiveRegion="polite"
-              style={{
-                fontFamily: font.heading,
-                fontSize: 40,
-                color: colors.text,
-                minWidth: 64,
-                textAlign: "center",
-              }}
-            >
-              {age}
+          <Step
+            label="Older"
+            icon="chevron"
+            disabled={age >= MAX_AGE}
+            onPress={() => setAge(age + 1)}
+          />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={{ fontFamily: font.headingBold, fontSize: 16, color: look.accent }}>
+              {look.name}
             </Text>
-            <Step
-              label="Older"
-              icon="chevron"
-              disabled={age >= MAX_AGE}
-              onPress={() => setAge(age + 1)}
-            />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ fontFamily: font.headingBold, fontSize: 16, color: look.accent }}>
-                {look.name}
-              </Text>
-              <Text style={{ fontFamily: font.body, fontSize: 12, color: colors.textSecondary }}>
-                {look.ages} · {look.line[stage]}
-              </Text>
-            </View>
+            <Text style={{ fontFamily: font.body, fontSize: 12, color: colors.textSecondary }}>
+              {look.ages} · {look.line[stage]}
+            </Text>
           </View>
-          <Text style={{ fontFamily: font.body, fontSize: 12, color: colors.textSecondary }}>
-            {profileAge !== null
-              ? `From your date of birth you're ${profileAge}. Change it here to see the app at another age.`
-              : "We use this to pick what fits your age."}
-          </Text>
         </View>
+        <Text style={{ fontFamily: font.body, fontSize: 12, color: colors.textSecondary }}>
+          {profileAge !== null
+            ? `From your date of birth you're ${profileAge}. Change it here to see the app at another age.`
+            : "We use this to pick what fits your age."}
+        </Text>
+      </View>
 
-        <Button label="Show me my feed" onPress={save} />
-      </ScrollView>
-    </SafeAreaView>
+      <Button label="Show me my feed" onPress={save} />
+    </Screen>
   );
 }
 

@@ -1,7 +1,8 @@
+import { PageHero } from "@/components/page";
 import { router } from "expo-router";
 import { useState } from "react";
 import { normaliseIndianMobile } from "@surrender/shared";
-import { Body, Button, ErrorText, Field, Screen, Title } from "@/components/ui";
+import { Body, Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { authErrorMessage } from "@/lib/auth/messages";
@@ -26,8 +27,7 @@ export default function PhoneScreen() {
 
   return (
     <Screen>
-      <Title>{m.app.phoneTitle}</Title>
-      <Body muted>{m.app.phoneDetail}</Body>
+      <PageHero title={m.app.phoneTitle} intro={m.app.phoneDetail} />
       <Field
         label={m.app.phoneLabel}
         value={value}

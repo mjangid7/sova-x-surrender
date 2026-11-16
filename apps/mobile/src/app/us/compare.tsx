@@ -1,9 +1,9 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { View } from "react-native";
 import { format, type ExpectationStance } from "@surrender/shared";
-import { SharedBadge } from "@/components/us";
-import { Body, Button, Card, Heading, Screen, Small, Title } from "@/components/ui";
+import { Body, Button, Card, Heading, Screen, Small } from "@/components/ui";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useComparison, useSpace } from "@/lib/queries";
@@ -30,8 +30,7 @@ export default function Compare() {
 
   return (
     <Screen>
-      <Title>{t.title}</Title>
-      <SharedBadge label={m.us.bothSee} />
+      <PageHero title={t.title} who="shared" />
       {!data?.meAgreed ? (
         <>
           <Body>{format(t.consent, { name: partner })}</Body>

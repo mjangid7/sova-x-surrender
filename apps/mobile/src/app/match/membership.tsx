@@ -1,6 +1,7 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Body, Button, Card, ErrorText, Heading, Screen, Small, Title } from "@/components/ui";
+import { Body, Button, Card, ErrorText, Heading, Screen, Small } from "@/components/ui";
 import { useMatchApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { matchPurchasesFor } from "@/lib/purchases";
@@ -31,7 +32,7 @@ export default function Membership() {
   const gender = status?.profile?.gender;
   return (
     <Screen>
-      <Title>{t.title}</Title>
+      <PageHero title={t.title} />
       <Card>
         {gender !== "woman" && <Heading>{t.priceMen}</Heading>}
         {gender !== "man" && <Heading>{t.priceWomen}</Heading>}

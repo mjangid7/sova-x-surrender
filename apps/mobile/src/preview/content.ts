@@ -1012,6 +1012,10 @@ export interface PreviewState {
   reflections: Record<string, { text: string; at: string }>;
   /** Engine guides saved for later. */
   guidesSaved: string[];
+  /** Guide steps the member said they would try, by guide id. */
+  guideSteps: Record<string, number[]>;
+  /** Today's three: check-in, question and story done on `day`. */
+  daily: { day: string; done: ("checkin" | "question" | "story")[] } | null;
 }
 
 export function initialPreview(): PreviewState {
@@ -1089,5 +1093,7 @@ export function initialPreview(): PreviewState {
     lifeStage: null,
     reflections: {},
     guidesSaved: [],
+    guideSteps: {},
+    daily: null,
   };
 }

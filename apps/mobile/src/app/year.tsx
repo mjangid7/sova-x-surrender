@@ -11,7 +11,7 @@ import {
 } from "@surrender/shared/engine";
 import { IconButton, Kicker, Serif } from "@/components/kit";
 import { Sources } from "@/components/sources";
-import { Button } from "@/components/ui";
+import { Button, Glow } from "@/components/ui";
 import { looks, stageInfo } from "@/lib/look";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
@@ -29,6 +29,7 @@ export default function Year() {
       style={{ flex: 1, backgroundColor: colors.ground }}
       edges={["top", "left", "right"]}
     >
+      <Glow />
       <ScrollView
         contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}
       >

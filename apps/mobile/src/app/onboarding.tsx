@@ -9,17 +9,8 @@ import {
   relationshipStatuses,
   type RelationshipStatus,
 } from "@surrender/shared";
-import {
-  Body,
-  Button,
-  Choice,
-  ErrorText,
-  Field,
-  Heading,
-  Screen,
-  Small,
-  Title,
-} from "@/components/ui";
+import { Steps } from "@/components/page";
+import { Body, Button, Choice, ErrorText, Field, Heading, Screen, Title } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { isAdult, parseBirthDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
@@ -95,7 +86,11 @@ export default function Onboarding() {
 
   return (
     <Screen>
-      <Small>{format(m.me.step, { current: step, total: STEPS })}</Small>
+      <Steps
+        current={step}
+        total={STEPS}
+        label={format(m.me.step, { current: step, total: STEPS })}
+      />
       {step === 1 && (
         <>
           <Title>{t.nameTitle}</Title>

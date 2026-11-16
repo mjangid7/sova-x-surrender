@@ -1,8 +1,9 @@
+import { PageHero } from "@/components/page";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { format } from "@surrender/shared";
-import { Body, Button, ErrorText, Screen, Title } from "@/components/ui";
+import { Body, Button, ErrorText, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
@@ -38,8 +39,7 @@ export default function AcceptInvite() {
   if (!session)
     return (
       <Screen>
-        <Title>{t.titleAnonymous}</Title>
-        <Body>{t.detail}</Body>
+        <PageHero title={t.titleAnonymous} intro={t.detail} />
         <Button label={m.app.getStarted} onPress={() => router.replace("/welcome")} />
       </Screen>
     );
@@ -85,7 +85,7 @@ export default function AcceptInvite() {
 
   return (
     <Screen>
-      <Title>{name ? format(t.title, { name }) : t.titleAnonymous}</Title>
+      <PageHero title={name ? format(t.title, { name }) : t.titleAnonymous} />
       {p?.message ? <Body>“{p.message}”</Body> : null}
       <Body>{t.detail}</Body>
       {unusable ? <ErrorText>{unusable}</ErrorText> : null}

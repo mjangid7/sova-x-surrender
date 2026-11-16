@@ -1,19 +1,10 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { format } from "@surrender/shared";
-import { PlanPrompt, SharedBadge, usErrorText } from "@/components/us";
-import {
-  Body,
-  Button,
-  Card,
-  ErrorText,
-  Field,
-  Heading,
-  Screen,
-  Small,
-  Title,
-} from "@/components/ui";
+import { PlanPrompt, usErrorText } from "@/components/us";
+import { Body, Button, Card, ErrorText, Field, Heading, Screen, Small } from "@/components/ui";
 import { useUsApi, type WeeklyAnswers } from "@/lib/api";
 import { parseIndiaDateTime } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
@@ -46,8 +37,7 @@ export default function WeeklyScreen() {
   if (!data.ok)
     return (
       <Screen>
-        <Title>{t.title}</Title>
-        <Body>{t.detail}</Body>
+        <PageHero title={t.title} intro={t.detail} />
         <PlanPrompt m={m} error={data.error} />
         {data.error.error !== "plan_required" && (
           <ErrorText>{usErrorText(m, data.error)}</ErrorText>
@@ -89,9 +79,7 @@ export default function WeeklyScreen() {
 
   return (
     <Screen>
-      <Title>{t.title}</Title>
-      <SharedBadge label={m.us.bothSee} />
-      <Body>{t.detail}</Body>
+      <PageHero title={t.title} who="shared" intro={t.detail} />
       {w.completedAt ? (
         <Body>{t.done}</Body>
       ) : (

@@ -1,9 +1,10 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { format } from "@surrender/shared";
 import { usErrorText } from "@/components/us";
-import { Body, Button, ErrorText, Field, Screen, Small, Title } from "@/components/ui";
+import { Body, Button, ErrorText, Field, Screen, Small } from "@/components/ui";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { usKeys } from "@/lib/queries";
@@ -42,8 +43,7 @@ export default function InviteScreen() {
 
   return (
     <Screen>
-      <Title>{t.title}</Title>
-      <Body>{t.detail}</Body>
+      <PageHero title={t.title} intro={t.detail} />
       <Field
         label={t.messageLabel}
         value={message}
