@@ -66,17 +66,17 @@ export const temperatureText: Record<
   Temperature,
   { label: string; detail: string; color: string }
 > = {
-  calm: { label: "Calm", detail: "Good moment to keep talking.", color: "#0F766E" },
+  calm: { label: "Calm", detail: "Good moment to keep talking.", color: "#7CC6A6" },
   simmering: {
     label: "Simmering",
     detail: "Words are getting sharper. A softer version may land better.",
-    color: "#7A4E00",
+    color: "#E9C85A",
   },
   flooded: {
     label: "Flooded",
     detail:
       "This looks like a moment to pause. Twenty minutes apart usually helps more than one more message.",
-    color: "#7A1F3D",
+    color: "#E36F5F",
   },
 };
 

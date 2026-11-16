@@ -9,11 +9,12 @@ import {
   type ReactNode,
 } from "react";
 import { AppState, View } from "react-native";
-import { Body, Button, Title } from "@/components/ui";
+import { Button, Title } from "@/components/ui";
 import { canLock, unlock } from "./device";
 import { useI18n } from "./i18n";
 import { storage } from "./storage";
 import { colors } from "./theme";
+import { Icon } from "@/components/icons";
 
 const KEY = "surrender.app-lock";
 
@@ -90,7 +91,7 @@ export function LockProvider({ children }: { children: ReactNode }) {
           }}
         >
           <Title>{m.me.settings.locked}</Title>
-          <Body muted>🔒</Body>
+          <Icon name="lock" size={40} color={colors.primary} />
           <Button label={m.me.settings.unlock} onPress={() => void tryUnlock()} />
         </View>
       ) : (

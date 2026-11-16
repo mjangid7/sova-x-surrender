@@ -1,5 +1,7 @@
+import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
+import { Serif, VoiceAnswer } from "@/components/kit";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, space } from "@/lib/theme";
 import {
@@ -16,6 +18,7 @@ import { Callout, PreviewScreen } from "@/preview/ui";
 /** The double-blind daily question (Closer, Knowly): answers unlock only when both reply. */
 export default function Question() {
   const { state, update } = usePreview();
+  const { voice } = useLocalSearchParams<{ voice?: string }>();
   const index = daysBetween("2026-01-01", today()) % questions.length;
   const [answer, setAnswer] = useState("");
   const [search, setSearch] = useState("");
@@ -37,14 +40,14 @@ export default function Question() {
     <PreviewScreen
       title="Today's question"
       who="shared"
-      intro="Each answers privately. Nothing shows until you both have."
+      intro="Say it or type it. Nothing shows until you both answer."
     >
       <Card>
-        <Heading>{questions[index]}</Heading>
+        <Serif size={24}>{questions[index] ?? ""}</Serif>
         {!mine ? (
           <>
             <Small>{PARTNER} has answered · hidden until you reply</Small>
-            <Field label="Your answer" value={answer} onChangeText={setAnswer} multiline />
+            <VoiceAnswer value={answer} onChange={setAnswer} autoStart={voice === "1"} />
             <Button
               label="Lock in my answer"
               disabled={!answer.trim()}

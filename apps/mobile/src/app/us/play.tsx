@@ -5,6 +5,7 @@ import { colors, font, radius, space } from "@/lib/theme";
 import { PARTNER, ideas, knowMe, likelyCards, partnerIdeaYes } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { Icon } from "@/components/icons";
 
 /**
  * Play: a shared-yes idea deck with "Not for me" and a dice roll (UnityPulse), and games to
@@ -109,7 +110,7 @@ export default function Play() {
               transform: [{ rotate: rolling ? "25deg" : "0deg" }],
             }}
           >
-            <Text style={{ fontSize: 48, color: colors.surface }}>{rolling ? "⚄" : "⚃"}</Text>
+            <Icon name="dice" size={48} color={colors.onPrimary} />
           </View>
           <Button
             label="Let the dice decide tonight"

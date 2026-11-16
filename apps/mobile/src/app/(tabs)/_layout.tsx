@@ -1,12 +1,19 @@
 import { Redirect, Tabs } from "expo-router";
-import { Platform, Text } from "react-native";
+import { Platform } from "react-native";
+import { Icon, type IconName } from "@/components/icons";
 import { useAuth } from "@/lib/auth";
 import { config } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { useProfile } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
 
-const icons: Record<string, string> = { today: "☀", coach: "✦", grow: "❖", us: "♡", match: "◇" };
+const icons: Record<string, IconName> = {
+  today: "sun",
+  coach: "book",
+  grow: "sprout",
+  us: "people",
+  match: "heart",
+};
 
 /** The signed-in app. Anyone without a session goes back to the welcome screen, and a new member to onboarding. */
 export default function TabsLayout() {
@@ -23,16 +30,14 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.ground,
+          backgroundColor: "#141A24",
+          borderTopColor: colors.line,
           // The browser has no safe area below the tab bar, so give the labels room.
           ...(Platform.OS === "web" ? { height: 64, paddingBottom: 8, paddingTop: 6 } : {}),
         },
         tabBarLabelStyle: { fontFamily: font.bodySemibold, fontSize: 12 },
         tabBarIcon: ({ color }) => (
-          <Text importantForAccessibility="no" style={{ color, fontSize: 18 }}>
-            {icons[route.name] ?? "•"}
-          </Text>
+          <Icon name={icons[route.name] ?? "sparkle"} color={String(color)} />
         ),
       })}
     >

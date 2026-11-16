@@ -89,11 +89,17 @@ export function Quiz({ m }: { m: Messages }) {
       <fieldset>
         <legend>
           <span className="area">{m.quiz.areas[area]}</span>
-          <span className="question">{m.quiz.questions[area]}</span>
+          <span className="question">{m.quiz.scenarios[area]}</span>
         </legend>
         <p className="hint">{m.quiz.hint}</p>
         {question.choices.map((choice) => {
           const text = m.quiz.choices[choice as keyof Messages["quiz"]["choices"]];
+          const scenario =
+            area === "emotional_needs"
+              ? null
+              : m.quiz.scenarioChoices[area][
+                  choice as keyof Messages["quiz"]["scenarioChoices"]["money"]
+                ];
           return (
             <label
               key={choice}
@@ -111,8 +117,8 @@ export function Quiz({ m }: { m: Messages }) {
                   })
                 }
               />
-              <span className="option-label">{text.label}</span>
-              <span className="option-detail">{text.detail}</span>
+              <span className="option-label">{scenario ?? text.label}</span>
+              <span className="option-detail">{scenario ? text.label : text.detail}</span>
             </label>
           );
         })}

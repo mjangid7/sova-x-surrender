@@ -25,7 +25,7 @@ export function CoolingPanel(props: { draft: string; onSend(text: string): void;
     <Card>
       <Heading>Before this goes to {PARTNER}</Heading>
       <PreviewNote text="Preview" />
-      <Small>🔒 Only you see this. Your draft hasn't been sent.</Small>
+      <Small>Only you see this. Your draft hasn't been sent.</Small>
       <Text style={{ fontFamily: font.bodySemibold, color: temp.color }}>
         {temp.label} · {temp.detail}
       </Text>
@@ -100,7 +100,7 @@ export function LineAssist({
                   overflow: "hidden",
                 }}
               >
-                ⚑ {t.label}
+                {t.label}
               </Text>
             </Pressable>
           ))}
@@ -109,7 +109,7 @@ export function LineAssist({
           .filter((t) => t.id === open)
           .map((t) => (
             <Small key={t.id}>
-              🔒 {t.why} {t.underneath}
+              {t.why} {t.underneath}
             </Small>
           ))}
       </View>
@@ -119,7 +119,7 @@ export function LineAssist({
     <View style={{ alignSelf: "flex-start", maxWidth: "85%" }}>
       {open ? (
         <Small>
-          🔒 {PARTNER} may be feeling unseen more than angry. Underneath this is probably a need to
+          {PARTNER} may be feeling unseen more than angry. Underneath this is probably a need to
           matter and to be asked.
         </Small>
       ) : (
@@ -158,7 +158,7 @@ export function TalkRating({ topicId }: { topicId: string }) {
   const rating = state.ratings[topicId];
   return (
     <View style={{ gap: space.xs }}>
-      <Small>🔒 How did this conversation go, for you?</Small>
+      <Small>How did this conversation go, for you?</Small>
       <Chips>
         {["Worse", "Same", "Better"].map((label, i) => (
           <Chip
@@ -190,7 +190,7 @@ export function AgreementAttachments({ agreementId }: { agreementId: string }) {
         <Small>Add a budget, a rota or a schedule that goes with this agreement.</Small>
       )}
       {files.map((f) => (
-        <Body key={f}>📎 {f}</Body>
+        <Body key={f}>· {f}</Body>
       ))}
       <Button
         label="Attach a file"

@@ -1,7 +1,8 @@
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { format, lessonMinutes } from "@surrender/shared";
-import { Body, Screen, Small, Title, styles } from "@/components/ui";
+import { Icon } from "@/components/icons";
+import { Heading, Screen, Small, styles } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
 import { useLessonProgress, useLessons } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
@@ -23,8 +24,7 @@ export default function Grow() {
   return (
     <Screen>
       {config.previewEnabled && <GrowSections />}
-      <Title>{m.app.learnTitle}</Title>
-      <Body muted>{t.intro}</Body>
+      <Heading>{m.app.learnTitle}</Heading>
       <Small>{format(t.progress, { done })}</Small>
       {(lessons ?? []).map((lesson) => {
         const isDone = completed.has(lesson.id);
@@ -36,16 +36,24 @@ export default function Grow() {
             onPress={() => router.push({ pathname: "/lesson/[id]", params: { id: lesson.id } })}
             style={[styles.card, { flexDirection: "row", alignItems: "center", gap: 16 }]}
           >
-            <Text
+            <View
               style={{
-                fontFamily: font.heading,
-                fontSize: 22,
-                color: isDone ? colors.textSecondary : colors.primary,
-                width: 32,
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: isDone ? colors.alignedBackground : colors.surfaceRaised,
               }}
             >
-              {isDone ? "✓" : lesson.position}
-            </Text>
+              {isDone ? (
+                <Icon name="check" size={18} color={colors.aligned} />
+              ) : (
+                <Text style={{ fontFamily: font.heading, fontSize: 16, color: colors.primary }}>
+                  {lesson.position}
+                </Text>
+              )}
+            </View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: font.bodySemibold, fontSize: 16, color: colors.text }}>
                 {lesson.title}

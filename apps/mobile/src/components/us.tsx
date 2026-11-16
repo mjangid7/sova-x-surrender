@@ -4,13 +4,17 @@ import type { Messages } from "@surrender/shared";
 import type { UsError } from "@/lib/api";
 import { colors, font, radius, space } from "@/lib/theme";
 import { Button, Small } from "./ui";
+import { Icon } from "@/components/icons";
 
 /** "You both see this", on every shared screen, the counterpart of PrivateBadge. */
 export function SharedBadge({ label }: { label: string }) {
   return (
-    <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: colors.textSecondary }}>
-      👥 {label}
-    </Text>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+      <Icon name="people" size={15} color={colors.textSecondary} />
+      <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: colors.textSecondary }}>
+        {label}
+      </Text>
+    </View>
   );
 }
 

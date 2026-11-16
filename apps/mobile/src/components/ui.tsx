@@ -10,6 +10,8 @@ import {
   type TextInputProps,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Icon } from "@/components/icons";
+import { VoiceField } from "@/components/kit";
 import { colors, font, radius, space } from "@/lib/theme";
 
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
@@ -74,7 +76,7 @@ export function Button(props: {
       ]}
     >
       {props.busy ? (
-        <ActivityIndicator color={quiet ? colors.primary : colors.surface} />
+        <ActivityIndicator color={quiet ? colors.primary : colors.onPrimary} />
       ) : (
         <Text style={[styles.buttonText, quiet && { color: colors.primary }]}>{props.label}</Text>
       )}
@@ -82,8 +84,19 @@ export function Button(props: {
   );
 }
 
-export function Field(props: TextInputProps & { label: string }) {
-  const { label, style, ...input } = props;
+/** A text field. Longer answers get a microphone, so people can speak instead of type. */
+export function Field(props: TextInputProps & { label: string; voice?: boolean }) {
+  const { label, style, voice, ...input } = props;
+  if ((voice ?? !!props.multiline) && props.onChangeText && typeof props.value === "string")
+    return (
+      <VoiceField
+        label={label}
+        style={style}
+        {...input}
+        value={props.value}
+        onChangeText={props.onChangeText}
+      />
+    );
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -135,11 +148,21 @@ export function Choice(props: {
       onPress={props.onPress}
       style={[styles.choice, props.selected && styles.choiceSelected]}
     >
-      <Text style={[styles.choiceLabel, props.selected && { color: colors.primary }]}>
-        {props.kind === "checkbox" ? (props.selected ? "☑ " : "☐ ") : ""}
-        {props.label}
-      </Text>
-      {props.detail ? <Text style={styles.small}>{props.detail}</Text> : null}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: space.md }}>
+        <View
+          style={[
+            styles.choiceMark,
+            props.kind === "checkbox" && { borderRadius: 6 },
+            props.selected && { backgroundColor: colors.primary, borderColor: colors.primary },
+          ]}
+        >
+          {props.selected && <Icon name="check" size={14} color={colors.onPrimary} stroke={3} />}
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={styles.choiceLabel}>{props.label}</Text>
+          {props.detail ? <Text style={styles.small}>{props.detail}</Text> : null}
+        </View>
+      </View>
     </Pressable>
   );
 }
@@ -147,16 +170,23 @@ export function Choice(props: {
 /** "Only you see this", shown on every private screen. */
 export function PrivateBadge({ label }: { label: string }) {
   return (
-    <Text style={styles.badge} accessibilityRole="text">
-      🔒 {label}
-    </Text>
+    <View style={styles.badge} accessibilityRole="text" accessibilityLabel={label}>
+      <Icon name="lock" size={13} color={colors.textSecondary} />
+      <Text style={styles.badgeText}>{label}</Text>
+    </View>
   );
 }
 
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.ground },
   content: { padding: space.xl, gap: space.lg, flexGrow: 1 },
-  title: { fontFamily: font.heading, fontSize: 28, lineHeight: 34, color: colors.text },
+  title: {
+    fontFamily: font.heading,
+    fontSize: 28,
+    lineHeight: 34,
+    letterSpacing: -0.5,
+    color: colors.text,
+  },
   body: { fontFamily: font.body, fontSize: 16, lineHeight: 24, color: colors.text },
   muted: { color: colors.textSecondary },
   error: { fontFamily: font.bodySemibold, fontSize: 15, color: colors.primary },
@@ -171,7 +201,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: space.xl,
   },
   buttonQuiet: { backgroundColor: "transparent" },
-  buttonText: { fontFamily: font.bodySemibold, fontSize: 16, color: colors.surface },
+  buttonText: { fontFamily: font.bodySemibold, fontSize: 16, color: colors.onPrimary },
   disabled: { opacity: 0.5 },
   field: { gap: space.xs },
   label: { fontFamily: font.bodySemibold, fontSize: 15, color: colors.text },
@@ -179,7 +209,7 @@ export const styles = StyleSheet.create({
     minHeight: 52,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.textSecondary,
+    borderColor: colors.line,
     backgroundColor: colors.surface,
     paddingHorizontal: space.lg,
     fontFamily: font.body,
@@ -190,21 +220,30 @@ export const styles = StyleSheet.create({
   small: { fontFamily: font.body, fontSize: 14, lineHeight: 20, color: colors.textSecondary },
   badge: {
     alignSelf: "flex-start",
-    fontFamily: font.bodySemibold,
-    fontSize: 13,
-    color: colors.textSecondary,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
     backgroundColor: colors.surface,
     borderRadius: radius.pill,
     paddingHorizontal: space.md,
     paddingVertical: space.xs,
-    overflow: "hidden",
+  },
+  badgeText: { fontFamily: font.bodySemibold, fontSize: 13, color: colors.textSecondary },
+  choiceMark: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: colors.line,
+    alignItems: "center",
+    justifyContent: "center",
   },
   choice: {
     minHeight: 52,
-    borderRadius: radius.md,
     borderWidth: 2,
     borderColor: colors.surface,
     backgroundColor: colors.surface,
+    borderRadius: 18,
     padding: space.lg,
     justifyContent: "center",
     gap: 2,
@@ -213,7 +252,7 @@ export const styles = StyleSheet.create({
   choiceLabel: { fontFamily: font.bodySemibold, fontSize: 16, color: colors.text },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: 24,
     padding: space.xl,
     gap: space.sm,
   },

@@ -66,6 +66,15 @@ In a browser: there are no push notifications or reminders, no app lock, sharing
 
 Every feature in the [super app plan](docs/08-super-app-plan.md) is in the app as UI with sample data and no backend: rituals and a streak heatmap, daily wisdom and the nightly review on Today; coach tools such as second opinion, calm down and help me reply on Coach; paths, feelings, the 21-day goal, the love profile, visits left and cycle care on Grow; and the daily question, circles, the cooling-off step in topics, in-person and voice sessions, play, little things and more on Us. Screens are marked "Preview · sample data", and the sample data lives only on the device (`apps/mobile/src/preview`).
 
+#### The redesign
+
+The app is dark, visual and voice-first:
+
+- **Coach has three parts.** Learn has 36 illustrated stories in six tracks (talk, money, family, home, intimacy and trust). Each story ends with a lesson on what was really going on, and a "practise it out loud" drill. Talk is the private coach chat, and Practise holds the coach tools and drills.
+- **Every free-text answer has a microphone.** The browser listens in English, Hindi or Hinglish (`apps/mobile/src/lib/voice.ts`). On native apps the keyboard's own microphone is used.
+- **Questions are real moments.** The love profile asks scenario, this-or-that and scale questions and shows a radar against your partner. The expectations quiz opens each area with a scenario and gives three distinct answers.
+- **Pictures over paragraphs.** Shared parts such as rings, the temperature dial, the radar and story scenes are in `apps/mobile/src/components/kit.tsx`. Story content is in `apps/mobile/src/learn`.
+
 The preview is on in development mode (no Supabase) and off when Supabase is configured. `EXPO_PUBLIC_PREVIEW_FEATURES=true` turns it on with Supabase, and `false` turns it off everywhere.
 
 #### Running it in Docker

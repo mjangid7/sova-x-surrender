@@ -216,9 +216,27 @@ function TopicRow({ topic, partner }: { topic: TopicSummary; partner: string }) 
       accessibilityRole="button"
       accessibilityLabel={`${topic.title}. ${status}`}
       onPress={() => router.push(`/us/topic/${topic.id}`)}
-      style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderColor: colors.ground }}
+      style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderColor: colors.line }}
     >
       <Body>{topic.title}</Body>
+      <View style={{ flexDirection: "row", gap: 4, marginVertical: 6 }}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <View
+            key={n}
+            style={{
+              flex: 1,
+              height: 4,
+              borderRadius: 2,
+              backgroundColor:
+                topic.status === "agreed" || n < topic.step
+                  ? colors.aligned
+                  : n === topic.step && topic.status === "open"
+                    ? colors.primary
+                    : colors.line,
+            }}
+          />
+        ))}
+      </View>
       <Small>{status}</Small>
     </Pressable>
   );
@@ -231,7 +249,7 @@ function AgreementRow({ agreement }: { agreement: Agreement }) {
       accessibilityRole="button"
       accessibilityLabel={`${agreement.title}. ${m.us.agreement.statuses[agreement.status]}`}
       onPress={() => router.push(`/us/agreement/${agreement.id}`)}
-      style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderColor: colors.ground }}
+      style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderColor: colors.line }}
     >
       <Body>{agreement.title}</Body>
       <Small>{m.us.agreement.statuses[agreement.status]}</Small>

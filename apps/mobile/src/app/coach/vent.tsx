@@ -5,6 +5,7 @@ import { Body, Button, Heading, Small } from "@/components/ui";
 import { colors, font, radius } from "@/lib/theme";
 import { ventSample } from "@/preview/content";
 import { Callout, PreviewScreen } from "@/preview/ui";
+import { Icon } from "@/components/icons";
 
 /** Talk it out: spoken venting turned into calm talking points (Rezon, Path's voice check-in). */
 export default function Vent() {
@@ -42,11 +43,15 @@ export default function Vent() {
           justifyContent: "center",
         }}
       >
-        <Text style={{ fontSize: 40 }}>🎙</Text>
+        <Icon
+          name={state === "recording" ? "stop" : "mic"}
+          size={40}
+          color={state === "recording" ? colors.onPrimary : colors.primary}
+        />
         <Text
           style={{
             fontFamily: font.bodySemibold,
-            color: state === "recording" ? colors.surface : colors.primary,
+            color: state === "recording" ? colors.onPrimary : colors.primary,
           }}
         >
           {state === "recording" ? `0:${String(secs).padStart(2, "0")} · Stop` : "Tap to talk"}

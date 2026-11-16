@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { format } from "@surrender/shared";
@@ -7,7 +7,6 @@ import {
   Body,
   Button,
   Card,
-  Choice,
   ErrorText,
   Field,
   Heading,
@@ -16,11 +15,10 @@ import {
   Small,
   Title,
 } from "@/components/ui";
+import { MoodDots } from "@/components/kit";
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { keys, useCheckins } from "@/lib/queries";
-
-const MOODS = ["1", "2", "3", "4", "5"] as const;
 
 /** The two-minute daily check-in: how you are, what is on your mind, and a short reply. */
 export default function Checkin() {
@@ -29,7 +27,9 @@ export default function Checkin() {
   const api = useApi();
   const queryClient = useQueryClient();
   const { data } = useCheckins();
-  const [mood, setMood] = useState<number | null>(null);
+  const params = useLocalSearchParams<{ mood?: string }>();
+  const preset = Number(params.mood);
+  const [mood, setMood] = useState<number | null>(preset >= 1 && preset <= 5 ? preset : null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -73,16 +73,7 @@ export default function Checkin() {
       ) : (
         <>
           <Heading>{t.moodQuestion}</Heading>
-          <View accessibilityRole="radiogroup" style={{ gap: 8 }}>
-            {MOODS.map((value) => (
-              <Choice
-                key={value}
-                label={t.moods[value]}
-                selected={mood === Number(value)}
-                onPress={() => setMood(Number(value))}
-              />
-            ))}
-          </View>
+          <MoodDots value={mood} onChange={setMood} labels={t.moods} />
           <Field
             label={t.noteQuestion}
             placeholder={t.notePlaceholder}

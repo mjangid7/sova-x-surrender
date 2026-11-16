@@ -28,7 +28,7 @@ export default function Mood() {
           {PARTNER} · 2 hours ago
         </Text>
         <Text style={{ fontFamily: font.heading, color: colors.surface, fontSize: 28 }}>
-          ⚡ Stressed, be gentle
+          Stressed, be gentle
         </Text>
         <Text style={{ fontFamily: font.body, color: colors.surface }}>
           “Big review tomorrow. Dinner at 9?”
