@@ -12,6 +12,7 @@ import {
 import { Steps } from "@/components/page";
 import { Body, Button, Choice, ErrorText, Field, Heading, Screen, Title } from "@/components/ui";
 import { useApi } from "@/lib/api";
+import { DateOfBirthField } from "@/components/dob-field";
 import { isAdult, parseBirthDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 import { keys } from "@/lib/queries";
@@ -109,14 +110,13 @@ export default function Onboarding() {
         <>
           <Title>{t.dobTitle}</Title>
           <Body muted>{t.dobHint}</Body>
-          <Field
+          <DateOfBirthField
             label={t.dobLabel}
             value={dob}
-            onChangeText={setDob}
-            placeholder="DD-MM-YYYY"
-            keyboardType="numbers-and-punctuation"
-            autoComplete="birthdate-full"
-            maxLength={10}
+            onChange={setDob}
+            invalidText={t.dobInvalid}
+            pickLabel={t.dobPick}
+            doneLabel={t.dobDone}
             autoFocus
           />
         </>
@@ -164,9 +164,7 @@ export default function Onboarding() {
           label={m.me.next}
           onPress={next}
           disabled={
-            (step === 1 && !name.trim()) ||
-            (step === 2 && dob.length < 8) ||
-            (step === 3 && !status)
+            (step === 1 && !name.trim()) || (step === 2 && !birthDate) || (step === 3 && !status)
           }
         />
       ) : (
