@@ -243,6 +243,8 @@ export const en = {
       dobHint: "Surrender is for adults aged 18 and over.",
       dobLabel: "Date of birth (DD-MM-YYYY)",
       dobInvalid: "Enter a real date, like 02-04-1995.",
+      dobPick: "Pick from a calendar",
+      dobDone: "Done",
       underAge:
         "Surrender is only for adults aged 18 and over, so we can't create an account for you. If something is worrying you, Childline is free on 1098.",
       statusTitle: "Where are you in relationships?",

@@ -2,10 +2,9 @@ import { Redirect, Tabs } from "expo-router";
 import { Platform } from "react-native";
 import { Icon, type IconName } from "@/components/icons";
 import { useAuth } from "@/lib/auth";
-import { config } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { useProfile } from "@/lib/queries";
-import { useLifeStage } from "@/lib/stage";
+import { useLifeStage, useMatchVisible } from "@/lib/stage";
 import { colors, font } from "@/lib/theme";
 
 const icons: Record<string, IconName> = {
@@ -22,6 +21,7 @@ export default function TabsLayout() {
   const { m } = useI18n();
   const profile = useProfile();
   const { look } = useLifeStage();
+  const matchVisible = useMatchVisible();
   if (session === null) return <Redirect href="/welcome" />;
   // A new member finishes onboarding first.
   if (profile.isSuccess && profile.data === null) return <Redirect href="/onboarding" />;
@@ -47,10 +47,10 @@ export default function TabsLayout() {
       <Tabs.Screen name="coach" options={{ title: m.app.tabs.coach }} />
       <Tabs.Screen name="grow" options={{ title: m.app.tabs.grow }} />
       <Tabs.Screen name="us" options={{ title: m.app.tabs.us }} />
-      {/* Match is Release 3, hidden unless switched on for this build. */}
+      {/* Match is Release 3: hidden unless switched on, and never shown to the engaged or married. */}
       <Tabs.Screen
         name="match"
-        options={{ title: m.match.title, ...(config.matchEnabled ? {} : { href: null }) }}
+        options={{ title: m.match.title, ...(matchVisible ? {} : { href: null }) }}
       />
     </Tabs>
   );

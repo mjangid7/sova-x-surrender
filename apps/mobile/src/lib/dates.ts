@@ -12,6 +12,23 @@ export function parseBirthDate(input: string, today = new Date()): string | null
   return date.toISOString().slice(0, 10);
 }
 
+/**
+ * Formats what someone types into DD-MM-YYYY as they type: "11121995" shows "11-12-1995".
+ * Only digits count, so pasted dates with / or . and deleting a dash both behave.
+ */
+export function formatBirthDateInput(input: string): string {
+  const digits = input.replace(/\D/g, "").slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+}
+
+/** YYYY-MM-DD as DD-MM-YYYY, for showing a stored or picked date in the field. */
+export function displayBirthDate(iso: string): string {
+  const [y, m, d] = iso.split("-");
+  return `${d}-${m}-${y}`;
+}
+
 export function isAdult(dateOfBirth: string, today = new Date()): boolean {
   return ageOn(dateOfBirth, today) >= MINIMUM_AGE;
 }

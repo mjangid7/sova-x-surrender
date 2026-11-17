@@ -6,9 +6,10 @@ import { useMatchApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { matchPurchasesFor } from "@/lib/purchases";
 import { useMatchStatus } from "@/lib/queries";
+import { withMatchGate } from "@/components/match-gate";
 
 /** Match membership: one price per gender, the same features for everyone. */
-export default function Membership() {
+function Membership() {
   const { m } = useI18n();
   const t = m.match.membership;
   const api = useMatchApi();
@@ -52,3 +53,5 @@ export default function Membership() {
     </Screen>
   );
 }
+
+export default withMatchGate(Membership);

@@ -6,6 +6,7 @@ import {
   stageFromStatus,
   type Stage,
 } from "@surrender/shared/engine";
+import { config } from "@/lib/config";
 import { useProfile } from "@/lib/queries";
 import { looks, type Look } from "@/lib/look";
 import { today } from "@/preview/content";
@@ -19,6 +20,20 @@ export interface LifeStage {
   checkDue: boolean;
   /** True when the member picked the stage (not guessed from the profile). */
   chosen: boolean;
+  /** Engaged or married (or picked a settling/committed stage): already with someone. */
+  inRelationship: boolean;
+}
+
+const TAKEN: readonly RelationshipStatus[] = ["engaged", "married"];
+const TAKEN_STAGES: readonly Stage[] = ["settling", "committed"];
+
+/**
+ * Whether Match (meeting new people) is open to this member. It is off for the build unless
+ * switched on, and always off for someone already engaged or married: they get Us instead.
+ */
+export function useMatchVisible(): boolean {
+  const { inRelationship } = useLifeStage();
+  return config.matchEnabled && !inRelationship;
 }
 
 /** The member's age and stage, which pick the feed, the look and the coach's focus. */
@@ -36,5 +51,8 @@ export function useLifeStage(): LifeStage {
     look: looks[bandOf(age)],
     checkDue: stageCheckDue(saved?.askedAt, today()),
     chosen: !!saved,
+    inRelationship:
+      TAKEN.includes(profile?.relationship_status as RelationshipStatus) ||
+      (!!saved && TAKEN_STAGES.includes(saved.stage)),
   };
 }
