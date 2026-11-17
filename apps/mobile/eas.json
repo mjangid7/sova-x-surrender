@@ -6,6 +6,12 @@
       "distribution": "internal",
       "environment": "development"
     },
+    "preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "android": { "buildType": "apk" },
+      "ios": { "simulator": false }
+    },
     "staging": { "distribution": "internal", "channel": "staging", "environment": "preview" },
     "production": { "channel": "production", "autoIncrement": true, "environment": "production" }
   },
