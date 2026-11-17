@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon } from "@/components/icons";
 import { IconButton, Kicker, Scene, Serif } from "@/components/kit";
 import { Button } from "@/components/ui";
+import { useCelebrate, useDaily } from "@/components/celebrate";
 import { GuidePlan } from "@/components/guide-plan";
 import { nextStory, storyById, trackOf, type Story } from "@/learn/stories";
 import { useLifeStage } from "@/lib/stage";
@@ -214,6 +215,8 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
   const track = trackOf(story.track);
   const next = nextStory(story);
   const { look } = useLifeStage();
+  const { celebrate } = useCelebrate();
+  const daily = useDaily();
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: colors.ground }}
@@ -336,6 +339,7 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
           accessibilityRole="button"
           onPress={() => {
             props.onFinish();
+            daily.mark("story");
             router.replace({ pathname: "/practice/[id]", params: { id: story.id } });
           }}
           style={({ pressed }) => ({
@@ -355,12 +359,27 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
           </Text>
         </Pressable>
         <Button
-          label={next ? `Next story: ${next.title.replace(/[“”]/g, "")}` : "Save and finish"}
+          label="Finish story"
           variant="quiet"
+          icon="check"
           onPress={() => {
             props.onFinish();
-            if (next) router.replace({ pathname: "/story/[id]", params: { id: next.id } });
-            else close();
+            celebrate({
+              title: "Story finished",
+              line: `One idea to carry today: ${lesson.title}.`,
+              icon: "book",
+              daily: "story",
+              onDone: close,
+              ...(next
+                ? {
+                    next: {
+                      label: `Next: ${next.title.replace(/[“”]/g, "")}`,
+                      onPress: () =>
+                        router.replace({ pathname: "/story/[id]", params: { id: next.id } }),
+                    },
+                  }
+                : {}),
+            });
           }}
         />
       </ScrollView>

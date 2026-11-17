@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -14,7 +15,6 @@ import {
   Heading,
   Screen,
   Small,
-  Title,
 } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -65,7 +65,7 @@ export default function Settings() {
 
   return (
     <Screen>
-      <Title>{m.app.settings}</Title>
+      <PageHero title={m.app.settings} />
       {session && (
         <Small>{format(m.app.signedInAs, { phone: displayIndianMobile(session.phone) })}</Small>
       )}

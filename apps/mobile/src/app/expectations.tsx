@@ -1,3 +1,4 @@
+import { PageHero, Steps } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -11,10 +12,8 @@ import {
   ErrorText,
   Field,
   Heading,
-  PrivateBadge,
   Screen,
   Small,
-  Title,
 } from "@/components/ui";
 import { type IconName } from "@/components/icons";
 import { Kicker, OptionCard, Serif } from "@/components/kit";
@@ -90,8 +89,7 @@ export default function Expectations() {
   if (area === null || !draft) {
     return (
       <Screen>
-        <Title>{t.title}</Title>
-        <PrivateBadge label={m.me.onlyYou} />
+        <PageHero title={t.title} who="private" />
         <Small>{format(t.progress, { done: answered.size })}</Small>
         {expectationAreas.map((a) => {
           const answer = answered.get(a);
@@ -123,9 +121,11 @@ export default function Expectations() {
   const isDescribed = draft.area === "emotional_needs";
   return (
     <Screen>
-      <Small>
-        {format(m.me.step, { current: expectationAreas.indexOf(draft.area) + 1, total: 7 })}
-      </Small>
+      <Steps
+        current={expectationAreas.indexOf(draft.area) + 1}
+        total={7}
+        label={format(m.me.step, { current: expectationAreas.indexOf(draft.area) + 1, total: 7 })}
+      />
       <Kicker>{m.quiz.areas[draft.area]}</Kicker>
       <Serif size={26}>{m.quiz.scenarios[draft.area]}</Serif>
       <Small>{m.quiz.questions[draft.area]}</Small>

@@ -1,10 +1,11 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { format } from "@surrender/shared";
-import { SharedBadge, usErrorText } from "@/components/us";
-import { Button, Choice, ErrorText, Field, Screen, Small, Title } from "@/components/ui";
+import { usErrorText } from "@/components/us";
+import { Button, Choice, ErrorText, Field, Screen, Small } from "@/components/ui";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { space } from "@/lib/theme";
@@ -39,8 +40,7 @@ export default function NewAgreement() {
 
   return (
     <Screen>
-      <Title>{t.newTitle}</Title>
-      <SharedBadge label={m.us.bothSee} />
+      <PageHero title={t.newTitle} who="shared" />
       <Field label={t.titleLabel} value={title} onChangeText={setTitle} maxLength={120} />
       <Field label={t.bodyLabel} value={body} onChangeText={setBody} multiline maxLength={2000} />
       <Small>{t.reviewIn}</Small>

@@ -1,9 +1,10 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { expectationAreas, type ExpectationArea } from "@surrender/shared";
-import { PlanPrompt, SharedBadge, SharedLine, usErrorText } from "@/components/us";
-import { Body, Button, ErrorText, Field, Screen, Title } from "@/components/ui";
+import { PlanPrompt, SharedLine, usErrorText } from "@/components/us";
+import { Body, Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useUsApi, type UsError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { config } from "@/lib/config";
@@ -55,8 +56,7 @@ export default function NewTopic() {
 
   return (
     <Screen>
-      <Title>{t.newTitle}</Title>
-      <SharedBadge label={m.us.bothSee} />
+      <PageHero title={t.newTitle} who="shared" />
       <Field label={t.titleLabel} value={title} onChangeText={setTitle} maxLength={120} />
       <Field
         label={t.messageLabel}

@@ -1,8 +1,9 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
-import { Button, Choice, ErrorText, Field, Heading, Screen, Title } from "@/components/ui";
+import { Button, Choice, ErrorText, Field, Heading, Screen } from "@/components/ui";
 import { useMatchApi, type MatchProfile } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMatchStatus } from "@/lib/queries";
@@ -80,7 +81,7 @@ function Form(props: {
 
   return (
     <Screen>
-      <Title>{t.title}</Title>
+      <PageHero title={t.title} />
       <Field label={t.city} value={city} onChangeText={setCity} autoCapitalize="words" />
       <Heading>{t.gender}</Heading>
       <View style={{ gap: space.sm }}>

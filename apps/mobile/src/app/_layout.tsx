@@ -7,6 +7,8 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { CelebrateProvider } from "@/components/celebrate";
+import { LookProvider } from "@/lib/look-context";
 import { StatusBar } from "expo-status-bar";
 import { Platform, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -45,17 +47,22 @@ export default function RootLayout() {
           <AuthProvider>
             <LockProvider>
               <PreviewProvider>
-                <StatusBar style="light" />
-                <View style={{ flex: 1, backgroundColor: colors.ground }}>
-                  <View style={webFrame}>
-                    <Stack
-                      screenOptions={{
-                        headerShown: false,
-                        contentStyle: { backgroundColor: colors.ground },
-                      }}
-                    />
+                <LookProvider>
+                  <StatusBar style="light" />
+                  <View style={{ flex: 1, backgroundColor: colors.ground }}>
+                    <View style={webFrame}>
+                      <CelebrateProvider>
+                        <Stack
+                          screenOptions={{
+                            headerShown: false,
+                            contentStyle: { backgroundColor: colors.ground },
+                            animation: "slide_from_right",
+                          }}
+                        />
+                      </CelebrateProvider>
+                    </View>
                   </View>
-                </View>
+                </LookProvider>
               </PreviewProvider>
             </LockProvider>
           </AuthProvider>

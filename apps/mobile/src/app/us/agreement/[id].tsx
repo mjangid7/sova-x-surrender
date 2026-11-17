@@ -1,19 +1,10 @@
+import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { format } from "@surrender/shared";
-import { PlanPrompt, SharedBadge, usErrorText } from "@/components/us";
-import {
-  Body,
-  Button,
-  Card,
-  ErrorText,
-  Field,
-  Heading,
-  Screen,
-  Small,
-  Title,
-} from "@/components/ui";
+import { PlanPrompt, usErrorText } from "@/components/us";
+import { Body, Button, Card, ErrorText, Field, Heading, Screen, Small } from "@/components/ui";
 import { useUsApi, type UsError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useSpace, useSpaceLive } from "@/lib/queries";
@@ -74,8 +65,7 @@ export default function AgreementScreen() {
 
   return (
     <Screen>
-      <Title>{t.title}</Title>
-      <SharedBadge label={m.us.bothSee} />
+      <PageHero title={t.title} who="shared" />
       {editing ? (
         <>
           <Field label={t.titleLabel} value={title} onChangeText={setTitle} maxLength={120} />

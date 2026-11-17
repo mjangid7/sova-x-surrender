@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { engine, forYou, topics, type Stage, type Topic } from "@surrender/shared/engine";
 import { IconButton, Segmented } from "@/components/kit";
 import { GuideRow, QuestionCard, StageTabs, StoryRow } from "@/components/stage-feed";
+import { Glow } from "@/components/ui";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 import { usePreview } from "@/preview/store";
@@ -59,6 +60,7 @@ export default function Library() {
       style={{ flex: 1, backgroundColor: colors.ground }}
       edges={["top", "left", "right"]}
     >
+      <Glow />
       <FlatList
         data={data}
         keyExtractor={(i) => i.id}

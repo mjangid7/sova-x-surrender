@@ -1,8 +1,10 @@
 import { router, type Href } from "expo-router";
 import { useState, type ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Animated, Pressable, Text, View } from "react-native";
 import { Icon, type IconName } from "@/components/icons";
-import { Screen, Small, Title, styles } from "@/components/ui";
+import { PageHero, SampleNote, Steps } from "@/components/page";
+import { BackButton, Screen, Small, styles, usePressScale } from "@/components/ui";
+import { useLook } from "@/lib/look-context";
 import { colors, font, radius, space } from "@/lib/theme";
 import { dayOffset, today } from "./content";
 
@@ -27,56 +29,26 @@ export function PreviewNote({ text = "Preview · sample data" }: { text?: string
   );
 }
 
+/** Kept for screens that place their own back control. */
 export function BackLink() {
-  return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel="Back"
-      onPress={() => (router.canGoBack() ? router.back() : router.replace("/today"))}
-      hitSlop={12}
-    >
-      <Text style={{ fontFamily: font.bodySemibold, color: colors.primary, fontSize: 15 }}>
-        ‹ Back
-      </Text>
-    </Pressable>
-  );
+  return <BackButton />;
 }
 
-/** A preview screen: back link, title, the preview note and an optional privacy line. */
+/** A preview screen: back button, the page's picture and name, and who sees it. */
 export function PreviewScreen(props: {
   title: string;
   who?: "private" | "shared" | "circle";
   intro?: string;
+  /** For flows: shows "step 2 of 5" as a bar. */
+  steps?: { current: number; total: number };
   children: ReactNode;
 }) {
-  const who =
-    props.who === "private"
-      ? "Only you see this"
-      : props.who === "shared"
-        ? "You both see this"
-        : props.who === "circle"
-          ? "Everyone in this circle sees this"
-          : null;
   return (
     <Screen>
-      <BackLink />
-      <Title>{props.title}</Title>
-      <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap", alignItems: "center" }}>
-        <PreviewNote />
-        {who && (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <Icon
-              name={props.who === "private" ? "lock" : "people"}
-              size={14}
-              color={colors.textSecondary}
-            />
-            <Small>{who}</Small>
-          </View>
-        )}
-      </View>
-      {props.intro && <Small>{props.intro}</Small>}
+      {props.steps && <Steps current={props.steps.current} total={props.steps.total} />}
+      <PageHero title={props.title} intro={props.intro} who={props.who} />
       {props.children}
-      <View style={{ height: space.xl }} />
+      <SampleNote />
     </Screen>
   );
 }
@@ -132,9 +104,9 @@ export function LinkRow(props: {
     >
       <View
         style={{
-          width: 40,
-          height: 40,
-          borderRadius: 12,
+          width: 44,
+          height: 44,
+          borderRadius: 14,
           backgroundColor: colors.surfaceRaised,
           alignItems: "center",
           justifyContent: "center",
@@ -153,37 +125,47 @@ export function LinkRow(props: {
   );
 }
 
-/** A small tappable chip, used for presets, filters and multi-choice answers. */
+/** A tappable chip, used for presets, filters and multi-choice answers. */
 export function Chip(props: { label: string; selected?: boolean; onPress(): void }) {
+  const look = useLook();
+  const press = usePressScale(0.95);
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: !!props.selected }}
-      onPress={props.onPress}
-      style={{
-        borderRadius: radius.pill,
-        borderWidth: 1.5,
-        borderColor: props.selected ? colors.primary : colors.textSecondary,
-        backgroundColor: props.selected ? colors.primary : colors.surface,
-        paddingHorizontal: space.md,
-        paddingVertical: space.sm,
-      }}
-    >
-      <Text
+    <Animated.View style={{ transform: [{ scale: press.scale }] }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ selected: !!props.selected }}
+        onPress={props.onPress}
+        onPressIn={press.onPressIn}
+        onPressOut={press.onPressOut}
         style={{
-          fontFamily: font.bodySemibold,
-          fontSize: 14,
-          color: props.selected ? colors.surface : colors.text,
+          minHeight: 44,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 6,
+          borderRadius: radius.pill,
+          borderWidth: 1.5,
+          borderColor: props.selected ? look.accent : "rgba(255,255,255,0.14)",
+          backgroundColor: props.selected ? look.accent : "rgba(255,255,255,0.05)",
+          paddingHorizontal: space.lg,
         }}
       >
-        {props.label}
-      </Text>
-    </Pressable>
+        {props.selected && <Icon name="check" size={14} color={look.onAccent} stroke={3} />}
+        <Text
+          style={{
+            fontFamily: font.bodySemibold,
+            fontSize: 15,
+            color: props.selected ? look.onAccent : colors.text,
+          }}
+        >
+          {props.label}
+        </Text>
+      </Pressable>
+    </Animated.View>
   );
 }
 
 export function Chips({ children }: { children: ReactNode }) {
-  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>{children}</View>;
+  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>{children}</View>;
 }
 
 export function Tag({

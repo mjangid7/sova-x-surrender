@@ -19,6 +19,7 @@ import {
   Sky,
 } from "@/components/kit";
 import { Body, Button } from "@/components/ui";
+import { DailyThree } from "@/components/celebrate";
 import { GuideRow, QuestionCard, StageCheckBanner, StageChip } from "@/components/stage-feed";
 import { useFeed } from "@/learn/feed";
 import { fromEngine, storyMinutes, storyOfTheDay, trackOf } from "@/learn/stories";
@@ -66,8 +67,8 @@ export default function Today() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }} edges={["left", "right"]}>
       <ScrollView contentContainerStyle={{ paddingBottom: space.xxl }}>
-        <View style={{ minHeight: 210 }}>
-          <Sky part={part} width={w} height={230} stops={look.sky} />
+        <View style={{ minHeight: 300 }}>
+          <Sky part={part} width={w} height={330} stops={look.sky} />
           <SafeAreaView
             edges={["top"]}
             style={{ paddingHorizontal: space.lg, paddingTop: space.md, gap: 4 }}
@@ -109,8 +110,23 @@ export default function Today() {
             <Text style={{ fontFamily: font.body, fontSize: 14, color: "#E1D8EC" }}>
               {look.line[stage]}
             </Text>
-            <View style={{ marginTop: 6 }}>
+            <View style={{ marginTop: 6, gap: 10 }}>
               <StageChip />
+              <DailyThree
+                also={checkins?.doneToday ? ["checkin"] : []}
+                onPress={(kind) =>
+                  kind === "checkin"
+                    ? router.push("/checkin")
+                    : kind === "story"
+                      ? router.push({ pathname: "/story/[id]", params: { id: story.id } })
+                      : feed.questionOfDay
+                        ? router.push({
+                            pathname: "/reflect/[id]",
+                            params: { id: feed.questionOfDay.id },
+                          })
+                        : router.push("/library?kind=questions")
+                }
+              />
             </View>
             {config.previewEnabled && coupled && <PartnerMood />}
           </SafeAreaView>
