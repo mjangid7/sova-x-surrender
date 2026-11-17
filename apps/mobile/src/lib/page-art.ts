@@ -31,6 +31,7 @@ const art: [prefix: string, icon: IconName, tone: Tone][] = [
   ["/grow/cycle", "flower", "rose"],
   ["/grow/direction", "compass", "jade"],
   ["/us/question", "chat", "rose"],
+  ["/us/chat", "chat", "rose"],
   ["/us/mood", "heart", "rose"],
   ["/us/dates", "calendar", "gold"],
   ["/us/play", "dice", "accent2"],

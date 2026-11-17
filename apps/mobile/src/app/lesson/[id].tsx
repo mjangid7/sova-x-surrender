@@ -18,6 +18,7 @@ import {
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { keys, useLessonProgress, useLessons } from "@/lib/queries";
+import { ShareWithPartner } from "@/preview/chat-ui";
 
 /** One module, a section at a time. The last section is the exercise the member answers. */
 export default function LessonScreen() {
@@ -89,7 +90,15 @@ export default function LessonScreen() {
       {error && <ErrorText>{error}</ErrorText>}
       <View style={{ flex: 1 }} />
       {last ? (
-        <Button label={t.finish} onPress={() => void finish()} busy={busy} />
+        <>
+          <Button label={t.finish} onPress={() => void finish()} busy={busy} />
+          <ShareWithPartner
+            share="lesson"
+            id={lesson.id}
+            title={lesson.title}
+            quote={sections[0]?.text ?? ""}
+          />
+        </>
       ) : (
         <Button label={m.me.next} onPress={() => setStep(step + 1)} />
       )}

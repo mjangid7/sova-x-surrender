@@ -4,6 +4,7 @@
  * interface text moves into the translation files when each feature is built for real.
  */
 import type { Stage } from "@surrender/shared/engine";
+import type { ChatMessage } from "./partner-chat";
 
 export const PARTNER = "Meera";
 
@@ -1016,6 +1017,10 @@ export interface PreviewState {
   guideSteps: Record<string, number[]>;
   /** Today's three: check-in, question and story done on `day`. */
   daily: { day: string; done: ("checkin" | "question" | "story")[] } | null;
+  /** Partner chat: null until first opened, then the sample thread plus what was sent. */
+  chat: ChatMessage[] | null;
+  /** When the member last looked at the chat, for the unread count on Us. */
+  chatSeenAt: string | null;
 }
 
 export function initialPreview(): PreviewState {
@@ -1095,5 +1100,7 @@ export function initialPreview(): PreviewState {
     guidesSaved: [],
     guideSteps: {},
     daily: null,
+    chat: null,
+    chatSeenAt: null,
   };
 }
