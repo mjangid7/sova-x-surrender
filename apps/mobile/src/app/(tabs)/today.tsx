@@ -33,6 +33,7 @@ import { colors, font, space } from "@/lib/theme";
 import { PARTNER, daysBetween, defaultRituals, questions, today } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { forgivingStreak } from "@/preview/ui";
+import { RuleTip } from "@/preview/rules-ui";
 
 /**
  * Today: a calm look at the day. The sky follows the hour; each card is one picture and
@@ -235,6 +236,8 @@ export default function Today() {
           {feed.guideOfDay && <GuideRow guide={feed.guideOfDay} look={look} />}
 
           {config.previewEnabled && <Ritual />}
+
+          {config.previewEnabled && coupled && <RuleTip partnerStressed={part === "evening"} />}
 
           {answeredAreas < 7 && (
             <RowCard

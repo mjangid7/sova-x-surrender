@@ -15,6 +15,7 @@ import { Button, Card, Heading } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
 import { PARTNER, daysBetween, questions, today } from "./content";
 import { usePreview } from "./store";
+import { RhythmCard } from "./rules-ui";
 import { LinkRow } from "./ui";
 import { at } from "@/lib/at";
 
@@ -136,6 +137,8 @@ export function UsTop() {
           })
         }
       />
+
+      <RhythmCard />
 
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm }}>
         <Tile icon="moon" label="Hard day" color={colors.sky} href="/us/hard-day" />
@@ -264,6 +267,18 @@ export function UsMore() {
           title="Little things"
           detail={`${state.vault.length} things to remember about each other`}
           href="/us/vault"
+        />
+        <LinkRow
+          icon="calendar"
+          title="Our 2-2-2-2 rhythm"
+          detail="Weekly time, dates, getaways and holidays"
+          href="/us/rhythm"
+        />
+        <LinkRow
+          icon="book"
+          title="Relationship playbook"
+          detail="Habits with research behind them, honestly rated"
+          href="/grow/rules"
         />
         <LinkRow icon="◷" title="Our dates" detail="Milestones and countdowns" href="/us/dates" />
         <LinkRow
