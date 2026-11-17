@@ -8,9 +8,10 @@ import { useMatchApi, type MatchProfile } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useMatchStatus } from "@/lib/queries";
 import { space } from "@/lib/theme";
+import { withMatchGate } from "@/components/match-gate";
 
 /** City, who they are looking for, an age range and a few words. No photos. */
-export default function MatchProfileScreen() {
+function MatchProfileScreen() {
   const { m } = useI18n();
   const t = m.match.profile;
   const api = useMatchApi();
@@ -120,3 +121,5 @@ function Form(props: {
     </Screen>
   );
 }
+
+export default withMatchGate(MatchProfileScreen);

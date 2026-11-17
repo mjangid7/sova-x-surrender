@@ -243,6 +243,8 @@ export const hi: Messages = {
       dobHint: "Surrender 18 saal aur usse upar ke logon ke liye hai.",
       dobLabel: "Janam tithi (DD-MM-YYYY)",
       dobInvalid: "Sahi date daalo, jaise 02-04-1995.",
+      dobPick: "Calendar se chuno",
+      dobDone: "Ho gaya",
       underAge:
         "Surrender sirf 18 saal aur usse upar ke logon ke liye hai, isliye hum aapka account nahi bana sakte. Agar kuch pareshan kar raha hai, toh Childline 1098 free hai.",
       statusTitle: "Rishton mein aap abhi kahan ho?",

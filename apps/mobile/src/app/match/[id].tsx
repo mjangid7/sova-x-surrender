@@ -18,6 +18,7 @@ import { useI18n } from "@/lib/i18n";
 import { useMatchConversation, useMatchLive } from "@/lib/queries";
 import { shareText } from "@/lib/share";
 import { colors, space } from "@/lib/theme";
+import { withMatchGate } from "@/components/match-gate";
 
 const REASONS: ReportReason[] = [
   "disrespect",
@@ -32,7 +33,7 @@ const REASONS: ReportReason[] = [
  * A guided first conversation. It opens on where the two differ; every message passes the
  * safety check, and report or block is always one tap away.
  */
-export default function MatchConversationScreen() {
+function MatchConversationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { m } = useI18n();
   const t = m.match.chat;
@@ -245,3 +246,5 @@ export default function MatchConversationScreen() {
     </SafeAreaView>
   );
 }
+
+export default withMatchGate(MatchConversationScreen);

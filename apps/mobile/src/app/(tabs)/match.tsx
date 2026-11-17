@@ -8,6 +8,7 @@ import { useMatchApi, type MatchCheck, type MatchStatus, type Suggestion } from 
 import { useI18n } from "@/lib/i18n";
 import { useMatchLive, useMatchStatus, useSuggestions } from "@/lib/queries";
 import { space } from "@/lib/theme";
+import { withMatchGate } from "@/components/match-gate";
 
 const ORDER: MatchCheck[] = [
   "age",
@@ -21,7 +22,7 @@ const ORDER: MatchCheck[] = [
 ];
 
 /** Match: what is left before the first suggestions, then this week's few. */
-export default function Match() {
+function Match() {
   const { m } = useI18n();
   const status = useMatchStatus();
   const suggestions = useSuggestions(!!status.data?.eligible);
@@ -205,3 +206,5 @@ function SuggestionCard({ s, m }: { s: Suggestion; m: Messages }) {
     </Card>
   );
 }
+
+export default withMatchGate(Match);
