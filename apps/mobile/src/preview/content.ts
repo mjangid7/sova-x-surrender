@@ -5,6 +5,7 @@
  */
 import type { Stage } from "@surrender/shared/engine";
 import type { CadenceLog } from "./rules";
+import type { ChatMessage } from "./partner-chat";
 
 export const PARTNER = "Meera";
 
@@ -1021,6 +1022,10 @@ export interface PreviewState {
   rhythm: CadenceLog[] | null;
   /** Relationship rules the member said they would try. */
   rulesTried: string[];
+  /** Partner chat: null until first opened, then the sample thread plus what was sent. */
+  chat: ChatMessage[] | null;
+  /** When the member last looked at the chat, for the unread count on Us. */
+  chatSeenAt: string | null;
 }
 
 export function initialPreview(): PreviewState {
@@ -1102,5 +1107,7 @@ export function initialPreview(): PreviewState {
     daily: null,
     rhythm: null,
     rulesTried: [],
+    chat: null,
+    chatSeenAt: null,
   };
 }

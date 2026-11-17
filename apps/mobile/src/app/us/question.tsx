@@ -13,6 +13,7 @@ import {
   today,
 } from "@/preview/content";
 import { usePreview } from "@/preview/store";
+import { ShareWithPartner } from "@/preview/chat-ui";
 import { Callout, PreviewScreen } from "@/preview/ui";
 
 /** The double-blind daily question (Closer, Knowly): answers unlock only when both reply. */
@@ -69,6 +70,12 @@ export default function Question() {
             <Callout title={PARTNER} color={colors.accent}>
               <Body>{partnerAnswers[index]}</Body>
             </Callout>
+            <ShareWithPartner
+              label="Talk about it in chat"
+              share="question"
+              id={String(index)}
+              quote={`My answer: ${mine}`}
+            />
           </>
         ) : (
           <View style={{ flexDirection: "row", gap: space.sm, alignItems: "center" }}>

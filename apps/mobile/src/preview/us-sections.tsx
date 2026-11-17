@@ -16,6 +16,7 @@ import { colors, font, radius, space } from "@/lib/theme";
 import { PARTNER, daysBetween, questions, today } from "./content";
 import { usePreview } from "./store";
 import { RhythmCard } from "./rules-ui";
+import { ChatEntry } from "./chat-ui";
 import { LinkRow } from "./ui";
 import { at } from "@/lib/at";
 
@@ -62,6 +63,8 @@ export function UsTop() {
         ))}
         <CircleChip label="+ New circle" onPress={() => router.push("/us/circles")} />
       </ScrollView>
+
+      <ChatEntry />
 
       <Pressable
         accessibilityRole="button"

@@ -3,8 +3,9 @@ import { Text, View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
 import { shareText } from "@/lib/share";
-import { daysBetween, today, wisdom } from "@/preview/content";
+import { PARTNER, daysBetween, today, wisdom } from "@/preview/content";
 import { usePreview } from "@/preview/store";
+import { ShareWithPartner } from "@/preview/chat-ui";
 import { Chip, Chips, PreviewScreen } from "@/preview/ui";
 
 const skies = [
@@ -55,6 +56,8 @@ export default function Wisdom() {
           }
         />
       </Card>
+
+      <ShareWithPartner share="wisdom" id={w.id} label={`Send to ${PARTNER}`} />
 
       <Heading>Share as a card</Heading>
       <View
