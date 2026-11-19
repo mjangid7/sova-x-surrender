@@ -4,10 +4,15 @@ import { postCheckin, listCheckins } from "./checkins";
 import { deleteThread, getThread, listThreads, postCoachMessage } from "./coach";
 import type { MeDeps } from "./deps";
 import { exportData } from "./export";
+import { agentTask } from "./agent";
+import { getState, putState } from "./state";
 import { deleteMemory, listMemory, listSafetyNotes, markSafetyNoteSeen } from "./privacy";
 import { listLessonProgress, listReflections, putLessonProgress } from "./lessons";
 
 export type { MeDeps } from "./deps";
+export type { AgentConfig, AgentMember } from "./agent";
+export { cacheKey, ageOn } from "./agent";
+export { personalFrom, MAX_STATE_BYTES } from "./state";
 
 const UUID = "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})";
 
@@ -48,6 +53,10 @@ export function createMeHandler(deps: MeDeps): (request: Request) => Promise<Res
       if (route === "GET /lessons/progress") return await listLessonProgress(deps, member);
       if ((match = route.match(new RegExp(`^PUT /lessons/${UUID}/progress$`))))
         return await putLessonProgress(deps, member, match[1] as string, await body(request));
+      if (route === "GET /state") return await getState(deps, member);
+      if (route === "PUT /state") return await putState(deps, member, await body(request));
+      if ((match = route.match(/^POST \/agent\/(reply|questions|story)$/)))
+        return await agentTask(deps, member, match[1] as string, await body(request));
       if (route === "GET /memory") return await listMemory(deps, member);
       if ((match = route.match(new RegExp(`^DELETE /memory/${UUID}$`))))
         return await deleteMemory(deps, member, match[1] as string);

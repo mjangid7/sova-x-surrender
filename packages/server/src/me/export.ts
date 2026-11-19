@@ -10,7 +10,8 @@ export async function exportData(deps: MeDeps, memberId: string): Promise<Respon
   const dec = (v: string | null) => (v ? deps.envelope.decrypt(v) : null);
   const data = await asMember(deps.sql, memberId, async (tx) => {
     const [profile] = await tx`
-      select display_name, date_of_birth, relationship_status, language, reminder_time, timezone, stage, created_at
+      select display_name, date_of_birth, relationship_status, language, reminder_time, timezone, stage,
+             gender, situation, has_kids, created_at
         from core.profiles where id = ${memberId}`;
     const expectations = await tx`
       select area, stance, non_negotiable, note, updated_at from core.expectation_answers order by area`;
@@ -36,6 +37,8 @@ export async function exportData(deps: MeDeps, memberId: string): Promise<Respon
     >`
       select l.title, p.answer, p.reflection, p.completed_at
         from private.lesson_progress p join core.lessons l on l.id = p.lesson_id order by l.position`;
+    const [state] = await tx<{ body: string; updated_at: Date }[]>`
+      select body, updated_at from private.app_state`;
     const reflections = await tx<{ period: string; body: string }[]>`
       select to_char(period, 'YYYY-MM-DD') as period, body from private.reflections order by period`;
     return {
@@ -73,6 +76,12 @@ export async function exportData(deps: MeDeps, memberId: string): Promise<Respon
       reflections: await Promise.all(
         reflections.map(async (r) => ({ period: r.period, text: await dec(r.body) })),
       ),
+      appState: state
+        ? {
+            updatedAt: state.updated_at,
+            data: JSON.parse((await dec(state.body)) ?? "null") as unknown,
+          }
+        : null,
     };
   });
   deps.log("export", { member: memberId });

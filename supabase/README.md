@@ -41,7 +41,7 @@ pnpm db:start && pnpm db:test
 
 | Function | Connects as | Does |
 | --- | --- | --- |
-| `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, export |
+| `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, the app's encrypted state document (`/me/state`), the coach agent gateway (`/me/agent/*`, see [09-backend.md](../docs/implementation/09-backend.md)), export |
 | `us` | `mediator_service` | The shared space: invitations, comparing expectations, mediated topics (streamed), agreements, appreciation notes and the weekly check-in. Lint-blocked from importing anything private |
 | `jobs` | `coach_service` | Memory updates, check-in, agreement review and weekly check-in reminders, and monthly reflections, called by the scheduler with `x-job-secret` |
 | `account` | service role | Account deletion in one step. Never reads content |
