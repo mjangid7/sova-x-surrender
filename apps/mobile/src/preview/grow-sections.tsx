@@ -175,6 +175,16 @@ export function GrowSections() {
         onPress={() => router.push("/grow/love")}
       />
 
+      <RowCard
+        kicker="Relationship playbook · evidence-rated"
+        icon="book"
+        iconColor={colors.gold}
+        kickerColor={colors.gold}
+        title="Rules that actually help couples"
+        detail="2-2-2-2, turning toward, soft starts, repair and more"
+        onPress={() => router.push("/grow/rules")}
+      />
+
       <Card>
         <Heading>Practise</Heading>
         <LinkRow

@@ -4,6 +4,7 @@
  * interface text moves into the translation files when each feature is built for real.
  */
 import type { Stage } from "@surrender/shared/engine";
+import type { CadenceLog } from "./rules";
 import type { ChatMessage } from "./partner-chat";
 
 export const PARTNER = "Meera";
@@ -1017,6 +1018,10 @@ export interface PreviewState {
   guideSteps: Record<string, number[]>;
   /** Today's three: check-in, question and story done on `day`. */
   daily: { day: string; done: ("checkin" | "question" | "story")[] } | null;
+  /** The 2-2-2-2 rhythm log; null until the member logs something (sample history shows). */
+  rhythm: CadenceLog[] | null;
+  /** Relationship rules the member said they would try. */
+  rulesTried: string[];
   /** Partner chat: null until first opened, then the sample thread plus what was sent. */
   chat: ChatMessage[] | null;
   /** When the member last looked at the chat, for the unread count on Us. */
@@ -1100,6 +1105,8 @@ export function initialPreview(): PreviewState {
     guidesSaved: [],
     guideSteps: {},
     daily: null,
+    rhythm: null,
+    rulesTried: [],
     chat: null,
     chatSeenAt: null,
   };
