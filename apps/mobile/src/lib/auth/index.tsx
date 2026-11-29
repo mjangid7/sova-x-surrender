@@ -15,7 +15,14 @@ export const supabase = config.supabase
     })
   : null;
 
-export const auth: AuthService = supabase ? new SupabaseAuth(supabase) : new DevAuth(storage);
+function pickAuth(): AuthService {
+  if (supabase) return new SupabaseAuth(supabase);
+  // readConfig already refuses a store build without Supabase; this is the second lock.
+  if (!config.devLoginAllowed) throw new Error("The development login is off in this build");
+  return new DevAuth(storage);
+}
+
+export const auth: AuthService = pickAuth();
 
 interface AuthState {
   /** undefined while the stored session is loading. */

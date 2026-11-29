@@ -26,4 +26,21 @@ describe("readConfig", () => {
       true,
     );
   });
+
+  it("allows the development login only outside store builds", () => {
+    expect(readConfig({}).devLoginAllowed).toBe(true);
+    expect(readConfig({ EXPO_PUBLIC_APP_ENV: "preview" }).devLoginAllowed).toBe(true);
+    const store = { EXPO_PUBLIC_SUPABASE_URL: "http://x", EXPO_PUBLIC_SUPABASE_ANON_KEY: "k" };
+    expect(readConfig({ ...store, EXPO_PUBLIC_APP_ENV: "production" }).devLoginAllowed).toBe(false);
+    expect(readConfig({ ...store, EXPO_PUBLIC_APP_ENV: "staging" }).devLoginAllowed).toBe(false);
+  });
+
+  it("refuses a store build with no Supabase project", () => {
+    expect(() => readConfig({ EXPO_PUBLIC_APP_ENV: "production" })).toThrow(
+      /needs EXPO_PUBLIC_SUPABASE_URL/,
+    );
+    expect(() =>
+      readConfig({ EXPO_PUBLIC_APP_ENV: "staging", EXPO_PUBLIC_SUPABASE_URL: "http://x" }),
+    ).toThrow();
+  });
 });
