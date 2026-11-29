@@ -1,0 +1,129 @@
+name: Deploy
+
+# Deploys the database migrations and server functions. Nothing is deployed from a laptop
+# (docs/implementation/06-engineering-and-delivery.md):
+#
+# - Staging: every push to main, once CI has passed on it.
+# - Production: a version tag (v1.2.3) on a commit that is on main and passed CI, or a manual
+#   run on such a commit. The "production" GitHub environment should require a reviewer.
+#
+# Each GitHub environment (staging, production) holds three secrets:
+#   SUPABASE_ACCESS_TOKEN  a personal access token for the Supabase account
+#   SUPABASE_PROJECT_REF   the project's reference id (the subdomain of its URL)
+#   SUPABASE_DB_PASSWORD   the project's database password
+# Server function settings (MESSAGE_KEYS, ANTHROPIC_API_KEY, ...) live in each project's
+# own secret store, set once with `supabase secrets set`, never here. See docs/ops/environments.md.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Where to deploy"
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+
+jobs:
+  target:
+    name: Choose the environment
+    runs-on: ubuntu-latest
+    # A failed CI run on main deploys nothing.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    outputs:
+      environment: ${{ steps.pick.outputs.environment }}
+      sha: ${{ steps.pick.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        name: Pick the environment and commit
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.environment }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          case "$EVENT" in
+            workflow_run) env=staging; sha="$RUN_SHA" ;;
+            push) env=production; sha="$GITHUB_SHA" ;;
+            *) env="$INPUT"; sha="$GITHUB_SHA" ;;
+          esac
+          echo "environment=$env" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Deploying $sha to $env."
+      - name: Production only ships commits that are on main and passed CI
+        if: steps.pick.outputs.environment == 'production'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.pick.outputs.sha }}
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "::error::$SHA is not on main. Merge it first."; exit 1
+          fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SHA&status=success&per_page=1" --jq '.total_count')
+          if [ "$runs" = "0" ]; then
+            echo "::error::CI has not passed on $SHA."; exit 1
+          fi
+
+  deploy:
+    name: Deploy to ${{ needs.target.outputs.environment }}
+    needs: target
+    runs-on: ubuntu-latest
+    environment: ${{ needs.target.outputs.environment }}
+    # One deploy per environment at a time, and never cancel one halfway through.
+    concurrency:
+      group: deploy-${{ needs.target.outputs.environment }}
+      cancel-in-progress: false
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      ENVIRONMENT: ${{ needs.target.outputs.environment }}
+      SUPABASE_YES: "1"
+    steps:
+      - name: Check the environment is set up
+        id: ready
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ] && [ -n "$PROJECT_REF" ] && [ -n "$DB_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$ENVIRONMENT" = "production" ]; then
+            echo "::error::Add SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF and SUPABASE_DB_PASSWORD to the production environment."; exit 1
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::The $ENVIRONMENT environment has no Supabase secrets yet, so nothing was deployed. See docs/ops/environments.md."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          ref: ${{ needs.target.outputs.sha }}
+      - uses: supabase/setup-cli@v1
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          version: 3.1.0
+      - name: Migrations that will be applied
+        if: steps.ready.outputs.ready == 'true'
+        run: supabase db push --remote="$PROJECT_REF" --password "$DB_PASSWORD" --dry-run
+      - name: Apply migrations
+        if: steps.ready.outputs.ready == 'true'
+        run: supabase db push --remote="$PROJECT_REF" --password "$DB_PASSWORD"
+      - name: Deploy server functions
+        if: steps.ready.outputs.ready == 'true'
+        run: supabase functions deploy --remote="$PROJECT_REF" --use-api
+      - name: Check the functions answer
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          # /me without a login must say 401: the function is up and still checks tokens.
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://$PROJECT_REF.supabase.co/functions/v1/me/history")
+          echo "me answered $code"
+          if [ "$code" != "401" ]; then echo "::error::Expected 401 from /me without a login, got $code."; exit 1; fi
