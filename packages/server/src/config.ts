@@ -13,18 +13,26 @@ export type Env = (name: string) => string | undefined;
 
 /**
  * Server configuration from environment variables. Every account-dependent setting has a
- * local default so the functions run without keys; production refuses to start without them.
+ * local default so the functions run without keys; staging and production (SURRENDER_ENV,
+ * set by the deploy workflow) refuse to start without them, so a deployed function never
+ * runs on the local keys.
  */
 export function loadConfig(env: Env) {
-  const production = env("SURRENDER_ENV") === "production";
+  const environment = env("SURRENDER_ENV") || "local";
+  if (!["local", "staging", "production"].includes(environment))
+    throw new Error(`SURRENDER_ENV must be local, staging or production, not "${environment}"`);
+  const production = environment === "production";
+  const deployed = environment !== "local";
   const required = (name: string, fallback: string) => {
     const value = env(name);
     if (value) return value;
-    if (production) throw new Error(`${name} is required in production`);
+    if (deployed) throw new Error(`${name} is required in ${environment}`);
     return fallback;
   };
   return {
+    environment,
     production,
+    deployed,
     supabaseUrl: required("SUPABASE_URL", "http://127.0.0.1:54321"),
     /** Only for projects still on the legacy shared JWT secret. */
     jwtSecret: env("SUPABASE_JWT_SECRET") || undefined,
@@ -72,9 +80,9 @@ export function loadConfig(env: Env) {
     expoAccessToken: env("EXPO_ACCESS_TOKEN") || undefined,
     /** The coach agent service (packages/ai harness). Unset: the app uses its on-device rules. */
     agentUrl: env("AGENT_URL") || undefined,
-    /** Shared secret the agent service checks on every call. Required with AGENT_URL in production. */
+    /** Shared secret the agent service checks on every call. Required with AGENT_URL when deployed. */
     agentSecret:
-      env("AGENT_URL") && production
+      env("AGENT_URL") && deployed
         ? required("AGENT_SECRET", "")
         : env("AGENT_SECRET") || undefined,
     agentDailyCalls: Number(env("AGENT_DAILY_CALLS") || 40),
@@ -92,8 +100,8 @@ export function createModel(
   config: Config,
   log: Logger,
 ): { model: LanguageModel; batch: BatchRunner } {
-  if (config.production && !config.anthropicKey)
-    throw new Error("ANTHROPIC_API_KEY is required in production");
+  if (config.deployed && !config.anthropicKey)
+    throw new Error(`ANTHROPIC_API_KEY is required in ${config.environment}`);
   if (config.anthropicKey || config.geminiKey) {
     const { gateway, anthropic } = createGateway(
       {

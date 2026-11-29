@@ -9,6 +9,7 @@ import {
   streak,
 } from "../src";
 import { expectationsSummary } from "../src/me/context";
+import { loadConfig } from "../src/config";
 
 describe("envelope", () => {
   it("round-trips and never stores plaintext", async () => {
@@ -86,5 +87,28 @@ describe("expectationsSummary", () => {
       ]),
     ).toBe("money: wants to lead (non-negotiable); household: wants to share");
     expect(expectationsSummary([])).toBeNull();
+  });
+});
+
+describe("loadConfig", () => {
+  const from = (vars: Record<string, string>) => (name: string) => vars[name];
+
+  it("runs locally on the local defaults", () => {
+    const config = loadConfig(from({}));
+    expect(config.environment).toBe("local");
+    expect(config.deployed).toBe(false);
+  });
+
+  it("refuses to start staging or production without their settings", () => {
+    expect(() => loadConfig(from({ SURRENDER_ENV: "staging" }))).toThrow(/required in staging/);
+    expect(() => loadConfig(from({ SURRENDER_ENV: "production" }))).toThrow(
+      /required in production/,
+    );
+  });
+
+  it("rejects an unknown environment name", () => {
+    expect(() => loadConfig(from({ SURRENDER_ENV: "prod" }))).toThrow(
+      /local, staging or production/,
+    );
   });
 });
