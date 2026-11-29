@@ -8,6 +8,7 @@ import type {
   ReportReason,
   Suggestion,
 } from "./match-types";
+import { fetchWithRetry } from "./write";
 
 /** Match through the `match` server function, with Realtime as the change signal. */
 export class RemoteMatchApi implements MatchApi {
@@ -25,7 +26,7 @@ export class RemoteMatchApi implements MatchApi {
     const { data } = await this.client.auth.getSession();
     if (!data.session) throw new Error("Not signed in");
     try {
-      const response = await fetch(`${this.base}${path}`, {
+      const response = await fetchWithRetry(`${this.base}${path}`, {
         method,
         headers: {
           authorization: `Bearer ${data.session.access_token}`,

@@ -7,6 +7,7 @@ import {
   createModel,
   guard,
   loadConfig,
+  postgresIdempotency,
   postgresLimiter,
   reportingLogger,
   type Sql,
@@ -42,5 +43,6 @@ export const guarded = (name: string, sql: Sql, handler: (request: Request) => P
     perLoginPerMinute: config.perLoginPerMinute,
     perAddressPerMinute: config.perAddressPerMinute,
     limiter: postgresLimiter(sql),
+    idempotency: { store: postgresIdempotency(sql), envelope },
     log,
   });

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { clientAddress, guard, hashKey, type GuardOptions, type RateLimiter } from "../src/guard";
+import { createEnvelope, newKey } from "../src/crypto";
+import {
+  clientAddress,
+  guard,
+  hashKey,
+  type GuardOptions,
+  type IdempotencyStore,
+  type RateLimiter,
+} from "../src/guard";
 import { json } from "../src/http";
 
 /** An in-memory limiter, the same contract as ops.hit_rate_limit. */
@@ -131,5 +139,91 @@ describe("guard: size and rate", () => {
       "1.1.1.1",
     );
     expect(clientAddress(req())).toBe("unknown");
+  });
+});
+
+describe("guard: idempotent writes", () => {
+  function memoryStore(): IdempotencyStore & {
+    rows: Map<string, { status: number | null; reply: string | null }>;
+  } {
+    const rows = new Map<string, { status: number | null; reply: string | null }>();
+    return {
+      rows,
+      async claim(key) {
+        const row = rows.get(key);
+        if (!row) {
+          rows.set(key, { status: null, reply: null });
+          return { state: "new" };
+        }
+        return row.status === null
+          ? { state: "pending" }
+          : { state: "done", status: row.status, reply: row.reply };
+      },
+      async finish(key, status, reply) {
+        rows.set(key, { status, reply });
+      },
+      async release(key) {
+        rows.delete(key);
+      },
+    };
+  }
+
+  async function setup(handler: (r: Request) => Promise<Response>) {
+    const store = memoryStore();
+    const envelope = await createEnvelope(newKey("k1"));
+    let runs = 0;
+    const guarded = guard(
+      async (r) => {
+        runs++;
+        return handler(r);
+      },
+      options({ perLoginPerMinute: 100, idempotency: { store, envelope } }),
+    );
+    return { store, guarded, runs: () => runs };
+  }
+
+  const write = (key: string, auth = "Bearer a") =>
+    req({ method: "POST", headers: { authorization: auth, "idempotency-key": key }, body: "{}" });
+
+  it("runs a write once and replays its reply to the retry, sealed at rest", async () => {
+    const { store, guarded, runs } = await setup(async () => json({ saved: "my words" }, 201));
+    const first = await guarded(write("key-00000001"));
+    const retry = await guarded(write("key-00000001"));
+    expect(runs()).toBe(1);
+    expect(retry.status).toBe(201);
+    expect(retry.headers.get("idempotent-replay")).toBe("true");
+    expect(await retry.json()).toEqual(await first.json());
+    expect(JSON.stringify([...store.rows.values()])).not.toContain("my words");
+  });
+
+  it("frees the key after a server error, so the retry runs again", async () => {
+    let fail = true;
+    const { guarded, runs } = await setup(async () =>
+      fail ? json({ error: "x" }, 503) : json({ ok: 1 }),
+    );
+    expect((await guarded(write("key-00000002"))).status).toBe(503);
+    fail = false;
+    expect((await guarded(write("key-00000002"))).status).toBe(200);
+    expect(runs()).toBe(2);
+  });
+
+  it("keeps each login's keys apart, and ignores reads and requests without a key", async () => {
+    const { guarded, runs } = await setup(async () => json({ ok: 1 }));
+    await guarded(write("key-00000003", "Bearer a"));
+    await guarded(write("key-00000003", "Bearer b"));
+    await guarded(
+      req({ headers: { authorization: "Bearer a", "idempotency-key": "key-00000003" } }),
+    );
+    await guarded(req({ method: "POST", headers: { authorization: "Bearer a" }, body: "{}" }));
+    expect(runs()).toBe(4);
+  });
+
+  it("refuses a malformed key, and reports a write still running", async () => {
+    const { store, guarded } = await setup(async () => json({ ok: 1 }));
+    expect((await guarded(write("bad key"))).status).toBe(400);
+    await store.claim(await hashKey("idem", "Bearer a|POST /functions/v1/me/history|key-00000004"));
+    const busy = await guarded(write("key-00000004"));
+    expect(busy.status).toBe(409);
+    expect(await busy.json()).toEqual({ error: "in_progress" });
   });
 });

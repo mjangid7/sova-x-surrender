@@ -17,6 +17,7 @@ import type {
   ThreadData,
   ThreadSummary,
 } from "./types";
+import { fetchWithRetry, writeHeaders } from "./write";
 
 class HttpError extends Error {
   constructor(
@@ -52,7 +53,7 @@ export class RemoteApi implements MeApi {
   }
 
   private async call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-    const response = await fetch(`${this.functions}${path}`, {
+    const response = await fetchWithRetry(`${this.functions}${path}`, {
       method: init.method ?? "GET",
       headers: {
         authorization: `Bearer ${await this.token()}`,
@@ -166,6 +167,7 @@ export class RemoteApi implements MeApi {
           authorization: `Bearer ${await this.token()}`,
           "content-type": "application/json",
           accept: "text/event-stream",
+          ...writeHeaders("POST"),
         },
         body: JSON.stringify(threadId ? { message, threadId } : { message }),
       });
