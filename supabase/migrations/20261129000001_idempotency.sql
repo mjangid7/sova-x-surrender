@@ -16,6 +16,7 @@ alter table ops.idempotency_keys enable row level security;
 create or replace function ops.claim_idempotency(claim_key text)
 returns table (state text, status integer, reply text)
 language plpgsql security definer set search_path = '' as $$
+#variable_conflict use_column
 begin
   if random() < 0.01 then
     delete from ops.idempotency_keys where created_at < now() - interval '24 hours';
