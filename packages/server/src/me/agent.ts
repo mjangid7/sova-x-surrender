@@ -211,13 +211,17 @@ export async function agentTask(
     }
     return json(result);
   } catch (error) {
-    deps.log("agent_call", {
-      member: memberId,
-      task,
-      status: 0,
-      error: error instanceof Error ? error.name : "unknown",
-      ms: Date.now() - started,
-    });
+    deps.log(
+      "agent_call",
+      {
+        member: memberId,
+        task,
+        status: 0,
+        error: error instanceof Error ? error.name : "unknown",
+        ms: Date.now() - started,
+      },
+      error,
+    );
     return fallback("agent_failed");
   } finally {
     clearTimeout(timer);

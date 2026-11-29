@@ -95,7 +95,11 @@ export async function notifyPartner(
       }),
     );
   } catch (error) {
-    deps.log("push_failed", { notice, error: error instanceof Error ? error.name : "unknown" });
+    deps.log(
+      "push_failed",
+      { notice, error: error instanceof Error ? error.name : "unknown" },
+      error,
+    );
   }
 }
 

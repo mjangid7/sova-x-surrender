@@ -6,11 +6,14 @@ import {
   createEnvelope,
   createModel,
   loadConfig,
+  reportingLogger,
   supabaseVerifier,
 } from "@surrender/server";
+import { startCrashReporting } from "./sentry.ts";
 
 export const config = loadConfig((name) => Deno.env.get(name));
-export const log = consoleLogger;
+const report = startCrashReporting(config.sentryDsn, config.environment);
+export const log = report ? reportingLogger(consoleLogger, report) : consoleLogger;
 export const verify = supabaseVerifier({
   supabaseUrl: config.supabaseUrl,
   jwtSecret: config.jwtSecret,

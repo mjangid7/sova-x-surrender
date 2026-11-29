@@ -100,10 +100,14 @@ export async function postCoachMessage(
         (delta) => stream.send("delta", { text: delta }),
       );
     } catch (error) {
-      log("coach_failed", {
-        member: memberId,
-        error: error instanceof Error ? error.name : "unknown",
-      });
+      log(
+        "coach_failed",
+        {
+          member: memberId,
+          error: error instanceof Error ? error.name : "unknown",
+        },
+        error,
+      );
       stream.send("error", { error: "try_again" });
       stream.close();
       return;

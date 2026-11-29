@@ -31,7 +31,8 @@
     "onlyBuiltDependencies": [
       "supabase",
       "esbuild",
-      "sharp"
+      "sharp",
+      "@sentry/cli"
     ]
   }
 }

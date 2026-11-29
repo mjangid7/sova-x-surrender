@@ -51,10 +51,14 @@ export async function postCheckin(
   try {
     outcome = await checkinReply(deps.model, { member, mood, note });
   } catch (error) {
-    deps.log("checkin_failed", {
-      member: memberId,
-      error: error instanceof Error ? error.name : "unknown",
-    });
+    deps.log(
+      "checkin_failed",
+      {
+        member: memberId,
+        error: error instanceof Error ? error.name : "unknown",
+      },
+      error,
+    );
     return json({ error: "try_again" }, 503);
   }
 

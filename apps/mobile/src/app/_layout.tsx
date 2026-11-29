@@ -18,6 +18,9 @@ import { LockProvider } from "@/lib/lock";
 import { colors } from "@/lib/theme";
 import { PreviewProvider } from "@/preview/store";
 import { AgentSync } from "@/components/agent-sync";
+import { initTelemetry, withCrashReporting } from "@/lib/telemetry";
+
+initTelemetry();
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 2 } },
@@ -29,7 +32,7 @@ const webFrame =
     ? ({ flex: 1, width: "100%", maxWidth: 640, alignSelf: "center" } as const)
     : ({ flex: 1 } as const);
 
-export default function RootLayout() {
+function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -73,3 +76,5 @@ export default function RootLayout() {
     </SafeAreaProvider>
   );
 }
+
+export default withCrashReporting(RootLayout);

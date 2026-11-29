@@ -70,10 +70,14 @@ export function createMeHandler(deps: MeDeps): (request: Request) => Promise<Res
       }
       return errors.notFound();
     } catch (error) {
-      deps.log("me_error", {
-        route: route.replace(new RegExp(UUID, "g"), ":id"),
-        error: error instanceof Error ? error.name : "unknown",
-      });
+      deps.log(
+        "me_error",
+        {
+          route: route.replace(new RegExp(UUID, "g"), ":id"),
+          error: error instanceof Error ? error.name : "unknown",
+        },
+        error,
+      );
       return json({ error: "server_error" }, 500);
     }
   };
