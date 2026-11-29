@@ -169,12 +169,16 @@ export function createUsHandler(deps: UsDeps): (request: Request) => Promise<Res
         return await completeWeekly(deps, member, await body(request));
       return errors.notFound();
     } catch (error) {
-      deps.log("us_error", {
-        route: route
-          .replace(new RegExp(UUID, "g"), ":id")
-          .replace(new RegExp(TOKEN, "g"), ":token"),
-        error: error instanceof Error ? error.name : "unknown",
-      });
+      deps.log(
+        "us_error",
+        {
+          route: route
+            .replace(new RegExp(UUID, "g"), ":id")
+            .replace(new RegExp(TOKEN, "g"), ":token"),
+          error: error instanceof Error ? error.name : "unknown",
+        },
+        error,
+      );
       return json({ error: "server_error" }, 500);
     }
   };

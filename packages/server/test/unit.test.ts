@@ -10,6 +10,7 @@ import {
 } from "../src";
 import { expectationsSummary } from "../src/me/context";
 import { loadConfig } from "../src/config";
+import { reportingLogger } from "../src/log";
 
 describe("envelope", () => {
   it("round-trips and never stores plaintext", async () => {
@@ -110,5 +111,20 @@ describe("loadConfig", () => {
     expect(() => loadConfig(from({ SURRENDER_ENV: "prod" }))).toThrow(
       /local, staging or production/,
     );
+  });
+});
+
+describe("reportingLogger", () => {
+  it("logs every event and reports only the ones that carry an error", () => {
+    const lines: string[] = [];
+    const reports: { name: string; event: string }[] = [];
+    const log = reportingLogger(
+      (event) => lines.push(event),
+      (error, event) => reports.push({ name: (error as Error).name, event }),
+    );
+    log("ai_call", { model: "claude-haiku-5-5" });
+    log("me_error", { route: "GET /history" }, new TypeError("bad"));
+    expect(lines).toEqual(["ai_call", "me_error"]);
+    expect(reports).toEqual([{ name: "TypeError", event: "me_error" }]);
   });
 });

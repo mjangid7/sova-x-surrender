@@ -78,6 +78,8 @@ export function loadConfig(env: Env) {
     billingSecret: required("BILLING_WEBHOOK_SECRET", "local-billing-secret"),
     jobSecret: required("JOB_SECRET", "local-job-secret"),
     expoAccessToken: env("EXPO_ACCESS_TOKEN") || undefined,
+    /** Crash reporting: the Sentry DSN of the "server" project. Unset sends nothing. */
+    sentryDsn: env("SENTRY_DSN") || undefined,
     /** The coach agent service (packages/ai harness). Unset: the app uses its on-device rules. */
     agentUrl: env("AGENT_URL") || undefined,
     /** Shared secret the agent service checks on every call. Required with AGENT_URL when deployed. */

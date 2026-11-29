@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { config } from "../config";
 import { storage } from "../storage";
+import { identify } from "../telemetry";
 import { DevAuth } from "./dev";
 import { SupabaseAuth } from "./supabase";
 import type { AuthService, Session } from "./types";
@@ -35,6 +36,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       unsubscribe();
     };
   }, []);
+  // Crash reports and analytics follow the member's random id, never the phone number.
+  const memberId = session === undefined ? undefined : (session?.userId ?? null);
+  useEffect(() => {
+    if (memberId !== undefined) identify(memberId);
+  }, [memberId]);
   const value = useMemo(() => ({ session, service: auth }), [session]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

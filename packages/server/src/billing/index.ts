@@ -99,10 +99,14 @@ export function createBillingHandler(deps: BillingDeps): (request: Request) => P
       deps.log("billing_event", { type: e.type, status, plan });
       return json({ ok: true });
     } catch (error) {
-      deps.log("billing_failed", {
-        type: e.type,
-        error: error instanceof Error ? error.name : "unknown",
-      });
+      deps.log(
+        "billing_failed",
+        {
+          type: e.type,
+          error: error instanceof Error ? error.name : "unknown",
+        },
+        error,
+      );
       // RevenueCat retries on a server error.
       return json({ error: "server_error" }, 500);
     }

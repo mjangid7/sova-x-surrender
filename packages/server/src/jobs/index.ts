@@ -103,10 +103,14 @@ export async function runMemory(deps: JobDeps): Promise<{ threads: number; added
         return count;
       });
     } catch (error) {
-      deps.log("memory_failed", {
-        thread: threadId,
-        error: error instanceof Error ? error.name : "unknown",
-      });
+      deps.log(
+        "memory_failed",
+        {
+          thread: threadId,
+          error: error instanceof Error ? error.name : "unknown",
+        },
+        error,
+      );
     }
   }
   return { threads: due.length, added };
@@ -280,7 +284,11 @@ export function createJobsHandler(deps: JobDeps): (request: Request) => Promise<
         return json(await runReflections(deps));
       return errors.notFound();
     } catch (error) {
-      deps.log("job_failed", { path, error: error instanceof Error ? error.name : "unknown" });
+      deps.log(
+        "job_failed",
+        { path, error: error instanceof Error ? error.name : "unknown" },
+        error,
+      );
       return json({ error: "server_error" }, 500);
     }
   };

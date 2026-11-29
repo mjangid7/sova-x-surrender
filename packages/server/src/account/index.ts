@@ -43,9 +43,13 @@ export function createAccountHandler(deps: AccountDeps): (request: Request) => P
       await deps.sql`select core.delete_member(${session.memberId}::uuid)`;
       await deps.removeLogin(session.memberId);
     } catch (error) {
-      deps.log("account_delete_failed", {
-        error: error instanceof Error ? error.message : "unknown",
-      });
+      deps.log(
+        "account_delete_failed",
+        {
+          error: error instanceof Error ? error.name : "unknown",
+        },
+        error,
+      );
       return json({ error: "server_error" }, 500);
     }
     deps.log("account_deleted", {});
