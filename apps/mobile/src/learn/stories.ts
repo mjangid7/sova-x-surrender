@@ -1887,9 +1887,17 @@ export function fromEngine(e: EngineStory): Story {
   };
 }
 
+/** Stories the coach agent wrote for this member (registered at start-up). */
+const written = new Map<string, EngineStory>();
+export function registerStories(list: readonly EngineStory[]) {
+  for (const s of list) written.set(s.id, s);
+}
+
 export function storyById(id: string): Story | undefined {
   const own = stories.find((s) => s.id === id);
   if (own) return own;
+  const mine = written.get(id);
+  if (mine) return fromEngine(mine);
   const e = engineStory(id);
   return e ? fromEngine(e) : undefined;
 }

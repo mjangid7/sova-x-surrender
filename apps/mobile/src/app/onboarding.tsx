@@ -2,28 +2,44 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
-import {
-  format,
-  locales,
-  messages,
-  relationshipStatuses,
-  type RelationshipStatus,
-} from "@surrender/shared";
+import { format, locales, messages, type RelationshipStatus } from "@surrender/shared";
 import { Steps } from "@/components/page";
 import { Body, Button, Choice, ErrorText, Field, Heading, Screen, Title } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { DateOfBirthField } from "@/components/dob-field";
+import { GenderChoices, toGender, type GenderAnswer } from "@/components/gender-choices";
+import { usePreview } from "@/preview/store";
+import { situationStage, type Situation } from "@surrender/shared/engine";
+import { KidsToggle, SituationPicker } from "@/components/situation-picker";
+import { today } from "@/preview/content";
+
+/** The profile keeps the six statuses the server knows; the device keeps the exact situation. */
+const statusOf: Record<Situation, RelationshipStatus> = {
+  single: "single",
+  looking: "single",
+  matchmaking: "single",
+  dating: "dating",
+  relationship: "dating",
+  complicated: "dating",
+  engaged: "engaged",
+  married: "married",
+  separated: "separated",
+  divorced: "divorced",
+  widowed: "single",
+};
 import { isAdult, parseBirthDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 import { keys } from "@/lib/queries";
 
-const STEPS = 4;
+const STEPS = 5;
 /** Bump when the privacy promise or terms change, so members can be asked again. */
 const CONSENT_VERSION = "2026-11";
 
 /**
- * Onboarding in four screens: name, date of birth (under-18s are refused), relationship
- * status and language, then the privacy promise and consent (01-product-plan.md).
+ * Onboarding in five screens: name, gender, date of birth (under-18s are refused),
+ * relationship status and language, then the privacy promise and consent
+ * (01-product-plan.md). Gender, age and status together pick the lessons, questions and
+ * coach tips (learn/personal.ts); gender stays on this device.
  */
 export default function Onboarding() {
   const { m, locale, setLocale } = useI18n();
@@ -32,8 +48,12 @@ export default function Onboarding() {
   const queryClient = useQueryClient();
   const [step, setStep] = useState(1);
   const [name, setName] = useState("");
+  const [gender, setGender] = useState<GenderAnswer | undefined>(undefined);
   const [dob, setDob] = useState("");
-  const [status, setStatus] = useState<RelationshipStatus | null>(null);
+  const { update } = usePreview();
+  const [situation, setSituation] = useState<Situation | undefined>(undefined);
+  const [kids, setKids] = useState(false);
+  const status = situation ? statusOf[situation] : null;
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
@@ -43,7 +63,7 @@ export default function Onboarding() {
 
   function next() {
     setError(null);
-    if (step === 2) {
+    if (step === 3) {
       if (!birthDate) return setError(t.dobInvalid);
       if (!isAdult(birthDate)) return setRefused(true);
     }
@@ -51,7 +71,7 @@ export default function Onboarding() {
   }
 
   async function finish() {
-    if (!api || !birthDate || !status) return;
+    if (!api || !birthDate || !status || !situation) return;
     setBusy(true);
     setError(null);
     try {
@@ -66,6 +86,17 @@ export default function Onboarding() {
         consent_version: CONSENT_VERSION,
       };
       await api.saveProfile(profile);
+      update((s) => ({
+        ...s,
+        gender: toGender(gender),
+        lifeStage: {
+          stage: situationStage[situation],
+          situation,
+          kids,
+          age: null,
+          askedAt: today(),
+        },
+      }));
       // Set it directly: the app shell reads it the moment it opens, before any refetch.
       queryClient.setQueryData(keys.profile, profile);
       router.replace("/today");
@@ -108,6 +139,13 @@ export default function Onboarding() {
       )}
       {step === 2 && (
         <>
+          <Title>{t.genderTitle}</Title>
+          <Body muted>{t.genderHint}</Body>
+          <GenderChoices value={gender} onChange={setGender} />
+        </>
+      )}
+      {step === 3 && (
+        <>
           <Title>{t.dobTitle}</Title>
           <Body muted>{t.dobHint}</Body>
           <DateOfBirthField
@@ -121,17 +159,13 @@ export default function Onboarding() {
           />
         </>
       )}
-      {step === 3 && (
+      {step === 4 && (
         <>
           <Title>{t.statusTitle}</Title>
-          {relationshipStatuses.map((s) => (
-            <Choice
-              key={s}
-              label={t.statuses[s]}
-              selected={status === s}
-              onPress={() => setStatus(s)}
-            />
-          ))}
+          <Body muted>{t.statusHint}</Body>
+          <SituationPicker value={situation} onChange={setSituation} />
+          <Heading>{t.kidsTitle}</Heading>
+          <KidsToggle value={kids} onChange={setKids} />
           <Heading>{t.languageTitle}</Heading>
           {locales.map((l) => (
             <Choice
@@ -143,7 +177,7 @@ export default function Onboarding() {
           ))}
         </>
       )}
-      {step === 4 && (
+      {step === 5 && (
         <>
           <Title>{t.privacyTitle}</Title>
           {[t.privacy1, t.privacy2, t.privacy3, t.privacy4].map((line) => (
@@ -164,7 +198,10 @@ export default function Onboarding() {
           label={m.me.next}
           onPress={next}
           disabled={
-            (step === 1 && !name.trim()) || (step === 2 && !birthDate) || (step === 3 && !status)
+            (step === 1 && !name.trim()) ||
+            (step === 2 && !gender) ||
+            (step === 3 && !birthDate) ||
+            (step === 4 && !status)
           }
         />
       ) : (

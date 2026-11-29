@@ -22,9 +22,11 @@ import { parseTime } from "@/lib/dates";
 import { pushToken, saveExport } from "@/lib/device";
 import { useI18n } from "@/lib/i18n";
 import { useLock } from "@/lib/lock";
-import { stageInfo } from "@/lib/look";
+import { situationInfo } from "@/lib/situation";
+import { describe } from "@/learn/personal";
 import { keys, useMemory, useProfile } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
+import { usePreview } from "@/preview/store";
 
 export default function Settings() {
   const { m, locale, setLocale } = useI18n();
@@ -36,6 +38,7 @@ export default function Settings() {
   const { data: profile } = useProfile();
   const { data: memory } = useMemory();
   const life = useLifeStage();
+  const preview = usePreview();
   const [reminder, setReminder] = useState("");
   const [confirming, setConfirming] = useState<"export" | "delete" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -73,11 +76,32 @@ export default function Settings() {
       {error && <ErrorText>{error}</ErrorText>}
 
       <Card>
-        <Heading>Your stage</Heading>
+        <Heading>You</Heading>
+        <Body>{`${describe(life.me, situationInfo[life.situation].label)}${life.kids ? ", has children" : ""}`}</Body>
         <Body
           muted
-        >{`${stageInfo[life.stage].label}, ${life.age} (${life.look.name}). Coach's stories, questions and guides follow this.`}</Body>
-        <Button label="Change my stage" variant="quiet" onPress={() => router.push("/stage")} />
+        >{`${life.gender ? "Your gender, age" : "Your age"} and where you are pick your lessons, stories, questions, check-ups and coach tips.${life.gender ? "" : " Add your gender for lessons written for men or for women."} Gender stays on this device.`}</Body>
+        <Button label="My growth lessons" variant="quiet" onPress={() => router.push("/growth")} />
+        <Button label="My check-up" variant="quiet" onPress={() => router.push("/checkup")} />
+      </Card>
+
+      <Card>
+        <Heading>Personal picks</Heading>
+        <Body muted>
+          Your coach reads your check-ins and private answers to pick stories, lessons and questions
+          that help, and to time gentle nudges. Only you see it.
+        </Body>
+        <Button label="See my plan" variant="quiet" onPress={() => router.push("/for-you")} />
+        <Button
+          label="How AI answers are reused"
+          variant="quiet"
+          onPress={() => router.push("/ai-cache")}
+        />
+        <Button
+          label={preview.state.aiPaused ? "Resume personal picks" : "Pause personal picks"}
+          variant="quiet"
+          onPress={() => preview.update((s) => ({ ...s, aiPaused: !s.aiPaused }))}
+        />
       </Card>
 
       <Card>
@@ -197,6 +221,14 @@ export default function Settings() {
           </Card>
         </>
       )}
+
+      <Button
+        label={
+          life.lockedUntil ? "Profile details" : "Update my profile (where you are, gender, age)"
+        }
+        variant="quiet"
+        onPress={() => router.push("/stage")}
+      />
 
       <Button
         label={m.app.signOut}

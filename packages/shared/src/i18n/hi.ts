@@ -239,6 +239,9 @@ export const hi: Messages = {
       nameTitle: "Hum aapko kya bulayein?",
       nameHint: "Sirf first name kaafi hai.",
       nameLabel: "First name",
+      genderTitle: "Aap purush hain ya mahila?",
+      genderHint:
+        "Sabko wahi core lessons milte hain. Isse woh lessons judte hain jo aksar purushon aur mahilaon ko sikhaye nahi jaate. Sirf aap dekh sakte hain.",
       dobTitle: "Aapka janam kab hua?",
       dobHint: "Surrender 18 saal aur usse upar ke logon ke liye hai.",
       dobLabel: "Janam tithi (DD-MM-YYYY)",
@@ -248,6 +251,9 @@ export const hi: Messages = {
       underAge:
         "Surrender sirf 18 saal aur usse upar ke logon ke liye hai, isliye hum aapka account nahi bana sakte. Agar kuch pareshan kar raha hai, toh Childline 1098 free hai.",
       statusTitle: "Rishton mein aap abhi kahan ho?",
+      statusHint:
+        "Aapke sawaal, kahaniyan aur check-ups aapki situation ke hisaab se likhe jaate hain. Kabhi bhi badal sakte hain.",
+      kidsTitle: "Kya aapke bachche hain?",
       statuses: {
         single: "Single",
         dating: "Kisi ko jaan rahe hain",

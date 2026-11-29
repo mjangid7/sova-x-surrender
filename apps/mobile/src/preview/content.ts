@@ -3,9 +3,12 @@
  * names, people, quotes lists and counsellors are examples to show the flow, and the
  * interface text moves into the translation files when each feature is built for real.
  */
-import type { Stage } from "@surrender/shared/engine";
+import type { Situation, Stage, Story as EngineStory } from "@surrender/shared/engine";
 import type { CadenceLog } from "./rules";
 import type { ChatMessage } from "./partner-chat";
+import type { Gender } from "@/learn/growth";
+import type { NeedId } from "@/learn/insight";
+import type { Kind as UntangleKind } from "@/learn/untangle";
 
 export const PARTNER = "Meera";
 
@@ -1009,7 +1012,15 @@ export interface PreviewState {
    * Where the member is in life, from the stage check-in. `age` overrides the age from the
    * date of birth (useful for trying the app at another age). Asked again every 30 days.
    */
-  lifeStage: { stage: Stage; age: number | null; askedAt: string } | null;
+  lifeStage: {
+    stage: Stage;
+    age: number | null;
+    askedAt: string;
+    /** The exact situation picked; older saves only have the stage. */
+    situation?: Situation;
+    /** Has children: adds parenting and co-parenting items. */
+    kids?: boolean;
+  } | null;
   /** Engine questions answered privately, by question id. */
   reflections: Record<string, { text: string; at: string }>;
   /** Engine guides saved for later. */
@@ -1026,6 +1037,30 @@ export interface PreviewState {
   chat: ChatMessage[] | null;
   /** When the member last looked at the chat, for the unread count on Us. */
   chatSeenAt: string | null;
+  /**
+   * Man or woman, from onboarding, the stage check-in or settings; null when not given.
+   * It adds lessons, tips and a gentle lean in the feed on top of the shared content.
+   */
+  gender: Gender | null;
+  /** Growth lessons the member said they'd try. */
+  growthTried: string[];
+  /** Private answers to growth lesson questions, by lesson id. */
+  growthNotes: Record<string, { text: string; at: string }>;
+  /** Monthly check-ups by situation: when, and the score for each question. */
+  checkups: Partial<Record<Situation, { at: string; answers: Record<string, number> }>>;
+  /** AI help: paused by the member, and signals before this day forgotten. */
+  aiPaused: boolean;
+  aiForgotAt: string | null;
+  /** One-tap quick checks the coach asked, with the answer (2 fine … 0 needs care). */
+  quickChecks: { day: string; need: NeedId; score: number }[];
+  /** Answers to follow-up questions the coach wrote, by question id. */
+  followUpAnswers: Record<string, { text: string; at: string }>;
+  /** Nudge notifications turned off. */
+  nudgesOff: boolean;
+  /** The last "Untangle it" check: what kind of complicated, and the answers. */
+  untangle: { at: string; kind: UntangleKind; answers: Record<string, number> } | null;
+  /** Stories the coach agent wrote for this member, kept so they can be read again. */
+  aiStories: EngineStory[];
 }
 
 export function initialPreview(): PreviewState {
@@ -1109,5 +1144,16 @@ export function initialPreview(): PreviewState {
     rulesTried: [],
     chat: null,
     chatSeenAt: null,
+    gender: null,
+    growthTried: [],
+    growthNotes: {},
+    checkups: {},
+    aiPaused: false,
+    aiForgotAt: null,
+    quickChecks: [],
+    followUpAnswers: {},
+    nudgesOff: false,
+    untangle: null,
+    aiStories: [],
   };
 }

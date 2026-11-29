@@ -19,6 +19,10 @@ import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { keys, useLessonProgress, useLessons } from "@/lib/queries";
 import { ShareWithPartner } from "@/preview/chat-ui";
+import { Kicker } from "@/components/kit";
+import { principleNotes } from "@/learn/growth";
+import { colors } from "@/lib/theme";
+import { useLifeStage } from "@/lib/stage";
 
 /** One module, a section at a time. The last section is the exercise the member answers. */
 export default function LessonScreen() {
@@ -35,6 +39,7 @@ export default function LessonScreen() {
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { gender } = useLifeStage();
 
   useEffect(() => {
     if (saved?.answer) setAnswer(saved.answer);
@@ -73,6 +78,19 @@ export default function LessonScreen() {
           {section.heading && <Heading>{last ? t.yourTurn : section.heading}</Heading>}
           <Body>{section.text}</Body>
         </Card>
+      )}
+      {step === 0 && gender && principleNotes[lesson.position] && (
+        <View
+          style={{
+            borderLeftWidth: 3,
+            borderLeftColor: colors.sky,
+            paddingLeft: 14,
+            gap: 4,
+          }}
+        >
+          <Kicker color={colors.sky}>A note for you</Kicker>
+          <Body>{principleNotes[lesson.position]?.[gender]}</Body>
+        </View>
       )}
       {last && (
         <>

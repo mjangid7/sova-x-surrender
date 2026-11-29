@@ -4,6 +4,15 @@ import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-na
 import { SafeAreaView } from "react-native-safe-area-context";
 import { lessonMinutes } from "@surrender/shared";
 import { CoachChat } from "@/components/coach-chat";
+import {
+  AskCard,
+  CoachTipCard,
+  LessonRow,
+  SituationCard,
+  Starters,
+} from "@/components/growth-card";
+import { coachTip, lessonsFor, orderTools } from "@/learn/personal";
+import { today } from "@/preview/content";
 import { Icon, type IconName } from "@/components/icons";
 import { Kicker, Orb, Ring, RowCard, Scene, Segmented, Serif } from "@/components/kit";
 import { PrivateBadge, Title } from "@/components/ui";
@@ -13,7 +22,6 @@ import {
   QuestionCard,
   SectionHead,
   StageCheckBanner,
-  StageChip,
   StageTabs,
   StoryRow,
 } from "@/components/stage-feed";
@@ -68,7 +76,7 @@ export default function Coach() {
         />
       </View>
       {mode === "learn" && <Learn />}
-      {mode === "talk" && <CoachChat empty={<TalkEmpty />} />}
+      {mode === "talk" && <CoachChat empty={(ask) => <TalkEmpty ask={ask} />} />}
       {mode === "practise" && <PractiseList />}
     </SafeAreaView>
   );
@@ -79,8 +87,17 @@ function Learn() {
   const { width } = useWindowDimensions();
   const cardW = Math.min(width, 640) - space.lg * 2;
   const read = new Set(state.storiesRead);
-  const { age, stage, look } = useLifeStage();
+  const { age, stage, look, me } = useLifeStage();
   const feed = useFeed();
+  const growth = lessonsFor(me);
+  const tipId = coachTip(me, today(), state.growthTried)?.lesson.id;
+  const growthRows = [
+    ...growth.mine.filter((l) => l.id !== tipId).slice(0, 2),
+    ...growth.everyone.filter((l) => l.id !== tipId).slice(0, me.gender ? 1 : 3),
+  ];
+  const asks = [...growth.mine, ...growth.everyone]
+    .filter((l) => !state.growthNotes[l.id])
+    .slice(0, 2);
   const [browse, setBrowse] = useState<Stage>(stage);
   const browseFeed = useFeed(browse);
   const engineNext = feed.stories.find((s) => !read.has(s.id)) ?? feed.storyOfDay;
@@ -98,7 +115,6 @@ function Learn() {
     <ScrollView
       contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: space.xxl }}
     >
-      <StageChip />
       <StageCheckBanner />
       <Pressable
         accessibilityRole="button"
@@ -131,7 +147,7 @@ function Learn() {
             }}
           >
             <Text style={{ fontFamily: font.bodySemibold, fontSize: 12, color: colors.text }}>
-              {`For you at ${age} · ${stageInfo[stage].short} · ${storyMinutes(next)} min`}
+              {`For you · ${storyMinutes(next)} min`}
             </Text>
           </View>
         </View>
@@ -180,6 +196,29 @@ function Learn() {
         </View>
       </Pressable>
 
+      <SectionHead title="For you" color={look.accent} />
+      <SituationCard />
+      {feed.situational.guides.slice(0, 2).map((g) => (
+        <GuideRow key={g.id} guide={g} look={look} />
+      ))}
+      {feed.situational.stories
+        .filter((s) => s.id !== next.id)
+        .slice(0, 2)
+        .map((s) => (
+          <StoryRow key={s.id} story={s} look={look} read={read.has(s.id)} />
+        ))}
+
+      <SectionHead
+        title="Your growth path"
+        action="All lessons"
+        color={look.accent}
+        onAction={() => router.push("/growth")}
+      />
+      <CoachTipCard compact />
+      {growthRows.map((l) => (
+        <LessonRow key={l.id} lesson={l} tried={state.growthTried.includes(l.id)} />
+      ))}
+
       {questions.length > 0 && (
         <>
           <SectionHead
@@ -193,6 +232,9 @@ function Learn() {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ gap: 10 }}
           >
+            {asks.map((l) => (
+              <AskCard key={l.id} lessonId={l.id} />
+            ))}
             {questions.map((q) => (
               <QuestionCard
                 key={q.id}
@@ -213,9 +255,12 @@ function Learn() {
             color={look.accent}
             onAction={() => router.push({ pathname: "/library", params: { kind: "guides" } })}
           />
-          {feed.guides.slice(0, 4).map((g) => (
-            <GuideRow key={g.id} guide={g} look={look} />
-          ))}
+          {feed.guides
+            .filter((g) => !g.situations)
+            .slice(0, 4)
+            .map((g) => (
+              <GuideRow key={g.id} guide={g} look={look} />
+            ))}
         </>
       )}
 
@@ -314,7 +359,8 @@ function Learn() {
   );
 }
 
-function TalkEmpty() {
+function TalkEmpty({ ask }: { ask(text: string): void }) {
+  const { me } = useLifeStage();
   return (
     <View style={{ alignItems: "center", gap: space.lg, paddingTop: space.lg }}>
       <Orb size={140} color={colors.gold} />
@@ -329,24 +375,52 @@ function TalkEmpty() {
       >
         Speak or type. Your coach remembers what matters, and only you see it.
       </Text>
+      <CoachTipCard compact />
+      <Starters onPick={ask} />
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
-        {tools.slice(0, 4).map((t) => (
-          <ToolChip key={t.label} {...t} />
-        ))}
+        {orderTools(tools, me)
+          .slice(0, 4)
+          .map((t) => (
+            <ToolChip key={t.label} {...t} />
+          ))}
       </View>
     </View>
   );
 }
 
-const tools: { icon: IconName; label: string; href: Href; color: string }[] = [
-  { icon: "wind", label: "Calm down", href: "/coach/calm", color: colors.jade },
-  { icon: "compass", label: "What can I control?", href: "/coach/clarity", color: colors.gold },
-  { icon: "chat", label: "Help me reply", href: "/coach/reply", color: colors.rose },
-  { icon: "mic", label: "Talk it out", href: "/coach/vent", color: colors.sky },
-  { icon: "scale", label: "Second opinion", href: "/coach/second-opinion", color: colors.gold },
-  { icon: "quote", label: "Wisdom lenses", href: "/coach/lenses", color: colors.jade },
-  { icon: "photo", label: "Read a chat", href: "/coach/import", color: colors.sky },
-  { icon: "shield", label: "Find a counsellor", href: "/coach/counsellors", color: colors.rose },
+const tools: { id: string; icon: IconName; label: string; href: Href; color: string }[] = [
+  { id: "calm", icon: "wind", label: "Calm down", href: "/coach/calm", color: colors.jade },
+  {
+    id: "clarity",
+    icon: "compass",
+    label: "What can I control?",
+    href: "/coach/clarity",
+    color: colors.gold,
+  },
+  { id: "reply", icon: "chat", label: "Help me reply", href: "/coach/reply", color: colors.rose },
+  { id: "vent", icon: "mic", label: "Talk it out", href: "/coach/vent", color: colors.sky },
+  {
+    id: "second",
+    icon: "scale",
+    label: "Second opinion",
+    href: "/coach/second-opinion",
+    color: colors.gold,
+  },
+  {
+    id: "lenses",
+    icon: "quote",
+    label: "Wisdom lenses",
+    href: "/coach/lenses",
+    color: colors.jade,
+  },
+  { id: "import", icon: "photo", label: "Read a chat", href: "/coach/import", color: colors.sky },
+  {
+    id: "counsellors",
+    icon: "shield",
+    label: "Find a counsellor",
+    href: "/coach/counsellors",
+    color: colors.rose,
+  },
 ];
 
 function ToolChip(props: { icon: IconName; label: string; href: Href; color: string }) {
@@ -375,6 +449,7 @@ function ToolChip(props: { icon: IconName; label: string; href: Href; color: str
 
 function PractiseList() {
   const { state } = usePreview();
+  const { me } = useLifeStage();
   const read = new Set(state.storiesRead);
   const practiced = new Set(state.practiced);
   // Practise what you've read first, then everything else.
@@ -389,7 +464,7 @@ function PractiseList() {
     >
       <Kicker>Tools for hard moments</Kicker>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        {tools.map((t) => (
+        {orderTools(tools, me).map((t) => (
           <ToolChip key={t.label} {...t} />
         ))}
       </View>

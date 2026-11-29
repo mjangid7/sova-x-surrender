@@ -4,6 +4,7 @@
     "@surrender/server": "../../packages/server/src/index.ts",
     "@surrender/ai": "../../packages/ai/src/index.ts",
     "@surrender/shared": "../../packages/shared/src/index.ts",
+    "@surrender/shared/engine": "../../packages/shared/src/engine/index.ts",
     "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.8.0",
     "@anthropic-ai/sdk/": "npm:/@anthropic-ai/sdk@1.8.0/",
     "postgres": "npm:postgres@4.1.1",

@@ -2,7 +2,15 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { engine, forYou, topics, type Stage, type Topic } from "@surrender/shared/engine";
+import {
+  engine,
+  fitsCircumstance,
+  forYou,
+  topics,
+  type Situation,
+  type Stage,
+  type Topic,
+} from "@surrender/shared/engine";
 import { IconButton, Segmented } from "@/components/kit";
 import { GuideRow, QuestionCard, StageTabs, StoryRow } from "@/components/stage-feed";
 import { Glow } from "@/components/ui";
@@ -22,23 +30,31 @@ export default function Library() {
   const [allAges, setAllAges] = useState(false);
   const [topic, setTopic] = useState<Topic | null>(null);
   const { look } = mine;
-  const pick = <T extends { ages: [number, number]; stages: Stage[]; topic: Topic; id: string }>(
-    items: T[],
-  ) =>
+  const who = { situation: mine.situation, kids: mine.kids };
+  type Item = {
+    ages: [number, number];
+    stages: Stage[];
+    topic: Topic;
+    id: string;
+    situations?: Situation[] | undefined;
+    withKids?: true | undefined;
+  };
+  const pick = <T extends Item>(items: T[]) =>
     (allAges
-      ? items.filter((i) => i.stages.includes(stage))
-      : forYou(items, mine.age, stage)
+      ? items.filter((i) => i.stages.includes(stage) && fitsCircumstance(i, who))
+      : forYou(items, mine.age, stage, who)
     ).filter((i) => !topic || i.topic === topic);
   const lists = {
     stories: pick(engine.stories),
     questions: pick(engine.questions),
     guides: pick(engine.guides),
   };
-  const all: { ages: [number, number]; stages: Stage[]; topic: Topic; id: string }[] = engine[kind];
+  const all: Item[] = engine[kind];
   const present = new Set<Topic>(
-    (allAges ? all.filter((i) => i.stages.includes(stage)) : forYou(all, mine.age, stage)).map(
-      (i) => i.topic,
-    ),
+    (allAges
+      ? all.filter((i) => i.stages.includes(stage) && fitsCircumstance(i, who))
+      : forYou(all, mine.age, stage, who)
+    ).map((i) => i.topic),
   );
   const read = new Set(state.storiesRead);
   const data: { id: string; node: React.ReactNode }[] =

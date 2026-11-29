@@ -18,8 +18,15 @@ import { useI18n } from "@/lib/i18n";
 import { keys, useThreads } from "@/lib/queries";
 import { colors, font, radius, space } from "@/lib/theme";
 
-/** The private coach: one conversation at a time, streamed word by word. Speak or type. */
-export function CoachChat({ empty }: { empty?: ReactNode }) {
+/**
+ * The private coach: one conversation at a time, streamed word by word. Speak or type.
+ * `empty` can be a function that gets `ask`, which fills the box with a starter.
+ */
+export function CoachChat({
+  empty,
+}: {
+  empty?: ReactNode | ((ask: (text: string) => void) => ReactNode);
+}) {
   const { m } = useI18n();
   const t = m.me.coach;
   const api = useApi();
@@ -111,7 +118,16 @@ export function CoachChat({ empty }: { empty?: ReactNode }) {
         keyExtractor={(line) => line.id}
         contentContainerStyle={{ padding: space.xl, gap: space.md, flexGrow: 1 }}
         onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
-        ListEmptyComponent={empty ? <>{empty}</> : <Body muted>{t.empty}</Body>}
+        ListEmptyComponent={
+          // A View, not a fragment: FlatList passes onLayout to the empty component.
+          typeof empty === "function" ? (
+            <View>{empty(setInput)}</View>
+          ) : empty ? (
+            <View>{empty}</View>
+          ) : (
+            <Body muted>{t.empty}</Body>
+          )
+        }
         renderItem={({ item }) => (
           <View
             accessible

@@ -12,6 +12,7 @@ import a30e from "./data/a30-early.json";
 import a30l from "./data/a30-late.json";
 import a35e from "./data/a35-early.json";
 import a35l from "./data/a35-late.json";
+import situationPack from "./data/situations.json";
 
 export * from "./schema";
 export * from "./select";
@@ -20,9 +21,21 @@ export * from "./select";
  * Every data file, as written. The files are checked against the schema by
  * scripts/check-engine.ts and the engine test, so the app reads them without parsing.
  */
-const files = [core, years, a18e, a18l, a22e, a22l, a26e, a26l, a30e, a30l, a35e, a35l].map(
-  (f) => f as unknown as Partial<Pack>,
-);
+const files = [
+  core,
+  years,
+  a18e,
+  a18l,
+  a22e,
+  a22l,
+  a26e,
+  a26l,
+  a30e,
+  a30l,
+  a35e,
+  a35l,
+  situationPack,
+].map((f) => f as unknown as Partial<Pack>);
 
 function gather<K extends keyof Pack>(key: K): Pack[K] {
   return files.flatMap((f) => (f[key] ?? []) as Pack[K][number][]) as Pack[K];

@@ -13,6 +13,7 @@ import { useLook } from "@/lib/look-context";
 import { keys, useCheckins } from "@/lib/queries";
 import { colors, font, space } from "@/lib/theme";
 import { ShareWithPartner } from "@/preview/chat-ui";
+import { PickedForYou } from "@/components/insight-card";
 import { Chip, Chips } from "@/preview/ui";
 
 const behind = ["Work", "Family", "Partner", "Friends", "Money", "Health", "Sleep", "Nothing big"];
@@ -95,6 +96,7 @@ export default function Checkin() {
             </Text>
           </View>
         </View>
+        <PickedForYou compact />
         <View style={{ flex: 1 }} />
         <Button label={t.finish} onPress={() => router.back()} />
         <ShareWithPartner

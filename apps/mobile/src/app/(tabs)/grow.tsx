@@ -8,6 +8,10 @@ import { useLessonProgress, useLessons } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
 import { config } from "@/lib/config";
 import { GrowSections } from "@/preview/grow-sections";
+import { RowCard } from "@/components/kit";
+import { lessonsFor } from "@/learn/personal";
+import { useLifeStage } from "@/lib/stage";
+import { usePreview } from "@/preview/store";
 
 /**
  * Grow: the member's own growth. The ten principles are each a short module; text is data,
@@ -20,10 +24,24 @@ export default function Grow() {
   const { data: progress } = useLessonProgress();
   const completed = new Set((progress ?? []).filter((p) => p.completedAt).map((p) => p.lessonId));
   const done = (lessons ?? []).filter((l) => completed.has(l.id)).length;
+  const { me, look } = useLifeStage();
+  const { state } = usePreview();
+  const growth = lessonsFor(me);
+  const yours = [...growth.mine, ...growth.everyone];
+  const tried = yours.filter((l) => state.growthTried.includes(l.id)).length;
 
   return (
     <Screen>
       {config.previewEnabled && <GrowSections />}
+      <RowCard
+        kicker={`${tried} of ${yours.length} tried`}
+        kickerColor={look.accent}
+        title="Your growth path"
+        detail="Short lessons picked for you, each with one thing to try today"
+        icon="sprout"
+        iconColor={look.accent}
+        onPress={() => router.push("/growth")}
+      />
       <Heading>{m.app.learnTitle}</Heading>
       <Small>{format(t.progress, { done })}</Small>
       {(lessons ?? []).map((lesson) => {

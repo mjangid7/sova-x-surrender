@@ -1,0 +1,2082 @@
+{
+  "questions": [
+    {
+      "id": "sit-q-single-what-does-a-good-week",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["single"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "What does a good week look like for you when love isn't part of the plan?",
+      "why": "People who build full single lives on purpose report wellbeing as high as many married people. Knowing what fills you up makes you less likely to settle out of loneliness.",
+      "sourceIds": ["kislev-2019-happy-singlehood", "depaulo-2006-singled-out"]
+    },
+    {
+      "id": "sit-q-single-what-do-you-want-your",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["single"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "What do you want your family to understand about why you're not looking right now?",
+      "why": "Singles in India face steady questions from family. Saying your reasons once, calmly, often lowers the pressure more than dodging every time.",
+      "sourceIds": ["lamb-2022-being-single-in-india"]
+    },
+    {
+      "id": "sit-q-single-who-are-the-three-people",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["single"],
+      "topic": "friends",
+      "kind": "self",
+      "depth": 1,
+      "text": "Who are the three people you'd call first with good news?",
+      "why": "Close friendships protect health about as strongly as quitting smoking. For single people, they are the main support system, so they deserve care.",
+      "sourceIds": ["holt-lunstad-2010-social-relationships-mortality"]
+    },
+    {
+      "id": "sit-q-single-are-you-afraid-of-being",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["single", "looking"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 3,
+      "text": "Are you afraid of being alone, or do you actually want a partner? How can you tell the difference?",
+      "why": "People with a strong fear of being single tend to settle for less responsive partners. Telling fear from wanting helps you choose well.",
+      "sourceIds": ["spielmann-2013-settling-for-less"]
+    },
+    {
+      "id": "sit-q-single-what-is-one-thing-youve",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["single"],
+      "topic": "wellbeing",
+      "kind": "self",
+      "depth": 2,
+      "text": "What is one thing you've been postponing until you're with someone, that you could do now?",
+      "why": "Waiting for a partner to start trips, homes or hobbies shrinks a life. Doing them now builds the identity you'll bring to any future relationship.",
+      "sourceIds": ["arnett-2000-emerging-adulthood", "kislev-2019-happy-singlehood"]
+    },
+    {
+      "id": "sit-q-looking-how-many-hours-a-week",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["looking"],
+      "topic": "apps",
+      "kind": "self",
+      "depth": 1,
+      "text": "How many hours a week do you actually want to give to meeting people?",
+      "why": "Endless options make people more choosy and less satisfied. A set amount of time keeps dating from swallowing your week.",
+      "sourceIds": ["schwartz-2004-paradox-of-choice", "finkel-2012-online-dating"]
+    },
+    {
+      "id": "sit-q-looking-what-are-three-things-a",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["looking"],
+      "topic": "compatibility",
+      "kind": "self",
+      "depth": 2,
+      "text": "What are three things a person would need to show you in the first month for you to want a second month?",
+      "why": "Profiles predict compatibility poorly. Deciding in advance what you'll watch for in real life helps you judge people, not pictures.",
+      "sourceIds": ["finkel-2012-online-dating"]
+    },
+    {
+      "id": "sit-q-looking-whats-something-youve-changed-your",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["looking"],
+      "topic": "attraction",
+      "kind": "date",
+      "depth": 2,
+      "text": "What's something you've changed your mind about in the last few years?",
+      "why": "Questions that invite a little self-disclosure build closeness faster than small talk, even between strangers.",
+      "sourceIds": ["aron-1997-36-questions"]
+    },
+    {
+      "id": "sit-q-looking-when-someone-ghosts-you-what",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["looking"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 2,
+      "text": "When someone ghosts you, what do you tell yourself it means about you?",
+      "why": "Ghosting is common, and people who are ghosted often blame themselves. It usually says more about the other person's avoidance than your worth.",
+      "sourceIds": ["lefebvre-2019-ghosting", "navarro-2020-ghosting-breadcrumbing"]
+    },
+    {
+      "id": "sit-q-looking-which-friend-knows-you-well",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["looking"],
+      "topic": "friends",
+      "kind": "friends",
+      "depth": 1,
+      "text": "Which friend knows you well enough to introduce you to someone, and have you asked them?",
+      "why": "Meeting through friends has fallen as apps have grown, but people introduced by friends start with shared trust and context.",
+      "sourceIds": ["rosenfeld-2019-how-couples-meet"]
+    },
+    {
+      "id": "sit-q-matchmaking-which-three-things-must-be",
+      "ages": [21, 40],
+      "stages": ["settling"],
+      "situations": ["matchmaking"],
+      "topic": "compatibility",
+      "kind": "self",
+      "depth": 3,
+      "text": "Which three things must be true about your life partner, and which are your family's wishes, not yours?",
+      "why": "Arranged and introduced marriages are changing in India, with more say for the couple. Separating your own non-negotiables from inherited ones helps you speak up.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "sit-q-matchmaking-in-the-first-meetings-what",
+      "ages": [21, 40],
+      "stages": ["settling"],
+      "situations": ["matchmaking"],
+      "topic": "compatibility",
+      "kind": "date",
+      "depth": 2,
+      "text": "In the first meetings, what would you most like to ask that families usually don't?",
+      "why": "Couples who talk through expectations about daily life, money, family and children before committing make more deliberate choices.",
+      "sourceIds": ["gottman-2018-eight-dates", "stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "sit-q-matchmaking-how-will-you-tell-your",
+      "ages": [21, 40],
+      "stages": ["settling"],
+      "situations": ["matchmaking"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "How will you tell your parents if a match looks good on paper but doesn't feel right?",
+      "why": "Choosing a partner under pressure raises the risk of a poor match. Agreeing with family early that a 'no' is allowed makes honest choices easier.",
+      "sourceIds": ["spielmann-2013-settling-for-less", "csds-kas-2017-india-youth"]
+    },
+    {
+      "id": "sit-q-matchmaking-how-do-you-each-picture",
+      "ages": [21, 40],
+      "stages": ["settling"],
+      "situations": ["matchmaking"],
+      "topic": "money",
+      "kind": "date",
+      "depth": 2,
+      "text": "How do you each picture money after marriage: one pot, two pots, or some of both?",
+      "why": "Money disagreements predict divorce more than most conflicts. Asking early shows how someone thinks, not just what they earn.",
+      "sourceIds": ["dew-britt-huston-2012-financial-divorce"]
+    },
+    {
+      "id": "sit-q-matchmaking-if-a-family-asks-for",
+      "ages": [21, 40],
+      "stages": ["settling"],
+      "situations": ["matchmaking"],
+      "topic": "safety",
+      "kind": "family",
+      "depth": 2,
+      "text": "If a family asks for dowry, even 'just gifts', what will you say?",
+      "why": "Giving or taking dowry is a crime in India, yet demands are often disguised as gifts. Deciding your answer in advance makes it easier to say no.",
+      "sourceIds": ["dowry-prohibition-act-1961", "anukriti-kwon-prakash-2021-dowry"]
+    },
+    {
+      "id": "sit-q-dating-what-do-you-want-this",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["dating"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 2,
+      "text": "What do you want this to become, and have you said it out loud?",
+      "why": "Couples who decide rather than slide into each step of commitment report stronger dedication later.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "sit-q-dating-when-theyre-slow-to-reply",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["dating"],
+      "topic": "attachment",
+      "kind": "self",
+      "depth": 2,
+      "text": "When they're slow to reply, what happens in your body?",
+      "why": "Anxious attachment shows up as worry and checking when a partner is unavailable. Noticing it lets you respond instead of react.",
+      "sourceIds": ["levine-heller-2010-attached", "hazan-shaver-1987-attachment"]
+    },
+    {
+      "id": "sit-q-dating-whats-a-small-thing-i",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["dating"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What's a small thing I do that makes you feel good about us?",
+      "why": "Turning toward each other's small bids for attention is one of the earliest signs of a relationship that will last.",
+      "sourceIds": ["gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "sit-q-dating-what-have-you-gone-along",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["dating"],
+      "topic": "boundaries",
+      "kind": "self",
+      "depth": 2,
+      "text": "What have you gone along with so far that you'd actually like to change?",
+      "why": "Early on, people often hide preferences to seem easygoing. Saying them while things are light keeps resentment from building.",
+      "sourceIds": ["gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "sit-q-dating-what-does-being-close-mean",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["dating"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What does being close mean to you, beyond physical closeness?",
+      "why": "Feeling understood and cared for, not only attraction, is the strongest predictor of how good a relationship feels.",
+      "sourceIds": ["joel-2020-predictors-relationship-quality"]
+    },
+    {
+      "id": "sit-q-relationship-where-do-you-see-us",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["relationship"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 3,
+      "text": "Where do you see us in two years, and what would need to happen to get there?",
+      "why": "Couples who talk about their future on purpose, instead of drifting, show more commitment and satisfaction.",
+      "sourceIds": ["stanley-2006-sliding-deciding", "rusbult-1998-investment-model"]
+    },
+    {
+      "id": "sit-q-relationship-if-we-lived-together-which",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["relationship"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 2,
+      "text": "If we lived together, which home job would you dread most?",
+      "why": "Moving in without discussing roles is common, and couples who live together before deciding on commitment report more problems later.",
+      "sourceIds": ["rhoades-stanley-2009-cohabitation"]
+    },
+    {
+      "id": "sit-q-relationship-whats-the-fight-we-keep",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["relationship"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What's the fight we keep having, and what's it really about?",
+      "why": "Most couple conflicts are perpetual: they come back in new forms. Understanding the dream behind each side matters more than winning.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "sit-q-relationship-how-much-do-our-families",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["relationship"],
+      "topic": "family",
+      "kind": "partner",
+      "depth": 2,
+      "text": "How much do our families know about us, and how much do we want them to?",
+      "why": "Families' approval shapes many Indian relationships. Agreeing as a couple when and how to tell them avoids one partner being ambushed.",
+      "sourceIds": ["csds-kas-2017-india-youth"]
+    },
+    {
+      "id": "sit-q-relationship-whats-one-new-thing-youd",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["relationship"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What's one new thing you'd like us to try together this month?",
+      "why": "Doing new things together brings back some of the excitement of the early days.",
+      "sourceIds": ["aron-2000-novel-activities"]
+    },
+    {
+      "id": "sit-q-complicated-if-nothing-changed-for-a",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 3,
+      "text": "If nothing changed for a year, would you be okay?",
+      "why": "In uncertain relationships, people often stay because of what they've invested, not because they're satisfied. Imagining no change makes the real cost visible.",
+      "sourceIds": ["rusbult-1998-investment-model"]
+    },
+    {
+      "id": "sit-q-complicated-what-do-you-need-to",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "What do you need to hear from them to feel secure, and have you asked for it directly?",
+      "why": "Breadcrumbing, small signals of interest without commitment, keeps people hoping and is linked to lower wellbeing.",
+      "sourceIds": ["navarro-2020-ghosting-breadcrumbing"]
+    },
+    {
+      "id": "sit-q-complicated-are-you-staying-because-you",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 2,
+      "text": "Are you staying because you want them, or because you're scared of being single?",
+      "why": "Fear of being single makes people stay in less satisfying relationships.",
+      "sourceIds": ["spielmann-2013-fear-of-being-single"]
+    },
+    {
+      "id": "sit-q-complicated-what-would-your-closest-friend",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "friends",
+      "kind": "friends",
+      "depth": 2,
+      "text": "What would your closest friend say about this relationship if you asked them honestly?",
+      "why": "Friends often see a relationship more clearly than the people in it, and their view predicts how it turns out.",
+      "sourceIds": ["rusbult-1998-investment-model"]
+    },
+    {
+      "id": "sit-q-complicated-what-are-we-and-what",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 3,
+      "text": "What are we, and what do we each want this to be?",
+      "why": "Couples who slide through ambiguous stages without deciding report lower commitment later. A clear conversation helps either way.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "sit-q-engaged-whats-one-thing-about-our",
+      "ages": [20, 40],
+      "stages": ["settling"],
+      "situations": ["engaged"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What's one thing about our everyday married life we've never talked about?",
+      "why": "Couples who take part in premarital education report higher satisfaction and lower divorce risk. The wedding gets planned; the marriage often doesn't.",
+      "sourceIds": [
+        "stanley-2006-premarital-education-survey",
+        "carroll-doherty-2003-premarital-education"
+      ]
+    },
+    {
+      "id": "sit-q-engaged-what-does-each-of-us",
+      "ages": [20, 40],
+      "stages": ["settling"],
+      "situations": ["engaged"],
+      "topic": "money",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What does each of us owe, earn and send home, and how will we decide big spends?",
+      "why": "Money is one of the most common and hardest topics of marital conflict. Open numbers before marriage prevent shocks after.",
+      "sourceIds": ["papp-2009-money-marital-conflict"]
+    },
+    {
+      "id": "sit-q-engaged-where-will-we-live-and",
+      "ages": [20, 40],
+      "stages": ["settling"],
+      "situations": ["engaged"],
+      "topic": "inlaws",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Where will we live, and how often will we see each family?",
+      "why": "The first years of marriage set patterns that tend to last. Agreeing on family time early prevents a long-running fight.",
+      "sourceIds": ["huston-2001-connubial-crucible"]
+    },
+    {
+      "id": "sit-q-engaged-which-wedding-decisions-are-ours",
+      "ages": [20, 40],
+      "stages": ["settling"],
+      "situations": ["engaged"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "Which wedding decisions are ours, and which are we giving to our families?",
+      "why": "Weddings bring two families' expectations together. Agreeing as a couple first, then telling families together, protects the relationship.",
+      "sourceIds": ["markman-2010-prep"]
+    },
+    {
+      "id": "sit-q-engaged-do-we-both-want-children",
+      "ages": [20, 40],
+      "stages": ["settling"],
+      "situations": ["engaged"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 3,
+      "text": "Do we both want children, how many, and roughly when?",
+      "why": "Disagreement about children is one of the few true deal-breakers. Asking before the wedding is kinder than discovering it after.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "sit-q-married-which-home-jobs-does-each",
+      "ages": [20, 40],
+      "stages": ["committed"],
+      "situations": ["married"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Which home jobs does each of us notice, plan and finish, not just do?",
+      "why": "In India women spend several times more hours on unpaid housework than men, and the planning falls even more unevenly. Naming it is the first step to sharing it.",
+      "sourceIds": ["mospi-2020-time-use-india", "daminger-2019-cognitive-household-labor"]
+    },
+    {
+      "id": "sit-q-married-when-did-we-last-spend",
+      "ages": [20, 40],
+      "stages": ["committed"],
+      "situations": ["married"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When did we last spend an evening that was just about us?",
+      "why": "Marriages now ask more of each other emotionally, so they need more time invested to stay strong.",
+      "sourceIds": ["finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "sit-q-married-whats-something-you-did-this",
+      "ages": [20, 40],
+      "stages": ["committed"],
+      "situations": ["married"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What's something you did this week that I didn't thank you for?",
+      "why": "Small, everyday gratitude acts as a booster shot for relationships, increasing closeness for both people.",
+      "sourceIds": ["algoe-2010-everyday-gratitude"]
+    },
+    {
+      "id": "sit-q-married-since-the-children-came-what",
+      "ages": [22, 40],
+      "stages": ["committed"],
+      "situations": ["married"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Since the children came, what do you miss most about us, and what's better?",
+      "why": "Most couples see relationship satisfaction dip after children arrive. Couples who protect friendship and share care keep more of it.",
+      "sourceIds": ["doss-2009-transition-parenthood", "gottman-gottman-2007-and-baby-makes-three"],
+      "withKids": true
+    },
+    {
+      "id": "sit-q-married-whats-one-way-you-contribute",
+      "ages": [20, 40],
+      "stages": ["committed"],
+      "situations": ["married"],
+      "topic": "conflict",
+      "kind": "self",
+      "depth": 3,
+      "text": "What's one way you contribute to the fight you two keep having?",
+      "why": "In stable marriages, each partner accepts some responsibility for problems. Looking at your own part is the fastest way to change a pattern.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "sit-q-separated-do-you-want-to-repair",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 3,
+      "text": "Do you want to repair this marriage, end it, or don't you know yet?",
+      "why": "Many separated people are 'mixed-agenda': one leaning out, one leaning in. Getting clear on your own position is the first step, whichever way you go.",
+      "sourceIds": ["doherty-2016-discernment-counseling"]
+    },
+    {
+      "id": "sit-q-separated-do-you-feel-safe-with",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "safety",
+      "kind": "self",
+      "depth": 3,
+      "text": "Do you feel safe, with your body, your money and your phone?",
+      "why": "Separation can be a time of higher risk when there has been control or violence. Indian law protects against domestic violence, including emotional and financial abuse.",
+      "sourceIds": ["ipc-498a-dv-act-2005", "nfhs5-2021"]
+    },
+    {
+      "id": "sit-q-separated-who-knows-what-youre-really",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "wellbeing",
+      "kind": "self",
+      "depth": 2,
+      "text": "Who knows what you're really going through right now?",
+      "why": "Separation and divorce affect health, and people who stay connected to support recover faster.",
+      "sourceIds": ["sbarra-2015-divorce-health"]
+    },
+    {
+      "id": "sit-q-separated-what-do-the-children-need",
+      "ages": [22, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "parenting",
+      "kind": "self",
+      "depth": 2,
+      "text": "What do the children need to hear from both of you, and what should they never hear?",
+      "why": "Children cope best with separation when parents keep conflict away from them and tell them, together, that it isn't their fault.",
+      "sourceIds": ["emery-2016-two-homes-one-childhood"],
+      "withKids": true
+    },
+    {
+      "id": "sit-q-separated-do-you-know-what-you",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "money",
+      "kind": "self",
+      "depth": 2,
+      "text": "Do you know what you own, owe and earn on your own?",
+      "why": "Separation often reveals that one partner had little view of the household's money. Knowing your numbers protects you, whatever happens.",
+      "sourceIds": ["dew-britt-huston-2012-financial-divorce"]
+    },
+    {
+      "id": "sit-q-divorced-what-did-the-marriage-teach",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 3,
+      "text": "What did the marriage teach you about what you need, and what you won't accept again?",
+      "why": "Most divorced adults recover well within two to three years, and many grow from it. Naming what you learned turns pain into direction.",
+      "sourceIds": [
+        "hetherington-kelly-2002-for-better-or-worse",
+        "amato-2000-consequences-of-divorce"
+      ]
+    },
+    {
+      "id": "sit-q-divorced-how-do-you-talk-to",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "How do you talk to yourself about the divorce on a bad day?",
+      "why": "Divorced people who are kinder to themselves recover better emotionally, even months later.",
+      "sourceIds": ["sbarra-2012-self-compassion"]
+    },
+    {
+      "id": "sit-q-divorced-what-would-you-like-your",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "What would you like your family to stop saying about the divorce?",
+      "why": "Divorce still carries stigma in India, and family comments can keep the wound open. Telling them what helps, and what doesn't, is a fair request.",
+      "sourceIds": ["lamb-2022-being-single-in-india"]
+    },
+    {
+      "id": "sit-q-divorced-are-you-ready-to-date",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced"],
+      "topic": "attraction",
+      "kind": "self",
+      "depth": 2,
+      "text": "Are you ready to date because you want someone new, or to prove something?",
+      "why": "Rebound relationships aren't always bad, but starting for the wrong reasons makes them harder. Knowing your reason matters more than the calendar.",
+      "sourceIds": ["brumbaugh-fraley-2015-rebound"]
+    },
+    {
+      "id": "sit-q-divorced-how-do-your-children-move",
+      "ages": [22, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced"],
+      "topic": "parenting",
+      "kind": "self",
+      "depth": 2,
+      "text": "How do your children move between homes, and what would make the handover calmer?",
+      "why": "Children's wellbeing after divorce depends far more on how much conflict they see than on the divorce itself.",
+      "sourceIds": [
+        "emery-2004-truth-about-children-divorce",
+        "amato-2000-consequences-of-divorce"
+      ],
+      "withKids": true
+    },
+    {
+      "id": "sit-q-widowed-what-has-helped-you-get",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "wellbeing",
+      "kind": "self",
+      "depth": 2,
+      "text": "What has helped you get through the hardest hours, even a little?",
+      "why": "Most bereaved people are more resilient than they expect, and grief comes in waves rather than fixed stages. Noticing what helps gives you something to lean on.",
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "sit-q-widowed-who-checks-on-you-now",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "friends",
+      "kind": "self",
+      "depth": 2,
+      "text": "Who checks on you now, and who do you wish would?",
+      "why": "Loneliness after losing a partner raises health risks. Saying out loud who you'd like to hear from makes it easier for them to show up.",
+      "sourceIds": [
+        "holt-lunstad-2010-social-relationships-mortality",
+        "cacioppo-patrick-2008-loneliness"
+      ]
+    },
+    {
+      "id": "sit-q-widowed-what-would-they-have-wanted",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 3,
+      "text": "What would they have wanted for you, and what do you want for yourself?",
+      "why": "Holding a continuing bond with someone who has died is healthy. It can sit alongside building a life of your own.",
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "sit-q-widowed-which-customs-or-expectations-around",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "Which customs or expectations around widowhood fit you, and which don't?",
+      "why": "Widows in India, especially women, can face restrictive customs and isolation. You can honour the person you lost without giving up your own life.",
+      "sourceIds": ["lamb-2022-being-single-in-india"]
+    },
+    {
+      "id": "sit-q-widowed-is-there-anything-you-feel",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "Is there anything you feel guilty about enjoying again?",
+      "why": "Positive moments during grief are normal and linked with better recovery, not with loving the person less.",
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "sit-q-complicated-if-your-families-never-came",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "family",
+      "kind": "self",
+      "depth": 3,
+      "text": "If your families never came round, would you still choose this relationship?",
+      "why": "Couples who marry across caste or religion often face family opposition. Knowing how firm you both are is the first decision; the law protects adults who choose each other.",
+      "sourceIds": ["ray-chaudhuri-sahai-2020-intercaste", "sc-2018-shakti-vahini"]
+    },
+    {
+      "id": "sit-q-complicated-if-theyre-with-someone-else",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "trust",
+      "kind": "self",
+      "depth": 3,
+      "text": "If they're with someone else, what are you hoping will happen, and how long have you hoped it?",
+      "why": "Being 'the other person' usually means waiting on someone else's decision. Research on affairs finds the promised leaving often doesn't come.",
+      "sourceIds": ["glass-2003-not-just-friends", "perel-2017-state-of-affairs"]
+    },
+    {
+      "id": "sit-q-complicated-what-do-each-of-us",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "compatibility",
+      "kind": "partner",
+      "depth": 3,
+      "text": "What do each of us want in the next three years: marriage, children, city, career?",
+      "why": "Some differences can be worked through, but a clash on core life plans rarely resolves by waiting. Saying it out loud is kinder than drifting.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "sit-q-complicated-what-are-the-rules-of",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What are the rules of this break: how long, and can we see other people?",
+      "why": "Breaks without agreed terms tend to create more hurt. A clear time frame and rules make a break a pause, not a slow ending.",
+      "sourceIds": ["rhoades-2011-breaking-up"]
+    },
+    {
+      "id": "sit-q-complicated-when-will-we-live-in",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "distance",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When will we live in the same city, and what's our plan to get there?",
+      "why": "Long-distance couples do as well as others when they share a plan and an end date for the distance.",
+      "sourceIds": ["stafford-2005-long-distance", "jiang-hancock-2013-long-distance"]
+    },
+    {
+      "id": "sit-q-complicated-who-were-you-before-this",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "Who were you before this relationship took up so much of your mind?",
+      "why": "Uncertain relationships pull attention away from the rest of life. Remembering who you were helps you decide from strength, not fear.",
+      "sourceIds": ["slotter-2010-who-am-i"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "sit-s-table-for-one",
+      "ages": [22, 40],
+      "stages": ["exploring"],
+      "situations": ["single"],
+      "topic": "self",
+      "title": "Table for one",
+      "hook": "Happy alone is not the same as waiting.",
+      "cast": ["Kavya", "Ritu"],
+      "frames": [
+        {
+          "kicker": "Saturday, a new café in Pune",
+          "caption": "Kavya orders breakfast for one and opens her sketchbook.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "Her phone buzzes",
+          "caption": "Her cousin Ritu, just engaged, sends a voice note.",
+          "lines": [
+            {
+              "who": "Ritu",
+              "text": "Didi, don't you get lonely? We'll find you someone!",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "She thinks about it",
+          "caption": "Some evenings are lonely. Most mornings are like this one: hers.",
+          "lines": [
+            {
+              "who": "Kavya",
+              "text": "Lonely sometimes. Unhappy, no.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "She calls back",
+          "caption": "Kavya tells Ritu what her life is actually like: the course, the trek group, the flat.",
+          "lines": [
+            {
+              "who": "Kavya",
+              "text": "If someone great comes along, lovely. I'm not waiting at the door.",
+              "side": "left"
+            },
+            {
+              "who": "Ritu",
+              "text": "Okay... that actually sounds nice.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Don't you get lonely?",
+        "meant": "Ritu assumes single means unhappy, because that's what she was taught.",
+        "title": "Single isn't a waiting room",
+        "insight": "Research on single life finds many single people are as happy as married ones, especially when they invest in friends, work and interests. Loneliness on some evenings is normal and worth tending, not proof something's wrong.",
+        "tryThis": "Write down three things you love about your life right now, and one way you'll tend loneliness when it shows up."
+      },
+      "guide": {
+        "short": "Build a full life on purpose, and tend loneliness without treating it as an emergency.",
+        "steps": [
+          "Keep two or three close friendships alive with regular plans.",
+          "Make one weekly ritual that's just yours.",
+          "Have a warm reply ready for 'when will you settle?'.",
+          "Notice lonely evenings and plan for them: a call, a class, a walk."
+        ],
+        "say": ["I'm happy right now. When there's news, you'll hear it."],
+        "avoid": [
+          "Treating every wedding as a deadline.",
+          "Saying yes to a match just to stop the questions."
+        ]
+      },
+      "practice": {
+        "as": "Your aunt",
+        "line": "Beta, you're 30 now. Don't you want a family?",
+        "skill": "Calm, warm boundary",
+        "tip": "Smile, share one real good thing in your life, and change the subject kindly."
+      },
+      "sourceIds": ["kislev-2019-happy-singlehood", "depaulo-2006-singled-out"]
+    },
+    {
+      "id": "sit-s-biodata-meeting",
+      "ages": [22, 40],
+      "stages": ["settling"],
+      "situations": ["matchmaking"],
+      "topic": "compatibility",
+      "title": "The biodata meeting",
+      "hook": "Twenty minutes, two families, one big decision.",
+      "cast": ["Aditya", "Sneha"],
+      "frames": [
+        {
+          "kicker": "A living room in Indore",
+          "caption": "Two families, a plate of samosas, and Aditya and Sneha on opposite sofas.",
+          "prop": "tea",
+          "third": true
+        },
+        {
+          "kicker": "Twenty minutes in",
+          "caption": "The parents talk about jobs, height and horoscopes. Neither of them has said much.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "On the balcony",
+          "caption": "An aunt sends them out 'to talk'. Sneha goes first.",
+          "lines": [
+            {
+              "who": "Sneha",
+              "text": "Can I ask something real? What does a normal Tuesday look like for you?",
+              "side": "right"
+            },
+            {
+              "who": "Aditya",
+              "text": "Long hours. I'd want us to share the home properly though.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Five more questions",
+          "caption": "Money, children, living with parents, her job if they move.",
+          "lines": [
+            {
+              "who": "Aditya",
+              "text": "I'd like a second meeting before anyone decides. Just us.",
+              "side": "left"
+            },
+            {
+              "who": "Sneha",
+              "text": "I'd like that too.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "Back inside",
+          "caption": "They tell both families: not yes, not no. Two more conversations first.",
+          "third": true
+        }
+      ],
+      "lesson": {
+        "heard": "Let them talk for a few minutes.",
+        "meant": "The families want a decision; the two people need real information.",
+        "title": "Ask about Tuesdays, not résumés",
+        "insight": "In introduced marriages, more couples now ask for time and say in the decision. Questions about daily life, money, family and children reveal compatibility far better than biodata.",
+        "tryThis": "Write five 'normal Tuesday' questions you'd ask any match before deciding."
+      },
+      "guide": {
+        "short": "Ask for a few real conversations, with questions about daily life.",
+        "steps": [
+          "Agree with your parents that you'll decide after a few conversations.",
+          "Ask about work hours, home jobs, money, family visits and children.",
+          "Watch how they handle a small disagreement.",
+          "Decide together, then tell both families."
+        ],
+        "say": ["I liked meeting you. Can we talk a couple more times before anyone decides?"],
+        "avoid": ["Deciding in one formal meeting.", "Letting families discuss gifts or dowry."]
+      },
+      "practice": {
+        "as": "Your father",
+        "line": "They're a good family. What more do you need to know?",
+        "skill": "Asking for time respectfully",
+        "tip": "Thank him, name what you liked, and ask for two more conversations."
+      },
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage", "gottman-2018-eight-dates"]
+    },
+    {
+      "id": "sit-s-on-read",
+      "ages": [18, 35],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "commitment",
+      "title": "On read, again",
+      "hook": "Hot, then cold, then 'you up?'.",
+      "cast": ["Nikhil", "Tara"],
+      "frames": [
+        {
+          "kicker": "Monday, 11:40 pm",
+          "caption": "Tara's message from three days ago still says 'seen'. Nikhil checks her story for the fifth time.",
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Thursday",
+          "caption": "She replies as if nothing happened.",
+          "lines": [
+            {
+              "who": "Tara",
+              "text": "Heyy, missed you. Coffee tomorrow?",
+              "side": "right"
+            },
+            {
+              "who": "Nikhil",
+              "text": "Sure!",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "At the café",
+          "caption": "It's a lovely evening. When he asks what they are, she laughs it off.",
+          "lines": [
+            {
+              "who": "Tara",
+              "text": "Why label it? Let's just see.",
+              "side": "right"
+            }
+          ],
+          "prop": "tea"
+        },
+        {
+          "kicker": "Walking home",
+          "caption": "Nikhil calls his friend and says it out loud for the first time.",
+          "lines": [
+            {
+              "who": "Nikhil",
+              "text": "I've been 'seeing where it goes' for a year. It goes nowhere.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Saturday",
+          "caption": "He sends one clear message and puts the phone down.",
+          "lines": [
+            {
+              "who": "Nikhil",
+              "text": "I like you, and I want a real relationship. If that's not what you want, I need to step back.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        }
+      ],
+      "lesson": {
+        "heard": "Let's just see.",
+        "meant": "I like having you around, but I'm not choosing you.",
+        "title": "Ambiguity is an answer too",
+        "insight": "Small signals of interest without commitment, called breadcrumbing, keep hope alive and are linked to lower wellbeing. On-and-off relationships tend to be less satisfying. A clear ask gives you an answer, even if it's not the one you hoped for.",
+        "tryThis": "Write the one sentence that says what you need, and decide what you'll do with each possible answer."
+      },
+      "guide": {
+        "short": "Say what you need once, clearly, and act on the answer.",
+        "steps": [
+          "Write down what would make you feel secure.",
+          "Say it once, calmly, and ask for a clear answer.",
+          "Give it a short, fixed time.",
+          "If it stays vague, step back and limit contact."
+        ],
+        "say": ["I like you and I want a real relationship. What do you want?"],
+        "avoid": ["Checking their stories at night.", "Accepting 'let's see' for another year."]
+      },
+      "practice": {
+        "as": "Tara",
+        "line": "Why do we need a label? Isn't this fun?",
+        "skill": "Clear request without blame",
+        "tip": "Agree it's fun, then say what you need and that you'll step back if it's not possible."
+      },
+      "sourceIds": ["navarro-2020-ghosting-breadcrumbing", "rhoades-2011-breaking-up"]
+    },
+    {
+      "id": "sit-s-not-the-wedding",
+      "ages": [21, 40],
+      "stages": ["settling"],
+      "situations": ["engaged"],
+      "topic": "commitment",
+      "title": "The wedding is not the marriage",
+      "hook": "Four hundred guests planned, zero Tuesdays.",
+      "cast": ["Rohan", "Ishita"],
+      "frames": [
+        {
+          "kicker": "Three months before the wedding",
+          "caption": "Rohan and Ishita's evenings are spreadsheets: caterers, venues, guest lists.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "A small fight",
+          "caption": "Over who pays for the sangeet, it turns big fast.",
+          "lines": [
+            {
+              "who": "Ishita",
+              "text": "Your mother decides everything!",
+              "side": "right"
+            },
+            {
+              "who": "Rohan",
+              "text": "And your father doesn't?",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Later that night",
+          "caption": "Ishita closes the laptop.",
+          "lines": [
+            {
+              "who": "Ishita",
+              "text": "We've planned every flower and not one normal day of being married.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "Sunday",
+          "caption": "They spend an evening on questions instead: money, chores, where to live, children, how to fight.",
+          "lines": [
+            {
+              "who": "Rohan",
+              "text": "I didn't know you wanted to keep your flat. Let's figure it out.",
+              "side": "left"
+            }
+          ],
+          "prop": "tea",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Your mother decides everything!",
+        "meant": "I'm scared we'll lose our say in our own life.",
+        "title": "Plan the marriage too",
+        "insight": "Couples who take part in premarital education report higher satisfaction and a lower risk of divorce. Talking through daily life, money, families and conflict before the wedding is the best protection a marriage gets.",
+        "tryThis": "Book one evening this week for 'marriage planning', with no wedding talk allowed."
+      },
+      "guide": {
+        "short": "Give the marriage one planning evening for every few wedding ones.",
+        "steps": [
+          "List the big topics: money, home jobs, where to live, children, families, careers.",
+          "Take one topic per evening.",
+          "Agree decisions as a couple, then tell families together.",
+          "Consider a premarital course or counsellor."
+        ],
+        "say": ["Can we have one evening this week that's about us, not the wedding?"],
+        "avoid": [
+          "Leaving the hard topics until after the wedding.",
+          "Fighting through your parents."
+        ]
+      },
+      "practice": {
+        "as": "Ishita",
+        "line": "Your family is taking over our wedding.",
+        "skill": "Hearing the fear underneath",
+        "tip": "Name the worry you hear, then suggest deciding together first."
+      },
+      "sourceIds": ["stanley-2006-premarital-education-survey", "markman-2010-prep"]
+    },
+    {
+      "id": "sit-s-two-homes-for-now",
+      "ages": [24, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "commitment",
+      "title": "Two homes, for now",
+      "hook": "Not together, not divorced, not sure.",
+      "cast": ["Meghna", "Arvind"],
+      "frames": [
+        {
+          "kicker": "Month two of the separation",
+          "caption": "Meghna is back at her parents' house. Arvind still lives in their flat.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Everyone has advice",
+          "caption": "Her mother says go back. Her friend says file. Her own head says both, every hour.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "A counsellor's office",
+          "caption": "Arvind agrees to come once, to decide how to decide.",
+          "lines": [
+            {
+              "who": "Arvind",
+              "text": "I want to try again.",
+              "side": "right"
+            },
+            {
+              "who": "Meghna",
+              "text": "I don't know what I want. I'm tired of fighting.",
+              "side": "left"
+            }
+          ],
+          "third": true
+        },
+        {
+          "kicker": "A plan",
+          "caption": "They agree: three months, separate homes, weekly sessions, money split fairly, no big decisions until then.",
+          "lines": [
+            {
+              "who": "Meghna",
+              "text": "I can do three months if I can breathe.",
+              "side": "left"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I don't know what I want.",
+        "meant": "I need room to decide without pressure from anyone.",
+        "title": "Decide how to decide",
+        "insight": "When one partner leans in and the other leans out, discernment counselling helps couples decide calmly between repair, divorce or waiting. Clear temporary arrangements about money, home and children make it safer to think.",
+        "tryThis": "Write what would have to change for you to try again, and what you'd need to feel safe while you decide."
+      },
+      "guide": {
+        "short": "Make sure you're safe, slow the decision down, and get help to decide.",
+        "steps": [
+          "Make sure you're safe and have your documents and money access.",
+          "Agree temporary arrangements in writing.",
+          "See a counsellor, together or alone.",
+          "Give yourself a fixed time before deciding."
+        ],
+        "say": [
+          "I'm not ready to decide. I need a few months, with help, to work out what's right."
+        ],
+        "avoid": ["Big legal or money moves while upset.", "Letting families decide for you."]
+      },
+      "practice": {
+        "as": "Your mother",
+        "line": "Just go back, beta. Every marriage has problems.",
+        "skill": "Holding your own decision",
+        "tip": "Thank her for caring, say you're taking time to decide properly, and that you'll share when you're ready."
+      },
+      "sourceIds": ["doherty-2016-discernment-counseling", "lebow-2012-treatment-couple-distress"]
+    },
+    {
+      "id": "sit-s-marital-status",
+      "ages": [24, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced"],
+      "topic": "self",
+      "title": "Marital status: divorced",
+      "hook": "One checkbox, a lot of feelings.",
+      "cast": ["Sameer", "Leena"],
+      "frames": [
+        {
+          "kicker": "A bank form, Tuesday",
+          "caption": "Sameer pauses at 'marital status' for a long time before ticking 'divorced'.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "Family dinner",
+          "caption": "An uncle jokes about 'second innings'. Everyone laughs. Sameer doesn't.",
+          "mood": "apart",
+          "third": true
+        },
+        {
+          "kicker": "Coffee with Leena",
+          "caption": "His friend, divorced three years ago, listens.",
+          "lines": [
+            {
+              "who": "Sameer",
+              "text": "I feel like I failed at the one thing everyone else manages.",
+              "side": "left"
+            },
+            {
+              "who": "Leena",
+              "text": "You ended something that wasn't working. That took courage.",
+              "side": "right"
+            }
+          ],
+          "prop": "tea"
+        },
+        {
+          "kicker": "Leena's advice",
+          "caption": "Be as kind to yourself as you'd be to a friend. And write down what you learned, not just what went wrong.",
+          "lines": [
+            {
+              "who": "Leena",
+              "text": "Year one is the hardest. It gets lighter. It really does.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I failed.",
+        "meant": "I'm ashamed, and I'm hearing other people's judgement as my own.",
+        "title": "Kindness speeds recovery",
+        "insight": "Divorced people who are kinder to themselves recover better emotionally, even months later. Most adults are doing well within two or three years of a divorce, and many grow from it.",
+        "tryThis": "Write what you'd say to a friend going through your divorce, then read it to yourself."
+      },
+      "guide": {
+        "short": "Treat yourself like a friend, lean on people, and give it time.",
+        "steps": [
+          "Notice harsh self-talk and answer it like a friend would.",
+          "Tell family what helps and what doesn't.",
+          "Keep routines: sleep, food, movement, work.",
+          "Write down what you learned about what you need."
+        ],
+        "say": ["Please don't joke about it yet. It's still raw for me."],
+        "avoid": [
+          "Rushing into a new relationship to prove something.",
+          "Going over every mistake at night."
+        ]
+      },
+      "practice": {
+        "as": "Your uncle",
+        "line": "So, ready for the second innings?",
+        "skill": "Gentle boundary with family",
+        "tip": "Keep it light but clear: you're focusing on yourself, and the jokes aren't helping yet."
+      },
+      "sourceIds": ["sbarra-2012-self-compassion", "hetherington-kelly-2002-for-better-or-worse"]
+    },
+    {
+      "id": "sit-s-handover-gate",
+      "ages": [24, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced", "separated"],
+      "withKids": true,
+      "topic": "parenting",
+      "title": "Handover at the gate",
+      "hook": "The child is watching every word.",
+      "cast": ["Pooja", "Kunal"],
+      "frames": [
+        {
+          "kicker": "Friday, 5 pm, school gate",
+          "caption": "Pooja hands their daughter's bag to Kunal. He's 20 minutes late, again.",
+          "prop": "car"
+        },
+        {
+          "kicker": "The old fight starts",
+          "caption": "Their daughter stands between them, holding her water bottle.",
+          "lines": [
+            {
+              "who": "Pooja",
+              "text": "You're always late!",
+              "side": "left"
+            },
+            {
+              "who": "Kunal",
+              "text": "Not now, Pooja.",
+              "side": "right"
+            }
+          ],
+          "mood": "apart",
+          "third": true
+        },
+        {
+          "kicker": "In the car",
+          "caption": "Their daughter asks Kunal quietly if it's her fault they fight.",
+          "prop": "car"
+        },
+        {
+          "kicker": "That night",
+          "caption": "Kunal messages Pooja: just logistics, and one more line.",
+          "lines": [
+            {
+              "who": "Kunal",
+              "text": "Sorry for being late. She asked if it's her fault. Can we agree: no arguing at handovers, ever?",
+              "side": "right"
+            },
+            {
+              "who": "Pooja",
+              "text": "Yes. Agreed.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "You're always late!",
+        "meant": "I'm exhausted from doing this alone and I don't feel respected.",
+        "title": "Keep the conflict away from the children",
+        "insight": "Children's wellbeing after divorce depends far more on how much parental conflict they see than on the divorce itself. Short, polite, business-like contact and calm handovers protect them.",
+        "tryThis": "Agree one handover rule with your co-parent this week, and keep it even when you're upset."
+      },
+      "guide": {
+        "short": "Make handovers boring: on time, short, polite, and never a fight in front of the children.",
+        "steps": [
+          "Agree a written schedule.",
+          "Use one channel for logistics only.",
+          "Hand over at school or a neutral place.",
+          "Save disagreements for a call when the children aren't around.",
+          "Tell your child, clearly, that it isn't their fault."
+        ],
+        "say": ["It's not your fault, ever. Mumma and Papa both love you."],
+        "avoid": ["Arguing at the gate.", "Asking the child what happens at the other house."]
+      },
+      "practice": {
+        "as": "Kunal",
+        "line": "I'm only 20 minutes late, relax.",
+        "skill": "Calm, business-like reply",
+        "tip": "Skip the argument now; say you'll message about timing later, and smile at your child."
+      },
+      "sourceIds": ["emery-2016-two-homes-one-childhood", "emery-2004-truth-about-children-divorce"]
+    },
+    {
+      "id": "sit-s-his-chair",
+      "ages": [24, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "wellbeing",
+      "title": "His chair at the table",
+      "hook": "Grief comes in waves, not stages.",
+      "cast": ["Anjali", "Deepa"],
+      "frames": [
+        {
+          "kicker": "Eight months after",
+          "caption": "Anjali still sets out two cups some mornings, then puts one back.",
+          "prop": "tea",
+          "mood": "apart"
+        },
+        {
+          "kicker": "A good day",
+          "caption": "She laughs at a friend's joke, then feels guilty for laughing.",
+          "lines": [
+            {
+              "who": "Anjali",
+              "text": "How can I laugh? It's not even a year.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Her friend Deepa visits",
+          "caption": "Deepa doesn't try to fix anything. She just sits with her.",
+          "lines": [
+            {
+              "who": "Deepa",
+              "text": "You're allowed good moments. They don't mean you loved him less.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "A small plan",
+          "caption": "Sunday lunches with Deepa, a walk every morning, and a call to a counsellor on the hard weeks.",
+          "prop": "food"
+        }
+      ],
+      "lesson": {
+        "heard": "How can I laugh?",
+        "meant": "I'm afraid that feeling better means letting him go.",
+        "title": "Good moments are part of grief",
+        "insight": "Grief rarely follows neat stages; it comes in waves, and most people turn out more resilient than they expect. Moments of laughter and joy during grief are normal and linked with better recovery.",
+        "tryThis": "Let one person check on you every week, and keep one small routine that steadies your mornings."
+      },
+      "guide": {
+        "short": "There's no timetable. Keep small routines, let people in, and get help if the dark days don't lift.",
+        "steps": [
+          "Keep simple routines for sleep, food and movement.",
+          "Let one or two people check in regularly.",
+          "Put off big decisions that can wait.",
+          "See a doctor or counsellor if you can't function for weeks."
+        ],
+        "say": ["Some days are very hard. Can you come by on Sunday?"],
+        "avoid": ["Following anyone else's timetable for grief.", "Shutting everyone out."],
+        "getHelp": "If grief makes you feel you can't go on, call Tele-MANAS on 14416, any time, free."
+      },
+      "practice": {
+        "as": "A relative",
+        "line": "It's been months, you must move on now.",
+        "skill": "Protecting your own pace",
+        "tip": "Thank them, and say grief doesn't have a deadline; tell them one thing that would actually help."
+      },
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "sit-s-different-castes",
+      "ages": [21, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "family",
+      "title": "Two surnames",
+      "hook": "Love is sure. The families aren't.",
+      "cast": ["Karthik", "Ayesha"],
+      "frames": [
+        {
+          "kicker": "Three years together, Bengaluru",
+          "caption": "Karthik and Ayesha want to marry. Neither family knows how serious it is.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "Karthik tells his parents",
+          "caption": "His father goes quiet. His mother cries.",
+          "lines": [
+            {
+              "who": "Karthik",
+              "text": "She's the one, Amma.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart",
+          "third": true
+        },
+        {
+          "kicker": "That night",
+          "caption": "Ayesha wants to set a deadline. Karthik wants to wait for his parents.",
+          "lines": [
+            {
+              "who": "Ayesha",
+              "text": "How long do we wait? Forever?",
+              "side": "right"
+            },
+            {
+              "who": "Karthik",
+              "text": "Give them time. Give me time.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "A plan",
+          "caption": "They agree: a year, his sister as their ally, informal meetings, and a decision together at the end, with or without approval.",
+          "lines": [
+            {
+              "who": "Ayesha",
+              "text": "A year, together. Then we decide, together.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "How long do we wait? Forever?",
+        "meant": "I need to know you'll choose us, even if they don't.",
+        "title": "Agree how firm you are first",
+        "insight": "Families often soften slowly when they meet the person, not the idea. Couples cope best when they agree between themselves how far they'll go, and when, before negotiating with families. Adults in India have the right to marry whom they choose.",
+        "tryThis": "Talk with your partner about what you'll do if your families never agree, and set a timeline together."
+      },
+      "guide": {
+        "short": "Agree between you first, then bring families round with time and allies.",
+        "steps": [
+          "Agree how firm you both are.",
+          "Find one ally on each side.",
+          "Let families meet your partner informally, more than once.",
+          "Set a shared timeline.",
+          "Know your rights and where to get help if threatened."
+        ],
+        "say": ["Please meet them a few times before deciding."],
+        "avoid": ["Ultimatums in the first talk.", "Secret plans that leave one of you exposed."]
+      },
+      "practice": {
+        "as": "Your mother",
+        "line": "What will people say? Think of the family.",
+        "skill": "Steady, respectful firmness",
+        "tip": "Acknowledge her fear, ask her to meet your partner, and don't argue about 'people'."
+      },
+      "sourceIds": ["ray-chaudhuri-sahai-2020-intercaste", "sc-2018-shakti-vahini"]
+    },
+    {
+      "id": "sit-s-not-free",
+      "ages": [21, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "trust",
+      "title": "Next month, he says",
+      "hook": "Waiting on someone else's decision.",
+      "cast": ["Neha", "Sonal"],
+      "frames": [
+        {
+          "kicker": "Fourteen months",
+          "caption": "Vikram says he'll leave his engagement 'after the family function'. There's always another function.",
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Coffee with Sonal",
+          "caption": "Neha's friend asks one question.",
+          "lines": [
+            {
+              "who": "Sonal",
+              "text": "What has he actually done, not said, since last Diwali?",
+              "side": "right"
+            },
+            {
+              "who": "Neha",
+              "text": "...Nothing. He's said a lot.",
+              "side": "left"
+            }
+          ],
+          "prop": "tea"
+        },
+        {
+          "kicker": "A list",
+          "caption": "Neha writes what changed in six months. The page is almost empty."
+        },
+        {
+          "kicker": "A date for herself",
+          "caption": "She decides: if nothing has changed by her birthday, she's done. She tells only Sonal.",
+          "lines": [
+            {
+              "who": "Neha",
+              "text": "I'm done living on 'next month'.",
+              "side": "left"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "After the family function.",
+        "meant": "I'm not ready to choose, and I may never be.",
+        "title": "Judge by what's done, not said",
+        "insight": "Researchers who study affairs find promises to leave often stay promises. When your future depends on someone else's choice, a private deadline gives you back the decision.",
+        "tryThis": "Write what has actually changed in six months, and set a private date."
+      },
+      "guide": {
+        "short": "Judge actions, not promises, and set a date for yourself.",
+        "steps": [
+          "List what has changed, not what was promised.",
+          "Set a private deadline.",
+          "Stop arranging your life around their schedule.",
+          "Lean on a friend who isn't involved."
+        ],
+        "say": ["I can't keep waiting. If you're not free, I need to move on."],
+        "avoid": ["Ultimatums you won't keep.", "Contacting their partner in anger."]
+      },
+      "practice": {
+        "as": "Vikram",
+        "line": "Just give me a little more time, please.",
+        "skill": "Holding a boundary kindly",
+        "tip": "Say you care, name how long it's been, and say what you'll do if nothing changes."
+      },
+      "sourceIds": ["glass-2003-not-just-friends", "perel-2017-state-of-affairs"]
+    },
+    {
+      "id": "sit-s-different-clocks",
+      "ages": [24, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "compatibility",
+      "title": "Different clocks",
+      "hook": "One wants a wedding. One wants 'someday'.",
+      "cast": ["Riya", "Dev"],
+      "frames": [
+        {
+          "kicker": "Five years in",
+          "caption": "Riya's cousin gets engaged. Riya looks at Dev. Dev looks at his phone.",
+          "third": true
+        },
+        {
+          "kicker": "In the car",
+          "caption": "She finally asks.",
+          "lines": [
+            {
+              "who": "Riya",
+              "text": "Do you see us married?",
+              "side": "left"
+            },
+            {
+              "who": "Dev",
+              "text": "Someday, sure. Why now?",
+              "side": "right"
+            }
+          ],
+          "prop": "car",
+          "mood": "apart"
+        },
+        {
+          "kicker": "A real conversation",
+          "caption": "Each writes what they want in three years: city, marriage, children, work. They compare.",
+          "lines": [
+            {
+              "who": "Dev",
+              "text": "I didn't realise how much this matters to you.",
+              "side": "right"
+            }
+          ],
+          "prop": "tea"
+        },
+        {
+          "kicker": "A date",
+          "caption": "They agree to decide by spring, with a counsellor's help, whether there's a middle path.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Someday, sure.",
+        "meant": "I haven't thought about it, or I'm avoiding it.",
+        "title": "Name the difference",
+        "insight": "Differences in core life plans rarely resolve by waiting. Writing down what each wants, and why, shows whether a middle path exists. If it doesn't, that clarity is still a gift.",
+        "tryThis": "Each write what you want in three years, then compare."
+      },
+      "guide": {
+        "short": "Name it, look for a real middle path, and decide by a date.",
+        "steps": [
+          "Each write your three-year picture.",
+          "Talk about why, not only what.",
+          "Look for a real middle path.",
+          "Agree a date to decide."
+        ],
+        "say": ["I need to know if we want the same life."],
+        "avoid": ["Hoping it changes without talking.", "Pretending you want less than you do."]
+      },
+      "practice": {
+        "as": "Dev",
+        "line": "Why do we need to decide this now?",
+        "skill": "Asking for clarity without pressure",
+        "tip": "Explain why it matters to you, and ask for a date to decide, not an answer tonight."
+      },
+      "sourceIds": ["gottman-2018-eight-dates"]
+    }
+  ],
+  "guides": [
+    {
+      "id": "sit-g-single-im-happy-being-single-right",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["single"],
+      "topic": "family",
+      "ask": "I'm happy being single right now, but every family function turns into 'any good news?'. How do I make it stop?",
+      "why": "Singles are stereotyped as unhappy or incomplete, even when research finds many live full lives. A calm, consistent answer reduces questions more than avoidance.",
+      "short": "Give one warm, consistent answer, and share something real about your life instead.",
+      "steps": [
+        "Pick one light reply you'll use every time.",
+        "Have one real update ready: work, a trip, a hobby.",
+        "Tell one supportive relative your reasons so they can back you up.",
+        "Leave functions when you're done, without apology."
+      ],
+      "say": [
+        "I'm happy right now. When there's news, you'll be the first to know!",
+        "Ask me about my new job instead, it's going great."
+      ],
+      "avoid": [
+        "Long justifications that invite debate.",
+        "Agreeing to 'just meet one person' to end the conversation."
+      ],
+      "sourceIds": ["depaulo-2006-singled-out", "lamb-2022-being-single-in-india"]
+    },
+    {
+      "id": "sit-g-looking-ive-been-on-apps-for",
+      "ages": [18, 40],
+      "stages": ["exploring"],
+      "situations": ["looking"],
+      "topic": "apps",
+      "ask": "I've been on apps for months. Lots of chats, nothing real. Should I quit?",
+      "why": "Too many options lead to choice overload and a rejection mindset. Fewer, more focused interactions tend to work better.",
+      "short": "Don't quit, change how you use them: less swiping, earlier meeting, clear limits.",
+      "steps": [
+        "Cap app time to two short sessions a week.",
+        "Move promising chats to a short call or coffee within a week.",
+        "Ask a friend to set you up as well; mix offline and online.",
+        "After each date, note one thing you liked and one you'd look for next time."
+      ],
+      "say": ["I'm enjoying this. Want to grab a coffee this weekend?"],
+      "avoid": ["Chatting for weeks with no plan to meet.", "Judging yourself by match counts."],
+      "sourceIds": ["schwartz-2004-paradox-of-choice", "finkel-2012-online-dating"]
+    },
+    {
+      "id": "sit-g-matchmaking-my-parents-have-shortlisted-three",
+      "ages": [21, 40],
+      "stages": ["settling"],
+      "situations": ["matchmaking"],
+      "topic": "compatibility",
+      "ask": "My parents have shortlisted three matches and want an answer after one meeting each. How do I decide?",
+      "why": "In introduced marriages, couples increasingly ask for time and say. A few structured conversations reveal much more than one formal meeting.",
+      "short": "Ask for two or three real conversations, with questions that show daily life, not just résumés.",
+      "steps": [
+        "Tell your parents you'll decide after a few conversations, not one.",
+        "Meet in a calmer setting: a walk, a café, a call.",
+        "Ask about daily life: work hours, chores, money, family visits, children.",
+        "Notice how they treat you when they disagree.",
+        "Decide with your gut and your list, then tell family together."
+      ],
+      "say": [
+        "I liked meeting them. I'd like a couple more conversations before we decide.",
+        "How do you picture a normal Tuesday after marriage?"
+      ],
+      "avoid": ["Saying yes to end the pressure.", "Letting families negotiate gifts or dowry."],
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage", "gottman-2018-eight-dates"]
+    },
+    {
+      "id": "sit-g-dating-weve-been-seeing-each-other",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["dating"],
+      "topic": "commitment",
+      "ask": "We've been seeing each other for three months. How do I ask 'what are we' without scaring them?",
+      "why": "Couples who decide on commitment openly, instead of drifting, have stronger relationships later. Clarity early saves pain either way.",
+      "short": "Ask calmly, share your own answer first, and be ready to hear theirs.",
+      "steps": [
+        "Pick a relaxed moment, not right after a fight or a party.",
+        "Say what you're enjoying and what you're hoping for.",
+        "Ask what they want, and listen without arguing.",
+        "Decide what you'll do if your answers don't match."
+      ],
+      "say": [
+        "I really like where this is going. I'm looking for something serious. Where are you at?"
+      ],
+      "avoid": ["Asking by text at midnight.", "Pretending you want less than you do."],
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "sit-g-relationship-weve-been-together-two-years",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["relationship"],
+      "topic": "commitment",
+      "ask": "We've been together two years. My partner won't talk about the future. What do I do?",
+      "why": "In long relationships, people sometimes stay because of what they've invested. A clear conversation about the future tells you whether you're building or waiting.",
+      "short": "Ask for one honest conversation about the next two years, and set yourself a private timeline.",
+      "steps": [
+        "Tell your partner you want to talk about the future, and set a time.",
+        "Share your own hopes plainly, without an ultimatum.",
+        "Ask what's holding them back: money, family, fear, doubt.",
+        "Agree on a next step and a date to check in.",
+        "Decide privately how long you'll wait if nothing moves."
+      ],
+      "say": [
+        "I love us. I want to know if we're heading the same way. Can we talk about the next two years?"
+      ],
+      "avoid": [
+        "Hints and sulking instead of asking.",
+        "Moving in or getting engaged just to avoid the question."
+      ],
+      "sourceIds": ["rusbult-1998-investment-model", "stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "sit-g-complicated-were-on-and-off-for",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "commitment",
+      "ask": "We're on and off for a year. They say they care but won't commit. How do I get out of the loop?",
+      "why": "On-and-off relationships are linked to lower satisfaction and more distress. Breadcrumbing keeps hope alive without giving security.",
+      "short": "Say clearly what you need, give it a short time, and act on the answer.",
+      "steps": [
+        "Write down what you need to feel secure.",
+        "Say it once, clearly, and ask for a clear answer.",
+        "Give it a short, fixed time, a few weeks, not months.",
+        "If the answer is no or vague, step back and limit contact.",
+        "Lean on friends while you decide."
+      ],
+      "say": [
+        "I care about you, and I need a real relationship. If you can't offer that, I need to step away."
+      ],
+      "avoid": [
+        "Accepting 'let's see' as an answer again.",
+        "Checking their stories and status at night."
+      ],
+      "sourceIds": ["navarro-2020-ghosting-breadcrumbing", "rhoades-2011-breaking-up"]
+    },
+    {
+      "id": "sit-g-engaged-were-engaged-and-our-families",
+      "ages": [20, 40],
+      "stages": ["settling"],
+      "situations": ["engaged"],
+      "topic": "inlaws",
+      "ask": "We're engaged and our families are already fighting about the wedding. We're stuck in the middle. What do we do?",
+      "why": "Couples who make decisions together first and then present them to both families protect their relationship from becoming the battleground.",
+      "short": "Decide as a couple first, then each of you handles your own family.",
+      "steps": [
+        "List the decisions: budget, guests, rituals, who pays.",
+        "Agree your answers privately as a couple.",
+        "Each of you talks to your own family.",
+        "Choose one or two things to give each family freely.",
+        "Remind each other: the wedding is a day, the marriage is the point."
+      ],
+      "say": ["We've talked about it together and decided. We'd love your blessing."],
+      "avoid": [
+        "Complaining about your partner's family to your own.",
+        "Letting parents negotiate with each other directly."
+      ],
+      "sourceIds": ["markman-2010-prep"]
+    },
+    {
+      "id": "sit-g-married-im-married-two-years-and",
+      "ages": [20, 40],
+      "stages": ["committed"],
+      "situations": ["married"],
+      "topic": "home",
+      "ask": "I'm married two years and feel like a flatmate who does the chores. How do we get back to being a couple?",
+      "why": "Marriages now need more invested time to stay close. Turning toward small bids and fair sharing of home work both matter.",
+      "short": "Share the load fairly, then protect small, regular time that's just for the two of you.",
+      "steps": [
+        "Make a list of home jobs and agree who owns each, start to finish.",
+        "Set one weekly hour that's just yours, no phones, no chores.",
+        "Respond to small bids: a message, a question, a touch.",
+        "Try one new thing together this month."
+      ],
+      "say": ["I miss us. Can we take Thursday evenings back, just for the two of us?"],
+      "avoid": ["Keeping score out loud.", "Waiting for the other person to notice."],
+      "sourceIds": ["finkel-2017-all-or-nothing", "mospi-2020-time-use-india"]
+    },
+    {
+      "id": "sit-g-separated-weve-separated-and-i-dont",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "commitment",
+      "ask": "We've separated and I don't know if I want a divorce or to try again. How do I decide?",
+      "why": "Discernment counselling helps couples where one leans in and one leans out decide calmly whether to try repair, divorce, or wait, before rushing either way.",
+      "short": "Don't decide in a crisis. Get clear, get support, and take one decision at a time.",
+      "steps": [
+        "Make sure you're safe and have access to money and documents.",
+        "Write what would need to change for you to try again.",
+        "Talk to a counsellor, ideally one who works with couples deciding this.",
+        "Agree temporary arrangements: money, children, who lives where.",
+        "Set a time, a few months, to decide."
+      ],
+      "say": [
+        "I'm not ready to decide. I want us to take a few months, with help, to work out what's right."
+      ],
+      "avoid": ["Big legal or money moves while you're flooded.", "Using children as messengers."],
+      "sourceIds": ["doherty-2016-discernment-counseling", "lebow-2012-treatment-couple-distress"]
+    },
+    {
+      "id": "sit-g-separated-my-spouse-controls-the-money",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["separated"],
+      "topic": "safety",
+      "ask": "My spouse controls the money and checks my phone. We're separated but I'm scared. What can I do?",
+      "why": "Control over money, movement and phones is a form of abuse, and Indian law protects against domestic violence including emotional and economic abuse. Separation can be a higher-risk time.",
+      "short": "Your safety comes first: tell someone you trust, keep documents safe, and know the helplines.",
+      "steps": [
+        "Tell one trusted person what's happening.",
+        "Keep copies of ID, bank and property papers somewhere safe.",
+        "Change passwords and check phone location sharing.",
+        "Call the women's helpline 181 or police 112 if you're in danger.",
+        "Ask about free legal aid on 15100."
+      ],
+      "say": ["I'm not safe at home. Can I stay with you for a few days?"],
+      "avoid": ["Confronting them alone.", "Deleting evidence like messages or bank records."],
+      "sourceIds": ["ipc-498a-dv-act-2005", "nfhs5-2021"]
+    },
+    {
+      "id": "sit-g-divorced-im-divorced-and-thinking-about",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced"],
+      "topic": "attraction",
+      "ask": "I'm divorced and thinking about dating again. How do I bring it up, and when?",
+      "why": "Most divorced adults recover and many find new, happier relationships. Being honest early filters out people who'd judge you.",
+      "short": "Date when you're curious, not desperate, and mention the divorce early and simply.",
+      "steps": [
+        "Check you're dating to meet someone, not to prove something.",
+        "Say it in your profile or on the first or second date.",
+        "Keep it short: what happened is less important than what you learned.",
+        "Go slow before introducing anyone to your children."
+      ],
+      "say": ["I was married before, and it ended. I learned a lot about what I want."],
+      "avoid": [
+        "Long stories about your ex on early dates.",
+        "Hiding it until things get serious."
+      ],
+      "sourceIds": ["hetherington-kelly-2002-for-better-or-worse", "brumbaugh-fraley-2015-rebound"]
+    },
+    {
+      "id": "sit-g-divorced-were-divorced-and-every-child",
+      "ages": [22, 40],
+      "stages": ["exploring"],
+      "situations": ["divorced", "separated"],
+      "topic": "parenting",
+      "ask": "We're divorced and every child handover ends in an argument. How do we co-parent without fighting?",
+      "why": "Children are harmed far more by parents' ongoing conflict than by the divorce itself. Parallel parenting with clear rules lowers contact and conflict.",
+      "short": "Keep the children out of it: clear schedules, short business-like messages, and no fights at handover.",
+      "steps": [
+        "Agree a written schedule and stick to it.",
+        "Use one channel for logistics only, short and polite.",
+        "Do handovers at school or a neutral place.",
+        "Never ask the children to carry messages or report back.",
+        "Tell the children, together if you can, that they're loved by both of you."
+      ],
+      "say": ["Pickup is at 5 on Friday at school. Thanks."],
+      "avoid": ["Arguing in front of the children.", "Criticising the other parent to them."],
+      "sourceIds": [
+        "emery-2016-two-homes-one-childhood",
+        "emery-2004-truth-about-children-divorce"
+      ],
+      "withKids": true
+    },
+    {
+      "id": "sit-g-widowed-my-spouse-died-last-year",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "wellbeing",
+      "ask": "My spouse died last year. People say I should be moving on. I don't know what I'm supposed to feel.",
+      "why": "Grief doesn't follow fixed stages. Most bereaved people show resilience over time, with good and bad days mixed. There is no right timetable.",
+      "short": "There's no schedule. Let grief come in waves, keep a few routines, and let people help.",
+      "steps": [
+        "Keep simple routines: meals, sleep, a short walk.",
+        "Let one or two people check on you regularly.",
+        "Keep something of theirs close, if it comforts you.",
+        "Say no to decisions that can wait, like selling things or moving.",
+        "Talk to a doctor or counsellor if you can't eat, sleep or get up for weeks."
+      ],
+      "say": ["I'm having a hard week. Could you come over on Sunday?"],
+      "avoid": [
+        "Following anyone's timetable for grief.",
+        "Making big money or property decisions in the first months."
+      ],
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "sit-g-widowed-its-been-a-few-years",
+      "ages": [21, 40],
+      "stages": ["exploring"],
+      "situations": ["widowed"],
+      "topic": "attraction",
+      "ask": "It's been a few years since my husband died. I've met someone, but I feel guilty and my family won't approve.",
+      "why": "Forming a new bond doesn't erase the old one; continuing bonds with someone who has died are normal and healthy alongside new love.",
+      "short": "Loving again doesn't mean loving them less. Go at your pace and tell family when you're ready.",
+      "steps": [
+        "Notice where the guilt comes from: you, or what others might say.",
+        "Talk it through with a friend or counsellor.",
+        "Go slowly with the new person and be honest about your loss.",
+        "Tell family when you're ready, starting with the most supportive person."
+      ],
+      "say": ["I'll always love him. I'm also allowed to be happy again."],
+      "avoid": [
+        "Hiding the relationship for years out of guilt.",
+        "Comparing the new person to the one you lost, out loud."
+      ],
+      "sourceIds": ["bonanno-2009-other-side-of-sadness"]
+    },
+    {
+      "id": "sit-g-complicated-were-from-different-castes-and",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "family",
+      "ask": "We're from different castes and my parents won't accept it. We love each other. What do we do?",
+      "why": "Inter-caste and inter-faith couples often face strong opposition, but India's courts have held that adults may marry whom they choose. A calm, patient plan works better than an ultimatum.",
+      "short": "Decide together how firm you are, then bring families round slowly, with allies and patience.",
+      "steps": [
+        "Talk with your partner: are you both ready to marry even without approval?",
+        "Find one supportive relative on each side to speak for you.",
+        "Let parents meet your partner informally, more than once.",
+        "Give it time, with a timeline you've agreed between you.",
+        "Know your rights: the Special Marriage Act lets adults marry without family consent, and help exists if you're threatened."
+      ],
+      "say": ["I respect you, and I'm asking you to get to know them before deciding."],
+      "avoid": [
+        "Secret plans that leave one partner exposed.",
+        "Threats or ultimatums in the first conversation."
+      ],
+      "sourceIds": ["sc-2018-shakti-vahini", "special-marriage-act-1954"]
+    },
+    {
+      "id": "sit-g-complicated-theyre-married-or-with-someone",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "trust",
+      "ask": "They're married (or with someone else) and say they'll leave soon. It's been a year.",
+      "why": "Researchers who study affairs find promises to leave often stay promises. Waiting means your future depends on someone else's decision.",
+      "short": "Judge by what they do, not what they promise, and set a date for yourself.",
+      "steps": [
+        "Write down what has actually changed in the last six months.",
+        "Decide how long you're willing to wait, and tell no one but yourself.",
+        "Stop arranging your life around their schedule.",
+        "Talk to a friend or counsellor who isn't involved.",
+        "If the date passes with no change, step away."
+      ],
+      "say": ["I can't keep waiting. If you're not free, I need to move on."],
+      "avoid": ["Ultimatums you won't keep.", "Contacting their partner in anger."],
+      "sourceIds": ["glass-2003-not-just-friends", "perel-2017-state-of-affairs"]
+    },
+    {
+      "id": "sit-g-complicated-i-want-to-marry-in",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "compatibility",
+      "ask": "I want to marry in a year; they're not sure they ever want to. We love each other. Is there a way?",
+      "why": "Differences in core life plans such as marriage, children or where to live rarely resolve on their own. Naming them clearly is how couples find out if a middle path exists.",
+      "short": "Name the difference plainly, look for a real middle path, and accept it if there isn't one.",
+      "steps": [
+        "Each write what you want in three years.",
+        "Talk about why it matters, not just what.",
+        "Look for a real middle path, not a vague 'later'.",
+        "Agree a date to decide.",
+        "If one of you would have to give up something core, that's an answer."
+      ],
+      "say": ["I love you, and I also need to know if we want the same life."],
+      "avoid": [
+        "Hoping they'll change their mind without talking.",
+        "Pretending you want less than you do."
+      ],
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "sit-g-complicated-were-on-a-break-i",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "commitment",
+      "ask": "We're 'on a break'. I don't know what that means or when it ends.",
+      "why": "Breaks without agreed terms often turn into slow breakups. A break works best with a clear purpose, length and rules.",
+      "short": "Agree what the break is for, how long it lasts, and what the rules are.",
+      "steps": [
+        "Ask what the break is for: space, thinking, a specific problem.",
+        "Agree a length: two to six weeks, not open-ended.",
+        "Agree the rules: contact, seeing other people, telling friends.",
+        "Use the time to think about what you need.",
+        "Meet at the end and decide together."
+      ],
+      "say": ["Can we agree how long this break is and what we're each working on?"],
+      "avoid": ["Checking their profile every hour.", "A break with no end date."],
+      "sourceIds": ["rhoades-2011-breaking-up"]
+    },
+    {
+      "id": "sit-g-complicated-weve-been-long-distance-for",
+      "ages": [18, 40],
+      "stages": ["dating"],
+      "situations": ["complicated"],
+      "topic": "distance",
+      "ask": "We've been long distance for two years and it's drifting. No one talks about when it ends.",
+      "why": "Long-distance couples do as well as close ones when they keep a shared plan and an end date. Without one, distance slowly becomes the relationship.",
+      "short": "Agree an end date for the distance and a plan to reach it, or admit there isn't one.",
+      "steps": [
+        "Ask: when will we live in the same city, and who moves?",
+        "Agree a rough date and the steps to get there.",
+        "Set a call and visit rhythm until then.",
+        "Share small daily moments, not only updates.",
+        "If neither of you will move, talk about what that means."
+      ],
+      "say": ["I want us in the same city. Can we make a real plan with a date?"],
+      "avoid": [
+        "Letting 'someday' stand in for a plan.",
+        "Long silences that you both read as answers."
+      ],
+      "sourceIds": ["stafford-2005-long-distance", "jiang-hancock-2013-long-distance"]
+    }
+  ]
+}

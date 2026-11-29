@@ -52,7 +52,7 @@ The app is built around one principle: **small, daily and kind.** People come ba
 | **Coach** | Only you | Learn (illustrated stories), Talk (the private AI coach) and Practise (tools such as Calm down, Help me reply, Second opinion) |
 | **Grow** | Only you | The relationship playbook, guided paths, feelings, 21-day goals, love profile, life direction, visits left with parents |
 | **Us** | You and your partner | Partner chat, Tonight's question, rhythm tracker, topics with an AI mediator, written agreements, appreciation, weekly check-in, play and dates |
-| **Match** | Singles only | Expectation-based matching, a few people a week. Hidden automatically for engaged or married members |
+| **Match** | Singles only | Expectation-based matching, a few people a week. Hidden automatically for members who are dating, in a relationship, in a complicated relationship, engaged or married |
 
 Every screen says, before you type, who can see it: "Only you see this" or "You both see this".
 
@@ -64,8 +64,11 @@ Every screen says, before you type, who can see it: "Only you see this" or "You 
 | Feature | What the member gets | Status |
 | --- | --- | --- |
 | Phone login | Sign in with an Indian mobile number and a code | Live |
-| Onboarding | Four short screens, under-18s refused, ending on the privacy promise | Live |
-| Life stage and age band | One question ("Where are you in love and life right now?") reshapes stories, questions and guides | Live |
+| Onboarding | Five short screens (name, man or woman, date of birth typed with auto-dashes or picked, where you are, privacy), under-18s refused | Live |
+| Where you are right now | Eleven options, from single to widowed, plus "I have children", asked again monthly. Each reshapes questions, stories, guides and the check-up; screens look the same for everyone | Preview |
+| Man or woman | Adds lessons on what men and what women often weren't taught, on top of the shared lessons for everyone | Preview |
+| Personal picks (AI) | Check-ins and answers are read for stress, low mood, loneliness and more; the coach picks stories and lessons, writes follow-up questions and times nudges. Crisis words show only helplines | Preview, rules standing in for the model |
+| AI answer cache | Same answers as someone before means the same AI answer, instantly; a dataset of common answers is written ahead | Preview |
 | Expectations profile | Seven life areas (money, chores, career, family, children and more), each opened with a real scenario | Live |
 | Try before signing up | The expectations quiz and a shareable result on the website, without an account | Live |
 
@@ -119,7 +122,7 @@ Every screen says, before you type, who can see it: "Only you see this" or "You 
 | --- | --- | --- |
 | Expectation-based matches | A few suggested people a week, fit on expectations shown before photos. No swiping | Built, switched off until launch city by city |
 | Family view | A view-only profile link for parents, sent with the member's consent | Built, switched off |
-| Automatic hiding | Engaged and married members never see Match | Live |
+| Automatic hiding | Members who are dating, in a relationship, in a complicated relationship, engaged or married never see Match | Live |
 
 ### What makes it different
 
@@ -270,6 +273,10 @@ What would make Surrender the one app for love across a lifetime, ranked by how 
 | Raise | **[placeholder: amount and instrument]** |
 | Use of funds | **[placeholder: for example product, content and counsellor review, growth, safety and legal]** |
 | Milestones this round reaches | **[placeholder: for example Gate 1 to Gate 3, paying couples, Match in the first city]** |
+
+## Design documents
+
+The design behind personalisation and AI help is in [11-personalisation-and-ai-design.md](../11-personalisation-and-ai-design.md), and the technical design in [07-personalisation-and-ai-tech-design.md](../implementation/07-personalisation-and-ai-tech-design.md).
 
 ## Sources
 

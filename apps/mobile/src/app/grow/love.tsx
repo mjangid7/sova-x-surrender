@@ -31,6 +31,9 @@ import {
 import { colors, font, space } from "@/lib/theme";
 import { PARTNER } from "@/preview/content";
 import { usePreview } from "@/preview/store";
+import { profileAsk } from "@/learn/ai-cache";
+import { useAiAnswer } from "@/learn/use-ai-answer";
+import { CoachRead } from "@/components/coach-read";
 import { at } from "@/lib/at";
 
 /**
@@ -304,6 +307,14 @@ function Result({ onRetake }: { onRetake(): void }) {
   const type = archetypes[me.language];
   const shared = !!state.profile?.shared;
   const chips = [attachmentChip[me.attachment], conflictChip[me.conflict], moneyChip[me.money]];
+  const read = useAiAnswer(
+    profileAsk({
+      attachment: me.attachment,
+      language: me.language,
+      conflict: me.conflict,
+      money: me.money,
+    }),
+  );
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: colors.ground }}
@@ -361,6 +372,7 @@ function Result({ onRetake }: { onRetake(): void }) {
             ))}
           </View>
         </View>
+        <CoachRead answer={read} />
 
         <Segmented<"me" | "partner" | "both">
           value={view}
