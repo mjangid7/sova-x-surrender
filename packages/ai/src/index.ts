@@ -16,3 +16,4 @@ export { MEDIATOR_INSTRUCTIONS } from "./prompts/mediator";
 export * from "./harness/agent";
 export * from "./harness/gemini";
 export * from "./harness/knowledge";
+export * from "./gateway";
