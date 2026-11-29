@@ -33,6 +33,8 @@ export interface TextRequest {
   messages: ChatMessage[];
   maxTokens: number;
   effort: "low" | "medium" | "high";
+  /** Also receives this call's usage record. The gateway uses it to add route and cost. */
+  onUsage?: UsageLogger;
 }
 
 export interface JsonRequest<T> extends Omit<TextRequest, "effort"> {

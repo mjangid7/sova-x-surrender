@@ -1,6 +1,13 @@
-import { claudeFromKey, FakeModel, type BatchRunner, type LanguageModel } from "@surrender/ai";
+import {
+  AnthropicBatchRunner,
+  createGateway,
+  FakeModel,
+  routesFrom,
+  type BatchRunner,
+  type LanguageModel,
+  type ThinkingLevel,
+} from "@surrender/ai";
 import type { Logger } from "./log";
-import { usageLogger } from "./log";
 
 export type Env = (name: string) => string | undefined;
 
@@ -49,6 +56,11 @@ export function loadConfig(env: Env) {
     /** "id:base64url-32-bytes", comma-separated, newest first. */
     messageKeys: required("MESSAGE_KEYS", "local:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),
     anthropicKey: env("ANTHROPIC_API_KEY") || undefined,
+    /** Gemini, for the free coach's fallback and any route that names a Gemini model. */
+    geminiKey: env("GEMINI_API_KEY") || undefined,
+    geminiThinking: (env("GEMINI_THINKING") || undefined) as ThinkingLevel | undefined,
+    /** JSON object of route to model list, over the gateway's defaults. Checked at start-up. */
+    aiRoutes: routesFrom(env("AI_ROUTES")),
     coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || 20),
     /** The higher limit for both partners on the couple plan (docs/02-business-model.md). */
     coachPlanDailyLimit: Number(env("COACH_PLAN_DAILY_LIMIT") || 60),
@@ -71,13 +83,32 @@ export function loadConfig(env: Env) {
 }
 export type Config = ReturnType<typeof loadConfig>;
 
-/** Claude when a key is set; otherwise a scripted model so local development needs no key. */
+/**
+ * The AI gateway (Claude and Gemini, with fallbacks) when a key is set; otherwise a scripted
+ * model so local development needs no key. Production needs the Claude key: the safety check
+ * and the overnight batch stay on Claude.
+ */
 export function createModel(
   config: Config,
   log: Logger,
 ): { model: LanguageModel; batch: BatchRunner } {
-  if (config.anthropicKey) return claudeFromKey(config.anthropicKey, usageLogger(log));
-  if (config.production) throw new Error("ANTHROPIC_API_KEY is required in production");
+  if (config.production && !config.anthropicKey)
+    throw new Error("ANTHROPIC_API_KEY is required in production");
+  if (config.anthropicKey || config.geminiKey) {
+    const { gateway, anthropic } = createGateway(
+      {
+        anthropicKey: config.anthropicKey,
+        geminiKey: config.geminiKey,
+        geminiThinking: config.geminiThinking,
+        routes: config.aiRoutes,
+      },
+      {
+        log: (record) => log("ai_call", { ...record }),
+        onFallback: (event) => log("ai_fallback", { ...event }),
+      },
+    );
+    return { model: gateway, batch: anthropic ? new AnthropicBatchRunner(anthropic) : localBatch };
+  }
   return {
     model: new FakeModel(
       () =>
@@ -94,9 +125,11 @@ export function createModel(
               }
             : { add: [], kept: [], stage: null, summary: "" },
     ),
-    batch: {
-      submit: async () => "local",
-      collect: async () => new Map(),
-    },
+    batch: localBatch,
   };
 }
+
+const localBatch: BatchRunner = {
+  submit: async () => "local",
+  collect: async () => new Map(),
+};

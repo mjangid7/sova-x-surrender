@@ -89,7 +89,7 @@ export class AnthropicModel implements LanguageModel {
     reason: StopReason,
     started: number,
   ) {
-    this.log({
+    const record = {
       job: request.job,
       model: request.model,
       servedBy: message.model,
@@ -99,7 +99,9 @@ export class AnthropicModel implements LanguageModel {
       cacheWriteTokens: message.usage.cache_creation_input_tokens ?? 0,
       ms: Date.now() - started,
       stopReason: reason,
-    });
+    };
+    this.log(record);
+    request.onUsage?.(record);
   }
 }
 

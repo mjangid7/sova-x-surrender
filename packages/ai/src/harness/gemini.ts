@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { JsonRequest, LanguageModel, StopReason, TextRequest, UsageLogger } from "../llm";
+import { MODEL_REGISTRY } from "../gateway/registry";
 
 /**
  * Google Gemini over plain HTTPS (no SDK, so nothing heavy to install). Meets the same
@@ -105,7 +106,7 @@ export class GeminiModel implements LanguageModel {
   private async call(
     model: string,
     body: object,
-    job: TextRequest["job"],
+    request: TextRequest | JsonRequest<unknown>,
   ): Promise<GeminiResponse> {
     const started = Date.now();
     const res = await this.fetcher(this.url(model), {
@@ -116,8 +117,8 @@ export class GeminiModel implements LanguageModel {
     if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
     const data = (await res.json()) as GeminiResponse;
     const u = data.usageMetadata ?? {};
-    this.log({
-      job,
+    const record = {
+      job: request.job,
       model,
       servedBy: "gemini",
       inputTokens: u.promptTokenCount ?? 0,
@@ -127,13 +128,15 @@ export class GeminiModel implements LanguageModel {
       cacheWriteTokens: 0,
       ms: Date.now() - started,
       stopReason: stopOf(data),
-    });
+    };
+    this.log(record);
+    request.onUsage?.(record);
     return data;
   }
 
   async streamText(request: TextRequest, onText: (delta: string) => void) {
     // Replies are short, so one call and one delta keeps this simple and cheap.
-    const data = await this.call(request.model, this.body(request), request.job);
+    const data = await this.call(request.model, this.body(request), request);
     const text = textOf(data);
     if (text) onText(text);
     return { text, stopReason: stopOf(data) };
@@ -144,14 +147,18 @@ export class GeminiModel implements LanguageModel {
     delete schema.$schema;
     let data: GeminiResponse;
     try {
-      data = await this.call(request.model, this.body(request, schema), request.job);
+      data = await this.call(
+        request.model,
+        this.body(request, schema),
+        request as JsonRequest<unknown>,
+      );
     } catch (e) {
       if (!String(e).includes("Gemini 400")) throw e;
       // Some schema features or settings are refused by some models; plain JSON still works.
       const body = this.body(request) as { generationConfig: Record<string, unknown> };
       delete body.generationConfig.thinkingConfig;
       body.generationConfig.responseMimeType = "application/json";
-      data = await this.call(request.model, body, request.job);
+      data = await this.call(request.model, body, request as JsonRequest<unknown>);
     }
     const parsed = request.schema.safeParse(parseJson(textOf(data)));
     return { value: parsed.success ? parsed.data : null, stopReason: stopOf(data) };
@@ -164,12 +171,15 @@ export class GeminiModel implements LanguageModel {
  * ($0.75 / $3.75), then $1.50 / $7.50. Thinking tokens are billed as output.
  */
 export const PRICES: Record<string, { input: number; output: number }> = {
-  "gemini-3.8-flash": { input: 0.75, output: 3.75 },
-  "gemini-3.5-flash-lite": { input: 0.3, output: 2.5 },
-  "gemini-2.5-flash-lite": { input: 0.1, output: 0.4 },
+  ...Object.fromEntries(
+    Object.entries(MODEL_REGISTRY)
+      .filter(([, m]) => m.provider === "gemini")
+      .map(([id, m]) => [id, { input: m.price.input, output: m.price.output }]),
+  ),
   rules: { input: 0, output: 0 },
 };
 
+/** The cost of one call in US dollars, from the gateway's model registry. */
 export function costOf(model: string, inputTokens: number, outputTokens: number): number {
   const p = PRICES[model] ?? { input: 1, output: 5 };
   return (inputTokens * p.input + outputTokens * p.output) / 1_000_000;
