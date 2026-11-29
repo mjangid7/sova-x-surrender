@@ -38,6 +38,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Run the evaluation
+        shell: bash
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then echo "Add the ANTHROPIC_API_KEY repository secret first."; exit 1; fi
           pnpm --filter @surrender/ai eval --option ${{ matrix.option }} ${{ inputs.grade && '--grade' || '' }} | tee eval-${{ matrix.option }}.log
