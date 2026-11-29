@@ -14,6 +14,27 @@ export const stages = ["exploring", "dating", "settling", "committed"] as const;
 export const stage = z.enum(stages);
 export type Stage = z.infer<typeof stage>;
 
+/**
+ * Where someone is, in more detail than the four stages. Each situation belongs to one stage
+ * (for the generic feed) and can have items of its own: content with a `situations` list is
+ * shown only to people in those situations, on top of the generic items for their stage.
+ */
+export const situations = [
+  "single", // single, not looking right now
+  "looking", // single and looking: apps, friends, meeting people
+  "matchmaking", // ready to marry: introductions, families, matches
+  "dating", // seeing someone, early days
+  "relationship", // in a steady relationship
+  "complicated", // situationship, on and off, on a break
+  "engaged",
+  "married",
+  "separated",
+  "divorced",
+  "widowed",
+] as const;
+export const situation = z.enum(situations);
+export type Situation = z.infer<typeof situation>;
+
 export const topics = [
   "self", // identity, self-worth, values, loneliness
   "apps", // dating apps, talking stage, texting
@@ -96,6 +117,10 @@ export const question = z.object({
   id,
   ages,
   stages: z.array(stage).min(1),
+  /** Only for people in these situations. Leave out for everyone at the stage. */
+  situations: z.array(situation).min(1).optional(),
+  /** Only for people who have children. */
+  withKids: z.literal(true).optional(),
   topic,
   kind: z.enum(questionKinds),
   /** 1 light, 2 real, 3 deep. */
@@ -153,6 +178,10 @@ export const story = z.object({
   id,
   ages,
   stages: z.array(stage).min(1),
+  /** Only for people in these situations. Leave out for everyone at the stage. */
+  situations: z.array(situation).min(1).optional(),
+  /** Only for people who have children. */
+  withKids: z.literal(true).optional(),
   topic,
   title: text,
   hook: text,
@@ -178,6 +207,10 @@ export const guide = advice.extend({
   id,
   ages,
   stages: z.array(stage).min(1),
+  /** Only for people in these situations. Leave out for everyone at the stage. */
+  situations: z.array(situation).min(1).optional(),
+  /** Only for people who have children. */
+  withKids: z.literal(true).optional(),
   topic,
   /** The situation, in the member's words. */
   ask: text,

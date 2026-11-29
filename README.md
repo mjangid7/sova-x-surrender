@@ -40,6 +40,15 @@ pnpm test
 pnpm build
 ```
 
+### Everything at once
+
+```sh
+pnpm stack            # Supabase, server functions, coach agent and Expo, in one terminal
+pnpm stack --offline  # same, but the app keeps its data on the phone (development login)
+```
+
+It starts Docker if needed, the local Supabase, every server function (on Node, port 54320), the coach agent (port 8787, Gemini key from `packages/ai/.env.local`) and Expo with a fresh cache (port 8081, fast refresh on), keeps the Mac awake, and stops all of it on Ctrl+C. Log in with 98000 00001 and code `123456`. See `scripts/dev.sh --help`.
+
 ### The website
 
 With no environment variables set, the website keeps its data in memory, so it runs with no accounts at all. The founder dashboard is at http://localhost:3000/dashboard, with the password `founder` in development. To use a real database, copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in. For the local Supabase started below, `pnpm exec supabase status` prints the URL and service role key.

@@ -9,6 +9,11 @@ type Tone = "accent" | "accent2" | "jade" | "rose" | "sky" | "gold";
 const art: [prefix: string, icon: IconName, tone: Tone][] = [
   ["/checkin", "sun", "accent"],
   ["/stage", "compass", "accent"],
+  ["/growth", "sprout", "accent"],
+  ["/checkup", "check", "accent"],
+  ["/for-you", "sparkle", "accent"],
+  ["/ai-cache", "sparkle", "sky"],
+  ["/untangle", "compass", "accent"],
   ["/settings", "settings", "sky"],
   ["/reflections", "book", "jade"],
   ["/coach/calm", "wind", "jade"],

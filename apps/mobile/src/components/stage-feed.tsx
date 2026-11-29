@@ -9,13 +9,13 @@ import { stageInfo, type Look } from "@/lib/look";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 
-/** "24 · Dating · Bloom" with a way to change it. */
+/** A way to change where you are. It looks the same for everyone. */
 export function StageChip() {
-  const { age, stage, look } = useLifeStage();
+  const { look } = useLifeStage();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`You're ${age}, ${stageInfo[stage].label}. Change`}
+      accessibilityLabel="Your profile. Change where you are"
       onPress={() => router.push("/stage")}
       style={({ pressed }) => ({
         flexDirection: "row",
@@ -32,9 +32,9 @@ export function StageChip() {
         opacity: pressed ? 0.8 : 1,
       })}
     >
-      <Icon name={stageInfo[stage].icon} size={14} color={look.accent} />
+      <Icon name="settings" size={14} color={look.accent} />
       <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: colors.text }}>
-        {`${age} · ${stageInfo[stage].short} · ${look.name}`}
+        Your profile
       </Text>
       <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: look.accent }}>
         Change
@@ -45,7 +45,7 @@ export function StageChip() {
 
 /** Shown when the member hasn't picked a stage, and again every 30 days. */
 export function StageCheckBanner() {
-  const { stage, look, checkDue, chosen } = useLifeStage();
+  const { look, checkDue, chosen } = useLifeStage();
   if (!checkDue) return null;
   return (
     <Pressable
@@ -64,11 +64,12 @@ export function StageCheckBanner() {
       <Kicker color={look.accent}>{chosen ? "Monthly check-in" : "Make it yours"}</Kicker>
       <Text style={{ fontFamily: font.headingBold, fontSize: 18, color: colors.text }}>
         {chosen
-          ? `Still ${stageInfo[stage].short.toLowerCase()}? Tell us where you are now.`
+          ? "Has anything changed? Tell us where you are now."
           : "Where are you in love and life right now?"}
       </Text>
       <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>
-        Your stories, questions and guides change with your answer. Takes ten seconds.
+        Single, dating, engaged, married, separated, divorced… your questions, stories and check-ups
+        change with your answer.
       </Text>
     </Pressable>
   );

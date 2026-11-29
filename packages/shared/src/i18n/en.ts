@@ -239,6 +239,9 @@ export const en = {
       nameTitle: "What should we call you?",
       nameHint: "Your first name is enough.",
       nameLabel: "First name",
+      genderTitle: "Are you a man or a woman?",
+      genderHint:
+        "Everyone gets the same core lessons. This adds ones written for what men and women often weren't taught. Only you see it.",
       dobTitle: "When were you born?",
       dobHint: "Surrender is for adults aged 18 and over.",
       dobLabel: "Date of birth (DD-MM-YYYY)",
@@ -248,6 +251,9 @@ export const en = {
       underAge:
         "Surrender is only for adults aged 18 and over, so we can't create an account for you. If something is worrying you, Childline is free on 1098.",
       statusTitle: "Where are you in relationships?",
+      statusHint:
+        "Your questions, stories and check-ups are written for where you are. You can change it any time.",
+      kidsTitle: "Do you have children?",
       statuses: {
         single: "Single",
         dating: "Getting to know someone",

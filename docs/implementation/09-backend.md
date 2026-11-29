@@ -79,7 +79,7 @@ Locally, `pnpm db:start`, then `supabase functions serve --env-file supabase/fun
 
 ## 6. Not done yet
 
-- The agent service must check `AGENT_SECRET` on every call before it is deployed publicly (`packages/ai/src/harness/server.ts`).
-- In Supabase builds, the app's agent client (`apps/mobile/src/lib/agent.ts`) should call the backend with `agentViaServer` from `apps/mobile/src/lib/agent-remote.ts` instead of the agent directly.
+- Done: the agent service rejects any call without `authorization: Bearer <AGENT_SECRET>` whenever `AGENT_SECRET` is set (`packages/ai/src/harness/server.ts`).
+- Done: in Supabase builds the app's agent client (`apps/mobile/src/lib/agent.ts`) calls the backend with `agentViaServer`; development still calls the agent directly on :8787.
 - Product analytics and crash reporting (for example PostHog and Sentry) are left to hosted tools; none is wired in.
 - Photo uploads for Match will use Supabase Storage with a private bucket when that feature needs them.

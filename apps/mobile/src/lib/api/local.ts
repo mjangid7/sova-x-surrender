@@ -1,5 +1,7 @@
 import { principles, type Lesson, type Locale } from "@surrender/shared";
 import type { KeyValueStore } from "../storage";
+import { answerCache, checkinAsk } from "../../learn/ai-cache";
+import { agentReply } from "../../learn/coach-bridge";
 import type {
   CheckinEntry,
   CheckinResult,
@@ -172,11 +174,13 @@ export class LocalApi implements MeApi {
 
   async checkIn(mood: number, note: string | null): Promise<CheckinResult> {
     const on = today();
+    // The coach's reply comes from the answer cache: same mood band and tags as someone
+    // before means the same reply, at once. The note itself never leaves this device.
+    const answer = await answerCache(this.storage).respond(checkinAsk(mood, note, on));
     return this.update((d) => {
       if (d.checkins.some((c) => c.day === on))
         return { ok: false, error: "already_checked_in" } as const;
-      const reply =
-        "(Development mode.) Thank you for checking in. What would make today a little easier?";
+      const reply = answer.text;
       d.checkins.push({ day: on, mood, note, reply });
       return {
         ok: true,
@@ -222,7 +226,17 @@ export class LocalApi implements MeApi {
     if (threadId && !data.threads.some((t) => t.id === threadId))
       return { ok: false, error: "try_again" };
 
-    for (const word of CANNED_REPLY.split(/(?<= )/)) {
+    // The coach agent answers when it's running; otherwise the scripted reply.
+    const earlier = data.threads.find((t) => t.id === threadId)?.messages ?? [];
+    const reply =
+      (await agentReply(
+        message,
+        earlier.slice(-6).map((m) => ({
+          role: m.role === "member" ? ("user" as const) : ("assistant" as const),
+          content: m.text,
+        })),
+      )) ?? CANNED_REPLY;
+    for (const word of reply.split(/(?<= )/)) {
       await new Promise((r) => setTimeout(r, this.delayMs));
       onDelta(word);
     }
@@ -234,7 +248,7 @@ export class LocalApi implements MeApi {
       }
       thread.messages.push(
         { id: id(), role: "member", text: message },
-        { id: id(), role: "coach", text: CANNED_REPLY },
+        { id: id(), role: "coach", text: reply },
       );
       thread.lastMessageAt = new Date().toISOString();
       d.coachToday = { day: on, count: used + 1 };

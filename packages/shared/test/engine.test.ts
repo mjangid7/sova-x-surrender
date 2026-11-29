@@ -7,6 +7,8 @@ import {
   MIN_AGE,
   ofTheDay,
   pack,
+  situations,
+  situationStage,
   stageCheckDue,
   stageFromStatus,
   stages,
@@ -94,5 +96,40 @@ describe("engine selection", () => {
     const items = [{ id: "a" }, { id: "b" }, { id: "c" }];
     expect(ofTheDay(items, "2026-11-16")).toEqual(ofTheDay(items, "2026-11-16"));
     expect(ofTheDay(items, "2026-11-16", ["a", "b"])?.id).toBe("c");
+  });
+});
+
+describe("situations", () => {
+  it("gives every situation its own questions and guides at every age it covers", () => {
+    for (const situation of situations)
+      for (let age = 22; age <= MAX_AGE; age++) {
+        const stage = situationStage[situation];
+        const own = (items: { situations?: readonly string[] | undefined }[]) =>
+          items.filter((i) => i.situations?.includes(situation)).length;
+        const where = `${situation}, ${age}`;
+        expect(
+          own(forYou(engine.questions, age, stage, { situation })),
+          where,
+        ).toBeGreaterThanOrEqual(4);
+        expect(own(forYou(engine.guides, age, stage, { situation })), where).toBeGreaterThanOrEqual(
+          1,
+        );
+      }
+  });
+
+  it("keeps situation items away from other situations and from people without them", () => {
+    const leaked = forYou(engine.questions, 30, "exploring", { situation: "single" }).filter(
+      (q) => q.situations && !q.situations.includes("single"),
+    );
+    expect(leaked).toEqual([]);
+    expect(forYou(engine.questions, 30, "exploring").some((q) => q.situations)).toBe(false);
+  });
+
+  it("shows parenting items only to people with children, and puts the situation first", () => {
+    const without = forYou(engine.guides, 32, "exploring", { situation: "divorced" });
+    const withKids = forYou(engine.guides, 32, "exploring", { situation: "divorced", kids: true });
+    expect(without.some((g) => g.withKids)).toBe(false);
+    expect(withKids.some((g) => g.withKids)).toBe(true);
+    expect(withKids[0]?.situations).toContain("divorced");
   });
 });

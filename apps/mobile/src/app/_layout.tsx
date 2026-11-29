@@ -17,6 +17,7 @@ import { I18nProvider } from "@/lib/i18n";
 import { LockProvider } from "@/lib/lock";
 import { colors } from "@/lib/theme";
 import { PreviewProvider } from "@/preview/store";
+import { AgentSync } from "@/components/agent-sync";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 2 } },
@@ -48,6 +49,7 @@ export default function RootLayout() {
             <LockProvider>
               <PreviewProvider>
                 <LookProvider>
+                  <AgentSync />
                   <StatusBar style="light" />
                   <View style={{ flex: 1, backgroundColor: colors.ground }}>
                     <View style={webFrame}>

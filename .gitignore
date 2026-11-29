@@ -11,3 +11,6 @@ next-env.d.ts
 supabase/.temp/
 supabase/.branches/
 .DS_Store
+
+# Local AI agent cache (packages/ai)
+.cache/

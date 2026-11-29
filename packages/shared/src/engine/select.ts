@@ -1,4 +1,4 @@
-import { MAX_AGE, MIN_AGE, type Stage } from "./schema";
+import { MAX_AGE, MIN_AGE, type Situation, type Stage } from "./schema";
 import type { RelationshipStatus } from "../profile";
 
 /** The five age bands the app's look and tone follow. */
@@ -43,21 +43,82 @@ export function stageCheckDue(askedAt: string | null | undefined, today: string)
   return !(days < STAGE_CHECK_DAYS);
 }
 
+/** The engine stage each situation's generic feed comes from. */
+export const situationStage: Record<Situation, Stage> = {
+  single: "exploring",
+  looking: "exploring",
+  matchmaking: "settling",
+  dating: "dating",
+  relationship: "dating",
+  complicated: "dating",
+  engaged: "settling",
+  married: "committed",
+  separated: "exploring",
+  divorced: "exploring",
+  widowed: "exploring",
+};
+
+/** Separated, divorced or widowed: starting again after a marriage or long relationship. */
+export const restartingSituations: readonly Situation[] = ["separated", "divorced", "widowed"];
+
+/** A first guess at the situation from the profile, until the member picks one. */
+export function situationFromStatus(status: RelationshipStatus | null | undefined): Situation {
+  switch (status) {
+    case "dating":
+    case "engaged":
+    case "married":
+    case "separated":
+    case "divorced":
+      return status;
+    default:
+      return "single";
+  }
+}
+
 interface Targeted {
   id: string;
   ages: readonly [number, number];
   stages: readonly Stage[];
+  situations?: readonly Situation[] | undefined;
+  withKids?: true | undefined;
+}
+
+/** Who someone is beyond age and stage: their exact situation, and whether they have children. */
+export interface Circumstance {
+  situation?: Situation | undefined;
+  kids?: boolean | undefined;
+}
+
+/** Whether an item's situation and children targeting fit someone. */
+export function fitsCircumstance(item: Targeted, who: Circumstance = {}): boolean {
+  if (item.situations && !(who.situation && item.situations.includes(who.situation))) return false;
+  if (item.withKids && !who.kids) return false;
+  return true;
 }
 
 /**
- * Items written for this age and stage, best fit first: items written for exactly this
- * age or year (a narrow range) come before broad ones.
+ * Items written for this age and stage, best fit first: items written for the member's own
+ * situation come first, then items written for exactly this age or year (a narrow range),
+ * then broad ones. Items for other situations, or for parents when there are no children,
+ * are left out.
  */
-export function forYou<T extends Targeted>(items: readonly T[], age: number, stage: Stage): T[] {
+export function forYou<T extends Targeted>(
+  items: readonly T[],
+  age: number,
+  stage: Stage,
+  who: Circumstance = {},
+): T[] {
   const a = clampAge(age);
   return items
-    .filter((i) => i.ages[0] <= a && a <= i.ages[1] && i.stages.includes(stage))
-    .map((item, index) => ({ item, index, width: item.ages[1] - item.ages[0] }))
+    .filter(
+      (i) =>
+        i.ages[0] <= a && a <= i.ages[1] && i.stages.includes(stage) && fitsCircumstance(i, who),
+    )
+    .map((item, index) => ({
+      item,
+      index,
+      width: item.ages[1] - item.ages[0] - (item.situations ? 100 : 0),
+    }))
     .sort((x, y) => x.width - y.width || x.index - y.index)
     .map((x) => x.item);
 }

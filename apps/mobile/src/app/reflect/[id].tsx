@@ -30,7 +30,7 @@ const starters = ["Honestly,", "What I want is", "What scares me is", "I've neve
 export default function Reflect() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const question = engineQuestion(id ?? "");
-  const { age, stage } = useLifeStage();
+  const { age, stage, gender, situation, kids } = useLifeStage();
   const look = useLook();
   const { state, update } = usePreview();
   const { celebrate, toast } = useCelebrate();
@@ -42,7 +42,9 @@ export default function Reflect() {
         <Serif>That question isn't here any more.</Serif>
       </Screen>
     );
-  const others = feedFor(age, stage, today()).questions.filter((q) => q.id !== question.id);
+  const others = feedFor({ age, stage, day: today(), gender, situation, kids }).questions.filter(
+    (q) => q.id !== question.id,
+  );
   const next = others.find((q) => !state.reflections[q.id]) ?? others[0];
   const answered = !!state.reflections[question.id];
   const forOthers = question.kind !== "self";

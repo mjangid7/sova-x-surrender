@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
-    "eval": "tsx evals/run.ts"
+    "eval": "tsx evals/run.ts",
+    "agent": "tsx --env-file-if-exists=.env.local src/harness/server.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

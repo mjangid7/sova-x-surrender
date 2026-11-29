@@ -20,7 +20,11 @@ import {
 } from "@/components/kit";
 import { Body, Button } from "@/components/ui";
 import { DailyThree } from "@/components/celebrate";
-import { GuideRow, QuestionCard, StageCheckBanner, StageChip } from "@/components/stage-feed";
+import { CoachTipCard, SituationCard } from "@/components/growth-card";
+import { PickedForYou } from "@/components/insight-card";
+import { quickTilesFor, withPartner } from "@/learn/personal";
+import { situationInfo } from "@/lib/situation";
+import { GuideRow, QuestionCard, StageCheckBanner } from "@/components/stage-feed";
 import { useFeed } from "@/learn/feed";
 import { fromEngine, storyMinutes, storyOfTheDay, trackOf } from "@/learn/stories";
 import { useLifeStage } from "@/lib/stage";
@@ -53,10 +57,10 @@ export default function Today() {
   const part = partOfDay();
   const firstName = profile?.display_name.split(/\s+/)[0] ?? "";
   const answeredAreas = expectations?.length ?? 0;
-  const { stage, look } = useLifeStage();
+  const { look, situation } = useLifeStage();
   const feed = useFeed();
   const { state } = usePreview();
-  const coupled = stage === "dating" || stage === "committed";
+  const coupled = withPartner.includes(situation);
   const story = feed.storyOfDay ? fromEngine(feed.storyOfDay) : storyOfTheDay(today());
   const fromFeed = !!feed.storyOfDay;
   const dateLine = new Date().toLocaleDateString("en-IN", {
@@ -109,10 +113,9 @@ export default function Today() {
               </Text>
             )}
             <Text style={{ fontFamily: font.body, fontSize: 14, color: "#E1D8EC" }}>
-              {look.line[stage]}
+              {situationInfo[situation].line}
             </Text>
             <View style={{ marginTop: 6, gap: 10 }}>
-              <StageChip />
               <DailyThree
                 also={checkins?.doneToday ? ["checkin"] : []}
                 onPress={(kind) =>
@@ -198,7 +201,11 @@ export default function Today() {
             )}
           </Card>
 
+          <PickedForYou />
+
           <StageCheckBanner />
+
+          <SituationCard />
 
           {feed.questionOfDay && (
             <View style={{ gap: 8 }}>
@@ -211,6 +218,8 @@ export default function Today() {
               />
             </View>
           )}
+
+          <CoachTipCard />
 
           {config.previewEnabled && coupled && <TonightsQuestion />}
 
@@ -458,14 +467,13 @@ function Ritual() {
   );
 }
 
-const tiles: { icon: IconName; label: string; href: Href; color: string }[] = [
-  { icon: "heart", label: "Hard day", href: "/us/hard-day", color: colors.rose },
-  { icon: "moon", label: "Nightly review", href: "/today/review", color: colors.sky },
-  { icon: "flower", label: "Cycle care", href: "/us/cycle", color: colors.rose },
-  { icon: "family", label: "Visits left", href: "/grow/visits", color: colors.gold },
-];
-
+/** Four shortcuts, picked for the member's stage and gender (learn/personal). */
 function QuickTiles() {
+  const { me } = useLifeStage();
+  const tiles: { icon: IconName; label: string; href: Href; color: string }[] = quickTilesFor(
+    me,
+    colors,
+  );
   return (
     <View style={{ flexDirection: "row", gap: space.sm }}>
       {tiles.map((t) => (
