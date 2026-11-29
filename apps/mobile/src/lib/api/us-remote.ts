@@ -16,6 +16,7 @@ import type {
   UsError,
   Weekly,
 } from "./us-types";
+import { fetchWithRetry, writeHeaders } from "./write";
 
 /** The shared space through the `us` server function, with Realtime as the change signal. */
 export class RemoteUsApi implements UsApi {
@@ -36,7 +37,7 @@ export class RemoteUsApi implements UsApi {
   }
 
   private async request(path: string, method = "GET", body?: unknown) {
-    const response = await fetch(`${this.base}${path}`, {
+    const response = await fetchWithRetry(`${this.base}${path}`, {
       method,
       headers: {
         authorization: `Bearer ${await this.token()}`,
@@ -75,6 +76,7 @@ export class RemoteUsApi implements UsApi {
           authorization: `Bearer ${await this.token()}`,
           "content-type": "application/json",
           accept: "text/event-stream",
+          ...writeHeaders("POST"),
         },
         body: JSON.stringify(body ?? {}),
       });
