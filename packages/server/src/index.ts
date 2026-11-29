@@ -4,6 +4,7 @@ export * from "./config";
 export * from "./crypto";
 export * from "./db";
 export * from "./days";
+export * from "./guard";
 export * from "./http";
 export * from "./jobs";
 export * from "./log";

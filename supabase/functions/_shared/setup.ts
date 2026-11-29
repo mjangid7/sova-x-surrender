@@ -5,8 +5,11 @@ import {
   consoleLogger,
   createEnvelope,
   createModel,
+  guard,
   loadConfig,
+  postgresLimiter,
   reportingLogger,
+  type Sql,
   supabaseVerifier,
 } from "@surrender/server";
 import { startCrashReporting } from "./sentry.ts";
@@ -29,3 +32,15 @@ export const mediatorSql = () => postgres(config.mediatorDbUrl, { prepare: false
 
 /** match_service: names, expectations of its own member, and the match schema only. */
 export const matchSql = () => postgres(config.matchDbUrl, { prepare: false, max: 3 });
+
+/** Wraps a member-facing handler in the shared checks: allowed websites, size and rate. */
+export const guarded = (name: string, sql: Sql, handler: (request: Request) => Promise<Response>) =>
+  guard(handler, {
+    name,
+    allowedOrigins: config.allowedOrigins,
+    maxBodyBytes: config.maxBodyBytes,
+    perLoginPerMinute: config.perLoginPerMinute,
+    perAddressPerMinute: config.perAddressPerMinute,
+    limiter: postgresLimiter(sql),
+    log,
+  });

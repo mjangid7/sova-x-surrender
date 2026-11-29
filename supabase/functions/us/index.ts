@@ -1,16 +1,22 @@
 // The `us` function: a couple's shared space. Connects as mediator_service only, and is
 // lint-blocked from importing anything private (05-security-and-privacy.md, layer 3).
 import { createUsHandler, expoPush } from "@surrender/server";
-import { config, envelope, log, mediatorSql, model, verify } from "../_shared/setup.ts";
+import { config, envelope, guarded, log, mediatorSql, model, verify } from "../_shared/setup.ts";
+
+const sql = mediatorSql();
 
 Deno.serve(
-  createUsHandler({
-    sql: mediatorSql(),
-    model,
-    envelope,
-    verify,
-    sendPush: expoPush(config.expoAccessToken),
-    log,
-    siteUrl: config.siteUrl,
-  }),
+  guarded(
+    "us",
+    sql,
+    createUsHandler({
+      sql,
+      model,
+      envelope,
+      verify,
+      sendPush: expoPush(config.expoAccessToken),
+      log,
+      siteUrl: config.siteUrl,
+    }),
+  ),
 );

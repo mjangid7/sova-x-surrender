@@ -78,6 +78,25 @@ export function loadConfig(env: Env) {
     billingSecret: required("BILLING_WEBHOOK_SECRET", "local-billing-secret"),
     jobSecret: required("JOB_SECRET", "local-job-secret"),
     expoAccessToken: env("EXPO_ACCESS_TOKEN") || undefined,
+    /**
+     * Website origins allowed to call the functions from a browser, comma-separated. The
+     * website (SITE_URL) is always allowed; locally, the Expo web dev server is too.
+     */
+    allowedOrigins: [
+      ...new Set([
+        new URL(required("SITE_URL", "http://localhost:3000")).origin,
+        ...(env("ALLOWED_ORIGINS") ?? "")
+          .split(",")
+          .map((o) => o.trim())
+          .filter(Boolean),
+        ...(deployed ? [] : ["http://localhost:8081", "http://localhost:3000"]),
+      ]),
+    ],
+    /** Largest request body in bytes: room for the 256 KB app state document and its wrapping. */
+    maxBodyBytes: Number(env("MAX_BODY_BYTES") || 327_680),
+    /** Requests a minute for one login, and from one network address. */
+    perLoginPerMinute: Number(env("RATE_LIMIT_PER_LOGIN") || 120),
+    perAddressPerMinute: Number(env("RATE_LIMIT_PER_ADDRESS") || 1200),
     /** Crash reporting: the Sentry DSN of the "server" project. Unset sends nothing. */
     sentryDsn: env("SENTRY_DSN") || undefined,
     /** The coach agent service (packages/ai harness). Unset: the app uses its on-device rules. */
