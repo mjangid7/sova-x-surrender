@@ -2,13 +2,19 @@
 // uses the service role, and it never reads content.
 import postgres from "postgres";
 import { createAccountHandler, supabaseLoginRemover } from "@surrender/server";
-import { config, log, verify } from "../_shared/setup.ts";
+import { config, guarded, log, verify } from "../_shared/setup.ts";
+
+const sql = postgres(config.serviceDbUrl, { prepare: false, max: 1 });
 
 Deno.serve(
-  createAccountHandler({
-    sql: postgres(config.serviceDbUrl, { prepare: false, max: 1 }),
-    verify,
-    removeLogin: supabaseLoginRemover(config.supabaseUrl, config.serviceRoleKey),
-    log,
-  }),
+  guarded(
+    "account",
+    sql,
+    createAccountHandler({
+      sql,
+      verify,
+      removeLogin: supabaseLoginRemover(config.supabaseUrl, config.serviceRoleKey),
+      log,
+    }),
+  ),
 );
