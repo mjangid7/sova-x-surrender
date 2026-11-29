@@ -35,6 +35,6 @@ The run waits for a reviewer on the `production` environment, then deploys. A ma
 | `SUPABASE_PROJECT_REF` | The project's id: the part before `.supabase.co` in its URL |
 | `SUPABASE_DB_PASSWORD` | Set when the project is created (Project settings → Database to reset it) |
 
-**Server function secrets**, set once per project in the Supabase dashboard (Edge Functions → Secrets). Never in this repository or in GitHub. The full list, with what each one does, is in [`supabase/functions/.env.example`](../../supabase/functions/.env.example). Production refuses to start without the required ones.
+**Server function secrets**, set once per project in the Supabase dashboard (Edge Functions → Secrets). Never in this repository or in GitHub. The full list, with what each one does, is in [`supabase/functions/.env.example`](../../supabase/functions/.env.example). The deploy workflow sets `SURRENDER_ENV` on each project, and with it set a function missing a required setting refuses to start, so the first deploy fails its health check until these are in.
 
 **One-time database set-up**, run in each project's SQL editor after the first deploy has applied the migrations: give the service roles their logins and schedule the jobs, as described in [`supabase/README.md`](../../supabase/README.md).

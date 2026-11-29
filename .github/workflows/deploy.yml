@@ -117,6 +117,11 @@ jobs:
       - name: Apply migrations
         if: steps.ready.outputs.ready == 'true'
         run: supabase db push --remote="$PROJECT_REF" --password "$DB_PASSWORD"
+      - name: Mark the project's environment
+        if: steps.ready.outputs.ready == 'true'
+        # With SURRENDER_ENV set, a function missing any of its settings refuses to start
+        # instead of running on the local defaults.
+        run: supabase secrets set --remote="$PROJECT_REF" "SURRENDER_ENV=$ENVIRONMENT"
       - name: Deploy server functions
         if: steps.ready.outputs.ready == 'true'
         run: supabase functions deploy --remote="$PROJECT_REF" --use-api
@@ -126,4 +131,4 @@ jobs:
           # /me without a login must say 401: the function is up and still checks tokens.
           code=$(curl -s -o /dev/null -w '%{http_code}' "https://$PROJECT_REF.supabase.co/functions/v1/me/history")
           echo "me answered $code"
-          if [ "$code" != "401" ]; then echo "::error::Expected 401 from /me without a login, got $code."; exit 1; fi
+          if [ "$code" != "401" ]; then echo "::error::Expected 401 from /me without a login, got $code. A 5xx usually means a server function setting is missing: see docs/ops/environments.md."; exit 1; fi
