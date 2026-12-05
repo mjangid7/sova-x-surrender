@@ -49,10 +49,31 @@ export const engine = {
   sources: [...new Map((gather("sources") as Source[]).map((s) => [s.id, s])).values()],
 };
 
-const sourceById = new Map(engine.sources.map((s) => [s.id, s]));
-const storyById = new Map(engine.stories.map((s) => [s.id, s]));
-const guideById = new Map(engine.guides.map((g) => [g.id, g]));
-const questionById = new Map(engine.questions.map((q) => [q.id, q]));
+/** The engine as the app shipped it, before any downloaded changes. */
+export function bundledPack(): Pack {
+  return {
+    questions: gather("questions"),
+    stories: gather("stories"),
+    guides: gather("guides"),
+    sources: [...new Map(gather("sources").map((s) => [s.id, s])).values()],
+    years: gather("years"),
+  };
+}
+
+let sourceById = new Map<string, Source>();
+let storyById = new Map<string, Story>();
+let guideById = new Map<string, Guide>();
+let questionById = new Map<string, Question>();
+
+/** Rebuilds the lookups after the engine's lists change (see applyContent). */
+export function reindexEngine() {
+  engine.years.sort((a, b) => a.age - b.age);
+  sourceById = new Map(engine.sources.map((s) => [s.id, s]));
+  storyById = new Map(engine.stories.map((s) => [s.id, s]));
+  guideById = new Map(engine.guides.map((g) => [g.id, g]));
+  questionById = new Map(engine.questions.map((q) => [q.id, q]));
+}
+reindexEngine();
 
 export const engineSource = (id: string): Source | undefined => sourceById.get(id);
 export const engineStory = (id: string): Story | undefined => storyById.get(id);

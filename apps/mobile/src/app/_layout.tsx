@@ -18,9 +18,12 @@ import { LockProvider } from "@/lib/lock";
 import { colors } from "@/lib/theme";
 import { PreviewProvider } from "@/preview/store";
 import { AgentSync } from "@/components/agent-sync";
+import { startContent } from "@/lib/content";
 import { initTelemetry, withCrashReporting } from "@/lib/telemetry";
 
 initTelemetry();
+// Downloaded stories and lessons, applied before the first screens read them.
+void startContent();
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 2 } },
