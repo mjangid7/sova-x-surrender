@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { format } from "@surrender/shared";
-import { isFounder } from "@/lib/dashboard";
+import { isFounder, needsCode } from "@/lib/dashboard";
 import { t } from "@/lib/i18n";
 import { formatMeasure, gate1Measures } from "@/lib/measures";
 import { store } from "@/lib/store";
@@ -27,9 +27,23 @@ export default async function Dashboard({
             <span>{m.dashboard.password}</span>
             <input type="password" name="password" required autoComplete="current-password" />
           </label>
+          {needsCode() && (
+            <label className="field">
+              <span>{m.dashboard.code}</span>
+              <input
+                type="text"
+                name="code"
+                required
+                inputMode="numeric"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                autoComplete="one-time-code"
+              />
+            </label>
+          )}
           {error && (
             <p role="alert" className="error">
-              {m.dashboard.wrongPassword}
+              {error === "wait" ? m.dashboard.tooMany : m.dashboard.wrongPassword}
             </p>
           )}
           <button className="button" type="submit">
@@ -46,6 +60,11 @@ export default async function Dashboard({
   return (
     <main className="wide">
       <h1>{m.dashboard.title}</h1>
+      <form action="/api/dashboard/sign-out" method="post">
+        <button className="button" type="submit">
+          {m.dashboard.signOut}
+        </button>
+      </form>
       <table>
         <thead>
           <tr>

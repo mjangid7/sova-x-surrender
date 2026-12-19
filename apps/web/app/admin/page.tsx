@@ -16,7 +16,7 @@ export default async function Admin({
   searchParams: Promise<{ error?: string; imported?: string }>;
 }) {
   const { error, imported } = await searchParams;
-  if (!(await isFounder())) return <AdminSignIn error={!!error} />;
+  if (!(await isFounder())) return <AdminSignIn error={error ?? false} />;
 
   const counts = new Map((await contentStore().counts()).map((c) => [c.kind, c]));
   const shipped = new Map<string, number>();
