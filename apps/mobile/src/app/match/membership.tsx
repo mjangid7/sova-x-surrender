@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Body, Button, Card, ErrorText, Heading, Screen, Small } from "@/components/ui";
 import { useMatchApi } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { matchPurchasesFor } from "@/lib/purchases";
 import { useMatchStatus } from "@/lib/queries";
@@ -13,7 +14,7 @@ function Membership() {
   const { m } = useI18n();
   const t = m.match.membership;
   const api = useMatchApi();
-  const purchases = matchPurchasesFor(api);
+  const purchases = matchPurchasesFor(api, useAuth().session?.userId);
   const queryClient = useQueryClient();
   const status = useMatchStatus().data;
   const has = status?.checks.membership ?? false;
@@ -23,7 +24,7 @@ function Membership() {
   async function run(action: "buy" | "restore") {
     setBusy(true);
     setError(false);
-    const ok = await purchases[action]();
+    const ok = await (action === "buy" ? purchases.buy() : purchases.restore()).catch(() => false);
     setBusy(false);
     if (!ok) setError(true);
     await queryClient.invalidateQueries({ queryKey: ["match"] });

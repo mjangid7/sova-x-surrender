@@ -118,6 +118,8 @@ describe.skipIf(!url)("server functions on the database", () => {
     const done = evs.find((e) => e.event === "done")?.data;
     expect(done).toMatchObject({ kind: "reply", stopped: false, remaining: 19 });
     const threadId = evs.find((e) => e.event === "thread")?.data.threadId as string;
+    // A free member's coach runs on the free route, not the paid model.
+    expect(model.textRequests[0]?.model).toBe("coach.free");
 
     // The model saw the member's first name and no phone number or id.
     const memberBlock = model.textRequests[0]?.system[2]?.text ?? "";
@@ -167,6 +169,21 @@ describe.skipIf(!url)("server functions on the database", () => {
     expect(res.status).toBe(429);
     expect((await res.json()).kind).toBe("daily_limit");
     expect(model.textRequests).toHaveLength(2);
+  });
+
+  it("never points a man to the women-only helpline", async () => {
+    const a = await newMember();
+    await admin`update core.profiles set gender = 'man' where id = ${a}`;
+    const model = new FakeModel(
+      () => "should not be called",
+      () => ({ category: "partner_violence", severity: "high" }),
+    );
+    const { handler } = me({}, model);
+    const evs = await events(await call(handler, a, "POST", "/coach", { message: "She hit me" }));
+    const text = evs.find((e) => e.event === "delta")?.data.text as string;
+    expect(text).not.toContain("181");
+    expect(text).toContain("112");
+    expect(text).toContain("14416");
   });
 
   it("stops coaching on a safety flag and logs it without text", async () => {

@@ -10,7 +10,8 @@ export interface AppConfig {
   /**
    * The super app preview: every planned feature as UI with sample data and no backend
    * (docs/08-super-app-plan.md). On by default in development mode (no Supabase), and
-   * off when Supabase is set unless EXPO_PUBLIC_PREVIEW_FEATURES is "true".
+   * off when Supabase is set unless EXPO_PUBLIC_PREVIEW_FEATURES is "true". Always off in
+   * staging and production builds, which are the ones beta members install.
    */
   previewEnabled: boolean;
   /** development, preview, staging or production: set per build profile in eas.json. */
@@ -21,6 +22,10 @@ export interface AppConfig {
    * to start without Supabase (here and in app.config.js) rather than fall back to it.
    */
   devLoginAllowed: boolean;
+  /** The website, for the privacy policy, terms and grievance page. Empty: same site (web). */
+  siteUrl: string;
+  /** RevenueCat's public SDK keys. Without the platform's key, purchases are unavailable. */
+  revenueCat: { android: string | null; ios: string | null };
 }
 
 const STORE_ENVS = new Set(["staging", "production"]);
@@ -38,9 +43,15 @@ export function readConfig(env: Record<string, string | undefined>): AppConfig {
     devLoginAllowed: !STORE_ENVS.has(appEnv),
     supabase: url && anonKey ? { url, anonKey } : null,
     matchEnabled: env.EXPO_PUBLIC_MATCH_ENABLED === "true",
+    siteUrl: (env.EXPO_PUBLIC_SITE_URL ?? "").trim().replace(/\/$/, ""),
+    revenueCat: {
+      android: env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY?.trim() || null,
+      ios: env.EXPO_PUBLIC_REVENUECAT_IOS_KEY?.trim() || null,
+    },
     previewEnabled:
-      env.EXPO_PUBLIC_PREVIEW_FEATURES === "true" ||
-      (env.EXPO_PUBLIC_PREVIEW_FEATURES !== "false" && !(url && anonKey)),
+      !STORE_ENVS.has(appEnv) &&
+      (env.EXPO_PUBLIC_PREVIEW_FEATURES === "true" ||
+        (env.EXPO_PUBLIC_PREVIEW_FEATURES !== "false" && !(url && anonKey))),
   };
 }
 
@@ -51,4 +62,7 @@ export const config = readConfig({
   EXPO_PUBLIC_MATCH_ENABLED: process.env.EXPO_PUBLIC_MATCH_ENABLED,
   EXPO_PUBLIC_PREVIEW_FEATURES: process.env.EXPO_PUBLIC_PREVIEW_FEATURES,
   EXPO_PUBLIC_APP_ENV: process.env.EXPO_PUBLIC_APP_ENV,
+  EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY,
+  EXPO_PUBLIC_REVENUECAT_IOS_KEY: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY,
+  EXPO_PUBLIC_SITE_URL: process.env.EXPO_PUBLIC_SITE_URL,
 });

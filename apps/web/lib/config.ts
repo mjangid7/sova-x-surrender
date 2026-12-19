@@ -1,4 +1,5 @@
 import "server-only";
+import { base32Decode } from "./totp";
 
 /**
  * Server configuration. Everything that needs an account or a key comes from the
@@ -8,15 +9,48 @@ import "server-only";
 export interface SiteConfig {
   supabase: { url: string; serviceRoleKey: string } | null;
   dashboardPassword: string | null;
+  /** Base32 secret for the founder's one-time codes. Required in production with a password. */
+  dashboardTotpSecret: string | null;
+  /** Founder sessions issued before this time are refused. */
+  dashboardSessionsAfter: Date | null;
   secret: string;
   siteUrl: string;
   headlineVariants: string[];
 }
 
 const DEV_SECRET = "dev-only-secret-not-for-production";
+/** The shortest founder password production accepts. */
+export const MIN_DASHBOARD_PASSWORD = 16;
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "0.0.0.0", "host.docker.internal"]);
+
+/** Whether a URL points at this machine, as the Docker test setup's SITE_URL does. */
+export function isLocalUrl(url: string): boolean {
+  try {
+    return LOCAL_HOSTS.has(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Environment variables that hosting providers set on a deployed site. */
+const HOSTED = ["VERCEL", "VERCEL_ENV", "NETLIFY", "RENDER", "FLY_APP_NAME", "RAILWAY_ENVIRONMENT"];
 
 export function readConfig(env: Record<string, string | undefined> = process.env): SiteConfig {
-  const production = env.NODE_ENV === "production" && env.SURRENDER_ALLOW_MEMORY_STORE !== "1";
+  const siteUrl = (env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  // The in-memory store switch is for `docker compose` on a laptop only. It turns off the
+  // production checks, so it is refused anywhere that looks deployed.
+  const memoryStore = env.SURRENDER_ALLOW_MEMORY_STORE === "1";
+  if (memoryStore) {
+    const host = HOSTED.find((name) => env[name]);
+    if (host || !isLocalUrl(siteUrl))
+      throw new Error(
+        `SURRENDER_ALLOW_MEMORY_STORE is for local testing only and is refused here (${
+          host ? `${host} is set` : `SITE_URL is ${siteUrl}`
+        })`,
+      );
+  }
+  const production = env.NODE_ENV === "production" && !memoryStore;
   const url = env.SUPABASE_URL;
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   if (production && (!url || !key)) {
@@ -26,11 +60,30 @@ export function readConfig(env: Record<string, string | undefined> = process.env
   if (!secret || secret.length < 16) {
     throw new Error("SITE_SECRET must be set to at least 16 characters");
   }
+
+  const dashboardPassword = env.DASHBOARD_PASSWORD || (production ? null : "founder");
+  const dashboardTotpSecret = env.DASHBOARD_TOTP_SECRET?.trim() || null;
+  if (dashboardTotpSecret && base32Decode(dashboardTotpSecret).length < 10)
+    throw new Error("DASHBOARD_TOTP_SECRET must be a base32 secret of at least 16 characters");
+  if (production && dashboardPassword) {
+    if (dashboardPassword.length < MIN_DASHBOARD_PASSWORD)
+      throw new Error(
+        `DASHBOARD_PASSWORD must be at least ${MIN_DASHBOARD_PASSWORD} characters in production`,
+      );
+    if (!dashboardTotpSecret)
+      throw new Error("DASHBOARD_TOTP_SECRET is required in production with a dashboard password");
+  }
+  const after = env.DASHBOARD_SESSIONS_AFTER ? new Date(env.DASHBOARD_SESSIONS_AFTER) : null;
+  if (after && Number.isNaN(after.getTime()))
+    throw new Error("DASHBOARD_SESSIONS_AFTER must be an ISO date and time");
+
   return {
     supabase: url && key ? { url, serviceRoleKey: key } : null,
-    dashboardPassword: env.DASHBOARD_PASSWORD || (production ? null : "founder"),
+    dashboardPassword,
+    dashboardTotpSecret,
+    dashboardSessionsAfter: after,
     secret,
-    siteUrl: (env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+    siteUrl,
     headlineVariants: (env.HEADLINE_VARIANTS ?? "a,b,c")
       .split(",")
       .map((v) => v.trim())

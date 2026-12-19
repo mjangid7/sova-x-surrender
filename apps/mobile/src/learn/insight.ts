@@ -128,7 +128,7 @@ export const needInfo: Record<NeedId, NeedInfo> = {
     nudges: [
       {
         time: "Tomorrow, 10:00",
-        text: "Checking in. If you ever feel unsafe, 181 and 112 are always there.",
+        text: "Checking in. If you ever feel unsafe, 112 and Tele-MANAS on 14416 are always there.",
       },
     ],
     opener: "Your safety comes first. Here's what can help, and who to call.",

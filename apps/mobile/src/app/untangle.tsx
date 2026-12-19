@@ -173,7 +173,8 @@ export default function Untangle() {
               color: colors.textSecondary,
             }}
           >
-            If you ever feel unsafe, the women's helpline 181 and emergency 112 are always there.
+            If you ever feel unsafe, call 112 for emergencies. Tele-MANAS on 14416 is free and open
+            day and night, and women can also call the Women Helpline on 181.
           </Text>
         </View>
       )}

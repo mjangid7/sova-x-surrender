@@ -329,3 +329,11 @@ td.fail {
     width: 100%;
   }
 }
+
+/* Privacy policy, terms and grievance page. */
+main.legal td {
+  vertical-align: top;
+}
+main.legal nav {
+  margin-top: var(--space-xl);
+}

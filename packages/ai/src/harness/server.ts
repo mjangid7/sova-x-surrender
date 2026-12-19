@@ -1,7 +1,7 @@
 /**
  * The coach agent as a small HTTP server, for local development and any Node host.
  *
- *   pnpm --filter @surrender/ai agent        (listens on 0.0.0.0:8787)
+ *   pnpm --filter @surrender/ai agent        (listens on 127.0.0.1:8787, see listen.ts)
  *
  * Put GEMINI_API_KEY in packages/ai/.env.local (gitignored). Without it the server runs the
  * free rules path, so the app still works offline. In production the same handlers move
@@ -21,6 +21,7 @@ import { needInfo, needs } from "../../../../apps/mobile/src/learn/insight";
 import { Harness, OverBudget, type Cache } from "./agent";
 import { costOf, GEMINI_MODELS, GeminiModel, type ThinkingLevel } from "./gemini";
 import { buildKnowledge, type LessonInput, type NeedInput } from "./knowledge";
+import { listenPlan } from "./listen";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.AGENT_PORT ?? 8787);
@@ -30,9 +31,9 @@ const apiKey = process.env.GEMINI_API_KEY?.trim();
 /**
  * When set, every request must carry `authorization: Bearer <AGENT_SECRET>`: the backend's
  * `me` function holds it, so the public can't reach the agent (docs/implementation/09-backend.md).
- * Leave it unset for local development, where the app calls the agent directly.
+ * Without it the server listens on this machine only, for local development (listen.ts).
  */
-const secret = process.env.AGENT_SECRET?.trim() || null;
+const { host: HOST, secret } = listenPlan(process.env);
 
 function authorised(req: IncomingMessage): boolean {
   if (!secret) return true;
@@ -177,8 +178,8 @@ createServer((req, res) => {
       send(res, 502, { error: "agent_failed", fallback: true });
     }
   })();
-}).listen(PORT, "0.0.0.0", () => {
+}).listen(PORT, HOST, () => {
   console.log(
-    `[agent] coach agent on :${PORT} · ${model ? `${modelName}, thinking ${thinking}${process.env.GEMINI_PROJECT ? ", Agent Platform" : ""}` : "rules (no GEMINI_API_KEY)"}${secret ? " · secret required" : ""} · ${knowledge.size} items in the graph`,
+    `[agent] coach agent on ${HOST}:${PORT} · ${model ? `${modelName}, thinking ${thinking}${process.env.GEMINI_PROJECT ? ", Agent Platform" : ""}` : "rules (no GEMINI_API_KEY)"}${secret ? " · secret required" : ""} · ${knowledge.size} items in the graph`,
   );
 });

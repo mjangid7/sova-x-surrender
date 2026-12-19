@@ -69,7 +69,8 @@ export function loadConfig(env: Env) {
     geminiThinking: (env("GEMINI_THINKING") || undefined) as ThinkingLevel | undefined,
     /** JSON object of route to model list, over the gateway's defaults. Checked at start-up. */
     aiRoutes: routesFrom(env("AI_ROUTES")),
-    coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || 20),
+    /** Free members' coach messages a day; 5 keeps the free tier inside the cost plan. */
+    coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || 5),
     /** The higher limit for both partners on the couple plan (docs/02-business-model.md). */
     coachPlanDailyLimit: Number(env("COACH_PLAN_DAILY_LIMIT") || 60),
     /** The website, for partner invitation links. */

@@ -1,22 +1,27 @@
 import "server-only";
-import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
-import { sign, verify } from "./codes";
 import { config } from "./config";
 import { DASHBOARD_COOKIE } from "./cookies";
+import { isLiveSession, type FounderSecrets } from "./founder-session";
 
-/** The value a valid dashboard cookie carries. It changes whenever the password does. */
-export function dashboardToken(password: string): string {
-  return createHash("sha256").update(`dashboard:${password}`).digest("base64url");
+/** The founder's secrets from the configuration, or null when the dashboard is off. */
+export function founderSecrets(): FounderSecrets | null {
+  const { dashboardPassword, dashboardTotpSecret, dashboardSessionsAfter } = config();
+  if (!dashboardPassword) return null;
+  return {
+    password: dashboardPassword,
+    totpSecret: dashboardTotpSecret,
+    sessionsAfter: dashboardSessionsAfter,
+  };
 }
 
-export function signedDashboardToken(password: string, secret: string): string {
-  return sign(dashboardToken(password), secret);
+/** Whether a one-time code is asked for at sign-in. */
+export function needsCode(): boolean {
+  return !!config().dashboardTotpSecret;
 }
 
 export async function isFounder(): Promise<boolean> {
-  const { dashboardPassword, secret } = config();
-  if (!dashboardPassword) return false;
-  const value = verify((await cookies()).get(DASHBOARD_COOKIE)?.value, secret);
-  return value === dashboardToken(dashboardPassword);
+  const secrets = founderSecrets();
+  if (!secrets) return false;
+  return isLiveSession((await cookies()).get(DASHBOARD_COOKIE)?.value, secrets, config().secret);
 }

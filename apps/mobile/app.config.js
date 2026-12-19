@@ -6,9 +6,13 @@ const STORE_ENVS = ["staging", "production"];
 module.exports = ({ config }) => {
   const appEnv = process.env.EXPO_PUBLIC_APP_ENV || "development";
   if (STORE_ENVS.includes(appEnv)) {
-    const missing = ["EXPO_PUBLIC_SUPABASE_URL", "EXPO_PUBLIC_SUPABASE_ANON_KEY"].filter(
-      (name) => !process.env[name],
-    );
+    // The site URL carries the privacy policy, terms and grievance officer, which the
+    // app must link to.
+    const missing = [
+      "EXPO_PUBLIC_SUPABASE_URL",
+      "EXPO_PUBLIC_SUPABASE_ANON_KEY",
+      "EXPO_PUBLIC_SITE_URL",
+    ].filter((name) => !process.env[name]);
     if (missing.length)
       throw new Error(`A ${appEnv} build needs ${missing.join(" and ")} (set them in EAS).`);
   }

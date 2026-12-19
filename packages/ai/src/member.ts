@@ -22,6 +22,11 @@ export interface MemberContext {
   firstName: string;
   stage: Stage;
   locale: Locale;
+  /**
+   * From the profile: "woman", "man", or null when not given. Used only to choose which
+   * helplines a safety response names, never in the coach's advice.
+   */
+  gender?: "woman" | "man" | null;
   /** e.g. "Leads on money; shares household; emotional needs: space first". */
   expectations: string | null;
   memory: MemoryRow[];

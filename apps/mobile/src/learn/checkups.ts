@@ -327,7 +327,7 @@ export const situationChecks: Record<Situation, CheckQuestion[]> = {
       text: "Do you feel safe: physically, with money and with your phone?",
       options: three("Yes", "Mostly", "No"),
       advice:
-        "Your safety comes first. Tell someone you trust, keep documents safe, and call 181 or 112 if you're in danger.",
+        "Your safety comes first. Tell someone you trust, keep documents safe, and call 112 if you're in danger. Tele-MANAS on 14416 is free for anyone, and women can also call 181.",
     },
     {
       id: "sep-decide",
