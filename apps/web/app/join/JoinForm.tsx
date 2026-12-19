@@ -96,7 +96,9 @@ export function JoinForm({ m }: { m: Messages }) {
       </fieldset>
       <label className="check">
         <input type="checkbox" name="consent" required />
-        <span>{m.waitlist.consent}</span>
+        <span>
+          {m.waitlist.consent} (<a href="/privacy">privacy policy</a>, <a href="/terms">terms</a>)
+        </span>
       </label>
       {error && (
         <p role="alert" className="error">
