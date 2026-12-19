@@ -30,6 +30,8 @@ const statusOf: Record<Situation, RelationshipStatus> = {
 import { isAdult, parseBirthDate } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 import { keys } from "@/lib/queries";
+import { storage } from "@/lib/storage";
+import { PENDING_INVITE } from "@/lib/invite";
 
 const STEPS = 5;
 /** Bump when the privacy promise or terms change, so members can be asked again. */
@@ -99,7 +101,9 @@ export default function Onboarding() {
       }));
       // Set it directly: the app shell reads it the moment it opens, before any refetch.
       queryClient.setQueryData(keys.profile, profile);
-      router.replace("/today");
+      // Someone who came from a partner's invitation goes straight back to it.
+      const invite = await storage.getItem(PENDING_INVITE).catch(() => null);
+      router.replace(invite ? `/invite/${invite}` : "/today");
     } catch {
       setError(m.me.tryAgain);
     } finally {

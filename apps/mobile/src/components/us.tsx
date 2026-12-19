@@ -25,7 +25,23 @@ export function usErrorText(m: Messages, error: UsError | undefined): string {
   if (error.error === "not_your_turn") return m.us.topic.notYourTurn;
   if (error.error === "already_sent_today") return m.us.space.sentToday;
   if (error.error === "already_paired") return m.us.invite.alreadyPaired;
+  if (error.error === "restricted") return m.us.errors.restricted;
+  if (error.error === "topic_not_open" || error.error === "completed")
+    return m.us.errors.topicNotOpen;
+  if (error.error === "no_partner") return m.us.errors.noPartner;
+  if (error.error === "waiting_for_partner") return m.us.errors.waitingForPartner;
+  if (error.error === "already_answered") return m.us.errors.alreadyAnswered;
   return m.us.tryAgain;
+}
+
+/** When a shared screen could not load: say so, and offer to try again. */
+export function LoadFailed({ m, onRetry }: { m: Messages; onRetry: () => void }) {
+  return (
+    <View style={{ gap: space.sm, paddingVertical: space.lg }}>
+      <Small>{m.us.loadFailed}</Small>
+      <Button label={m.us.reload} variant="quiet" onPress={onRetry} />
+    </View>
+  );
 }
 
 /** Shown when a free limit is reached: the reason, and the way to the couple plan. */

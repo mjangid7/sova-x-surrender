@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { format } from "@surrender/shared";
-import { SharedBadge, SharedLine, usErrorText } from "@/components/us";
+import { LoadFailed, SharedBadge, SharedLine, usErrorText } from "@/components/us";
 import { Body, Button, ErrorText, Small, Title, styles } from "@/components/ui";
 import { useUsApi, type TopicLine, type TurnResult } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
@@ -40,7 +40,7 @@ export default function TopicScreen() {
   const spaceData = useSpace().data;
   useSpaceLive(spaceData?.space?.id);
   const partner = spaceData?.space?.partner?.name ?? "";
-  const { data: topic } = useTopic(id ?? "");
+  const { data: topic, isLoading, refetch } = useTopic(id ?? "");
   const [input, setInput] = useState("");
   const [pending, setPending] = useState<string | null>(null);
   const [streaming, setStreaming] = useState<string | null>(null);
@@ -58,7 +58,7 @@ export default function TopicScreen() {
       if (result.flag) setNotice(result.flag.text);
       else {
         setNotice(usErrorText(m, result.error));
-        if (message) setInput(message);
+        if (message && result.error.error !== "already_answered") setInput(message);
       }
     }
     await refresh();
@@ -98,7 +98,16 @@ export default function TopicScreen() {
     );
   }
 
-  if (!topic) return <SafeAreaView style={styles.screen} />;
+  if (!topic)
+    return (
+      <SafeAreaView style={styles.screen}>
+        {!isLoading && (
+          <View style={{ padding: space.lg }}>
+            <LoadFailed m={m} onRetry={() => void refetch()} />
+          </View>
+        )}
+      </SafeAreaView>
+    );
 
   const lines: TopicLine[] = [
     ...topic.messages,

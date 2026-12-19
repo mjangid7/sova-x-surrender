@@ -40,7 +40,8 @@ export default function Checkin() {
     if (!api || !mood) return;
     setBusy(true);
     setError(null);
-    const text = [tags.join(", "), note.trim()].filter(Boolean).join(". ");
+    // The server takes up to 500 characters, chosen tags included.
+    const text = [tags.join(", "), note.trim()].filter(Boolean).join(". ").slice(0, 500);
     const r = await api.checkIn(mood, text || null);
     setBusy(false);
     if (r.ok) {
@@ -58,7 +59,8 @@ export default function Checkin() {
     } else if (r.error === "already_checked_in") {
       void queryClient.invalidateQueries({ queryKey: keys.checkins });
       setError(t.already);
-    } else setError(m.me.tryAgain);
+    } else if (r.error === "under_review") setError(t.paused);
+    else setError(m.me.tryAgain);
   }
 
   const todays = data?.doneToday ? data.checkins[0] : null;

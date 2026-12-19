@@ -323,6 +323,8 @@ export const en = {
       finish: "That is all for today",
       talkMore: "Talk it through with your coach",
       already: "You have checked in today. See you tomorrow.",
+      paused:
+        "Check-ins are paused on your account while we look into something. If you need to talk to someone, call Tele-MANAS on 14416, or 112 in an emergency.",
     },
     coach: {
       notTherapist: "A coach, not a therapist",
@@ -391,6 +393,15 @@ export const en = {
   us: {
     bothSee: "You both see this",
     tryAgain: "Something went wrong. Please try again in a moment.",
+    loadFailed: "This didn't load. Check your connection and try again.",
+    reload: "Try again",
+    errors: {
+      restricted: "Shared features are paused on your account while we review a report.",
+      topicNotOpen: "This topic is no longer open.",
+      noPartner: "Your partner needs to join first.",
+      waitingForPartner: "Waiting for your partner's reply.",
+      alreadyAnswered: "Your partner's phone already asked the mediator. Here's the latest.",
+    },
     start: {
       title: "Invite your partner",
       detail:

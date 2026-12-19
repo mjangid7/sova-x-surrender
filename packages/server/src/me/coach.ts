@@ -87,7 +87,7 @@ export async function postCoachMessage(
 
   // Restricted pending review, or over today's limit: a fixed reply, and the model is not called.
   if (profile.under_review || used >= limit) {
-    const reason = profile.under_review ? "under_18" : "daily_limit";
+    const reason = profile.under_review ? "paused" : "daily_limit";
     return json(
       { kind: reason, text: fixedResponse(reason, locale), remaining: 0 },
       profile.under_review ? 403 : 429,

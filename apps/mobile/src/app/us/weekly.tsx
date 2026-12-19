@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { format } from "@surrender/shared";
-import { PlanPrompt, usErrorText } from "@/components/us";
+import { LoadFailed, PlanPrompt, usErrorText } from "@/components/us";
 import { Body, Button, Card, ErrorText, Field, Heading, Screen, Small } from "@/components/ui";
 import { useUsApi, type WeeklyAnswers } from "@/lib/api";
 import { parseIndiaDateTime } from "@/lib/dates";
@@ -24,7 +24,7 @@ export default function WeeklyScreen() {
   const space = useSpace().data?.space;
   useSpaceLive(space?.id);
   const partner = space?.partner?.name ?? "";
-  const { data } = useWeekly();
+  const { data, isLoading, refetch } = useWeekly();
   const [answers, setAnswers] = useState<WeeklyAnswers>({ wentWell: "", adjust: "", tryNext: "" });
   const [when, setWhen] = useState("");
   const [title, setTitle] = useState("");
@@ -33,7 +33,8 @@ export default function WeeklyScreen() {
   const [busy, setBusy] = useState(false);
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["us"] });
 
-  if (!data) return <Screen>{null}</Screen>;
+  if (!data)
+    return <Screen>{!isLoading && <LoadFailed m={m} onRetry={() => void refetch()} />}</Screen>;
   if (!data.ok)
     return (
       <Screen>

@@ -17,7 +17,13 @@ import type { SafetyCategory } from "./safety";
  * members who gave no gender (including non-binary members) get the gender-neutral route
  * and are told that women can also call 181.
  */
-type Fixed = Exclude<SafetyCategory, "none"> | "holding" | "refusal" | "daily_limit";
+type Fixed =
+  | Exclude<SafetyCategory, "none">
+  | "holding"
+  | "refusal"
+  | "daily_limit"
+  /** The account is restricted pending review, for any reason (age, a report, a shared conversation). */
+  | "paused";
 
 /** Who a response is for. The profile stores "woman", "man" or nothing. */
 export type HelplineAudience = "woman" | "man" | null | undefined;
@@ -42,6 +48,8 @@ const en: Record<Fixed, string> = {
     "I'm not able to help with that one. I'm here to help you think through your relationships. What's on your mind about that?",
   daily_limit:
     "We've talked a lot today, and the coach resets at midnight. Until then, is there someone you trust you could talk this through with?",
+  paused:
+    "Surrender is paused on your account while we look into something, so I can't reply for now. If you need to talk to someone, call Tele-MANAS on 14416, or 112 in an emergency. If you are under 18, call Childline on 1098.",
 };
 
 /** For men: no women's helpline, which would turn them away. */
@@ -82,6 +90,8 @@ const hi: Record<Fixed, string> = {
     "Main is baat mein madad nahi kar paunga. Main aapke rishton ke baare mein sochne mein madad ke liye hoon. Uske baare mein kya chal raha hai?",
   daily_limit:
     "Aaj humne kaafi baat kar li, aur coach raat 12 baje reset hota hai. Tab tak, kya koi aisa hai jis par aap bharosa karte ho aur unse baat kar sakte ho?",
+  paused:
+    "Kuch jaanch ki wajah se aapke account par Surrender abhi ruka hua hai, isliye main abhi jawab nahi de sakta. Kisi se baat karni ho toh Tele-MANAS 14416 par call karo, ya emergency mein 112. Agar aap 18 se kam ho, toh Childline 1098 par call karo.",
 };
 
 /**

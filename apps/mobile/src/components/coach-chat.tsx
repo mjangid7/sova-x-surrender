@@ -84,7 +84,11 @@ export function CoachChat({
       void queryClient.invalidateQueries({ queryKey: keys.threads });
     } else {
       setLines((l) => l.filter((line) => line !== mine));
-      if (result.error === "daily_limit" || result.error === "under_18") {
+      if (
+        result.error === "daily_limit" ||
+        result.error === "paused" ||
+        result.error === "under_18"
+      ) {
         setNotice(result.text);
         setRemaining(0);
       } else if (result.error === "thread_stopped") setStopped(true);

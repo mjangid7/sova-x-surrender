@@ -134,8 +134,10 @@ export class RemoteApi implements MeApi {
       return { ok: true, ...r };
     } catch (error) {
       if (error instanceof HttpError && error.status === 409) {
-        const code = error.body.error === "under_review" ? "under_review" : "already_checked_in";
-        return { ok: false, error: code };
+        const known = error.body.error;
+        if (known === "under_review" || known === "already_checked_in")
+          return { ok: false, error: known };
+        return { ok: false, error: "try_again" };
       }
       return { ok: false, error: "try_again" };
     }
@@ -180,7 +182,7 @@ export class RemoteApi implements MeApi {
         text?: string;
         error?: string;
       };
-      if (body.kind === "daily_limit" || body.kind === "under_18")
+      if (body.kind === "daily_limit" || body.kind === "paused" || body.kind === "under_18")
         return { ok: false, error: body.kind, text: body.text ?? "" };
       if (body.error === "thread_stopped") return { ok: false, error: "thread_stopped" };
       return { ok: false, error: "try_again" };

@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import { format } from "@surrender/shared";
-import { SharedBadge, usErrorText } from "@/components/us";
+import { LoadFailed, SharedBadge, usErrorText } from "@/components/us";
 import {
   Body,
   Button,
@@ -32,7 +32,7 @@ export default function Us() {
   const t = m.us.space;
   const api = useUsApi();
   const queryClient = useQueryClient();
-  const { data, isLoading } = useSpace();
+  const { data, isLoading, isError, refetch } = useSpace();
   useSpaceLive(data?.space?.id);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -47,7 +47,9 @@ export default function Us() {
     });
   }, [unpaired]);
 
-  if (isLoading || !data) return <Screen>{null}</Screen>;
+  if (isLoading) return <Screen>{null}</Screen>;
+  if (!data)
+    return <Screen>{isError && <LoadFailed m={m} onRetry={() => void refetch()} />}</Screen>;
   const s = data.space;
 
   if (!s || !s.partner)

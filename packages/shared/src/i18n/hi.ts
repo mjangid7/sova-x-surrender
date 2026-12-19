@@ -323,6 +323,8 @@ export const hi: Messages = {
       finish: "Aaj ke liye bas itna",
       talkMore: "Coach se iss par baat karo",
       already: "Aaj check-in ho gaya. Kal milte hain.",
+      paused:
+        "Kuch jaanch ki wajah se aapke account par check-in abhi ruke hain. Kisi se baat karni ho toh Tele-MANAS 14416 par call karo, ya emergency mein 112.",
     },
     coach: {
       notTherapist: "Coach, therapist nahi",
@@ -392,6 +394,15 @@ export const hi: Messages = {
   us: {
     bothSee: "Aap dono yeh dekhte ho",
     tryAgain: "Kuch gadbad ho gayi. Thodi der mein phir try karo.",
+    loadFailed: "Yeh load nahi hua. Connection check karke dobara try karo.",
+    reload: "Dobara try karo",
+    errors: {
+      restricted: "Ek report ki jaanch tak aapke account par shared features ruke hain.",
+      topicNotOpen: "Yeh topic ab khula nahi hai.",
+      noPartner: "Pehle aapke partner ko join karna hoga.",
+      waitingForPartner: "Partner ke jawab ka intezaar hai.",
+      alreadyAnswered: "Partner ke phone ne mediator se pooch liya. Yeh rahi taaza baat.",
+    },
     start: {
       title: "Apne partner ko invite karo",
       detail:
