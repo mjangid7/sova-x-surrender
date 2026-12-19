@@ -9,6 +9,7 @@ import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { usKeys } from "@/lib/queries";
 import { shareText } from "@/lib/share";
+import { useAskForNotifications } from "@/components/push-setup";
 
 /**
  * An editable invitation, sent by WhatsApp or SMS through the phone's share sheet. The
@@ -19,6 +20,7 @@ export default function InviteScreen() {
   const t = m.us.invite;
   const api = useUsApi();
   const queryClient = useQueryClient();
+  const askForNotifications = useAskForNotifications();
   const [message, setMessage] = useState(t.defaultMessage);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,6 +39,8 @@ export default function InviteScreen() {
       : `${message}\n${created.value.url}`;
     const shared = await shareText(text);
     void queryClient.invalidateQueries({ queryKey: usKeys.space });
+    // So the inviter hears when their partner joins.
+    await askForNotifications();
     if (shared === "shared") router.back();
     else setCopied({ text, done: shared === "copied" });
   }

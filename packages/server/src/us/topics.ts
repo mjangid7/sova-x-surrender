@@ -197,9 +197,15 @@ async function mediatorTurn(
   }
   if (saved.agreementId) {
     stream.send("delta", { text: `\n\n${mediatorFixed("draft", opener.language)}` });
-    await notifyPartner(deps, memberId, space.id, "agreement");
+    await notifyPartner(
+      deps,
+      memberId,
+      space.id,
+      "agreement",
+      `/us/agreement/${saved.agreementId}`,
+    );
   } else if (saved.turn && saved.turn !== memberId) {
-    await notifyPartner(deps, memberId, space.id, "turn");
+    await notifyPartner(deps, memberId, space.id, "turn", `/us/topic/${topicId}`);
   }
   stream.send("done", {
     step: saved.step,
@@ -343,7 +349,7 @@ export async function postTopicMessage(
     }
     stream.send("saved", { messageId: outcome.messageId });
     if (!outcome.complete) {
-      await notifyPartner(deps, memberId, space.id, "turn");
+      await notifyPartner(deps, memberId, space.id, "turn", `/us/topic/${topicId}`);
       stream.send("done", { step: null, status: "open", turn: "partner", agreementId: null });
       return;
     }

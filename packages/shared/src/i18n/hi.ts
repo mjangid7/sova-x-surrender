@@ -353,6 +353,8 @@ export const hi: Messages = {
       reminderTitle: "Daily reminder",
       reminderWeb:
         "Reminders phone par aayenge jab aap app install karoge. Browser inhe nahi bhej sakta.",
+      notificationsOff:
+        "Save ho gaya, par Surrender ke notifications band hain. Reminders aur partner ki khabar ke liye phone ki settings mein on karo.",
       reminderHint:
         "Iss time par check-in ka reminder. Notification mein kabhi aapka likha nahi dikhta.",
       reminderLabel: "Time (HH:MM, 24-ghante)",

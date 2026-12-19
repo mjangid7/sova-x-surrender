@@ -237,10 +237,16 @@ export class RemoteApi implements MeApi {
   }
 
   async registerPushToken(token: string, platform: "android" | "ios") {
-    const { error } = await this.core("push_tokens").upsert(
-      { member_id: await this.userId(), token, platform },
-      { onConflict: "member_id,token", ignoreDuplicates: true },
-    );
+    // A phone's token belongs to whoever is signed in on it now, so the server moves it
+    // from any earlier member of this phone.
+    const { error } = await this.client
+      .schema("core")
+      .rpc("claim_push_token", { new_token: token, new_platform: platform });
+    if (error) throw error;
+  }
+
+  async unregisterPushToken(token: string) {
+    const { error } = await this.core("push_tokens").delete().eq("token", token);
     if (error) throw error;
   }
 }

@@ -411,7 +411,12 @@ describe.skipIf(!url)("server functions on the database", () => {
     await runReminders(deps);
     const mine = sent.filter((m) => m.to === token);
     expect(mine).toEqual([
-      { to: token, title: "Aapka do minute ka check-in", body: expect.any(String) },
+      {
+        to: token,
+        title: "Aapka do minute ka check-in",
+        body: expect.any(String),
+        data: { url: "/checkin" },
+      },
     ]);
 
     await call(me({}, new FakeModel(() => "ok")).handler, a, "POST", "/checkins", { mood: 3 });

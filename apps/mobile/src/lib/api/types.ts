@@ -127,4 +127,6 @@ export interface MeApi {
   /** Needs a login from the last ten minutes. */
   deleteAccount(): Promise<void>;
   registerPushToken(token: string, platform: "android" | "ios"): Promise<void>;
+  /** Stops notifications to this phone for the signed-in member. */
+  unregisterPushToken(token: string): Promise<void>;
 }

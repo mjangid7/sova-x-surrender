@@ -288,4 +288,5 @@ export class LocalApi implements MeApi {
   }
 
   async registerPushToken() {}
+  async unregisterPushToken() {}
 }

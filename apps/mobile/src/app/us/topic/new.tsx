@@ -9,6 +9,7 @@ import { useUsApi, type UsError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { config } from "@/lib/config";
 import { CoolingPanel, needsCooling } from "@/preview/topic-assist";
+import { useAskForNotifications } from "@/components/push-setup";
 
 /** Opening a topic: what it is about, and the opener's side (step 1). */
 export default function NewTopic() {
@@ -16,6 +17,7 @@ export default function NewTopic() {
   const { m } = useI18n();
   const t = m.us.topic;
   const api = useUsApi();
+  const askForNotifications = useAskForNotifications();
   const queryClient = useQueryClient();
   const fromArea = expectationAreas.includes(area as ExpectationArea)
     ? (area as ExpectationArea)
@@ -49,7 +51,11 @@ export default function NewTopic() {
     );
     setStreaming(null);
     void queryClient.invalidateQueries({ queryKey: ["us"] });
-    if (result.ok) return router.replace(`/us/topic/${result.topicId}`);
+    if (result.ok) {
+      // So the opener hears when their partner has answered.
+      await askForNotifications();
+      return router.replace(`/us/topic/${result.topicId}`);
+    }
     if (result.flag) return setNotice(result.flag.text);
     // The topic was saved before the mediator failed: open it, where Retry carries on,
     // rather than leave the couple on a form that would start a second topic.
