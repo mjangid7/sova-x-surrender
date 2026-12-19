@@ -15,7 +15,7 @@ import {
   Small,
   Title,
 } from "@/components/ui";
-import { useUsApi, type Agreement, type TopicSummary } from "@/lib/api";
+import { useUsApi, type Agreement, type SpaceData, type TopicSummary } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { usKeys, useSpace, useSpaceLive } from "@/lib/queries";
 import { storage } from "@/lib/storage";
@@ -68,6 +68,7 @@ export default function Us() {
           label={s?.pendingInviteExpiresAt ? m.us.invite.newLink : m.us.start.button}
           onPress={() => router.push("/us/invite")}
         />
+        {!s && data.past && <PastSpace past={data.past} />}
       </Screen>
     );
 
@@ -264,5 +265,31 @@ function AgreementRow({ agreement }: { agreement: Agreement }) {
             : m.us.agreement.statuses[agreement.status]}
       </Small>
     </Pressable>
+  );
+}
+
+/** What a couple agreed, kept to read after their shared space closed. */
+function PastSpace({ past }: { past: NonNullable<SpaceData["past"]> }) {
+  const { m } = useI18n();
+  const t = m.us.past;
+  if (!past.agreements.length && !past.appreciations.length) return null;
+  return (
+    <Card>
+      <Heading>
+        {format(t.title, { date: new Date(past.closedAt).toLocaleDateString("en-IN") })}
+      </Heading>
+      <Small>{t.detail}</Small>
+      {past.agreements.length > 0 && <Heading>{t.agreements}</Heading>}
+      {past.agreements.map((a) => (
+        <View key={a.id} style={{ gap: 2, paddingVertical: space.xs }}>
+          <Body>{a.title}</Body>
+          <Small>{a.body}</Small>
+        </View>
+      ))}
+      {past.appreciations.length > 0 && <Heading>{t.notes}</Heading>}
+      {past.appreciations.map((n) => (
+        <Small key={n.createdAt}>{n.body}</Small>
+      ))}
+    </Card>
   );
 }
