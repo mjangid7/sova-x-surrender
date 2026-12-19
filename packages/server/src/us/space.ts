@@ -68,7 +68,7 @@ export async function isRestricted(tx: TransactionSql, memberId: string): Promis
   return row?.under_review ?? true;
 }
 
-export type Notice = "partnerJoined" | "turn" | "appreciation" | "agreement";
+export type Notice = "partnerJoined" | "turn" | "appreciation" | "agreement" | "spaceClosed";
 
 /**
  * Tells the partner something happened, in generic words only: a notification can be
@@ -222,8 +222,19 @@ export async function acceptInvite(deps: UsDeps, memberId: string, token: string
   }
 }
 
-/** POST /us/space/leave: closes the space for both. Private data is untouched. */
+/**
+ * POST /us/space/leave: closes the space for both. Private data is untouched, and the
+ * partner keeps a read-only copy of the agreements and notes. The partner is told first,
+ * while the space is still active and their phone can be found.
+ */
 export async function leaveSpace(deps: UsDeps, memberId: string) {
+  const spaceId = await asMember(
+    deps.sql,
+    memberId,
+    async (tx) => (await loadSpace(tx, memberId))?.id ?? null,
+  );
+  if (!spaceId) return errors.notFound();
+  await notifyPartner(deps, memberId, spaceId, "spaceClosed");
   const left = await asMember(deps.sql, memberId, async (tx) => {
     const space = await loadSpace(tx, memberId);
     if (!space) return false;
@@ -231,6 +242,28 @@ export async function leaveSpace(deps: UsDeps, memberId: string) {
     return true;
   });
   return left ? json({ left: true }) : errors.notFound();
+}
+
+/**
+ * The most recent space this member was in that has closed, because they or their partner
+ * left or deleted their account. Row-level security still lets a member read a closed
+ * space they belonged to.
+ */
+export async function loadPastSpace(
+  tx: TransactionSql,
+  memberId: string,
+): Promise<{ space: Space; closedAt: Date } | null> {
+  const [row] = await tx<{ id: string; created_at: Date; closed_at: Date }[]>`
+    select s.id, s.created_at, s.closed_at from shared.spaces s
+      join shared.space_members m on m.space_id = s.id
+     where m.member_id = ${memberId} and s.status = 'closed'
+     order by s.closed_at desc nulls last limit 1`;
+  if (!row) return null;
+  const members = await tx<SpaceMember[]>`
+    select m.member_id as id, p.display_name as name, p.language, m.joined_at as "joinedAt"
+      from shared.space_members m join core.profiles p on p.id = m.member_id
+     where m.space_id = ${row.id} order by m.joined_at, m.member_id`;
+  return { space: { id: row.id, createdAt: row.created_at, members }, closedAt: row.closed_at };
 }
 
 // Comparing expectations ---------------------------------------------------------------

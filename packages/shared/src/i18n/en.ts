@@ -402,6 +402,12 @@ export const en = {
       waitingForPartner: "Waiting for your partner's reply.",
       alreadyAnswered: "Your partner's phone already asked the mediator. Here's the latest.",
     },
+    past: {
+      title: "Your shared space closed on {date}",
+      detail: "What you agreed and the notes you shared are kept here for you to read.",
+      agreements: "Your agreements",
+      notes: "Notes",
+    },
     start: {
       title: "Invite your partner",
       detail:
@@ -711,6 +717,9 @@ export const en = {
     reviewBody: "Check together how one of your agreements is going.",
     weeklyTitle: "Your weekly check-in",
     weeklyBody: "Fifteen minutes together: what went well and what to adjust.",
+    spaceClosedTitle: "Your shared space closed",
+    spaceClosedBody:
+      "Your partner closed your shared space. Your agreements are still there to read.",
     matchesTitle: "This week's matches",
     matchesBody: "A few people chosen for you. Open Match to see how you fit.",
     matchTitle: "It's mutual",

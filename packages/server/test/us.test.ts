@@ -8,6 +8,7 @@ import { FakeModel, type JsonRequest, type TextRequest } from "@surrender/ai";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
+  createAccountHandler,
   createBillingHandler,
   createEnvelope,
   createUsHandler,
@@ -538,8 +539,22 @@ describe.skipIf(!url)("the us function on the database", () => {
   it("leaves a space for both, keeping private data", async () => {
     const { a, b, call } = await couple();
     await admin`insert into private.coach_memory (member_id, kind, content) values (${a}, 'goal', 'Be calmer')`;
+    const kept = await (
+      await call(a, "POST", "/agreements", {
+        title: "Sunday calls",
+        body: "Call parents on Sunday.",
+      })
+    ).json();
+    await call(b, "POST", `/agreements/${kept.id}/accept`);
+    await call(a, "POST", "/agreements", { title: "Never accepted", body: "A draft." });
+    pushes = [];
     expect((await call(b, "POST", "/space/leave")).status).toBe(200);
-    expect((await (await call(a, "GET", "/space")).json()).space).toBeNull();
+    // Asha is told, and keeps the agreement they both accepted, to read.
+    expect(pushes.map((p) => p.to)).toEqual([`ExponentPushToken[${a}]`]);
+    const after = await (await call(a, "GET", "/space")).json();
+    expect(after.space).toBeNull();
+    expect(after.past.agreements.map((x: { title: string }) => x.title)).toEqual(["Sunday calls"]);
+    expect(after.agreements).toEqual([]);
     expect(await admin`select 1 from private.coach_memory where member_id = ${a}`).toHaveLength(1);
     // Both can start again.
     expect((await call(a, "POST", "/invites", {})).status).toBe(201);
@@ -719,5 +734,32 @@ describe.skipIf(!url)("the us function on the database", () => {
     await call(a, "POST", `/agreements/${draft.id}/review`, { outcome: "working" });
     expect(await find(a)).toMatchObject({ status: "needs_change" });
     expect(await reviewOn()).toBe(0);
+  });
+
+  it("tells the partner when an account is deleted, and leaves them the agreements", async () => {
+    const { a, b, call } = await couple();
+    const kept = await (
+      await call(a, "POST", "/agreements", { title: "Phones away", body: "No phones at dinner." })
+    ).json();
+    await call(b, "POST", `/agreements/${kept.id}/accept`);
+    const sent: PushMessage[] = [];
+    const handler = createAccountHandler({
+      sql: admin,
+      verify: async (t) => ({ memberId: t, issuedAt: Math.floor(Date.now() / 1000) }),
+      removeLogin: async () => undefined,
+      log: () => undefined,
+      sendPush: async (m) => void sent.push(...m),
+    });
+    const res = await handler(
+      new Request("http://localhost/functions/v1/account", {
+        method: "DELETE",
+        headers: { authorization: `Bearer ${a}` },
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ to: `ExponentPushToken[${b}]`, data: { url: "/us" } });
+    const after = await (await call(b, "GET", "/space")).json();
+    expect(after.past.agreements.map((x: { title: string }) => x.title)).toEqual(["Phones away"]);
   });
 });

@@ -69,6 +69,11 @@ export interface SpaceData {
   topics: TopicSummary[];
   agreements: Agreement[];
   appreciations: Appreciation[];
+  /**
+   * When there is no active space: the agreements both accepted and the notes of the last
+   * space that closed, kept to read.
+   */
+  past?: { closedAt: string; agreements: Agreement[]; appreciations: Appreciation[] } | null;
 }
 
 export interface Invite {

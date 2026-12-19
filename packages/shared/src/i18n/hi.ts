@@ -403,6 +403,12 @@ export const hi: Messages = {
       waitingForPartner: "Partner ke jawab ka intezaar hai.",
       alreadyAnswered: "Partner ke phone ne mediator se pooch liya. Yeh rahi taaza baat.",
     },
+    past: {
+      title: "Aapka shared space {date} ko band hua",
+      detail: "Jo aapne tay kiya aur jo notes share kiye, woh yahan padhne ke liye rakhe hain.",
+      agreements: "Aapke agreements",
+      notes: "Notes",
+    },
     start: {
       title: "Apne partner ko invite karo",
       detail:
@@ -713,6 +719,9 @@ export const hi: Messages = {
     reviewBody: "Saath mein dekho ki aapka ek agreement kaisa chal raha hai.",
     weeklyTitle: "Aapka weekly check-in",
     weeklyBody: "Pandrah minute saath mein: kya achha gaya aur kya badalna hai.",
+    spaceClosedTitle: "Aapka shared space band ho gaya",
+    spaceClosedBody:
+      "Aapke partner ne shared space band kar diya. Aapke agreements ab bhi padhne ke liye hain.",
     matchesTitle: "Is hafte ke matches",
     matchesBody: "Aapke liye chune gaye kuch log. Fit dekhne ke liye Match kholo.",
     matchTitle: "Dono taraf se haan",

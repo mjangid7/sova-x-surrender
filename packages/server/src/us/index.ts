@@ -27,6 +27,7 @@ import {
   getComparison,
   hasPlan,
   leaveSpace,
+  loadPastSpace,
   loadSpace,
   partnerOf,
   previewInvite,
@@ -63,7 +64,25 @@ async function getSpace(deps: UsDeps, memberId: string) {
   return json(
     await asMember(deps.sql, memberId, async (tx) => {
       const space = await loadSpace(tx, memberId);
-      if (!space) return { space: null };
+      if (!space) {
+        // Kept to read: the agreements and notes of a space that closed.
+        const past = await loadPastSpace(tx, memberId);
+        return {
+          space: null,
+          topics: [],
+          agreements: [],
+          appreciations: [],
+          past: past
+            ? {
+                closedAt: past.closedAt,
+                agreements: (
+                  await listAgreements(tx, past.space.id, sideOf(past.space, memberId), memberId)
+                ).filter((a) => a.acceptedByMe && a.acceptedByPartner),
+                appreciations: await listAppreciations(tx, past.space.id, memberId),
+              }
+            : null,
+        };
+      }
       const plan = await hasPlan(tx, space.id);
       const used = await usage(tx, space.id);
       const partner = partnerOf(space, memberId);
