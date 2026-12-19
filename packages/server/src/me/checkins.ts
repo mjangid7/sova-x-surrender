@@ -62,6 +62,12 @@ export async function postCheckin(
     );
     return json({ error: "try_again" }, 503);
   }
+  // The safety check could not run, so nothing was judged: keep the day open for a retry
+  // rather than spend the member's one check-in on the holding reply.
+  if (outcome.kind === "fixed" && outcome.reason === "safety_error") {
+    deps.log("checkin_failed", { member: memberId, error: "safety_error" });
+    return json({ error: "try_again" }, 503);
+  }
 
   const days = await asMember(deps.sql, memberId, async (tx) => {
     const encryptedNote = note ? await deps.envelope.encrypt(note) : null;

@@ -102,7 +102,7 @@ export class RemoteUsApi implements UsApi {
         else if (event.event === "flag")
           return { ok: false, flag: data as unknown as SharedFlag, topicId };
         else if (event.event === "error")
-          return { ok: false, error: { error: String(data.error ?? "try_again") } };
+          return { ok: false, error: { error: String(data.error ?? "try_again") }, topicId };
         else if (event.event === "done")
           return {
             ok: true,
@@ -113,7 +113,7 @@ export class RemoteUsApi implements UsApi {
           };
       }
     }
-    return { ok: false, error: { error: "try_again" } };
+    return { ok: false, error: { error: "try_again" }, topicId };
   }
 
   getSpace() {

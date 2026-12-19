@@ -229,6 +229,27 @@ describe.skipIf(!url)("server functions on the database", () => {
     expect((await res.json()).kind).toBe("under_18");
   });
 
+  it("keeps the day's check-in open when the safety check cannot run", async () => {
+    const a = await newMember();
+    const broken = new FakeModel(
+      () => "unused",
+      () => {
+        throw new Error("down");
+      },
+    );
+    const res = await call(me({}, broken).handler, a, "POST", "/checkins", {
+      mood: 2,
+      note: "A long day.",
+    });
+    expect(res.status).toBe(503);
+    expect(await admin`select 1 from private.checkins where member_id = ${a}`).toHaveLength(0);
+    const ok = await call(me({}, new FakeModel(() => "Thanks.")).handler, a, "POST", "/checkins", {
+      mood: 2,
+      note: "A long day.",
+    });
+    expect(ok.status).toBe(200);
+  });
+
   it("saves one check-in a day with an encrypted note and reply", async () => {
     const a = await newMember();
     const { handler } = me({}, new FakeModel(() => "Thanks for checking in."));

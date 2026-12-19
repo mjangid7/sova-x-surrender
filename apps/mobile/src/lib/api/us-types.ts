@@ -38,6 +38,11 @@ export interface Agreement {
   acceptedByMe: boolean;
   acceptedByPartner: boolean;
   createdAt: string;
+  /** A change one partner proposed while the agreement stays in force. */
+  proposal: { title: string; body: string; reviewOn: string | null; byMe: boolean } | null;
+  /** How each partner said it is going, in the current review round. */
+  myReview: "working" | "needs_change" | null;
+  partnerReview: "working" | "needs_change" | null;
 }
 
 export interface Appreciation {
@@ -128,7 +133,13 @@ export type TurnResult =
       agreementId: string | null;
     }
   | { ok: false; flag: SharedFlag; topicId: string | null }
-  | { ok: false; flag?: undefined; error: UsError };
+  | {
+      ok: false;
+      flag?: undefined;
+      error: UsError;
+      /** Set when the topic was saved before the mediator failed, so the couple can retry it. */
+      topicId?: string | null;
+    };
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: UsError };
 

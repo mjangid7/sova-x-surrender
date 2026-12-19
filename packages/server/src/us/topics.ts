@@ -364,7 +364,7 @@ export async function getTopic(deps: UsDeps, memberId: string, topicId: string) 
     if (!topic) return null;
     const lines = await loadLines(tx, deps.envelope, topicId);
     const [agreement] = await tx<{ id: string; status: string }[]>`
-      select id, status from shared.agreements where topic_id = ${topicId}
+      select id, status from shared.agreements where topic_id = ${topicId} and status <> 'ended'
        order by created_at desc limit 1`;
     return {
       ...view(topic, memberId),

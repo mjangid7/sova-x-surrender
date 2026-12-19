@@ -9,6 +9,8 @@ import { useUsApi, type UsError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useSpace, useSpaceLive } from "@/lib/queries";
 import { config } from "@/lib/config";
+import { isDueForReview, reviewDaysFrom } from "@/lib/agreements";
+import { confirmAction } from "@/lib/share";
 import { AgreementAttachments } from "@/preview/topic-assist";
 
 /** One agreement: accept it, change it, review how it is going, or end it. */
@@ -18,7 +20,7 @@ export default function AgreementScreen() {
   const t = m.us.agreement;
   const api = useUsApi();
   const queryClient = useQueryClient();
-  const { data } = useSpace();
+  const { data, isLoading } = useSpace();
   useSpaceLive(data?.space?.id);
   const partner = data?.space?.partner?.name ?? "";
   const agreement = data?.agreements.find((a) => a.id === id);
@@ -28,8 +30,15 @@ export default function AgreementScreen() {
   const [error, setError] = useState<UsError | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (!agreement) return <Screen>{null}</Screen>;
+  if (!agreement)
+    return (
+      <Screen>
+        <PageHero title={t.title} who="shared" />
+        {!isLoading && <Body muted>{t.missing}</Body>}
+      </Screen>
+    );
   const a = agreement;
+  const proposal = a.proposal ?? null;
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["us"] });
 
   async function act(action: "accept" | "decline" | "end") {
@@ -40,16 +49,18 @@ export default function AgreementScreen() {
     setBusy(false);
     if (!result.ok) return setError(result.error);
     await refresh();
-    if (action !== "accept") router.back();
+    // Turning down a draft or ending an agreement leaves nothing to look at here.
+    if (action === "end" || (action === "decline" && !proposal)) router.back();
   }
 
   async function save() {
     if (!api) return;
     setBusy(true);
+    setError(null);
     const result = await api.editAgreement(a.id, {
       title: title.trim(),
       body: body.trim(),
-      reviewInDays: 21,
+      reviewInDays: reviewDaysFrom(a.reviewOn),
     });
     setBusy(false);
     if (!result.ok) return setError(result.error);
@@ -57,11 +68,27 @@ export default function AgreementScreen() {
     await refresh();
   }
 
-  const dueForReview =
-    a.status !== "draft" &&
-    a.status !== "ended" &&
-    a.reviewOn !== null &&
-    a.reviewOn <= new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  async function review(outcome: "working" | "needs_change") {
+    if (!api) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await api.reviewAgreement(a.id, outcome);
+      await refresh();
+    } catch {
+      setError({ error: "server_error" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function end() {
+    confirmAction(t.endConfirmTitle, t.endConfirmBody, { cancel: t.cancel, confirm: t.end }, () => {
+      void act("end");
+    });
+  }
+
+  const dueForReview = isDueForReview(a);
 
   return (
     <Screen>
@@ -108,22 +135,64 @@ export default function AgreementScreen() {
         </>
       )}
 
-      {dueForReview && (
+      {proposal && !editing && (
         <Card>
-          <Heading>{t.reviewNow}</Heading>
-          <Button
-            label={t.working}
-            onPress={() => void api?.reviewAgreement(a.id, "working").then(refresh)}
-          />
-          <Button
-            label={t.needsChange}
-            variant="quiet"
-            onPress={() => void api?.reviewAgreement(a.id, "needs_change").then(refresh)}
-          />
+          <Heading>{proposal.byMe ? t.edit : format(t.proposalTitle, { name: partner })}</Heading>
+          <Body>{proposal.title}</Body>
+          <Body>{proposal.body}</Body>
+          {proposal.reviewOn && (
+            <Small>{format(t.proposalNewReview, { date: proposal.reviewOn })}</Small>
+          )}
+          {proposal.byMe ? (
+            <>
+              <Body muted>{format(t.proposalMine, { name: partner })}</Body>
+              <Button
+                label={t.proposalWithdraw}
+                variant="quiet"
+                onPress={() => void act("decline")}
+                busy={busy}
+              />
+            </>
+          ) : (
+            <>
+              <Button label={t.proposalAccept} onPress={() => void act("accept")} busy={busy} />
+              <Button
+                label={t.proposalDecline}
+                variant="quiet"
+                onPress={() => void act("decline")}
+              />
+            </>
+          )}
         </Card>
       )}
 
-      {a.status !== "ended" && !editing && (
+      {a.partnerReview === "needs_change" && (
+        <Body>{format(t.partnerNeedsChange, { name: partner })}</Body>
+      )}
+
+      {dueForReview &&
+        (a.myReview ? (
+          a.myReview === "working" &&
+          a.partnerReview !== "needs_change" && (
+            <Body muted>{format(t.reviewedByMe, { name: partner })}</Body>
+          )
+        ) : (
+          <Card>
+            <Heading>
+              {a.partnerReview === "working"
+                ? format(t.partnerReviewed, { name: partner })
+                : t.reviewNow}
+            </Heading>
+            <Button label={t.working} onPress={() => void review("working")} busy={busy} />
+            <Button
+              label={t.needsChange}
+              variant="quiet"
+              onPress={() => void review("needs_change")}
+            />
+          </Card>
+        ))}
+
+      {a.status !== "ended" && !editing && !proposal && (
         <>
           <Button
             label={t.edit}
@@ -134,9 +203,7 @@ export default function AgreementScreen() {
               setEditing(true);
             }}
           />
-          {a.status !== "draft" && (
-            <Button label={t.end} variant="quiet" onPress={() => void act("end")} />
-          )}
+          {a.status !== "draft" && <Button label={t.end} variant="quiet" onPress={end} />}
         </>
       )}
       {error && error.error !== "plan_required" && <ErrorText>{usErrorText(m, error)}</ErrorText>}

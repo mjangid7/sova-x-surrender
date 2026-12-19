@@ -624,4 +624,98 @@ describe.skipIf(!url)("the us function on the database", () => {
     const second = await runReminders(deps);
     expect(second.reviews).toBe(0);
   });
+
+  it("holds a change to an agreement in force until the partner accepts it", async () => {
+    const { a, b, call } = await couple();
+    const draft = await (
+      await call(a, "POST", "/agreements", { title: "Phones away", body: "No phones at dinner." })
+    ).json();
+    await call(b, "POST", `/agreements/${draft.id}/accept`);
+
+    // Ravi proposes a change: the agreement keeps its words and stays in force.
+    pushes = [];
+    const edit = await call(b, "PUT", `/agreements/${draft.id}`, {
+      title: "Phones away",
+      body: "No phones at dinner, except on call nights.",
+      reviewInDays: 14,
+    });
+    expect(edit.status).toBe(200);
+    expect(pushes).toHaveLength(1);
+    const find = async (member: string) =>
+      (await (await call(member, "GET", "/space")).json()).agreements.find(
+        (x: { id: string }) => x.id === draft.id,
+      );
+    expect(await find(a)).toMatchObject({
+      status: "active",
+      body: "No phones at dinner.",
+      proposal: { body: "No phones at dinner, except on call nights.", byMe: false },
+    });
+    expect((await find(b)).proposal.byMe).toBe(true);
+    expect((await call(b, "POST", `/agreements/${draft.id}/accept`)).status).toBe(409);
+
+    // Asha declines: the original stays, active, with no proposal.
+    expect((await call(a, "POST", `/agreements/${draft.id}/decline`)).status).toBe(200);
+    expect(await find(a)).toMatchObject({
+      status: "active",
+      body: "No phones at dinner.",
+      proposal: null,
+    });
+
+    // A second proposal, accepted, takes effect with its own review date.
+    await call(b, "PUT", `/agreements/${draft.id}`, {
+      title: "Phones away",
+      body: "No phones at dinner or in bed.",
+      reviewInDays: 14,
+    });
+    expect((await call(a, "POST", `/agreements/${draft.id}/accept`)).status).toBe(200);
+    const after = await find(a);
+    expect(after).toMatchObject({
+      status: "active",
+      body: "No phones at dinner or in bed.",
+      proposal: null,
+    });
+    const [row] =
+      await admin`select review_on - (now() at time zone 'Asia/Kolkata')::date as days from shared.agreements where id = ${draft.id}`;
+    expect(row?.days).toBe(14);
+  });
+
+  it("asks both partners to review, and moves the date on only when both say it works", async () => {
+    const { a, b, call } = await couple();
+    const draft = await (
+      await call(a, "POST", "/agreements", {
+        title: "Sunday calls",
+        body: "Call parents on Sunday.",
+      })
+    ).json();
+    await call(b, "POST", `/agreements/${draft.id}/accept`);
+    await admin`update shared.agreements set review_on = (now() at time zone 'Asia/Kolkata')::date where id = ${draft.id}`;
+    const reviewOn = async () =>
+      (
+        await admin`select review_on - (now() at time zone 'Asia/Kolkata')::date as days from shared.agreements where id = ${draft.id}`
+      )[0]?.days;
+    const find = async (member: string) =>
+      (await (await call(member, "GET", "/space")).json()).agreements.find(
+        (x: { id: string }) => x.id === draft.id,
+      );
+
+    const first = await call(a, "POST", `/agreements/${draft.id}/review`, { outcome: "working" });
+    expect(await first.json()).toMatchObject({ complete: false });
+    expect(await reviewOn()).toBe(0);
+    expect(await find(a)).toMatchObject({ myReview: "working", partnerReview: null });
+    expect(await find(b)).toMatchObject({ myReview: null, partnerReview: "working" });
+
+    const second = await call(b, "POST", `/agreements/${draft.id}/review`, { outcome: "working" });
+    expect(await second.json()).toMatchObject({ complete: true });
+    expect(await reviewOn()).toBe(30);
+    expect(await find(a)).toMatchObject({ myReview: null, partnerReview: null });
+
+    // "Needs change" from one partner marks it and tells the other.
+    await admin`update shared.agreements set review_on = (now() at time zone 'Asia/Kolkata')::date where id = ${draft.id}`;
+    pushes = [];
+    await call(b, "POST", `/agreements/${draft.id}/review`, { outcome: "needs_change" });
+    expect(pushes).toHaveLength(1);
+    await call(a, "POST", `/agreements/${draft.id}/review`, { outcome: "working" });
+    expect(await find(a)).toMatchObject({ status: "needs_change" });
+    expect(await reviewOn()).toBe(0);
+  });
 });
