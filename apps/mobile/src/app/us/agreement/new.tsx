@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { format } from "@surrender/shared";
@@ -18,7 +18,11 @@ export default function NewAgreement() {
   const t = m.us.agreement;
   const api = useUsApi();
   const queryClient = useQueryClient();
-  const [title, setTitle] = useState("");
+  // A topic can hand over its title when the couple writes the agreement themselves.
+  const params = useLocalSearchParams<{ title?: string }>();
+  const [title, setTitle] = useState(
+    typeof params.title === "string" ? params.title.slice(0, 120) : "",
+  );
   const [body, setBody] = useState("");
   const [days, setDays] = useState<number>(21);
   const [busy, setBusy] = useState(false);

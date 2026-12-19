@@ -125,7 +125,19 @@ export default function Us() {
         {data.topics.slice(0, 8).map((topic) => (
           <TopicRow key={topic.id} topic={topic} partner={s.partner?.name ?? ""} />
         ))}
-        <Button label={t.newTopic} onPress={() => router.push("/us/topic/new")} />
+        {s.limits.topicsPerMonth !== null && s.limits.topicsThisMonth >= s.limits.topicsPerMonth ? (
+          // At the free limit: say so before anyone writes a whole opening message.
+          <>
+            <Small>{m.us.plan.limits.topics}</Small>
+            <Button
+              label={m.us.plan.seePlan}
+              variant="quiet"
+              onPress={() => router.push("/us/plan")}
+            />
+          </>
+        ) : (
+          <Button label={t.newTopic} onPress={() => router.push("/us/topic/new")} />
+        )}
       </Card>
 
       {config.previewEnabled && <UsConflict />}
@@ -190,6 +202,7 @@ export default function Us() {
       <Card>
         <Heading>{t.weekly}</Heading>
         <Small>{t.weeklyDetail}</Small>
+        {!s.plan && <Small>{m.us.plan.limits.weekly}</Small>}
         <Button label={t.weekly} variant="quiet" onPress={() => router.push("/us/weekly")} />
       </Card>
 
