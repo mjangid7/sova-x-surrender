@@ -353,6 +353,8 @@ export const en = {
       reminderTitle: "Daily reminder",
       reminderWeb:
         "Reminders arrive on your phone once you install the app. A browser can't send them.",
+      notificationsOff:
+        "Saved, but notifications are off for Surrender. Turn them on in your phone's settings to get reminders and hear from your partner.",
       reminderHint: "A reminder to check in at this time. Notifications never show what you wrote.",
       reminderLabel: "Time (HH:MM, 24-hour)",
       reminderOff: "Turn off",

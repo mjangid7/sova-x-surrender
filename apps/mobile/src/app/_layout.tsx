@@ -18,6 +18,7 @@ import { LockProvider } from "@/lib/lock";
 import { colors } from "@/lib/theme";
 import { PreviewProvider } from "@/preview/store";
 import { AgentSync } from "@/components/agent-sync";
+import { PushSetup } from "@/components/push-setup";
 import { startContent } from "@/lib/content";
 import { initTelemetry, withCrashReporting } from "@/lib/telemetry";
 
@@ -56,6 +57,7 @@ function RootLayout() {
               <PreviewProvider>
                 <LookProvider>
                   <AgentSync />
+                  <PushSetup />
                   <StatusBar style="light" />
                   <View style={{ flex: 1, backgroundColor: colors.ground }}>
                     <View style={webFrame}>

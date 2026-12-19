@@ -10,6 +10,7 @@ import { useI18n } from "@/lib/i18n";
 import { usKeys } from "@/lib/queries";
 import { storage } from "@/lib/storage";
 import { PENDING_INVITE } from "@/lib/invite";
+import { useAskForNotifications } from "@/components/push-setup";
 
 /**
  * Where a partner's invitation link lands (surrender://invite/<token>, or the website's
@@ -22,6 +23,7 @@ export default function AcceptInvite() {
   const { session } = useAuth();
   const api = useUsApi();
   const queryClient = useQueryClient();
+  const askForNotifications = useAskForNotifications();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const preview = useQuery({
@@ -64,6 +66,8 @@ export default function AcceptInvite() {
     setBusy(false);
     if (result.ok) {
       await queryClient.invalidateQueries({ queryKey: ["us"] });
+      // So the partner hears when it's their turn or an agreement is waiting.
+      await askForNotifications();
       router.replace("/(tabs)/us");
       return;
     }

@@ -36,12 +36,18 @@ interface PreviewContext {
   state: PreviewState;
   update(change: (state: PreviewState) => PreviewState): void;
   reset(): void;
+  /**
+   * Removes this phone's copy without sending anything, for signing out or deleting the
+   * account: the next member of this phone starts clean.
+   */
+  forget(): Promise<void>;
 }
 
 const Context = createContext<PreviewContext>({
   state: initialPreview(),
   update: () => undefined,
   reset: () => undefined,
+  forget: async () => undefined,
 });
 
 const fromDoc = (doc: Doc): PreviewState => ({
@@ -164,6 +170,16 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
     () => ({
       update: (change: (state: PreviewState) => PreviewState) => setState(change),
       reset: () => setState(initialPreview()),
+      forget: async () => {
+        if (timer.current) clearTimeout(timer.current);
+        timer.current = null;
+        quiet.current = true;
+        meta.current = emptyMeta;
+        setState(initialPreview());
+        await Promise.all([storage.removeItem(KEY), storage.removeItem(META_KEY)]).catch(
+          () => undefined,
+        );
+      },
     }),
     [],
   );

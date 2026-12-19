@@ -79,6 +79,8 @@ export async function notifyPartner(
   memberId: string,
   spaceId: string,
   notice: Notice,
+  /** The in-app path a tap on the notification opens. */
+  url = "/us",
 ): Promise<void> {
   try {
     const tokens = await asMember(
@@ -91,7 +93,12 @@ export async function notifyPartner(
     await deps.sendPush(
       tokens.map((t) => {
         const n = translations[t.language].notifications;
-        return { to: t.token, title: n[`${notice}Title`], body: n[`${notice}Body`] };
+        return {
+          to: t.token,
+          title: n[`${notice}Title`],
+          body: n[`${notice}Body`],
+          data: { url },
+        };
       }),
     );
   } catch (error) {

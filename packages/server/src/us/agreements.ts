@@ -151,7 +151,7 @@ async function withAgreement(
   if (!result.ok) return result.response;
   if (result.notify) {
     const spaceId = (result.value as { spaceId?: string }).spaceId;
-    if (spaceId) await notifyPartner(deps, memberId, spaceId, "agreement");
+    if (spaceId) await notifyPartner(deps, memberId, spaceId, "agreement", `/us/agreement/${id}`);
   }
   return json(result.value);
 }
@@ -178,7 +178,13 @@ export async function createAgreement(deps: UsDeps, memberId: string, body: unkn
     return { row: created as AgreementRow, side, spaceId: space.id };
   });
   if (!created) return errors.conflict("no_partner");
-  await notifyPartner(deps, memberId, created.spaceId, "agreement");
+  await notifyPartner(
+    deps,
+    memberId,
+    created.spaceId,
+    "agreement",
+    `/us/agreement/${created.row.id}`,
+  );
   return json(view(created.row, created.side, memberId), 201);
 }
 

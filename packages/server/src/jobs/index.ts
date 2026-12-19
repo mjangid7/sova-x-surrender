@@ -118,10 +118,17 @@ export async function runMemory(deps: JobDeps): Promise<{ threads: number; added
 
 type Due = { member_id: string; language: "en" | "hi"; token: string };
 
+const OPENS = { checkin: "/checkin", review: "/us", weekly: "/us/weekly" } as const;
+
 function pushes(due: Due[], title: "checkin" | "review" | "weekly"): PushMessage[] {
   return due.map((d) => {
     const n = translations[d.language].notifications;
-    return { to: d.token, title: n[`${title}Title`], body: n[`${title}Body`] };
+    return {
+      to: d.token,
+      title: n[`${title}Title`],
+      body: n[`${title}Body`],
+      data: { url: OPENS[title] },
+    };
   });
 }
 

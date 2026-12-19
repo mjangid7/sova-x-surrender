@@ -641,6 +641,8 @@ describe.skipIf(!url)("the us function on the database", () => {
     });
     expect(edit.status).toBe(200);
     expect(pushes).toHaveLength(1);
+    // A tap opens the agreement itself.
+    expect(pushes[0]?.data).toEqual({ url: `/us/agreement/${draft.id}` });
     const find = async (member: string) =>
       (await (await call(member, "GET", "/space")).json()).agreements.find(
         (x: { id: string }) => x.id === draft.id,

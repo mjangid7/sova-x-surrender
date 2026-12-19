@@ -2,6 +2,8 @@ export interface PushMessage {
   to: string;
   title: string;
   body: string;
+  /** The in-app path a tap opens, such as /us/topic/<id>. Never message content. */
+  data?: { url: string };
 }
 
 export type SendPush = (messages: PushMessage[]) => Promise<void>;

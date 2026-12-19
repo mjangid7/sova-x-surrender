@@ -176,7 +176,7 @@ export async function answerWeekly(deps: UsDeps, memberId: string, body: unknown
       memberId,
       async (tx) => (await loadSpace(tx, memberId))?.id,
     );
-    if (spaceId) await notifyPartner(deps, memberId, spaceId, "turn");
+    if (spaceId) await notifyPartner(deps, memberId, spaceId, "turn", "/us/weekly");
   }
   return result;
 }

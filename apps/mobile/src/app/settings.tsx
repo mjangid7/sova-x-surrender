@@ -20,7 +20,8 @@ import { useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { config } from "@/lib/config";
 import { parseTime } from "@/lib/dates";
-import { pushToken, saveExport } from "@/lib/device";
+import { saveExport } from "@/lib/device";
+import { registerDevice, unregisterDevice } from "@/lib/push";
 import { useI18n } from "@/lib/i18n";
 import { useLock } from "@/lib/lock";
 import { situationInfo } from "@/lib/situation";
@@ -59,11 +60,21 @@ export default function Settings() {
     }
   }
 
+  /** Signs out of this phone: no more notifications here, and no private copy left on it. */
+  async function leave(unregisterWith: typeof api) {
+    await unregisterDevice(unregisterWith);
+    queryClient.clear();
+    await service.signOut();
+    if (config.supabase) await preview.forget();
+    router.replace("/welcome");
+  }
+
   async function saveReminder(value: string | null) {
     await saveProfile({ reminder_time: value });
     if (value && api) {
-      const device = await pushToken().catch(() => null);
-      if (device) await api.registerPushToken(device.token, device.platform).catch(() => undefined);
+      const registered = await registerDevice(api, { ask: true });
+      // Saved, but the phone won't show it: say so rather than let reminders go missing.
+      if (!registered.ok && Platform.OS !== "web") setMessage(t.notificationsOff);
     }
   }
 
@@ -203,9 +214,8 @@ export default function Settings() {
           onConfirmed={async () => {
             if (!api) return;
             await api.deleteAccount();
-            queryClient.clear();
-            await service.signOut();
-            router.replace("/welcome");
+            // The server removed this phone's token with the account.
+            await leave(null);
           }}
         />
       ) : (
@@ -245,14 +255,7 @@ export default function Settings() {
         onPress={() => router.push("/stage")}
       />
 
-      <Button
-        label={m.app.signOut}
-        variant="quiet"
-        onPress={() => {
-          queryClient.clear();
-          void service.signOut().then(() => router.replace("/welcome"));
-        }}
-      />
+      <Button label={m.app.signOut} variant="quiet" onPress={() => void leave(api)} />
     </Screen>
   );
 }
