@@ -51,6 +51,9 @@ export default function NewTopic() {
     void queryClient.invalidateQueries({ queryKey: ["us"] });
     if (result.ok) return router.replace(`/us/topic/${result.topicId}`);
     if (result.flag) return setNotice(result.flag.text);
+    // The topic was saved before the mediator failed: open it, where Retry carries on,
+    // rather than leave the couple on a form that would start a second topic.
+    if (result.topicId) return router.replace(`/us/topic/${result.topicId}`);
     setError(result.error);
   }
 

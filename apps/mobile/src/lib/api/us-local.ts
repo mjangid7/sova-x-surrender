@@ -211,6 +211,9 @@ export class LocalUsApi implements UsApi {
           acceptedByMe: false,
           acceptedByPartner: true,
           createdAt: now(),
+          proposal: null,
+          myReview: null,
+          partnerReview: null,
         });
         t.step = 5;
         t.turn = null;
@@ -289,6 +292,9 @@ export class LocalUsApi implements UsApi {
         // The demo partner accepts everything.
         acceptedByPartner: true,
         createdAt: now(),
+        proposal: null,
+        myReview: null,
+        partnerReview: null,
       };
       d.agreements.push(a);
       return { ok: true, value: a };
@@ -317,13 +323,15 @@ export class LocalUsApi implements UsApi {
     return this.update((d): Result<unknown> => {
       const a = d.agreements.find((x) => x.id === agreementId);
       if (!a) return { ok: false, error: { error: "not_found" } };
+      // The demo partner accepts every change at once.
       Object.assign(a, {
         title: input.title,
         body: input.body,
         reviewOn: inDays(input.reviewInDays),
-        status: "draft",
+        status: a.status === "draft" ? "draft" : "active",
         acceptedByMe: true,
         acceptedByPartner: true,
+        proposal: null,
       });
       return { ok: true, value: null };
     });
@@ -332,8 +340,11 @@ export class LocalUsApi implements UsApi {
     await this.update((d) => {
       const a = d.agreements.find((x) => x.id === agreementId);
       if (!a) return;
+      // The demo partner always says it is working, so one review completes the round.
       a.status = outcome === "working" ? "active" : "needs_change";
       if (outcome === "working") a.reviewOn = inDays(30);
+      a.myReview = null;
+      a.partnerReview = null;
     });
   }
 

@@ -22,6 +22,7 @@ import { storage } from "@/lib/storage";
 import { colors, space } from "@/lib/theme";
 import { PENDING_INVITE } from "@/lib/invite";
 import { confirmAction } from "@/lib/share";
+import { agreementAsk } from "@/lib/agreements";
 import { config } from "@/lib/config";
 import { UsConflict, UsMore, UsTop } from "@/preview/us-sections";
 
@@ -244,6 +245,7 @@ function TopicRow({ topic, partner }: { topic: TopicSummary; partner: string }) 
 
 function AgreementRow({ agreement }: { agreement: Agreement }) {
   const { m } = useI18n();
+  const ask = agreementAsk(agreement);
   return (
     <Pressable
       accessibilityRole="button"
@@ -252,7 +254,13 @@ function AgreementRow({ agreement }: { agreement: Agreement }) {
       style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderColor: colors.line }}
     >
       <Body>{agreement.title}</Body>
-      <Small>{m.us.agreement.statuses[agreement.status]}</Small>
+      <Small>
+        {ask === "review"
+          ? m.us.agreement.reviewDue
+          : ask === "proposal"
+            ? m.us.agreement.changeSuggested
+            : m.us.agreement.statuses[agreement.status]}
+      </Small>
     </Pressable>
   );
 }

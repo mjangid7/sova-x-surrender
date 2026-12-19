@@ -94,7 +94,7 @@ async function getSpace(deps: UsDeps, memberId: string) {
           },
         },
         topics: await listTopics(tx, space.id, memberId),
-        agreements: await listAgreements(tx, space.id, sideOf(space, memberId)),
+        agreements: await listAgreements(tx, space.id, sideOf(space, memberId), memberId),
         appreciations: await listAppreciations(tx, space.id, memberId),
       };
     }),
