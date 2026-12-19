@@ -179,7 +179,10 @@ export const hi: Messages = {
     title: "Gate 1 dashboard",
     password: "Password",
     signIn: "Sign in",
-    wrongPassword: "Password sahi nahi hai.",
+    wrongPassword: "Password ya code sahi nahi hai.",
+    code: "Authenticator app ka code",
+    tooMany: "Bahut saari koshishein ho gayi. 15 minute ruko, phir try karo.",
+    signOut: "Sign out",
     measure: "Measure",
     value: "Abhi",
     target: "Pass",
@@ -304,7 +307,7 @@ export const hi: Messages = {
       allPrinciples: "Aapne dason principles poore kar liye.",
       safetyTitle: "Aapke liye ek private note",
       safetyUnsafe:
-        "Ek shared baatcheet rok di gayi. Agar kabhi aap safe mehsoos na karo, toh Women Helpline 181 free hai aur din-raat khuli hai, aur emergency ke liye 112.",
+        "Ek shared baatcheet rok di gayi. Agar kabhi aap safe mehsoos na karo, toh emergency ke liye 112 par call karo. Tele-MANAS 14416 sabke liye free hai aur din-raat khula hai, aur mahilayein Women Helpline 181 par bhi call kar sakti hain.",
       safetySelfHarm:
         "Lagta hai aap mushkil waqt se guzar rahe ho. Tele-MANAS 14416 free hai aur din-raat khula hai. Agar aap khatre mein ho, toh 112 par call karo.",
       dismiss: "Band karo",
@@ -378,6 +381,10 @@ export const hi: Messages = {
       confirmTitle: "Confirm karo ki yeh aap ho",
       confirmBody: "Humne {phone} par code bheja hai.",
       deleted: "Aapka account delete ho gaya.",
+      legalTitle: "Privacy aur shikayat",
+      privacy: "Privacy policy",
+      terms: "Terms of use",
+      grievance: "Shikayat aur data requests",
     },
   },
   us: {
@@ -532,7 +539,8 @@ export const hi: Messages = {
     plan: {
       title: "Couple plan",
       detail: "Ek plan aap dono ke liye. Koi bhi partner le sakta hai.",
-      price: "₹499 mahina, ya teen mahine ke ₹1,199",
+      price: "Teen mahine ya ek saal, aap dono ke liye",
+      periods: { yearly: "Ek saal", quarterly: "Teen mahine", monthly: "Ek mahina" },
       features: {
         topics: "Unlimited mediated baatcheet",
         agreements: "Follow-ups ke saath unlimited agreements",

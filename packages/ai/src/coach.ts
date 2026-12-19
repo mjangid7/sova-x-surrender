@@ -68,7 +68,7 @@ export async function coachReply(
   if (safety.category !== "none") {
     return {
       kind: "fixed",
-      text: fixedResponse(safety.category, locale),
+      text: fixedResponse(safety.category, locale, input.member.gender),
       safety,
       reason: safety.category,
       stopCoaching: STOPS_COACHING.has(safety.category),

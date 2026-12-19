@@ -179,7 +179,10 @@ export const en = {
     title: "Gate 1 dashboard",
     password: "Password",
     signIn: "Sign in",
-    wrongPassword: "That password is not right.",
+    wrongPassword: "That password or code is not right.",
+    code: "Code from your authenticator app",
+    tooMany: "Too many attempts. Wait 15 minutes, then try again.",
+    signOut: "Sign out",
     measure: "Measure",
     value: "Now",
     target: "Pass",
@@ -304,7 +307,7 @@ export const en = {
       allPrinciples: "You have finished all ten principles.",
       safetyTitle: "A private note for you",
       safetyUnsafe:
-        "A shared conversation was paused. If you ever feel unsafe, the Women Helpline on 181 is free and open day and night, and 112 is for emergencies.",
+        "A shared conversation was paused. If you ever feel unsafe, call 112 for emergencies. Tele-MANAS on 14416 is free and open day and night for anyone, and women can also call the Women Helpline on 181.",
       safetySelfHarm:
         "We noticed you might be going through a hard time. Tele-MANAS on 14416 is free and open day and night. If you are in danger, call 112.",
       dismiss: "Close",
@@ -377,6 +380,10 @@ export const en = {
       confirmTitle: "Confirm it is you",
       confirmBody: "We sent a code to {phone}.",
       deleted: "Your account has been deleted.",
+      legalTitle: "Privacy and complaints",
+      privacy: "Privacy policy",
+      terms: "Terms of use",
+      grievance: "Complaints and data requests",
     },
   },
   us: {
@@ -530,7 +537,8 @@ export const en = {
     plan: {
       title: "Couple plan",
       detail: "One plan covers both of you. Either partner can buy it.",
-      price: "₹499 a month, or ₹1,199 for three months",
+      price: "Three months or a year, for both of you",
+      periods: { yearly: "One year", quarterly: "Three months", monthly: "One month" },
       features: {
         topics: "Unlimited mediated conversations",
         agreements: "Unlimited agreements with follow-ups",

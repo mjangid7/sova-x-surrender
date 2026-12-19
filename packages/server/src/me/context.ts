@@ -10,6 +10,8 @@ export interface ProfileRow {
   stage: Stage;
   timezone: string;
   under_review: boolean;
+  /** "woman", "man" or null: chooses which helplines a safety response names. */
+  gender: "woman" | "man" | null;
 }
 
 const STANCE_WORDS: Record<string, string> = {
@@ -41,7 +43,7 @@ export async function loadProfile(
   memberId: string,
 ): Promise<ProfileRow | null> {
   const [row] = await tx<ProfileRow[]>`
-    select id, display_name, language, stage, timezone, under_review
+    select id, display_name, language, stage, timezone, under_review, gender
       from core.profiles where id = ${memberId}`;
   return row ?? null;
 }
@@ -66,6 +68,7 @@ export async function loadMemberContext(
     firstName: profile.display_name.split(/\s+/)[0] ?? profile.display_name,
     stage: profile.stage,
     locale: profile.language,
+    gender: profile.gender ?? null,
     expectations: expectationsSummary(expectations),
     memory: memory.map((m) => ({ kind: m.kind, content: m.content })),
     recentCheckins: await Promise.all(

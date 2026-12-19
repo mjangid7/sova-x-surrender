@@ -16,8 +16,8 @@ export default function Counsellors() {
     >
       <Callout title="If you feel unsafe right now" color="#E36F5F">
         <Body>
-          Tele-MANAS on 14416 is free and open day and night. The Women Helpline is 181. In danger,
-          call 112.
+          Tele-MANAS on 14416 is free and open day and night, for anyone. Women can also call the
+          Women Helpline on 181. Free legal advice: NALSA on 15100. In danger, call 112.
         </Body>
       </Callout>
       <Chips>

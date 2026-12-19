@@ -251,7 +251,7 @@ export class Harness {
   }): Promise<ReplyResult> {
     const { member, message } = input;
     const quick = keywordConcern(message);
-    if (quick !== "none") return this.safe(quick);
+    if (quick !== "none") return this.safe(quick, member.gender);
 
     // What the message itself signals joins what the app already knew.
     const said = this.o.knowledge.detectNeeds(message);
@@ -277,7 +277,7 @@ export class Harness {
         schema: replySchema,
       });
       if (!value) break;
-      if (value.concern !== "none") return this.safe(value.concern);
+      if (value.concern !== "none") return this.safe(value.concern, member.gender);
       if (value.action === "search" && value.query && round === 0) {
         const more = this.o.knowledge.search(value.query, who, { limit: 4 });
         docs = [...docs, ...more.filter((d) => !docs.includes(d))];
@@ -300,7 +300,7 @@ export class Harness {
     return this.rulesReply(who, docs);
   }
 
-  private safe(concern: Concern): ReplyResult {
+  private safe(concern: Concern, gender: "man" | "woman" | null): ReplyResult {
     const kind =
       concern === "self_harm"
         ? "self_harm"
@@ -308,7 +308,7 @@ export class Harness {
           ? "partner_violence"
           : "partner_control";
     return {
-      reply: fixedResponse(kind, "en"),
+      reply: fixedResponse(kind, "en", gender),
       picks: [],
       followUp: null,
       concern,
