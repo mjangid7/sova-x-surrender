@@ -499,6 +499,7 @@ export const hi: Messages = {
       partnerTurn: "{name} ke khatam karne ka intezaar hai.",
       mediatorTurn: "Mediator ne abhi jawab nahi diya.",
       retry: "Mediator se phir poocho",
+      writeItOurselves: "Agreement khud likhte hain",
       placeholder: "Aapka jawab",
       send: "Bhejo",
       mediator: "Mediator",
@@ -557,6 +558,8 @@ export const hi: Messages = {
       detail:
         "Pandrah minute saath mein. Dono apne phone par jawab dete ho, phir saath mein padhte ho.",
       scheduleLabel: "Aap kab saath baithoge? (DD-MM-YYYY HH:MM)",
+      badTime: "Din aur time aise likho: 21-12-2026 19:30.",
+      pastTime: "Aisa time chuno jo abhi aaya nahi.",
       schedule: "Plan karo",
       scheduled: "{time} ke liye plan kiya",
       prompts: {

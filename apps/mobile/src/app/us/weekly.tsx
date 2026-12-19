@@ -59,9 +59,16 @@ export default function WeeklyScreen() {
 
   async function schedule() {
     const at = parseIndiaDateTime(when);
-    if (!api || !at) return setError(m.us.tryAgain);
-    await api.scheduleWeekly(at);
-    await refresh();
+    if (!api) return;
+    if (!at) return setError(t.badTime);
+    if (new Date(at).getTime() <= Date.now()) return setError(t.pastTime);
+    setError(null);
+    try {
+      await api.scheduleWeekly(at);
+      await refresh();
+    } catch {
+      setError(m.us.tryAgain);
+    }
   }
 
   async function complete() {

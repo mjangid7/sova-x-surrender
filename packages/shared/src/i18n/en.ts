@@ -497,6 +497,7 @@ export const en = {
       partnerTurn: "Waiting for {name} to finish.",
       mediatorTurn: "The mediator hasn't replied yet.",
       retry: "Ask the mediator again",
+      writeItOurselves: "Write the agreement ourselves",
       placeholder: "Your reply",
       send: "Send",
       mediator: "Mediator",
@@ -555,6 +556,8 @@ export const en = {
       detail:
         "Fifteen minutes together. Each of you answers on your own phone, then you read them side by side.",
       scheduleLabel: "When will you sit down together? (DD-MM-YYYY HH:MM)",
+      badTime: "Write the day and time like 21-12-2026 19:30.",
+      pastTime: "Pick a time that hasn't passed yet.",
       schedule: "Plan it",
       scheduled: "Planned for {time}",
       prompts: {

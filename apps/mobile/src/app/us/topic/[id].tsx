@@ -192,6 +192,19 @@ export default function TopicScreen() {
               {topic.turn === "partner" && (
                 <Small>{format(t.partnerTurn, { name: partner })}</Small>
               )}
+              {topic.step === 4 && topic.turn !== "mediator" && (
+                // Choosing a way forward can go round; the couple can write it up themselves.
+                <Button
+                  label={t.writeItOurselves}
+                  variant="quiet"
+                  onPress={() =>
+                    router.push({
+                      pathname: "/us/agreement/new",
+                      params: { title: topic.title },
+                    })
+                  }
+                />
+              )}
               {topic.turn === "mediator" && (
                 <>
                   <Small>{t.mediatorTurn}</Small>
