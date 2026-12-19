@@ -19,6 +19,8 @@ import type {
 import { fetchWithRetry, writeHeaders } from "./write";
 
 /** The shared space through the `us` server function, with Realtime as the change signal. */
+let channelCount = 0;
+
 export class RemoteUsApi implements UsApi {
   readonly kind = "supabase" as const;
   private readonly base: string;
@@ -200,7 +202,9 @@ export class RemoteUsApi implements UsApi {
   }
 
   subscribe(spaceId: string, onChange: () => void) {
-    const channel = this.client.channel(`space:${spaceId}`);
+    // Each screen gets its own channel. With one shared name, the client hands back the
+    // channel another screen already opened, and closing either screen closed both.
+    const channel = this.client.channel(`space:${spaceId}:${++channelCount}`);
     for (const table of [
       "topics",
       "topic_messages",

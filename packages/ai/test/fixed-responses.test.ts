@@ -35,5 +35,9 @@ describe("fixedResponse helplines", () => {
       expect(fixedResponse(kind, "en", "man")).toBe(fixedResponse(kind, "en", "woman"));
     expect(fixedResponse("self_harm", "en", "man")).toContain("14416");
     expect(fixedResponse("under_18", "en")).toContain("1098");
+    // A restricted account, whatever the reason, gets a neutral message with the helplines.
+    expect(fixedResponse("paused", "en")).toContain("14416");
+    expect(fixedResponse("paused", "hi")).toContain("1098");
+    expect(fixedResponse("paused", "en")).not.toContain("only for adults");
   });
 });

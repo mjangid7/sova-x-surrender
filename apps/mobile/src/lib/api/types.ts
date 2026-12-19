@@ -64,7 +64,7 @@ export interface ThreadData {
 export type CoachResult =
   | { ok: true; threadId: string; stopped: boolean; remaining: number }
   /** The daily limit, or a restricted account: a fixed message and no model call. */
-  | { ok: false; error: "daily_limit" | "under_18"; text: string }
+  | { ok: false; error: "daily_limit" | "paused" | "under_18"; text: string }
   | { ok: false; error: "try_again" | "thread_stopped" };
 
 export interface LessonProgress {

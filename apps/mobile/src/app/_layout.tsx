@@ -4,13 +4,13 @@ import {
   PlusJakartaSans_700Bold,
   PlusJakartaSans_800ExtraBold,
 } from "@expo-google-fonts/plus-jakarta-sans";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { focusManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { CelebrateProvider } from "@/components/celebrate";
 import { LookProvider } from "@/lib/look-context";
 import { StatusBar } from "expo-status-bar";
-import { Platform, View } from "react-native";
+import { AppState, Platform, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
@@ -29,6 +29,12 @@ void startContent();
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 2 } },
 });
+
+// Coming back to the app refetches what may have changed meanwhile, such as the partner's
+// turn, since live updates pause while the phone is in the background. Browsers already
+// tell React Query when the tab comes back.
+if (Platform.OS !== "web")
+  AppState.addEventListener("change", (state) => focusManager.setFocused(state === "active"));
 
 // In a browser on a computer, the app keeps a phone-like column instead of stretching.
 const webFrame =

@@ -226,7 +226,7 @@ describe.skipIf(!url)("server functions on the database", () => {
     expect(profile?.under_review).toBe(true);
     const res = await call(handler, a, "POST", "/coach", { message: "hello?" });
     expect(res.status).toBe(403);
-    expect((await res.json()).kind).toBe("under_18");
+    expect((await res.json()).kind).toBe("paused");
   });
 
   it("keeps the day's check-in open when the safety check cannot run", async () => {
