@@ -27,6 +27,18 @@ describe("readConfig", () => {
     );
   });
 
+  it("never shows the preview in staging or production builds, even when switched on", () => {
+    const supabase = { EXPO_PUBLIC_SUPABASE_URL: "http://x", EXPO_PUBLIC_SUPABASE_ANON_KEY: "k" };
+    for (const appEnv of ["staging", "production"])
+      expect(
+        readConfig({
+          ...supabase,
+          EXPO_PUBLIC_APP_ENV: appEnv,
+          EXPO_PUBLIC_PREVIEW_FEATURES: "true",
+        }).previewEnabled,
+      ).toBe(false);
+  });
+
   it("allows the development login only outside store builds", () => {
     expect(readConfig({}).devLoginAllowed).toBe(true);
     expect(readConfig({ EXPO_PUBLIC_APP_ENV: "preview" }).devLoginAllowed).toBe(true);

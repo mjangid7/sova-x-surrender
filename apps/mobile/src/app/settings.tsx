@@ -2,7 +2,7 @@ import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Platform, View } from "react-native";
+import { Linking, Platform, View } from "react-native";
 import { displayIndianMobile, format, locales, messages } from "@surrender/shared";
 import { ConfirmLogin } from "@/components/ConfirmLogin";
 import {
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { config } from "@/lib/config";
 import { parseTime } from "@/lib/dates";
 import { pushToken, saveExport } from "@/lib/device";
 import { useI18n } from "@/lib/i18n";
@@ -220,6 +221,20 @@ export default function Settings() {
             <Button label={t.deleteTitle} variant="quiet" onPress={() => setConfirming("delete")} />
           </Card>
         </>
+      )}
+
+      {(config.siteUrl || Platform.OS === "web") && (
+        <Card>
+          <Heading>{t.legalTitle}</Heading>
+          {(["privacy", "terms", "grievance"] as const).map((page) => (
+            <Button
+              key={page}
+              label={t[page]}
+              variant="quiet"
+              onPress={() => void Linking.openURL(`${config.siteUrl}/${page}`)}
+            />
+          ))}
+        </Card>
       )}
 
       <Button
