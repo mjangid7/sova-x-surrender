@@ -1,4 +1,4 @@
-import { coachReply, fixedResponse, type CoachOutcome } from "@surrender/ai";
+import { coachModelFor, coachReply, fixedResponse, type CoachOutcome } from "@surrender/ai";
 import { z } from "zod";
 import { asMember, type TransactionSql } from "../db";
 import { errors, eventStream, json } from "../http";
@@ -11,6 +11,14 @@ export const coachMessageInput = z.object({
   /** Continue this conversation. Without it, a new one starts. */
   threadId: z.uuid().optional(),
 });
+
+/** Whether the member's couple has the couple plan, which sets their limit and model. */
+export async function hasCouplePlan(tx: TransactionSql, memberId: string): Promise<boolean> {
+  return (
+    (await tx<{ ok: boolean }[]>`select core.has_couple_plan(${memberId}::uuid) as ok`)[0]?.ok ??
+    false
+  );
+}
 
 /** Records a flagged message by category and action, never its text. */
 export async function recordSafety(
@@ -60,11 +68,8 @@ export async function postCoachMessage(
     const used =
       (await tx<{ n: number }[]>`select ops.coach_messages_today(${memberId}::uuid) as n`)[0]?.n ??
       0;
-    const plan =
-      deps.planDailyLimit !== undefined &&
-      ((await tx<{ ok: boolean }[]>`select core.has_couple_plan(${memberId}::uuid) as ok`)[0]?.ok ??
-        false);
-    const limit = plan ? (deps.planDailyLimit as number) : deps.dailyLimit;
+    const plan = await hasCouplePlan(tx, memberId);
+    const limit = plan ? (deps.planDailyLimit ?? deps.dailyLimit) : deps.dailyLimit;
     const member = await loadMemberContext(tx, envelope, profile);
     const history = thread
       ? (await loadMessages(tx, envelope, thread.id, { limit: RECENT_MESSAGES })).map(
@@ -74,10 +79,10 @@ export async function postCoachMessage(
           }),
         )
       : [];
-    return { ok: true, profile, thread, used, limit, member, history } as const;
+    return { ok: true, profile, thread, used, limit, plan, member, history } as const;
   });
   if (!prepared.ok) return prepared.error;
-  const { profile, used, limit, member, history } = prepared;
+  const { profile, used, limit, plan, member, history } = prepared;
   const locale = profile.language;
 
   // Restricted pending review, or over today's limit: a fixed reply, and the model is not called.
@@ -96,7 +101,13 @@ export async function postCoachMessage(
     try {
       outcome = await coachReply(
         model,
-        { member, summary: prepared.thread?.summary ?? null, history, message },
+        {
+          member,
+          summary: prepared.thread?.summary ?? null,
+          history,
+          message,
+          model: coachModelFor(plan),
+        },
         (delta) => stream.send("delta", { text: delta }),
       );
     } catch (error) {

@@ -27,7 +27,7 @@ If what is on their mind involves a partner, end by offering two choices in one 
  */
 export async function checkinReply(
   model: LanguageModel,
-  input: { member: MemberContext; mood: Mood; note: string | null },
+  input: { member: MemberContext; mood: Mood; note: string | null; model?: string },
 ): Promise<CoachOutcome> {
   const locale = input.member.locale;
   const message = `Today I feel ${MOOD_WORDS[input.mood]}.${input.note ? ` On my mind: ${input.note}` : ""}`;
@@ -45,7 +45,7 @@ export async function checkinReply(
     if (safety.category !== "none")
       return {
         kind: "fixed",
-        text: fixedResponse(safety.category, locale),
+        text: fixedResponse(safety.category, locale, input.member.gender),
         safety,
         reason: safety.category,
         stopCoaching: STOPS_COACHING.has(safety.category),
@@ -56,7 +56,7 @@ export async function checkinReply(
   const { text, stopReason } = await model.streamText(
     {
       job: "coach",
-      model: MODELS.conversation,
+      model: input.model ?? MODELS.conversation,
       system: [
         { text: COACH_INSTRUCTIONS },
         { text: PRINCIPLES_BLOCK, cache: true },

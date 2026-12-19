@@ -34,7 +34,7 @@ const empty = (): LocalData => ({
   coachToday: { day: "", count: 0 },
 });
 
-export const LOCAL_DAILY_LIMIT = 20;
+export const LOCAL_DAILY_LIMIT = 5;
 const CANNED_REPLY =
   "(Development mode: this reply is scripted.) That sounds important. What happened, in your own words?";
 

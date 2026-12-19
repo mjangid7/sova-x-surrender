@@ -30,6 +30,12 @@ describe("checkinReply", () => {
     expect(request?.messages[0]?.content).toContain("Today I feel okay");
   });
 
+  it("uses the model it is given, for the free route", async () => {
+    const model = new FakeModel(() => "Glad you checked in.");
+    await checkinReply(model, { member, mood: 4, note: null, model: "coach.free" });
+    expect(model.textRequests[0]?.model).toBe("coach.free");
+  });
+
   it("skips the safety check when there is no note", async () => {
     const model = new FakeModel(() => "Glad to hear it.");
     await checkinReply(model, { member, mood: 5, note: null });

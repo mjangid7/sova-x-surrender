@@ -1,9 +1,9 @@
-import { checkinReply, type Mood } from "@surrender/ai";
+import { checkinReply, coachModelFor, type Mood } from "@surrender/ai";
 import { z } from "zod";
 import { asMember } from "../db";
 import { localDay, streak } from "../days";
 import { errors, json } from "../http";
-import { recordSafety } from "./coach";
+import { hasCouplePlan, recordSafety } from "./coach";
 import { loadMemberContext, loadProfile } from "./context";
 import type { MeDeps } from "./deps";
 
@@ -40,16 +40,17 @@ export async function postCheckin(
       ok: true,
       profile,
       today,
+      plan: await hasCouplePlan(tx, memberId),
       member: await loadMemberContext(tx, deps.envelope, profile),
     } as const;
   });
   if (!prepared.ok) return prepared.error;
-  const { profile, today, member } = prepared;
+  const { profile, today, plan, member } = prepared;
   if (profile.under_review) return errors.conflict("under_review");
 
   let outcome;
   try {
-    outcome = await checkinReply(deps.model, { member, mood, note });
+    outcome = await checkinReply(deps.model, { member, mood, note, model: coachModelFor(plan) });
   } catch (error) {
     deps.log(
       "checkin_failed",

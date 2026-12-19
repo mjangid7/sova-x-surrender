@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  coachModelFor,
   coachReply,
   coachRequest,
   FakeModel,
@@ -103,5 +104,34 @@ describe("coachRequest", () => {
     const request = coachRequest({ ...input, history });
     expect(request.messages).toHaveLength(21);
     expect(request.messages[0]?.content).toBe("m10");
+  });
+});
+
+describe("coachModelFor", () => {
+  it("puts free members on the free route and couples on the plan on the paid model", () => {
+    expect(coachModelFor(false)).toBe("coach.free");
+    expect(coachModelFor(true)).toBe("claude-opus-5-5");
+  });
+
+  it("is used by the coach when given", async () => {
+    const model = new FakeModel(
+      () => "Okay.",
+      () => safe(),
+    );
+    await coachReply(model, { ...input, model: coachModelFor(false) });
+    expect(model.textRequests[0]?.model).toBe("coach.free");
+  });
+
+  it("tells a man about men's routes, not the women-only helpline", async () => {
+    const model = new FakeModel(
+      () => "should not be called",
+      () => safe("partner_control"),
+    );
+    const outcome = await coachReply(model, {
+      ...input,
+      member: { ...input.member, gender: "man" },
+    });
+    expect(outcome.text).not.toContain("181");
+    expect(outcome.text).toContain("14416");
   });
 });
