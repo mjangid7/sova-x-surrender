@@ -675,7 +675,7 @@ describe.skipIf(!url)("the us function on the database", () => {
       proposal: null,
     });
     const [row] =
-      await admin`select review_on - current_date as days from shared.agreements where id = ${draft.id}`;
+      await admin`select review_on - (now() at time zone 'Asia/Kolkata')::date as days from shared.agreements where id = ${draft.id}`;
     expect(row?.days).toBe(14);
   });
 
@@ -688,10 +688,10 @@ describe.skipIf(!url)("the us function on the database", () => {
       })
     ).json();
     await call(b, "POST", `/agreements/${draft.id}/accept`);
-    await admin`update shared.agreements set review_on = current_date where id = ${draft.id}`;
+    await admin`update shared.agreements set review_on = (now() at time zone 'Asia/Kolkata')::date where id = ${draft.id}`;
     const reviewOn = async () =>
       (
-        await admin`select review_on - current_date as days from shared.agreements where id = ${draft.id}`
+        await admin`select review_on - (now() at time zone 'Asia/Kolkata')::date as days from shared.agreements where id = ${draft.id}`
       )[0]?.days;
     const find = async (member: string) =>
       (await (await call(member, "GET", "/space")).json()).agreements.find(
@@ -710,7 +710,7 @@ describe.skipIf(!url)("the us function on the database", () => {
     expect(await find(a)).toMatchObject({ myReview: null, partnerReview: null });
 
     // "Needs change" from one partner marks it and tells the other.
-    await admin`update shared.agreements set review_on = current_date where id = ${draft.id}`;
+    await admin`update shared.agreements set review_on = (now() at time zone 'Asia/Kolkata')::date where id = ${draft.id}`;
     pushes = [];
     await call(b, "POST", `/agreements/${draft.id}/review`, { outcome: "needs_change" });
     expect(pushes).toHaveLength(1);
