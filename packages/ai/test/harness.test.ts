@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { growthLessons } from "../../../apps/mobile/src/learn/growth";
-import { needInfo, needs } from "../../../apps/mobile/src/learn/insight";
+import { growthLessons } from "@surrender/shared/content";
+import { needInfo, needs } from "@surrender/shared/insight";
 import { FakeModel } from "../src/fake";
 import type { JsonRequest } from "../src/llm";
-import { Harness, keywordConcern, MemoryCache, OverBudget } from "../src/harness/agent";
-import { GeminiModel } from "../src/harness/gemini";
-import { buildKnowledge, type LessonInput, type Member } from "../src/harness/knowledge";
-import { listenPlan } from "../src/harness/listen";
+import { Harness, keywordConcern, MemoryCache, OverBudget } from "../src/agent/harness";
+import { GeminiModel } from "../src/gateway/gemini";
+import { buildKnowledge, type LessonInput, type Member } from "../src/agent/knowledge";
 
 const knowledge = buildKnowledge({
   lessons: growthLessons as LessonInput[],
@@ -302,18 +301,5 @@ describe("Gemini adapter", () => {
     expect(seen[0]?.body.generationConfig.thinkingConfig).toEqual({ thinkingLevel: "LOW" });
     expect(seen[0]?.body.generationConfig.temperature).toBeUndefined();
     expect(out).toEqual([100]);
-  });
-});
-
-describe("agent server listening", () => {
-  it("listens on this machine only without a secret", () => {
-    expect(listenPlan({})).toEqual({ host: "127.0.0.1", secret: null });
-    expect(listenPlan({ AGENT_SECRET: "s3cret" })).toEqual({ host: "0.0.0.0", secret: "s3cret" });
-  });
-
-  it("refuses an open server on the network or in production", () => {
-    expect(() => listenPlan({ AGENT_HOST: "0.0.0.0" })).toThrow(/AGENT_SECRET is required/);
-    expect(() => listenPlan({ NODE_ENV: "production" })).toThrow(/AGENT_SECRET is required/);
-    expect(listenPlan({ AGENT_HOST: "0.0.0.0", AGENT_ALLOW_OPEN: "1" }).host).toBe("0.0.0.0");
   });
 });

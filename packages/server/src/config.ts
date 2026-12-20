@@ -100,13 +100,7 @@ export function loadConfig(env: Env) {
     perAddressPerMinute: Number(env("RATE_LIMIT_PER_ADDRESS") || 1200),
     /** Crash reporting: the Sentry DSN of the "server" project. Unset sends nothing. */
     sentryDsn: env("SENTRY_DSN") || undefined,
-    /** The coach agent service (packages/ai harness). Unset: the app uses its on-device rules. */
-    agentUrl: env("AGENT_URL") || undefined,
-    /** Shared secret the agent service checks on every call. Required with AGENT_URL when deployed. */
-    agentSecret:
-      env("AGENT_URL") && deployed
-        ? required("AGENT_SECRET", "")
-        : env("AGENT_SECRET") || undefined,
+    /** Coach agent calls a member may make per day (in-process harness, PR E). */
     agentDailyCalls: Number(env("AGENT_DAILY_CALLS") || 40),
     agentCacheDays: Number(env("AGENT_CACHE_DAYS") || 30),
   };

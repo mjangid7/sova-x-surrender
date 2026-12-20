@@ -1,10 +1,11 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { AnthropicModel } from "../anthropic";
-import { GeminiModel, type ThinkingLevel } from "../harness/gemini";
+import { GeminiModel, type ThinkingLevel } from "./gemini";
 import { AiGateway, type GatewayOptions, type Providers, type Routes } from "./gateway";
 import { isModelId } from "./registry";
 
 export * from "./gateway";
+export * from "./gemini";
 export * from "./registry";
 
 /**
