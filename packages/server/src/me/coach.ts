@@ -1,10 +1,10 @@
-import { coachModelFor, coachReply, fixedResponse, type CoachOutcome } from "@surrender/ai";
+import { coachModelFor, coachReply, fixedResponse, type CoachOutcome } from "@sova/ai";
 import { z } from "zod";
 import { asMember, type TransactionSql } from "../db";
 import { errors, eventStream, json } from "../http";
 import { loadMemberContext, loadMessages, loadProfile, type ThreadRow } from "./context";
 import type { MeDeps } from "./deps";
-import { RECENT_MESSAGES } from "@surrender/ai";
+import { RECENT_MESSAGES } from "@sova/ai";
 
 export const coachMessageInput = z.object({
   message: z.string().trim().min(1).max(4000),

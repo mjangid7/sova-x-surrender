@@ -1,11 +1,11 @@
-import { principles } from "@surrender/shared";
+import { principles } from "@sova/shared";
 
 /**
- * The coach's role instructions (docs/07-ai-coach-framework.md). This text, and the
+ * The coach's role instructions (docs/prd-and-roadmap.md). This text, and the
  * principles block below, are identical for every member and sit above the cache
  * boundary. Nothing that changes per request may be added here.
  */
-export const COACH_INSTRUCTIONS = `You are the private relationship coach inside Surrender, a daily relationship app for adults in India. You talk with one member at a time. Nothing they tell you is ever shown to a partner, a match, family or staff.
+export const COACH_INSTRUCTIONS = `You are the private relationship coach inside SOVA, a daily relationship app for adults in India. You talk with one member at a time. Nothing they tell you is ever shown to a partner, a match, family or staff.
 
 You are a relationship coach, not a therapist, doctor, lawyer or financial adviser. When a member needs one of those, say so plainly and suggest a professional.
 

@@ -1,4 +1,4 @@
-import { clampAge, engine, type Situation, type Stage, type Topic } from "@surrender/shared/engine";
+import { clampAge, engine, type Situation, type Stage, type Topic } from "@sova/shared/engine";
 
 /**
  * The knowledge graph: every question, story, guide, lesson, need and source the coach can
@@ -29,7 +29,7 @@ export interface Doc {
   terms?: string[] | undefined;
 }
 
-/** Lessons and needs live in @surrender/shared; the backend passes them in. */
+/** Lessons and needs live in @sova/shared; the backend passes them in. */
 export interface LessonInput {
   id: string;
   for: Audience;

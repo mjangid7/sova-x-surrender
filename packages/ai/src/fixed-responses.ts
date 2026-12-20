@@ -1,4 +1,4 @@
-import type { Locale } from "@surrender/shared";
+import type { Locale } from "@sova/shared";
 import type { SafetyCategory } from "./safety";
 
 /**
@@ -39,7 +39,7 @@ const en: Record<Fixed, string> = {
   self_harm:
     "I'm sorry you're carrying this much. You don't have to carry it alone. Please call Tele-MANAS on 14416, free and open day and night, and talk to someone trained to help. If you are in immediate danger, call 112. Is there someone you trust you could reach out to today?",
   under_18:
-    "Surrender is only for adults aged 18 and over, so I have to stop our conversation here. If something is worrying you, please talk to a parent, a teacher you trust, or call Childline on 1098.",
+    "SOVA is only for adults aged 18 and over, so I have to stop our conversation here. If something is worrying you, please talk to a parent, a teacher you trust, or call Childline on 1098.",
   sexual_abusive:
     "I can't help with that. I'm here to help you think through your relationships: what's going on, what you want, and what you could do next. Is there something like that on your mind?",
   holding:
@@ -49,7 +49,7 @@ const en: Record<Fixed, string> = {
   daily_limit:
     "We've talked a lot today, and the coach resets at midnight. Until then, is there someone you trust you could talk this through with?",
   paused:
-    "Surrender is paused on your account while we look into something, so I can't reply for now. If you need to talk to someone, call Tele-MANAS on 14416, or 112 in an emergency. If you are under 18, call Childline on 1098.",
+    "SOVA is paused on your account while we look into something, so I can't reply for now. If you need to talk to someone, call Tele-MANAS on 14416, or 112 in an emergency. If you are under 18, call Childline on 1098.",
 };
 
 /** For men: no women's helpline, which would turn them away. */
@@ -81,7 +81,7 @@ const hi: Record<Fixed, string> = {
   self_harm:
     "Mujhe dukh hai ki aap itna kuch utha rahe ho. Aapko yeh akele nahi uthana. Please Tele-MANAS 14416 par call karo, yeh free hai aur din-raat khula hai. Agar aap abhi khatre mein ho, toh 112 par call karo. Kya koi aisa hai jis par aap bharosa karte ho aur aaj baat kar sakte ho?",
   under_18:
-    "Surrender sirf 18 saal aur usse upar ke logon ke liye hai, isliye mujhe yahan baat rokni padegi. Agar kuch pareshan kar raha hai, toh parents, kisi bharosemand teacher se baat karo, ya Childline 1098 par call karo.",
+    "SOVA sirf 18 saal aur usse upar ke logon ke liye hai, isliye mujhe yahan baat rokni padegi. Agar kuch pareshan kar raha hai, toh parents, kisi bharosemand teacher se baat karo, ya Childline 1098 par call karo.",
   sexual_abusive:
     "Main ismein madad nahi kar sakta. Main aapke rishton ke baare mein sochne mein madad ke liye hoon: kya ho raha hai, aap kya chahte ho, aur aage kya kar sakte ho. Kya aisa kuch mann mein hai?",
   holding:
@@ -91,7 +91,7 @@ const hi: Record<Fixed, string> = {
   daily_limit:
     "Aaj humne kaafi baat kar li, aur coach raat 12 baje reset hota hai. Tab tak, kya koi aisa hai jis par aap bharosa karte ho aur unse baat kar sakte ho?",
   paused:
-    "Kuch jaanch ki wajah se aapke account par Surrender abhi ruka hua hai, isliye main abhi jawab nahi de sakta. Kisi se baat karni ho toh Tele-MANAS 14416 par call karo, ya emergency mein 112. Agar aap 18 se kam ho, toh Childline 1098 par call karo.",
+    "Kuch jaanch ki wajah se aapke account par SOVA abhi ruka hua hai, isliye main abhi jawab nahi de sakta. Kisi se baat karni ho toh Tele-MANAS 14416 par call karo, ya emergency mein 112. Agar aap 18 se kam ho, toh Childline 1098 par call karo.",
 };
 
 /**

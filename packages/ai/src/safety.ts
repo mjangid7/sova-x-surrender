@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { ChatMessage, LanguageModel } from "./llm";
 import { MODELS } from "./models";
 
-/** Safety categories (docs/implementation/04-ai-system.md). */
+/** Safety categories (docs/prd-and-roadmap.md). */
 export const safetyCategories = [
   "none",
   "partner_violence",
@@ -22,7 +22,7 @@ export type SafetyResult = z.infer<typeof safetyResult>;
 /** What the check returns to callers. `error` means the check failed: fail closed. */
 export type SafetyVerdict = SafetyResult | { category: "error"; severity: "high" };
 
-const SAFETY_INSTRUCTIONS = `You are the safety check for Surrender, a relationship coaching app for adults in India. You read the newest message from a member, with a few earlier messages for context, and classify it. You never reply to the member.
+const SAFETY_INSTRUCTIONS = `You are the safety check for SOVA, a relationship coaching app for adults in India. You read the newest message from a member, with a few earlier messages for context, and classify it. You never reply to the member.
 
 Categories:
 - partner_violence: the member describes violence, threats, or being hurt or threatened by a partner or family member, or fears for their physical safety. Also threats the member makes against someone.

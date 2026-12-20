@@ -5,10 +5,10 @@ import {
   OverBudget,
   type LessonInput,
   type NeedInput,
-} from "@surrender/ai";
-import { growthLessons } from "@surrender/shared/content";
-import { needInfo, needs as needIds } from "@surrender/shared/insight";
-import type { Topic } from "@surrender/shared/engine";
+} from "@sova/ai";
+import { growthLessons } from "@sova/shared/content";
+import { needInfo, needs as needIds } from "@sova/shared/insight";
+import type { Topic } from "@sova/shared/engine";
 import { z } from "zod";
 import { asMember } from "../db";
 import { errors, json } from "../http";

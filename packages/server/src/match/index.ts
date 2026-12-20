@@ -1,5 +1,5 @@
-import { classifySafety, type LanguageModel } from "@surrender/ai";
-import { expectationAreas, messages as translations } from "@surrender/shared";
+import { classifySafety, type LanguageModel } from "@sova/ai";
+import { expectationAreas, messages as translations } from "@sova/shared";
 import { z } from "zod";
 import { bearer, type VerifyToken } from "../auth";
 import type { Envelope } from "../crypto";
@@ -30,7 +30,7 @@ export interface MatchDeps {
   sendPush: SendPush;
   log: Logger;
   provider: VerificationProvider;
-  /** Match stays off until Gate 3 (docs/04-product-scope-and-roadmap.md). */
+  /** Match stays off until Gate 3 (docs/prd-and-roadmap.md). */
   enabled: boolean;
   /** Allows POST /verification/dev-complete. Local only; refused at boot elsewhere. */
   devVerification: boolean;
@@ -415,7 +415,7 @@ const messageInput = z.object({ message: z.string().trim().min(1).max(2000) });
 /**
  * POST /match/conversations/:id/messages. Every message passes the safety check first; a
  * flagged one is never delivered. Threats or control are reported automatically, so a
- * pattern removes the account (docs/06-trust-safety-and-legal.md).
+ * pattern removes the account (docs/prd-and-roadmap.md).
  */
 async function postMessage(deps: MatchDeps, memberId: string, id: string, input: unknown) {
   const parsed = messageInput.safeParse(input);

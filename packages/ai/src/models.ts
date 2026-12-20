@@ -1,5 +1,5 @@
 /**
- * Model choices (docs/implementation/04-ai-system.md). Changing model or provider
+ * Model choices (docs/prd-and-roadmap.md). Changing model or provider
  * means changing this package only.
  */
 export const MODELS = {

@@ -1,4 +1,4 @@
-import type { LanguageModel } from "@surrender/ai";
+import type { LanguageModel } from "@sova/ai";
 import type { VerifyToken } from "../auth";
 import type { Envelope } from "../crypto";
 import type { Sql } from "../db";

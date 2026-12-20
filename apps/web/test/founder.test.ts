@@ -119,21 +119,21 @@ describe("site configuration", () => {
     SUPABASE_URL: "https://x.supabase.co",
     SUPABASE_SERVICE_ROLE_KEY: "key",
     SITE_SECRET: "a-long-production-secret",
-    SITE_URL: "https://surrender.example",
+    SITE_URL: "https://sova.example",
   };
 
   it("refuses the memory-store switch on a deployed site", () => {
     expect(() =>
       readConfig({
         NODE_ENV: "production",
-        SURRENDER_ALLOW_MEMORY_STORE: "1",
-        SITE_URL: "https://surrender.example",
+        SOVA_ALLOW_MEMORY_STORE: "1",
+        SITE_URL: "https://sova.example",
       }),
     ).toThrow(/local testing only/);
     expect(() =>
       readConfig({
         NODE_ENV: "production",
-        SURRENDER_ALLOW_MEMORY_STORE: "1",
+        SOVA_ALLOW_MEMORY_STORE: "1",
         SITE_URL: "http://localhost:3000",
         VERCEL: "1",
       }),
@@ -141,7 +141,7 @@ describe("site configuration", () => {
     // Docker on a laptop still works.
     const local = readConfig({
       NODE_ENV: "production",
-      SURRENDER_ALLOW_MEMORY_STORE: "1",
+      SOVA_ALLOW_MEMORY_STORE: "1",
       SITE_URL: "http://localhost:3000",
     });
     expect(local.dashboardPassword).toBe("founder");

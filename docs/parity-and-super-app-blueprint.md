@@ -137,9 +137,9 @@ Read-only; sequential GitHub read calls; no 429 encountered this pass. Where thi
 
 **Surrender**
 - Activity/maturity: very active 19–20 Dec; PRs #40–#47 merged (push notifications, live Us updates, closed-space history, Us polish, mediator languages, coach de-duplication, coach history with delete, smaller gaps incl. under-18 exit). **0 open PRs, 0 open issues** at check time. Latest commit `4560531` (20 Dec 08:11 UTC).
-- Packages: `packages/{ai,server,shared,ui}` confirmed. `@surrender/ai` depends on `@anthropic-ai/sdk` (Claude boundary real); `@surrender/server` on ai/shared/`jose`/`postgres`; `@surrender/shared` exports `.`, `./engine`, `./content`; `@surrender/ui` dependency-free tokens.
+- Packages: `packages/{ai,server,shared,ui}` confirmed. `@sova/ai` depends on `@anthropic-ai/sdk` (Claude boundary real); `@sova/server` on ai/shared/`jose`/`postgres`; `@sova/shared` exports `.`, `./engine`, `./content`; `@sova/ui` dependency-free tokens.
 - Privacy architecture: 15 migrations, 14 pgTAP test files (`00_schemas` … `13_push_tokens`, incl. `04_privacy_wall.test.sql` 13 KB). Four schemas confirmed by name: **`core`, `private`, `shared`, `ops`** (`20261115000000_base_schemas.sql`), default privileges revoked, RLS enabled per table. `20261117000000_privacy_wall.sql` creates **`coach_service`** (core+private only, `revoke all on schema shared`) and **`mediator_service`** (core+shared only, no private table access; one fixed-category safety-note function crosses the wall). Claim stands — and is stronger than stated: mediator is a real separated service, `shared.topic_messages.body` is an encrypted envelope.
-- Edge functions are thin wrappers over `@surrender/server`: `billing` = RevenueCat webhook writing subscriptions via narrow DB functions (real billing, not a stub); `us` connects as `mediator_service` only and is lint-blocked from importing private code; `match` handler covers verification, weekly suggestions, guided conversations, family sharing, report/block, gated by `MATCH_ENABLED`, connecting as `match_service`; `verification` = ID-provider callback recording verified/failed, never the document.
+- Edge functions are thin wrappers over `@sova/server`: `billing` = RevenueCat webhook writing subscriptions via narrow DB functions (real billing, not a stub); `us` connects as `mediator_service` only and is lint-blocked from importing private code; `match` handler covers verification, weekly suggestions, guided conversations, family sharing, report/block, gated by `MATCH_ENABLED`, connecting as `match_service`; `verification` = ID-provider callback recording verified/failed, never the document.
 - Us is substantially real, not preview-only: `apps/mobile/src/app/us/` has 20+ routes (chat 18.7 KB, question, play, circles, cycle, weekly, rhythm, room, voice, vault, agreements…) alongside the separate `src/preview/` sample-data layer. Match app surface is thinner: 3 screens (`[id]`, `membership`, `profile`).
 
 **SOVA**
@@ -162,7 +162,7 @@ Read-only; sequential GitHub read calls; no 429 encountered this pass. Where thi
 
 ### Still unverified
 
-- Surrender: realtime transport for couple chat; Match pool/scoring depth inside `@surrender/server`; packages' internal completeness beyond package.json; whether RLS is literally on *every* table (sampled migrations + pgTAP file list strongly suggest yes); production env readiness (dev fallbacks).
+- Surrender: realtime transport for couple chat; Match pool/scoring depth inside `@sova/server`; packages' internal completeness beyond package.json; whether RLS is literally on *every* table (sampled migrations + pgTAP file list strongly suggest yes); production env readiness (dev fallbacks).
 - SOVA: per-module implementation depth behind the 17 module names; agreements persistence (no agreements table); match-pool test file exists on main while PR #9 is open (partial landing?); stub mechanics for PR #5 features; docs 00–13 in full.
 - Both: end-to-end working status (no builds/tests were run — read-only pass), store/payment production configuration, legal/helpline verification.
 

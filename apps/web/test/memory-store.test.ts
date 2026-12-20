@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summariseQuiz, type QuizAnswers } from "@surrender/shared";
+import { summariseQuiz, type QuizAnswers } from "@sova/shared";
 import { MemoryStore } from "../lib/store/memory";
 
 const answers: QuizAnswers = {

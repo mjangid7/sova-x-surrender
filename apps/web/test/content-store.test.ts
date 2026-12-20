@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bundledContent, checkContent } from "@surrender/shared/content";
+import { bundledContent, checkContent } from "@sova/shared/content";
 import { MemoryContentStore } from "../lib/content/memory";
 import { ContentConflict } from "../lib/content/types";
 
