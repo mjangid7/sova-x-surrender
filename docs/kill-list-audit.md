@@ -93,7 +93,7 @@ staging/production without Supabase, `app.config.js` repeats the check at build 
 ## 3. Dual-provider local Gemini agent
 
 Located: `packages/ai/src/harness/{gemini.ts,agent.ts,server.ts,knowledge.ts,listen.ts}`,
-started by `pnpm --filter @surrender/ai agent` (`packages/ai/package.json`) and
+started by `pnpm --filter @sova/ai agent` (`packages/ai/package.json`) and
 `scripts/dev.sh` (agent on :8787, Gemini key in `packages/ai/.env.local`, runs a free
 rules path without a key). The mobile client can call it directly in dev
 (`lib/agent.ts`); signed-in builds route through the backend (`lib/agent-remote.ts`).
@@ -126,7 +126,7 @@ Internal (rename in rebrand PR; storage keys need migration care):
 
 | Item | Path | Evidence |
 |---|---|---|
-| Package scope | `packages/ai/package.json` (`@surrender/ai`), `apps/mobile/package.json` (`@surrender/mobile`, deps `@surrender/shared`, `@surrender/ui`) | `@surrender/*` imports across apps/packages |
+| Package scope | `packages/ai/package.json` (`@sova/ai`), `apps/mobile/package.json` (`@sova/mobile`, deps `@sova/shared`, `@sova/ui`) | `@sova/*` imports across apps/packages |
 | Root package name | `package.json` | `"name": "surrender-app"` |
 | Storage keys | `lib/auth/dev.ts` (`surrender.dev-session`), `lib/i18n.tsx` (`surrender.locale`), `preview/store.tsx` (`surrender.preview.sync.v1`) | Renaming orphans existing local data — migrate or accept reset pre-beta |
 | Env var | `SURRENDER_ALLOW_MEMORY_STORE` in `apps/web/lib/config.ts`, `docker-compose.yml` | Rename to `SOVA_…` with the rebrand |

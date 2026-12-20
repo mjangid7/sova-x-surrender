@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { format, lessonMinutes } from "@surrender/shared";
+import { format, lessonMinutes } from "@sova/shared";
 import { Icon } from "@/components/icons";
 import { Heading, Screen, Small, styles } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";

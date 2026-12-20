@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { waitlistSignup } from "@surrender/shared";
+import { waitlistSignup } from "@sova/shared";
 import { sign } from "@/lib/codes";
 import { config } from "@/lib/config";
 import { INVITE_COOKIE, RESULT_COOKIE, SIGNUP_COOKIE, YEAR, cookieOptions } from "@/lib/cookies";

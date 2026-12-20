@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { isFounder, needsCode } from "@/lib/dashboard";
 import { t } from "@/lib/i18n";
 import { formatMeasure, gate1Measures } from "@/lib/measures";

@@ -1,4 +1,4 @@
-import { ageOn, MINIMUM_AGE } from "@surrender/shared";
+import { ageOn, MINIMUM_AGE } from "@sova/shared";
 
 /** Reads DD-MM-YYYY (also with / or .) into YYYY-MM-DD, or null if it is not a real date. */
 export function parseBirthDate(input: string, today = new Date()): string | null {

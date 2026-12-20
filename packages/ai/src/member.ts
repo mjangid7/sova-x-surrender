@@ -1,4 +1,4 @@
-import type { Locale } from "@surrender/shared";
+import type { Locale } from "@sova/shared";
 
 export const stages = [
   "getting_ready",

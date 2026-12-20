@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { engine, forYou, situationStage } from "@surrender/shared/engine";
+import { engine, forYou, situationStage } from "@sova/shared/engine";
 import { useCelebrate } from "@/components/celebrate";
 import { CoachRead } from "@/components/coach-read";
 import { Icon } from "@/components/icons";

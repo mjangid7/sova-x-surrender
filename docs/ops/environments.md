@@ -5,8 +5,8 @@ Three environments, each with its own keys. Nothing reaches staging or productio
 | Environment | Supabase project | Deployed by | App build |
 | --- | --- | --- | --- |
 | Local | `supabase start` on your machine | You | Expo development client, development login (code 123456) |
-| Staging | `surrender-staging`, Mumbai (`ap-south-1`) | Every push to `main`, after CI passes | EAS `staging` profile and update channel |
-| Production | `surrender-production`, Mumbai (`ap-south-1`), Pro plan | A version tag such as `v1.4.0` on a commit on `main` that passed CI, after a reviewer approves | EAS `production` profile and update channel |
+| Staging | `sova-staging`, Mumbai (`ap-south-1`) | Every push to `main`, after CI passes | EAS `staging` profile and update channel |
+| Production | `sova-production`, Mumbai (`ap-south-1`), Pro plan | A version tag such as `v1.4.0` on a commit on `main` that passed CI, after a reviewer approves | EAS `production` profile and update channel |
 
 The workflow is [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml). For each environment it:
 
@@ -35,7 +35,7 @@ The run waits for a reviewer on the `production` environment, then deploys. A ma
 | `SUPABASE_PROJECT_REF` | The project's id: the part before `.supabase.co` in its URL |
 | `SUPABASE_DB_PASSWORD` | Set when the project is created (Project settings → Database to reset it) |
 
-**Server function secrets**, set once per project in the Supabase dashboard (Edge Functions → Secrets). Never in this repository or in GitHub. The full list, with what each one does, is in [`supabase/functions/.env.example`](../../supabase/functions/.env.example). The deploy workflow sets `SURRENDER_ENV` on each project, and with it set a function missing a required setting refuses to start, so the first deploy fails its health check until these are in.
+**Server function secrets**, set once per project in the Supabase dashboard (Edge Functions → Secrets). Never in this repository or in GitHub. The full list, with what each one does, is in [`supabase/functions/.env.example`](../../supabase/functions/.env.example). The deploy workflow sets `SOVA_ENV` on each project, and with it set a function missing a required setting refuses to start, so the first deploy fails its health check until these are in.
 
 **One-time database set-up**, run in each project's SQL editor after the first deploy has applied the migrations: give the service roles their logins and schedule the jobs, as described in [`supabase/README.md`](../../supabase/README.md).
 
@@ -47,7 +47,7 @@ The same deploy run then deploys the website (`apps/web`, with the app's web bui
 
 **GitHub environment variables** (public, so not secrets): `SITE_URL`, `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. The workflow builds the app inside the site with `EXPO_PUBLIC_APP_ENV` set to the environment and preview features off, so the site's `/app` never falls back to the development login.
 
-**Vercel project settings:** Root Directory `apps/web` (its `vercel.json` sets the monorepo install and build commands), and the site's server settings from [`apps/web/.env.example`](../../apps/web/.env.example): `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_SECRET`, `SITE_URL`, `DASHBOARD_PASSWORD`, `DASHBOARD_TOTP_SECRET`, and the `LEGAL_*` and `GRIEVANCE_*` values. Never set `SURRENDER_ALLOW_MEMORY_STORE` there: the site refuses to start with it on a deployed host.
+**Vercel project settings:** Root Directory `apps/web` (its `vercel.json` sets the monorepo install and build commands), and the site's server settings from [`apps/web/.env.example`](../../apps/web/.env.example): `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_SECRET`, `SITE_URL`, `DASHBOARD_PASSWORD`, `DASHBOARD_TOTP_SECRET`, and the `LEGAL_*` and `GRIEVANCE_*` values. Never set `SOVA_ALLOW_MEMORY_STORE` there: the site refuses to start with it on a deployed host.
 
 ## Billing
 

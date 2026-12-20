@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import { engine, forYou } from "@surrender/shared/engine";
+import { engine, forYou } from "@sova/shared/engine";
 import { useCheckins } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
 import { today } from "@/lib/dates";
 import { useMember } from "@/member/store";
 import { rulesModel, type Plan, type Reading, type Signal } from "./insight";
 import { lessonsFor } from "./personal";
-import type { Guide, Story } from "@surrender/shared/engine";
+import type { Guide, Story } from "@sova/shared/engine";
 
 export interface Insight {
   /** False when the member paused AI help. */

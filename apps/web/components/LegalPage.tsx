@@ -15,13 +15,13 @@ export function LegalPage({
   return (
     <main className="legal">
       <p className="wordmark">
-        <Link href="/">Surrender</Link>
+        <Link href="/">SOVA</Link>
       </p>
       <h1>{title}</h1>
       {details.draft && (
         <p role="note" className="error">
           Draft for legal review. This text has not yet been approved by a lawyer and may change
-          before Surrender opens.
+          before SOVA opens.
         </p>
       )}
       <p>Last updated {details.updated}.</p>

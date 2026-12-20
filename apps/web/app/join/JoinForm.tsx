@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { format, genders, type Messages } from "@surrender/shared";
+import { format, genders, type Messages } from "@sova/shared";
 
 type State = "form" | "busy" | "joined" | "already";
 

@@ -1,4 +1,4 @@
-import { messages as translations } from "@surrender/shared";
+import { messages as translations } from "@sova/shared";
 import { z } from "zod";
 import { asMember, type TransactionSql } from "../db";
 import { errors, json } from "../http";
@@ -110,7 +110,7 @@ export async function notifyPartner(
   }
 }
 
-// Free tier (docs/02-business-model.md): one mediated conversation a month, up to three
+// Free tier (docs/prd-and-roadmap.md): one mediated conversation a month, up to three
 // agreements in force, no weekly check-in.
 export const FREE_TOPICS_PER_MONTH = 1;
 export const FREE_ACTIVE_AGREEMENTS = 3;

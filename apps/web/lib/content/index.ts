@@ -6,14 +6,14 @@ import type { ContentStore } from "./types";
 
 export * from "./types";
 
-const holder = globalThis as unknown as { __surrenderContent?: ContentStore };
+const holder = globalThis as unknown as { __sovaContent?: ContentStore };
 
 export function contentStore(): ContentStore {
-  if (!holder.__surrenderContent) {
+  if (!holder.__sovaContent) {
     const { supabase } = config();
-    holder.__surrenderContent = supabase
+    holder.__sovaContent = supabase
       ? new SupabaseContentStore(supabase.url, supabase.serviceRoleKey)
       : new MemoryContentStore();
   }
-  return holder.__surrenderContent;
+  return holder.__sovaContent;
 }

@@ -3,7 +3,7 @@ import type { Sql } from "../db";
 import { corsHeaders, errors, json, routePath } from "../http";
 import type { Logger } from "../log";
 import type { SendPush } from "../push";
-import { messages as translations } from "@surrender/shared";
+import { messages as translations } from "@sova/shared";
 
 export interface AccountDeps {
   /** A service-role connection. This function only deletes; it never reads content. */

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { bundledContent, contentKindNames, contentKinds } from "@surrender/shared/content";
+import { bundledContent, contentKindNames, contentKinds } from "@sova/shared/content";
 import { contentStore } from "@/lib/content";
 import { isFounder } from "@/lib/dashboard";
 import { importBundled } from "./actions";

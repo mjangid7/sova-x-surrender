@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { expectationAreas, format, type ExpectationArea } from "@surrender/shared";
+import { expectationAreas, format, type ExpectationArea } from "@sova/shared";
 import {
   Body,
   Button,

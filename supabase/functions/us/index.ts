@@ -1,6 +1,6 @@
 // The `us` function: a couple's shared space. Connects as mediator_service only, and is
 // lint-blocked from importing anything private (05-security-and-privacy.md, layer 3).
-import { createUsHandler, expoPush } from "@surrender/server";
+import { createUsHandler, expoPush } from "@sova/server";
 import { config, envelope, guarded, log, mediatorSql, model, verify } from "../_shared/setup.ts";
 
 const sql = mediatorSql();

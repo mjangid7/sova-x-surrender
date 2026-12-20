@@ -6,7 +6,7 @@ import {
   story as storySchema,
   type Story,
   type Topic,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { fixedResponse } from "../fixed-responses";
 import type { ChatMessage, LanguageModel, UsageRecord } from "../llm";
 import type { Doc, Knowledge, Member } from "./knowledge";

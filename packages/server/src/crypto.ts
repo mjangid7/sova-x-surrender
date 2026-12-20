@@ -1,6 +1,6 @@
 /**
  * Message bodies are encrypted by the server before they are stored, with keys kept
- * outside the database (docs/implementation/05-security-and-privacy.md). AES-256-GCM
+ * outside the database (docs/prd-and-roadmap.md). AES-256-GCM
  * through WebCrypto, which both Node and Deno provide.
  *
  * Envelope: v1.<keyId>.<iv base64url>.<ciphertext base64url>

@@ -9,7 +9,7 @@ import { Platform } from "react-native";
 /** Saves the export as a JSON file the member can keep: a download on web, the share sheet on phones. */
 export async function saveExport(data: unknown): Promise<void> {
   const text = JSON.stringify(data, null, 2);
-  const name = `surrender-data-${new Date().toISOString().slice(0, 10)}.json`;
+  const name = `sova-data-${new Date().toISOString().slice(0, 10)}.json`;
   if (Platform.OS === "web") {
     const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
     const link = document.createElement("a");

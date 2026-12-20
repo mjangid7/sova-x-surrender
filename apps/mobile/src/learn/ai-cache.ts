@@ -1,4 +1,4 @@
-import { hash, type Situation } from "@surrender/shared/engine";
+import { hash, type Situation } from "@sova/shared/engine";
 import type { KeyValueStore } from "@/lib/storage";
 import { checkupFor, results, toWork } from "./checkups";
 import { needInfo, read, type NeedId } from "./insight";
@@ -76,7 +76,7 @@ export const MODEL = "rules-1";
 export const SIMILAR_AT = 0.75;
 /** Stored entries beyond the dataset (which is rebuilt on load, so it is never saved). */
 const MAX_SAVED = 150;
-const KEY = "surrender.ai-cache.v1";
+const KEY = "sova.ai-cache.v1";
 
 /** A stable fingerprint: the same answers in any order give the same key. */
 export function fingerprint(ask: Ask): string {

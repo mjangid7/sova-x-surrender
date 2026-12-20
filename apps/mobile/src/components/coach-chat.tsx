@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { Icon } from "@/components/icons";
 import { appendSpoken, useVoice } from "@/lib/voice";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { Body, Button, ErrorText, Small, styles } from "@/components/ui";
 import { useApi, type ChatLine } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";

@@ -1,4 +1,4 @@
-import type { ExpectationArea } from "@surrender/shared";
+import type { ExpectationArea } from "@sova/shared";
 
 export type MatchCheck =
   | "age"

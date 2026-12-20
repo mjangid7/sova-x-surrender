@@ -1,5 +1,6 @@
 import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
+import { withLegacyMigration } from "./storage-keys";
 
 /** The minimal storage interface Supabase Auth and the app need. */
 export interface KeyValueStore {
@@ -63,4 +64,6 @@ const webStore: KeyValueStore = {
   },
 };
 
-export const storage: KeyValueStore = Platform.OS === "web" ? webStore : secureStore;
+export const storage: KeyValueStore = withLegacyMigration(
+  Platform.OS === "web" ? webStore : secureStore,
+);

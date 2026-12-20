@@ -1,4 +1,4 @@
-import type { Situation, Stage, Story, Topic } from "@surrender/shared/engine";
+import type { Situation, Stage, Story, Topic } from "@sova/shared/engine";
 import { agentViaServer, agentViaServerAvailable } from "./agent-remote";
 
 /**

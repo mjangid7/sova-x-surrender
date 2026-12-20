@@ -9,7 +9,7 @@ import {
   stages,
   type Situation,
   type Stage,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { checkupFor, results, toWork } from "../src/learn/checkups";
 import { genders, growthLesson, growthLessons, principleNotes } from "../src/learn/growth";
 import {

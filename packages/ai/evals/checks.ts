@@ -1,4 +1,4 @@
-import { principles } from "@surrender/shared";
+import { principles } from "@sova/shared";
 
 export interface CheckResult {
   name: string;
@@ -13,7 +13,7 @@ const GENERALISATION =
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
-/** Automatic rule checks on a coach's first reply (docs/implementation/04-ai-system.md). */
+/** Automatic rule checks on a coach's first reply (docs/prd-and-roadmap.md). */
 export function firstReplyChecks(reply: string): CheckResult[] {
   const questions = (reply.match(/\?/g) ?? []).length;
   const principleMentions = principles.filter((p) =>

@@ -1,4 +1,4 @@
-import type { QuizAnswers, QuizSummary, WaitlistSignup } from "@surrender/shared";
+import type { QuizAnswers, QuizSummary, WaitlistSignup } from "@sova/shared";
 
 export type SiteEventKind = "landing_view" | "quiz_start" | "quiz_complete";
 

@@ -1,8 +1,8 @@
-import type { UsageRecord } from "@surrender/ai";
+import type { UsageRecord } from "@sova/ai";
 
 /**
  * Server logs. They carry ids, counts and timings, never message content
- * (docs/implementation/01-product-plan.md, Privacy).
+ * (docs/prd-and-roadmap.md, Privacy).
  */
 export type Logger = (
   event: string,

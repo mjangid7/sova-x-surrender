@@ -16,7 +16,7 @@ services:
     environment:
       # Lets the production build run without Supabase, on the in-memory store with the
       # development secret and dashboard password ("founder"). Never set this when deployed.
-      SURRENDER_ALLOW_MEMORY_STORE: "1"
+      SOVA_ALLOW_MEMORY_STORE: "1"
       SITE_URL: http://localhost:${WEB_PORT:-3000}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}

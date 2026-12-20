@@ -2,7 +2,7 @@ import { PageHero } from "@/components/page";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { Body, Button, ErrorText, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { useUsApi } from "@/lib/api";
@@ -13,7 +13,7 @@ import { PENDING_INVITE } from "@/lib/invite";
 import { useAskForNotifications } from "@/components/push-setup";
 
 /**
- * Where a partner's invitation link lands (surrender://invite/<token>, or the website's
+ * Where a partner's invitation link lands (sova://invite/<token>, or the website's
  * /u/<token> page handing over to the app). Joining needs a signed-in member.
  */
 export default function AcceptInvite() {

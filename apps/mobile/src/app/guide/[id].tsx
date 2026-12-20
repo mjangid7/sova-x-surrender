@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { engineGuide } from "@surrender/shared/engine";
+import { engineGuide } from "@sova/shared/engine";
 import { useCelebrate } from "@/components/celebrate";
 import { GuidePlan } from "@/components/guide-plan";
 import { Icon } from "@/components/icons";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { legalDetails } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Grievances · Surrender" };
+export const metadata: Metadata = { title: "Grievances · SOVA" };
 
 /**
  * The grievance officer and how complaints are handled: rule 3(2) of the IT
@@ -58,9 +58,8 @@ export default function Grievance() {
 
       <h2>If you are in danger</h2>
       <p>
-        Surrender is not an emergency service. In an emergency, call 112. For free mental health
-        support at any time, call Tele-MANAS on 14416. Women can also call the Women Helpline on
-        181.
+        SOVA is not an emergency service. In an emergency, call 112. For free mental health support
+        at any time, call Tele-MANAS on 14416. Women can also call the Women Helpline on 181.
       </p>
     </LegalPage>
   );

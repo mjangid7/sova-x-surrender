@@ -1,4 +1,4 @@
-import type { ContentKind } from "@surrender/shared/content";
+import type { ContentKind } from "@sova/shared/content";
 
 export interface ContentRow {
   id: string;

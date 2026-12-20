@@ -28,7 +28,7 @@ export default tseslint.config(
     },
   },
   {
-    // The privacy wall, layer 3 (docs/implementation/05-security-and-privacy.md): mediator
+    // The privacy wall, layer 3 (docs/prd-and-roadmap.md): mediator
     // code may not import anything that reaches a member's private data.
     // Match code is held to the same rule: nothing from Me is used for matching.
     files: [

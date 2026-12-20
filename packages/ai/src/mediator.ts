@@ -1,4 +1,4 @@
-import type { Locale } from "@surrender/shared";
+import type { Locale } from "@sova/shared";
 import { z } from "zod";
 import type { LanguageModel, StopReason } from "./llm";
 import { MODELS } from "./models";

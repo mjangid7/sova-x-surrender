@@ -1,6 +1,6 @@
 // The `match` function (Release 3): verification, weekly suggestions, guided conversations,
 // family sharing, report and block. Off until MATCH_ENABLED=true. Connects as match_service.
-import { createMatchHandler, devVerification, expoPush } from "@surrender/server";
+import { createMatchHandler, devVerification, expoPush } from "@sova/server";
 import { config, envelope, guarded, log, matchSql, model, verify } from "../_shared/setup.ts";
 
 const sql = matchSql();

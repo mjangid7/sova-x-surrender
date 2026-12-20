@@ -10,7 +10,7 @@ import {
   type Question,
   type Stage,
   type Story as EngineStory,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { useLifeStage } from "@/lib/stage";
 import type { Gender } from "./growth";
 import { lean } from "./personal";

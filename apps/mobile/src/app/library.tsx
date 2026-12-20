@@ -10,7 +10,7 @@ import {
   type Situation,
   type Stage,
   type Topic,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { IconButton, Segmented } from "@/components/kit";
 import { GuideRow, QuestionCard, StageTabs, StoryRow } from "@/components/stage-feed";
 import { Glow } from "@/components/ui";

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { bundledContent, checkContent, isContentKind } from "@surrender/shared/content";
+import { bundledContent, checkContent, isContentKind } from "@sova/shared/content";
 import { ContentConflict, contentStore } from "@/lib/content";
 import { isFounder } from "@/lib/dashboard";
 

@@ -25,7 +25,7 @@ function memoryLimiter(): RateLimiter & { keys: string[] } {
 }
 
 const options = (over: Partial<GuardOptions> = {}): GuardOptions => ({
-  allowedOrigins: ["https://surrender.app"],
+  allowedOrigins: ["https://sova.app"],
   maxBodyBytes: 1000,
   perLoginPerMinute: 2,
   perAddressPerMinute: 5,
@@ -42,17 +42,15 @@ const req = (init: RequestInit & { headers?: Record<string, string> } = {}) =>
 describe("guard: which websites may call", () => {
   it("lets the website read replies, and no other site", async () => {
     const handler = guard(ok, options());
-    const mine = await handler(req({ headers: { origin: "https://surrender.app" } }));
-    expect(mine.headers.get("access-control-allow-origin")).toBe("https://surrender.app");
+    const mine = await handler(req({ headers: { origin: "https://sova.app" } }));
+    expect(mine.headers.get("access-control-allow-origin")).toBe("https://sova.app");
     const other = await handler(req({ headers: { origin: "https://evil.example" } }));
     expect(other.headers.get("access-control-allow-origin")).toBeNull();
   });
 
   it("answers preflight for the website and refuses it for others", async () => {
     const handler = guard(ok, options());
-    const mine = await handler(
-      req({ method: "OPTIONS", headers: { origin: "https://surrender.app" } }),
-    );
+    const mine = await handler(req({ method: "OPTIONS", headers: { origin: "https://sova.app" } }));
     expect(mine.status).toBe(204);
     expect(mine.headers.get("access-control-allow-headers")).toContain("idempotency-key");
     const other = await handler(

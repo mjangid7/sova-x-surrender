@@ -1,4 +1,4 @@
-import type { ExpectationArea, ExpectationStance } from "@surrender/shared";
+import type { ExpectationArea, ExpectationStance } from "@sova/shared";
 
 export type Who = "me" | "partner";
 export type Turn = "me" | "partner" | "mediator" | null;

@@ -6,7 +6,7 @@ import {
   type MediationInput,
   type MediationStep,
   type SharedLine,
-} from "@surrender/ai";
+} from "@sova/ai";
 import { z } from "zod";
 import type { Envelope } from "../crypto";
 import { asMember, type TransactionSql } from "../db";

@@ -3,7 +3,7 @@
  * through coach_service exactly as in production. Skipped unless TEST_DATABASE_URL points
  * at a superuser connection (CI uses the Supabase local database).
  */
-import { FakeModel, type BatchRunner, type TextRequest } from "@surrender/ai";
+import { FakeModel, type BatchRunner, type TextRequest } from "@sova/ai";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {

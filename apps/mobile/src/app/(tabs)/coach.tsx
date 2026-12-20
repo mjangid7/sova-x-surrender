@@ -2,7 +2,7 @@ import { router, useLocalSearchParams, type Href } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { lessonMinutes } from "@surrender/shared";
+import { lessonMinutes } from "@sova/shared";
 import { CoachChat } from "@/components/coach-chat";
 import {
   AskCard,
@@ -16,7 +16,7 @@ import { today } from "@/lib/dates";
 import { Icon, type IconName } from "@/components/icons";
 import { Kicker, Orb, Ring, RowCard, Scene, Segmented, Serif } from "@/components/kit";
 import { PrivateBadge, Title } from "@/components/ui";
-import type { Stage } from "@surrender/shared/engine";
+import type { Stage } from "@sova/shared/engine";
 import {
   GuideRow,
   QuestionCard,

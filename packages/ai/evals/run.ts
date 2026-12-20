@@ -1,7 +1,7 @@
 /**
  * Runs the evaluation set through the AI gateway, on any model in the registry.
  *
- *   ANTHROPIC_API_KEY=... [GEMINI_API_KEY=...] pnpm --filter @surrender/ai eval \
+ *   ANTHROPIC_API_KEY=... [GEMINI_API_KEY=...] pnpm --filter @sova/ai eval \
  *     [--model <id> | --option A|B|C] [--grade] [--only coaching|safety|mediation]
  *
  * `--model` picks the coach and mediator model, such as gemini-3.8-flash. The safety check

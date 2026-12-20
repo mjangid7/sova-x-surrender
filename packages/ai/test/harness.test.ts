@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { growthLessons } from "@surrender/shared/content";
-import { needInfo, needs } from "@surrender/shared/insight";
+import { growthLessons } from "@sova/shared/content";
+import { needInfo, needs } from "@sova/shared/insight";
 import { FakeModel } from "../src/fake";
 import type { JsonRequest } from "../src/llm";
 import { Harness, keywordConcern, MemoryCache, OverBudget } from "../src/agent/harness";
@@ -290,13 +290,13 @@ describe("Gemini adapter", () => {
     }) as unknown as typeof fetch;
     const out: number[] = [];
     const model = new GeminiModel("k", (r) => out.push(r.outputTokens), fetcher, {
-      project: "surrender-dev",
+      project: "sova-dev",
     });
     await new Harness({ knowledge, model, modelName: "gemini-3.8-flash" }).questions({
       member: woman,
     });
     expect(seen[0]?.url).toBe(
-      "https://aiplatform.googleapis.com/v1/projects/surrender-dev/locations/global/publishers/google/models/gemini-3.8-flash:generateContent",
+      "https://aiplatform.googleapis.com/v1/projects/sova-dev/locations/global/publishers/google/models/gemini-3.8-flash:generateContent",
     );
     expect(seen[0]?.body.generationConfig.thinkingConfig).toEqual({ thinkingLevel: "LOW" });
     expect(seen[0]?.body.generationConfig.temperature).toBeUndefined();

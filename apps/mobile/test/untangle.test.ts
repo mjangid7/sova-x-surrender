@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { engine, forYou } from "@surrender/shared/engine";
+import { engine, forYou } from "@sova/shared/engine";
 import { AnswerCache, untangleAsk } from "../src/learn/ai-cache";
 import { read } from "../src/learn/insight";
 import { kindInfo, kinds, untangle, untangleQuestions } from "../src/learn/untangle";

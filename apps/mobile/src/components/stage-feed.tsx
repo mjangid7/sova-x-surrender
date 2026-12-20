@@ -1,10 +1,10 @@
 import { router } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { stages, type Guide, type Question, type Stage } from "@surrender/shared/engine";
+import { stages, type Guide, type Question, type Stage } from "@sova/shared/engine";
 import { Icon } from "@/components/icons";
 import { Kicker, RowCard, Scene } from "@/components/kit";
 import { fromEngine, storyMinutes } from "@/learn/stories";
-import type { Story as EngineStory } from "@surrender/shared/engine";
+import type { Story as EngineStory } from "@sova/shared/engine";
 import { stageInfo, type Look } from "@/lib/look";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";

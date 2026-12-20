@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { expectationAreas, format, type Messages } from "@surrender/shared";
+import { expectationAreas, format, type Messages } from "@sova/shared";
 import { config } from "@/lib/config";
 import { t } from "@/lib/i18n";
 

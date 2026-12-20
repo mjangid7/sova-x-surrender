@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { engine, forYou } from "@surrender/shared/engine";
+import { engine, forYou } from "@sova/shared/engine";
 import { growthLesson } from "../src/learn/growth";
 import { needInfo, needs, needStarters, plan, read, type Signal } from "../src/learn/insight";
 

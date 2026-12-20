@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ageOn } from "@surrender/shared";
+import { ageOn } from "@sova/shared";
 import {
   bandOf,
   clampAge,
@@ -9,7 +9,7 @@ import {
   MIN_AGE,
   situationStage,
   type Situation,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { GenderChoices, toGender, type GenderAnswer } from "@/components/gender-choices";
 import { Icon } from "@/components/icons";
 import { Kicker } from "@/components/kit";

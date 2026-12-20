@@ -1,5 +1,5 @@
 import type { Href } from "expo-router";
-import type { Situation } from "@surrender/shared/engine";
+import type { Situation } from "@sova/shared/engine";
 
 /**
  * Monthly check-ups: a few quick questions written for each situation, plus two every

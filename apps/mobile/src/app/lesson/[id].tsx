@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { format, lessonSections } from "@surrender/shared";
+import { format, lessonSections } from "@sova/shared";
 import {
   Body,
   Button,

@@ -8,7 +8,7 @@ import {
   type Stage,
   type Story as EngineStory,
   type Topic,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { at } from "../lib/at";
 
 /**

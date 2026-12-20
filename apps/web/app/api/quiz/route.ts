@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { quizAnswers, summariseQuiz } from "@surrender/shared";
+import { quizAnswers, summariseQuiz } from "@sova/shared";
 import { randomCode } from "@/lib/codes";
 import { RESULT_COOKIE, YEAR, cookieOptions } from "@/lib/cookies";
 import { store } from "@/lib/store";

@@ -1,5 +1,5 @@
-import type { ChatMessage, MemberContext, MemoryRow, Stage } from "@surrender/ai";
-import { expectationAreas, type Locale } from "@surrender/shared";
+import type { ChatMessage, MemberContext, MemoryRow, Stage } from "@sova/ai";
+import { expectationAreas, type Locale } from "@sova/shared";
 import type { Envelope } from "../crypto";
 import type { TransactionSql } from "../db";
 

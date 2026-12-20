@@ -1,6 +1,6 @@
 /**
  * Indian mobile numbers. Login is by phone, one account per number
- * (docs/implementation/02-architecture.md).
+ * (docs/prd-and-roadmap.md).
  */
 
 /** Returns the number in E.164 form (+91XXXXXXXXXX), or null if it is not an Indian mobile. */

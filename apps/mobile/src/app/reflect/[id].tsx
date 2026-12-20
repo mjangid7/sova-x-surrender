@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { engineQuestion, type Question } from "@surrender/shared/engine";
+import { engineQuestion, type Question } from "@sova/shared/engine";
 import { useCelebrate } from "@/components/celebrate";
 import { Icon } from "@/components/icons";
 import { Pill, Serif, VoiceAnswer } from "@/components/kit";
@@ -138,7 +138,7 @@ export default function Reflect() {
           variant="quiet"
           icon="letter"
           onPress={() =>
-            void shareText(`${question.text}\n\n(A question from Surrender)`).then((r) => {
+            void shareText(`${question.text}\n\n(A question from SOVA)`).then((r) => {
               if (r === "copied") toast("Copied. Paste it in your chat.");
             })
           }

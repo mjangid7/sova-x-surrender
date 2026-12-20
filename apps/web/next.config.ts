@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   reactStrictMode: true,
-  transpilePackages: ["@surrender/shared", "@surrender/ui"],
+  transpilePackages: ["@sova/shared", "@sova/ui"],
   // The app's web build lives in public/app (scripts/copy-app.mjs). It is a single-page
   // app, so any /app path that isn't a file gets its index.html and the app routes it.
   async rewrites() {

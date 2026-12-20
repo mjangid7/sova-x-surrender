@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
-import { hash, type Story, type Topic } from "@surrender/shared/engine";
+import { hash, type Story, type Topic } from "@sova/shared/engine";
 import { useAgentMember } from "@/components/agent-sync";
 import { useCelebrate } from "@/components/celebrate";
 import { Icon } from "@/components/icons";

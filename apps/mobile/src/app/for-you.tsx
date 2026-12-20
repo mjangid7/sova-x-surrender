@@ -140,7 +140,7 @@ export default function ForYou() {
                         color: colors.textSecondary,
                       }}
                     >
-                      {`Surrender · ${n.time}`}
+                      {`SOVA · ${n.time}`}
                     </Text>
                     <Text style={{ fontFamily: font.body, fontSize: 14, color: colors.text }}>
                       {n.text}

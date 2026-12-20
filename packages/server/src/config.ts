@@ -6,21 +6,23 @@ import {
   type BatchRunner,
   type LanguageModel,
   type ThinkingLevel,
-} from "@surrender/ai";
+} from "@sova/ai";
 import type { Logger } from "./log";
 
 export type Env = (name: string) => string | undefined;
 
 /**
  * Server configuration from environment variables. Every account-dependent setting has a
- * local default so the functions run without keys; staging and production (SURRENDER_ENV,
+ * local default so the functions run without keys; staging and production (SOVA_ENV,
  * set by the deploy workflow) refuse to start without them, so a deployed function never
  * runs on the local keys.
  */
 export function loadConfig(env: Env) {
-  const environment = (env("SURRENDER_ENV") || "local") as "local" | "staging" | "production";
+  // SURRENDER_ENV is the pre-rebrand name, accepted until deployed secrets are renamed.
+  const environment = (env("SOVA_ENV") || env("SURRENDER_ENV") || "local") as
+    "local" | "staging" | "production";
   if (!["local", "staging", "production"].includes(environment))
-    throw new Error(`SURRENDER_ENV must be local, staging or production, not "${environment}"`);
+    throw new Error(`SOVA_ENV must be local, staging or production, not "${environment}"`);
   const production = environment === "production";
   const deployed = environment !== "local";
   const required = (name: string, fallback: string) => {
@@ -71,7 +73,7 @@ export function loadConfig(env: Env) {
     aiRoutes: routesFrom(env("AI_ROUTES")),
     /** Free members' coach messages a day; 5 keeps the free tier inside the cost plan. */
     coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || 5),
-    /** The higher limit for both partners on the couple plan (docs/02-business-model.md). */
+    /** The higher limit for both partners on the couple plan (docs/prd-and-roadmap.md). */
     coachPlanDailyLimit: Number(env("COACH_PLAN_DAILY_LIMIT") || 60),
     /** The website, for partner invitation links. */
     siteUrl: required("SITE_URL", "http://localhost:3000"),

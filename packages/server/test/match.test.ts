@@ -2,7 +2,7 @@
  * The `match` function on a real database, acting through match_service, and the weekly
  * matching job. Skipped unless TEST_DATABASE_URL points at a superuser connection.
  */
-import { FakeModel, type JsonRequest } from "@surrender/ai";
+import { FakeModel, type JsonRequest } from "@sova/ai";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {

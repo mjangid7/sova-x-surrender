@@ -1,4 +1,4 @@
-import type { Topic } from "@surrender/shared/engine";
+import type { Topic } from "@sova/shared/engine";
 import type { IconName } from "@/components/icons";
 
 /**

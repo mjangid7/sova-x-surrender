@@ -6,8 +6,8 @@ import {
   type BatchRunner,
   type LanguageModel,
   type Stage,
-} from "@surrender/ai";
-import { messages as translations } from "@surrender/shared";
+} from "@sova/ai";
+import { messages as translations } from "@sova/shared";
 import type { Envelope } from "../crypto";
 import { asMember, type Sql } from "../db";
 import { corsHeaders, errors, json, routePath } from "../http";

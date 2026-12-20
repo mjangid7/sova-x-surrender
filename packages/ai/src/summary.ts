@@ -13,7 +13,7 @@ const summaryResult = z.object({ summary: z.string().min(1).max(1500) });
 
 /**
  * Folds messages that have left the recent window into the running summary, so long
- * conversations stay cheap (docs/implementation/04-ai-system.md, "Memory").
+ * conversations stay cheap (docs/prd-and-roadmap.md, "Memory").
  */
 export async function summariseConversation(
   model: LanguageModel,

@@ -30,7 +30,7 @@ done
 EXPO_PORT="${EXPO_PORT:-8081}"
 AGENT_PORT="${AGENT_PORT:-8787}"
 FUNCTIONS_PORT="${FUNCTIONS_PORT:-54320}"
-LOG_DIR="${TMPDIR:-/tmp}/surrender-dev"
+LOG_DIR="${TMPDIR:-/tmp}/sova-dev"
 mkdir -p "$LOG_DIR"
 FUNCTIONS_ENV="$ROOT/supabase/functions/.env"
 DB_CONTAINER="supabase_db_$(basename "$ROOT")"
@@ -152,7 +152,7 @@ RUN_SECRET="$AGENT_SECRET"
   export SUPABASE_DB_URL="$(status_value DB_URL)"
   export SUPABASE_SERVICE_ROLE_KEY="$(status_value SERVICE_ROLE_KEY)"
   export AGENT_URL="http://127.0.0.1:$AGENT_PORT" AGENT_SECRET="$RUN_SECRET"
-  export FUNCTIONS_PORT SURRENDER_ENV=""
+  export FUNCTIONS_PORT SOVA_ENV=""
   exec packages/ai/node_modules/.bin/tsx packages/server/dev/serve.ts
 ) >"$LOG_DIR/functions.log" 2>&1 &
 PIDS+=($!)
@@ -163,7 +163,7 @@ free_port "$AGENT_PORT"
 say "Starting the coach agent on :${AGENT_PORT}…"
 # Locally the agent takes calls without a secret, so it answers both the backend and any
 # app screen that still calls it directly (a phone on your Wi-Fi). Production always sets one.
-AGENT_PORT="$AGENT_PORT" AGENT_SECRET="" pnpm --filter @surrender/ai agent >"$LOG_DIR/agent.log" 2>&1 &
+AGENT_PORT="$AGENT_PORT" AGENT_SECRET="" pnpm --filter @sova/ai agent >"$LOG_DIR/agent.log" 2>&1 &
 PIDS+=($!)
 disown $! 2>/dev/null || true # no "Terminated" lines on Ctrl+C
 wait_for "http://127.0.0.1:$AGENT_PORT/health" "The coach agent" 60

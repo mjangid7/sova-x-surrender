@@ -1,4 +1,4 @@
-import { hash, type Topic } from "@surrender/shared/engine";
+import { hash, type Topic } from "@sova/shared/engine";
 
 /**
  * The help loop: what the member tells us becomes signals, signals become needs, and needs

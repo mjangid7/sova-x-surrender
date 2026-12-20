@@ -41,7 +41,7 @@ export function coachRequest(input: CoachInput) {
 }
 
 /**
- * Streams a coach reply (docs/implementation/02-architecture.md, "How a coach message
+ * Streams a coach reply (docs/prd-and-roadmap.md, "How a coach message
  * flows"). The safety check runs first and decides whether the model is called at all.
  */
 export async function coachReply(

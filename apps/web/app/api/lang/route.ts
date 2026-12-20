@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { isLocale } from "@surrender/shared";
+import { isLocale } from "@sova/shared";
 import { YEAR, cookieOptions } from "@/lib/cookies";
 import { LANG_COOKIE } from "@/lib/i18n";
 

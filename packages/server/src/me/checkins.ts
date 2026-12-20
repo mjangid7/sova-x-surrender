@@ -1,4 +1,4 @@
-import { checkinReply, coachModelFor, type Mood } from "@surrender/ai";
+import { checkinReply, coachModelFor, type Mood } from "@sova/ai";
 import { z } from "zod";
 import { asMember } from "../db";
 import { localDay, streak } from "../days";
@@ -16,7 +16,7 @@ export const checkinInput = z.object({
 
 /**
  * POST /me/checkins: today's check-in and the coach's two or three sentence reply
- * (docs/07-ai-coach-framework.md, "The daily check-in"). One per member per day, in the
+ * (docs/prd-and-roadmap.md, "The daily check-in"). One per member per day, in the
  * member's own time zone.
  */
 export async function postCheckin(

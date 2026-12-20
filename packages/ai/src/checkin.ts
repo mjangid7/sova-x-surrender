@@ -22,7 +22,7 @@ The member has just answered two questions: how they are today, and what is on t
 If what is on their mind involves a partner, end by offering two choices in one sentence: think it through privately here, or open it as a topic with their partner. They decide.`;
 
 /**
- * The coach's short reply to a daily check-in (docs/07-ai-coach-framework.md, "The daily
+ * The coach's short reply to a daily check-in (docs/prd-and-roadmap.md, "The daily
  * check-in"). Same safety rules as a coach message.
  */
 export async function checkinReply(

@@ -40,12 +40,14 @@ export function readConfig(env: Record<string, string | undefined> = process.env
   const siteUrl = (env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
   // The in-memory store switch is for `docker compose` on a laptop only. It turns off the
   // production checks, so it is refused anywhere that looks deployed.
-  const memoryStore = env.SURRENDER_ALLOW_MEMORY_STORE === "1";
+  // SURRENDER_ALLOW_MEMORY_STORE is the pre-rebrand name, accepted as a deprecated alias.
+  const memoryStore =
+    env.SOVA_ALLOW_MEMORY_STORE === "1" || env.SURRENDER_ALLOW_MEMORY_STORE === "1";
   if (memoryStore) {
     const host = HOSTED.find((name) => env[name]);
     if (host || !isLocalUrl(siteUrl))
       throw new Error(
-        `SURRENDER_ALLOW_MEMORY_STORE is for local testing only and is refused here (${
+        `SOVA_ALLOW_MEMORY_STORE is for local testing only and is refused here (${
           host ? `${host} is set` : `SITE_URL is ${siteUrl}`
         })`,
       );

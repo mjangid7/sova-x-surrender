@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { t } from "@/lib/i18n";
 import { store } from "@/lib/store";
 import { RememberInvite } from "./RememberInvite";

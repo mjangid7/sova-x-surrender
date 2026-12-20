@@ -29,8 +29,8 @@ import { initialMemberState, sanitizeMemberState, type MemberState } from "./sta
  * Storage keys keep their pre-rebrand names so existing installs migrate in place;
  * renaming them is the deferred storage-key sweep (audit PR F).
  */
-const KEY = "surrender.preview.v1";
-const META_KEY = "surrender.preview.sync.v1";
+const KEY = "sova.member.v1";
+const META_KEY = "sova.member.sync.v1";
 /** Wait this long after the last change before sending, so a burst of taps is one save. */
 const SEND_AFTER_MS = 2500;
 

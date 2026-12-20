@@ -58,7 +58,7 @@ function RootLayout() {
     <LookProvider>
       <AgentSync />
       <PushSetup />
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <View style={{ flex: 1, backgroundColor: colors.ground }}>
         <View style={webFrame}>
           <CelebrateProvider>

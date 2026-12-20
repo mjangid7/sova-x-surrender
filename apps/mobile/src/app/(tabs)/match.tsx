@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Linking, View } from "react-native";
-import { format, type Messages } from "@surrender/shared";
+import { format, type Messages } from "@sova/shared";
 import { Body, Button, Card, ErrorText, Heading, Screen, Small, Title } from "@/components/ui";
 import { useMatchApi, type MatchCheck, type MatchStatus, type Suggestion } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";

@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { SiteStore } from "./types";
-import type { QuizSummary } from "@surrender/shared";
+import type { QuizSummary } from "@sova/shared";
 
 /** The website's store on Supabase, using the service role from server code only. */
 export class SupabaseStore implements SiteStore {
