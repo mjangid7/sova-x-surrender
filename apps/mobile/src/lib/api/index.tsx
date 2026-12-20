@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { config } from "../config";
+import { assertDevFallbackAllowed, config } from "../config";
 import { supabase, useAuth } from "../auth";
 import { storage } from "../storage";
 import { LocalApi } from "./local";
@@ -25,6 +25,7 @@ export function useApi(): MeApi | null {
   return useMemo(() => {
     if (!userId) return null;
     if (supabase && config.supabase) return new RemoteApi(supabase, config.supabase.url);
+    assertDevFallbackAllowed(config, "The local Me API (scripted coach)");
     return new LocalApi(storage, userId);
   }, [userId]);
 }
@@ -36,6 +37,7 @@ export function useUsApi(): UsApi | null {
   return useMemo(() => {
     if (!userId) return null;
     if (supabase && config.supabase) return new RemoteUsApi(supabase, config.supabase.url);
+    assertDevFallbackAllowed(config, "The local Us API (scripted mediator)");
     return new LocalUsApi(storage, userId);
   }, [userId]);
 }
@@ -47,6 +49,7 @@ export function useMatchApi(): MatchApi | null {
   return useMemo(() => {
     if (!userId || !config.matchEnabled) return null;
     if (supabase && config.supabase) return new RemoteMatchApi(supabase, config.supabase.url);
+    assertDevFallbackAllowed(config, "The local Match API");
     return new LocalMatchApi(storage, userId, new LocalApi(storage, userId));
   }, [userId]);
 }

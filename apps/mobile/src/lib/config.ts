@@ -23,6 +23,19 @@ export interface AppConfig {
 
 const STORE_ENVS = new Set(["staging", "production"]);
 
+/**
+ * Second lock for every development fallback (local APIs with the scripted coach/mediator,
+ * direct agent calls): selection must check the environment explicitly, never just the
+ * absence of Supabase values. Store builds fail closed instead of running fake behaviour.
+ */
+export function assertDevFallbackAllowed(
+  cfg: Pick<AppConfig, "appEnv" | "devLoginAllowed">,
+  what: string,
+): void {
+  if (!cfg.devLoginAllowed)
+    throw new Error(`${what} is a development fallback and is off in a ${cfg.appEnv} build`);
+}
+
 export function readConfig(env: Record<string, string | undefined>): AppConfig {
   const url = env.EXPO_PUBLIC_SUPABASE_URL;
   const anonKey = env.EXPO_PUBLIC_SUPABASE_ANON_KEY;

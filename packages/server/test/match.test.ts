@@ -78,6 +78,7 @@ describe.skipIf(!url)("the match function on the database", () => {
       provider: devVerification,
       enabled,
       devVerification: true,
+      environment: "local",
       siteUrl: "https://example.test",
     });
 

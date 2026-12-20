@@ -9,7 +9,8 @@ import {
   streak,
 } from "../src";
 import { expectationsSummary } from "../src/me/context";
-import { loadConfig } from "../src/config";
+import { createModel, loadConfig, type Config } from "../src/config";
+import { createMatchHandler, devVerification, type MatchDeps } from "../src/match";
 import { reportingLogger } from "../src/log";
 
 describe("envelope", () => {
@@ -126,5 +127,33 @@ describe("reportingLogger", () => {
     log("me_error", { route: "GET /history" }, new TypeError("bad"));
     expect(lines).toEqual(["ai_call", "me_error"]);
     expect(reports).toEqual([{ name: "TypeError", event: "me_error" }]);
+  });
+});
+
+describe("development fallbacks refuse deployed environments", () => {
+  const matchDeps = (environment: MatchDeps["environment"]): MatchDeps =>
+    ({
+      provider: devVerification,
+      enabled: true,
+      devVerification: true,
+      environment,
+    }) as MatchDeps;
+
+  it("refuses Match development verification at boot in staging and production", () => {
+    expect(() => createMatchHandler(matchDeps("production"))).toThrow(/refused in production/);
+    expect(() => createMatchHandler(matchDeps("staging"))).toThrow(/refused in staging/);
+    expect(() => createMatchHandler(matchDeps("local"))).not.toThrow();
+  });
+
+  it("refuses the scripted model when deployed without a Claude key", () => {
+    const deployed = {
+      environment: "production",
+      deployed: true,
+      anthropicKey: undefined,
+      geminiKey: undefined,
+    } as Config;
+    expect(() => createModel(deployed, () => undefined)).toThrow(/ANTHROPIC_API_KEY is required/);
+    const local = { ...deployed, environment: "local", deployed: false } as Config;
+    expect(createModel(local, () => undefined).model).toBeDefined();
   });
 });

@@ -32,8 +32,10 @@ export interface MatchDeps {
   provider: VerificationProvider;
   /** Match stays off until Gate 3 (docs/04-product-scope-and-roadmap.md). */
   enabled: boolean;
-  /** Allows POST /verification/dev-complete. Never in production. */
+  /** Allows POST /verification/dev-complete. Local only; refused at boot elsewhere. */
   devVerification: boolean;
+  /** Deployment environment; anything but "local" refuses development verification. */
+  environment: "local" | "staging" | "production";
   siteUrl: string;
 }
 
@@ -603,6 +605,15 @@ async function familyView(deps: MatchDeps, link: string) {
  * match_service, which cannot read private or shared data.
  */
 export function createMatchHandler(deps: MatchDeps): (request: Request) => Promise<Response> {
+  // Boot-time refusal, not convention: development verification (completable from the app,
+  // no licensed provider) must never run in a deployed environment.
+  if (
+    deps.environment !== "local" &&
+    (deps.devVerification || deps.provider.name === "development")
+  )
+    throw new Error(
+      `Development verification is refused in ${deps.environment}; configure the licensed ID provider`,
+    );
   return async (request) => {
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
     if (!deps.enabled) return json({ error: "match_disabled" }, 404);
