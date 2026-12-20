@@ -1,4 +1,4 @@
-import { messages as translations } from "@sova/shared";
+import { CONSENT_VERSION, messages as translations } from "@sova/shared";
 import { z } from "zod";
 import { asMember, type TransactionSql } from "../db";
 import { errors, json } from "../http";
@@ -279,6 +279,12 @@ export async function setCompareConsent(deps: UsDeps, memberId: string, agree: b
     else
       await tx`delete from shared.expectation_shares
                 where space_id = ${space.id} and member_id = ${memberId}`;
+    // The ledger is the consent record; expectation_shares stays the
+    // enforcement row the comparison function checks. Same transaction, so
+    // the two never disagree.
+    await tx`select core.record_consent(
+      'expectations_compare', ${agree ? "granted" : "revoked"}, ${CONSENT_VERSION},
+      'us_compare', 'partner', ${space.id}::uuid)`;
     return true;
   });
   return ok ? json({ agreed: agree }) : errors.notFound();

@@ -19,6 +19,7 @@ export const keys = {
   threads: ["threads"],
   thread: (id: string) => ["thread", id],
   memory: ["memory"],
+  consent: ["consent"],
   safetyNotes: ["safety-notes"],
   reflections: ["reflections"],
 } as const;
@@ -74,6 +75,15 @@ export function useThreads() {
   return useQuery({
     queryKey: keys.threads,
     queryFn: () => need(api).getThreads(),
+    enabled: !!api,
+  });
+}
+
+export function useConsent() {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.consent,
+    queryFn: () => need(api).getConsent(),
     enabled: !!api,
   });
 }

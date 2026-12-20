@@ -398,6 +398,51 @@ export const en = {
       confirmTitle: "Confirm it is you",
       confirmBody: "We sent a code to {phone}.",
       deleted: "Your account has been deleted.",
+      consentTitle: "Sharing and consent",
+      consentHint:
+        "Everything here starts off. Turning one on shares only what it says, and you can turn it off any time. Turning it off stops future sharing; it cannot unsend something already seen.",
+      consentLoading: "Loading your sharing choices…",
+      consentError:
+        "We couldn't load your sharing choices, so nothing is shown as on. Check your connection and try again.",
+      consentRetry: "Try again",
+      consentScopes: {
+        checkin_visibility: {
+          label: "Check-in visibility",
+          detail:
+            "Your partner can see that you checked in and your mood. Your words stay private.",
+        },
+        cycle_empathy_cues: {
+          label: "Cycle care cues",
+          detail: "Your partner sees a gentle care suggestion. Never your dates or symptoms.",
+        },
+        partner_coach_cues: {
+          label: "Partner coach cues",
+          detail: "Your partner's coach may use a general cue from you, never your private words.",
+        },
+        expectations_profile_share: {
+          label: "Expectations profile",
+          detail: "Your partner can see your expectations profile summary.",
+        },
+      },
+      consentContextualTitle: "Shared in context",
+      consentContextualHint:
+        "These are agreed where they happen — comparing expectations, photo reveal, or a family link. You can stop them here.",
+      consentOn: "On",
+      consentOff: "Off",
+      consentHistoryTitle: "Recent consent history",
+      consentHistoryEmpty: "No consent decisions recorded yet.",
+      consentGranted: "Granted",
+      consentRevoked: "Revoked",
+      consentScopeNames: {
+        privacy_terms: "Privacy policy and terms",
+        checkin_visibility: "Check-in visibility",
+        cycle_empathy_cues: "Cycle care cues",
+        partner_coach_cues: "Partner coach cues",
+        expectations_profile_share: "Expectations profile",
+        expectations_compare: "Comparing expectations",
+        photo_reveal: "Photo reveal",
+        family_share_link: "Family share link",
+      },
       legalTitle: "Privacy and complaints",
       privacy: "Privacy policy",
       terms: "Terms of use",

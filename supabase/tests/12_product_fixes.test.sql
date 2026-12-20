@@ -26,7 +26,7 @@ select ok(
 
 -- Profiles: members write the columns the app sets, and nothing that flags or stages them.
 select ok(has_column_privilege('authenticated', 'core.profiles', 'display_name', 'update'), 'members change their name');
-select ok(has_column_privilege('authenticated', 'core.profiles', 'consent_at', 'insert'), 'members record consent');
+select ok(not has_column_privilege('authenticated', 'core.profiles', 'consent_at', 'insert'), 'consent is recorded in the ledger by the server, not written by members');
 select ok(not has_column_privilege('authenticated', 'core.profiles', 'under_review', 'update'), 'members cannot clear their flag');
 select ok(not has_column_privilege('authenticated', 'core.profiles', 'under_review', 'insert'), 'members cannot set their flag');
 select ok(not has_column_privilege('authenticated', 'core.profiles', 'stage', 'update'), 'members cannot set their stage directly');

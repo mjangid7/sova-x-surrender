@@ -173,11 +173,12 @@ pgTAP cannot run on the dev VM (no Docker); it runs in the CI database job
    are mostly FOR ALL; today's grants stop the app deleting shared rows etc.
    One future `grant update` arms the policy. Split per command when touching
    these tables; authorship/consent inserts are now pinned regardless.
-4. **Consent columns client-writable.** Authenticated insert/update on
-   profiles includes `consent_at/consent_version`; a member can fabricate
-   consent timestamps. The consent ledger (issue #6) supersedes this; drop
-   the columns from the grant when the ledger lands and onboarding writes
-   through the server.
+4. **Consent columns client-writable — fixed in issue #6.** The consent
+   ledger (`core.consent_ledger`, append-only, owner-read, service roles have
+   no direct access) supersedes `profiles.consent_at/consent_version`:
+   existing values were seeded into the ledger, the columns were removed
+   from the authenticated grant, and onboarding records through the server.
+   The columns remain as the seed source until a later migration drops them.
 5. **Status-blind reads.** Closed-space shared rows and post-block match
    messages remain readable by their members (history access; agreements
    explicitly intended). Revisit if product decides otherwise.
