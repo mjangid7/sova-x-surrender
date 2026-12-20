@@ -200,7 +200,7 @@ export default function TopicScreen() {
                   onPress={() =>
                     router.push({
                       pathname: "/us/agreement/new",
-                      params: { title: topic.title },
+                      params: { title: topic.title, topicId: topic.id },
                     })
                   }
                 />

@@ -156,7 +156,7 @@ export class RemoteUsApi implements UsApi {
   async setTopicStatus(id: string, action: "resume" | "close") {
     await this.must(`/topics/${id}/${action}`, "POST");
   }
-  createAgreement(input: { title: string; body: string; reviewInDays: number }) {
+  createAgreement(input: { title: string; body: string; reviewInDays: number; topicId?: string }) {
     return this.result<Agreement>("/agreements", "POST", input);
   }
   agreementAction(id: string, action: "accept" | "decline" | "end") {

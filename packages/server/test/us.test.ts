@@ -286,6 +286,37 @@ describe.skipIf(!url)("the us function on the database", () => {
     expect(second.status).toBe(402);
   });
 
+  it("lets a couple at step 4 write the agreement themselves, linked to the topic", async () => {
+    const { a, b, call } = await couple(mediatorModel(false));
+    const open = await events(
+      await call(a, "POST", "/topics", { title: "Chores", message: "I do most of it." }),
+    );
+    const topicId = open.find((e) => e.event === "topic")?.data.topicId as string;
+    await events(await call(b, "POST", `/topics/${topicId}/messages`, { message: "I work late." }));
+    for (let i = 0; i < 2; i++) {
+      await events(await call(a, "POST", `/topics/${topicId}/messages`, { message: "Hmm." }));
+      await events(await call(b, "POST", `/topics/${topicId}/messages`, { message: "Not sure." }));
+    }
+    const res = await call(b, "POST", "/agreements", {
+      title: "Chores",
+      body: "Ravi does dishes on weekdays; Asha does laundry.",
+      topicId,
+    });
+    expect(res.status).toBe(201);
+    const draft = await res.json();
+    expect(draft.topicId).toBe(topicId);
+    expect(await (await call(a, "GET", `/topics/${topicId}`)).json()).toMatchObject({
+      step: 5,
+      agreementId: draft.id,
+    });
+    // A second write-up of the same topic is refused while the first is waiting.
+    expect((await call(a, "POST", "/agreements", { title: "x", body: "y", topicId })).status).toBe(
+      409,
+    );
+    await call(a, "POST", `/agreements/${draft.id}/accept`);
+    expect((await (await call(a, "GET", `/topics/${topicId}`)).json()).status).toBe("agreed");
+  });
+
   it("keeps going at step 4 until the couple settles on one option", async () => {
     const { a, b, call } = await couple(mediatorModel(false));
     const open = await events(

@@ -32,6 +32,7 @@ import { useI18n } from "@/lib/i18n";
 import { keys } from "@/lib/queries";
 import { storage } from "@/lib/storage";
 import { PENDING_INVITE } from "@/lib/invite";
+import { useAuth } from "@/lib/auth";
 
 const STEPS = 5;
 /** Bump when the privacy promise or terms change, so members can be asked again. */
@@ -41,7 +42,8 @@ const CONSENT_VERSION = "2026-11";
  * Onboarding in five screens: name, gender, date of birth (under-18s are refused),
  * relationship status and language, then the privacy promise and consent
  * (01-product-plan.md). Gender, age and status together pick the lessons, questions and
- * coach tips (learn/personal.ts); gender stays on this device.
+ * coach tips (learn/personal.ts). Gender is kept with the profile, so the coach and
+ * lessons can use it.
  */
 export default function Onboarding() {
   const { m, locale, setLocale } = useI18n();
@@ -60,6 +62,7 @@ export default function Onboarding() {
   const [error, setError] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
   const [busy, setBusy] = useState(false);
+  const { service } = useAuth();
 
   const birthDate = parseBirthDate(dob);
 
@@ -116,6 +119,11 @@ export default function Onboarding() {
       <Screen>
         <Title>{m.brand}</Title>
         <Body>{t.underAge}</Body>
+        <Button
+          label={m.app.signOut}
+          variant="quiet"
+          onPress={() => void service.signOut().then(() => router.replace("/welcome"))}
+        />
       </Screen>
     );
   }

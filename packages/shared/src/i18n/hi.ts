@@ -173,7 +173,10 @@ export const hi: Messages = {
       "Join karne ke liye invitation Surrender app mein kholo. Aap topics, agreements aur notes share karoge; aapka private coach private hi rahega.",
     openInBrowser: "Ya browser mein aage badho",
     openApp: "App mein kholo",
-    noApp: "Abhi app nahi hai? Waitlist join karo, app ready hote hi hum aapko batayenge.",
+    noApp:
+      "App nahi hai? Browser mein hi aage badho: jo bhi share karte ho woh wahan chalta hai, aur app baad mein install kar sakte ho.",
+    getAndroid: "Android ke liye app lo",
+    getIos: "iPhone ke liye app lo",
   },
   dashboard: {
     title: "Gate 1 dashboard",

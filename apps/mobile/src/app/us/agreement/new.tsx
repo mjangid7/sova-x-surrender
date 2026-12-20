@@ -19,7 +19,7 @@ export default function NewAgreement() {
   const api = useUsApi();
   const queryClient = useQueryClient();
   // A topic can hand over its title when the couple writes the agreement themselves.
-  const params = useLocalSearchParams<{ title?: string }>();
+  const params = useLocalSearchParams<{ title?: string; topicId?: string }>();
   const [title, setTitle] = useState(
     typeof params.title === "string" ? params.title.slice(0, 120) : "",
   );
@@ -35,6 +35,7 @@ export default function NewAgreement() {
       title: title.trim(),
       body: body.trim(),
       reviewInDays: days,
+      ...(typeof params.topicId === "string" ? { topicId: params.topicId } : {}),
     });
     setBusy(false);
     if (!result.ok) return setError(usErrorText(m, result.error));

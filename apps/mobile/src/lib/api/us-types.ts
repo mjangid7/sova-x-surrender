@@ -177,6 +177,8 @@ export interface UsApi {
     title: string;
     body: string;
     reviewInDays: number;
+    /** The mediated topic this agreement writes up, at step 4. */
+    topicId?: string;
   }): Promise<Result<Agreement>>;
   agreementAction(
     id: string,

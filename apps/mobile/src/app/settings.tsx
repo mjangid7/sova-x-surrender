@@ -92,7 +92,7 @@ export default function Settings() {
         <Body>{`${describe(life.me, situationInfo[life.situation].label)}${life.kids ? ", has children" : ""}`}</Body>
         <Body
           muted
-        >{`${life.gender ? "Your gender, age" : "Your age"} and where you are pick your lessons, stories, questions, check-ups and coach tips.${life.gender ? "" : " Add your gender for lessons written for men or for women."} Gender stays on this device.`}</Body>
+        >{`${life.gender ? "Your gender, age" : "Your age"} and where you are pick your lessons, stories, questions, check-ups and coach tips.${life.gender ? "" : " Add your gender for lessons written for men or for women."} Only you and your coach use it.`}</Body>
         <Button label="My growth lessons" variant="quiet" onPress={() => router.push("/growth")} />
         <Button label="My check-up" variant="quiet" onPress={() => router.push("/checkup")} />
       </Card>

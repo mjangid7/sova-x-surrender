@@ -173,7 +173,10 @@ export const en = {
       "Open the invitation in the Surrender app to join. You'll share topics, agreements and notes; your private coach stays private.",
     openInBrowser: "Or continue in your browser",
     openApp: "Open in the app",
-    noApp: "Don't have the app yet? Join the waitlist and we'll let you know when it's ready.",
+    noApp:
+      "Don't have the app? Continue in your browser: everything you share works there, and you can install the app later.",
+    getAndroid: "Get the app for Android",
+    getIos: "Get the app for iPhone",
   },
   dashboard: {
     title: "Gate 1 dashboard",
