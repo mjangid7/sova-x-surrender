@@ -1,17 +1,17 @@
 import { Text, View } from "react-native";
 import { Card, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import { milestones } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Heatmap, PreviewScreen, forgivingStreak } from "@/preview/ui";
+import { milestones } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Heatmap, ToolScreen, forgivingStreak } from "@/components/tool-screen";
 
 /** Quiet milestones and a year of practice (Daily Quotes' 365-day ladder, Virtus' heatmap). */
 export default function Milestones() {
-  const { state } = usePreview();
+  const { state } = useMember();
   const streak = forgivingStreak(state.practiceDays).days;
   const total = state.practiceDays.length;
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Milestones"
       who="private"
       intro={`${total} days of practice in all · ${streak}-day streak now`}
@@ -41,6 +41,6 @@ export default function Milestones() {
       })}
       <Heading>Your year</Heading>
       <Heatmap days={state.practiceDays} weeks={22} />
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

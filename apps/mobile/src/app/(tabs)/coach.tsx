@@ -40,7 +40,7 @@ import { useLifeStage } from "@/lib/stage";
 import { useI18n } from "@/lib/i18n";
 import { useLessonProgress, useLessons } from "@/lib/queries";
 import { colors, font, space } from "@/lib/theme";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 import { at } from "@/lib/at";
 
 type Mode = "learn" | "talk" | "practise";
@@ -83,7 +83,7 @@ export default function Coach() {
 }
 
 function Learn() {
-  const { state } = usePreview();
+  const { state } = useMember();
   const { width } = useWindowDimensions();
   const cardW = Math.min(width, 640) - space.lg * 2;
   const read = new Set(state.storiesRead);
@@ -390,37 +390,6 @@ function TalkEmpty({ ask }: { ask(text: string): void }) {
 
 const tools: { id: string; icon: IconName; label: string; href: Href; color: string }[] = [
   { id: "calm", icon: "wind", label: "Calm down", href: "/coach/calm", color: colors.jade },
-  {
-    id: "clarity",
-    icon: "compass",
-    label: "What can I control?",
-    href: "/coach/clarity",
-    color: colors.gold,
-  },
-  { id: "reply", icon: "chat", label: "Help me reply", href: "/coach/reply", color: colors.rose },
-  { id: "vent", icon: "mic", label: "Talk it out", href: "/coach/vent", color: colors.sky },
-  {
-    id: "second",
-    icon: "scale",
-    label: "Second opinion",
-    href: "/coach/second-opinion",
-    color: colors.gold,
-  },
-  {
-    id: "lenses",
-    icon: "quote",
-    label: "Wisdom lenses",
-    href: "/coach/lenses",
-    color: colors.jade,
-  },
-  { id: "import", icon: "photo", label: "Read a chat", href: "/coach/import", color: colors.sky },
-  {
-    id: "counsellors",
-    icon: "shield",
-    label: "Find a counsellor",
-    href: "/coach/counsellors",
-    color: colors.rose,
-  },
 ];
 
 function ToolChip(props: { icon: IconName; label: string; href: Href; color: string }) {
@@ -448,7 +417,7 @@ function ToolChip(props: { icon: IconName; label: string; href: Href; color: str
 }
 
 function PractiseList() {
-  const { state } = usePreview();
+  const { state } = useMember();
   const { me } = useLifeStage();
   const read = new Set(state.storiesRead);
   const practiced = new Set(state.practiced);

@@ -12,7 +12,7 @@ import { useInsight } from "@/learn/use-insight";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * Your plan: what the coach picked and wrote for you this week from your check-ins and
@@ -22,7 +22,7 @@ import { usePreview } from "@/preview/store";
 export default function ForYou() {
   const look = useLook();
   const { on, plan, reading, signals } = useInsight();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { toast } = useCelebrate();
 
   return (

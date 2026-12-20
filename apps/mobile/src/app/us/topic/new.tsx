@@ -7,8 +7,7 @@ import { PlanPrompt, SharedLine, usErrorText } from "@/components/us";
 import { Body, Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useUsApi, type UsError } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { config } from "@/lib/config";
-import { CoolingPanel, needsCooling } from "@/preview/topic-assist";
+import { CoolingPanel, needsCooling } from "@/components/topic-assist";
 import { useAskForNotifications } from "@/components/push-setup";
 
 /** Opening a topic: what it is about, and the opener's side (step 1). */
@@ -33,7 +32,7 @@ export default function NewTopic() {
   async function start(override?: string) {
     if (!api) return;
     const opening = (override ?? message).trim();
-    if (config.previewEnabled && override === undefined && needsCooling(opening)) {
+    if (override === undefined && needsCooling(opening)) {
       setCooling(opening);
       return;
     }

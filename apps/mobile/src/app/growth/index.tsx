@@ -7,7 +7,7 @@ import { Screen } from "@/components/ui";
 import { lessonsFor } from "@/learn/personal";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * Growth lessons. The screen looks the same for everyone; which lessons appear is decided
@@ -15,7 +15,7 @@ import { usePreview } from "@/preview/store";
  */
 export default function Growth() {
   const { me, look } = useLifeStage();
-  const { state } = usePreview();
+  const { state } = useMember();
   const [tab, setTab] = useState<"mine" | "explore">("mine");
   const picked = lessonsFor(me);
   const yours = [...picked.mine, ...picked.everyone];

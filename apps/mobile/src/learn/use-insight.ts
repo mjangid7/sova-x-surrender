@@ -3,7 +3,7 @@ import { engine, forYou } from "@surrender/shared/engine";
 import { useCheckins } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 import { rulesModel, type Plan, type Reading, type Signal } from "./insight";
 import { lessonsFor } from "./personal";
 import type { Guide, Story } from "@surrender/shared/engine";
@@ -23,7 +23,7 @@ const empty: Reading = { needs: [], mentioned: {} };
  * device with the rules model until the server model is ready; the screens don't change.
  */
 export function useInsight(): Insight {
-  const { state } = usePreview();
+  const { state } = useMember();
   const { data: checkins } = useCheckins();
   const { me, age, stage, situation, kids } = useLifeStage();
   const day = today();

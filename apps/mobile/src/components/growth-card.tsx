@@ -9,14 +9,14 @@ import { useInsight } from "@/learn/use-insight";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 import { checkupDue, results, toWork } from "@/learn/checkups";
 import { situationHelp, situationTool } from "@/lib/situation";
 
 /** Today's growth lesson as a coach tip: one line to act on, and the lesson behind it. */
 export function CoachTipCard({ compact }: { compact?: boolean }) {
   const { me, look } = useLifeStage();
-  const { state } = usePreview();
+  const { state } = useMember();
   const tip = coachTip(me, today(), state.growthTried);
   if (!tip) return null;
   const accent = look.accent;
@@ -105,7 +105,7 @@ export function Starters({ onPick }: { onPick(text: string): void }) {
 
 /** A growth lesson's question, as a card for the questions row. */
 export function AskCard({ lessonId, width }: { lessonId: string; width?: number }) {
-  const { state } = usePreview();
+  const { state } = useMember();
   const { look } = useLifeStage();
   const lesson = growthLesson(lessonId);
   if (!lesson) return null;
@@ -168,7 +168,7 @@ export function LessonRow({ lesson, tried }: { lesson: GrowthLesson; tried: bool
  */
 export function SituationCard() {
   const { situation, look } = useLifeStage();
-  const { state } = usePreview();
+  const { state } = useMember();
   const saved = state.checkups[situation];
   const due = checkupDue(saved?.at, today());
   const work = saved ? toWork(results(situation, saved.answers)) : [];

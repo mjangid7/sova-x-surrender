@@ -107,20 +107,3 @@ export function Steps({
     </View>
   );
 }
-
-/** A quiet line at the foot of screens that still show sample data. */
-export function SampleNote() {
-  return (
-    <Text
-      style={{
-        fontFamily: font.body,
-        fontSize: 12,
-        color: "#6F7A8C",
-        textAlign: "center",
-        paddingTop: space.md,
-      }}
-    >
-      Preview with sample data. It stays on this phone.
-    </Text>
-  );
-}

@@ -3,13 +3,13 @@ import { Text, View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
 import { daysBetween, today } from "@/lib/dates";
-import { EXPECTANCY, visitNotes, visitsLabel, visitsLeft } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { EXPECTANCY, visitNotes, visitsLabel, visitsLeft } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 /** Visits left (Visits Left): finite time with the people you love, a one-tap log and memories. */
 export default function Visits() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const [logging, setLogging] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [adding, setAdding] = useState(false);
@@ -28,7 +28,7 @@ export default function Visits() {
 
   const first = state.people[0];
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Visits left"
       who="private"
       intro={`A rough estimate from how often you meet and an average life of about ${EXPECTANCY} years. Not a prediction, a reminder.`}
@@ -133,6 +133,6 @@ export default function Visits() {
       <Body muted>
         Seeing them more often is the only way to change the number. Try one extra visit this month.
       </Body>
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

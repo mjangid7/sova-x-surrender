@@ -30,8 +30,7 @@
       "channel": "staging",
       "environment": "preview",
       "env": {
-        "EXPO_PUBLIC_APP_ENV": "staging",
-        "EXPO_PUBLIC_PREVIEW_FEATURES": "false"
+        "EXPO_PUBLIC_APP_ENV": "staging"
       }
     },
     "production": {
@@ -39,8 +38,7 @@
       "autoIncrement": true,
       "environment": "production",
       "env": {
-        "EXPO_PUBLIC_APP_ENV": "production",
-        "EXPO_PUBLIC_PREVIEW_FEATURES": "false"
+        "EXPO_PUBLIC_APP_ENV": "production"
       }
     }
   },

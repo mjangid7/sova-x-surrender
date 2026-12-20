@@ -14,7 +14,7 @@ import { situationHelp } from "@/lib/situation";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 const tone = [
   { color: colors.rose, label: "Needs care" },
@@ -29,7 +29,7 @@ const tone = [
  */
 export default function Checkup() {
   const { situation, look } = useLifeStage();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { celebrate } = useCelebrate();
   const questions = checkupFor(situation);
   const saved = state.checkups[situation];

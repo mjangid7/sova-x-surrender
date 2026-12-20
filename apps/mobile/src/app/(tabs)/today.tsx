@@ -8,9 +8,7 @@ import { Icon, type IconName } from "@/components/icons";
 import {
   DayGrid,
   IconButton,
-  Initial,
   Kicker,
-  MicButton,
   MoodDots,
   Ring,
   RowCard,
@@ -29,16 +27,15 @@ import { useFeed } from "@/learn/feed";
 import { fromEngine, storyMinutes, storyOfTheDay, trackOf } from "@/learn/stories";
 import { useLifeStage } from "@/lib/stage";
 import { useApi } from "@/lib/api";
-import { config } from "@/lib/config";
 import { partOfDay } from "@/lib/dates";
 import { useI18n } from "@/lib/i18n";
 import { keys, useCheckins, useExpectations, useProfile, useSafetyNotes } from "@/lib/queries";
 import { colors, font, space } from "@/lib/theme";
-import { daysBetween, today } from "@/lib/dates";
-import { PARTNER, defaultRituals, questions } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { forgivingStreak } from "@/preview/ui";
-import { RuleTip } from "@/preview/rules-ui";
+import { today } from "@/lib/dates";
+import { defaultRituals } from "@/member/content";
+import { useMember } from "@/member/store";
+import { forgivingStreak } from "@/components/tool-screen";
+import { RuleTip } from "@/components/rules-ui";
 
 /**
  * Today: a calm look at the day. The sky follows the hour; each card is one picture and
@@ -60,7 +57,7 @@ export default function Today() {
   const answeredAreas = expectations?.length ?? 0;
   const { look, situation } = useLifeStage();
   const feed = useFeed();
-  const { state } = usePreview();
+  const { state } = useMember();
   const coupled = withPartner.includes(situation);
   const story = feed.storyOfDay ? fromEngine(feed.storyOfDay) : storyOfTheDay(today());
   const fromFeed = !!feed.storyOfDay;
@@ -133,7 +130,6 @@ export default function Today() {
                 }
               />
             </View>
-            {config.previewEnabled && coupled && <PartnerMood />}
           </SafeAreaView>
         </View>
 
@@ -222,8 +218,6 @@ export default function Today() {
 
           <CoachTipCard />
 
-          {config.previewEnabled && coupled && <TonightsQuestion />}
-
           <RowCard
             kicker={`Story · ${storyMinutes(story)} min · ${fromFeed ? "For you" : trackOf(story.track).name}`}
             kickerColor={look.accent}
@@ -245,9 +239,9 @@ export default function Today() {
 
           {feed.guideOfDay && <GuideRow guide={feed.guideOfDay} look={look} />}
 
-          {config.previewEnabled && <Ritual />}
+          <Ritual />
 
-          {config.previewEnabled && coupled && <RuleTip partnerStressed={part === "evening"} />}
+          {coupled && <RuleTip partnerStressed={part === "evening"} />}
 
           {answeredAreas < 7 && (
             <RowCard
@@ -265,7 +259,7 @@ export default function Today() {
             />
           )}
 
-          {config.previewEnabled && <QuickTiles />}
+          <QuickTiles />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -287,103 +281,8 @@ function Card({ children }: { children: ReactNode }) {
   );
 }
 
-function PartnerMood() {
-  const { state } = usePreview();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${PARTNER} is drained and wants a quiet night. Set your own mood.`}
-      onPress={() => router.push("/us/mood")}
-      style={{
-        marginTop: space.md,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: space.md,
-        backgroundColor: "rgba(15,20,28,0.55)",
-        borderRadius: 18,
-        padding: 10,
-        paddingRight: space.md,
-      }}
-    >
-      <View style={{ borderRadius: 26, padding: 3, backgroundColor: `${colors.rose}40` }}>
-        <Initial name={PARTNER} color={colors.rose} size={44} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>
-          {PARTNER} is drained
-        </Text>
-        <Text style={{ fontFamily: font.body, fontSize: 13, color: "#C9C2D6" }}>
-          Wants a quiet night · {state.myMood ? `you: ${state.myMood.label}` : "set yours"}
-        </Text>
-      </View>
-      <Icon name="chevron" size={18} color="#C9C2D6" />
-    </Pressable>
-  );
-}
-
-function TonightsQuestion() {
-  const { state } = usePreview();
-  const index = daysBetween("2026-01-01", today()) % questions.length;
-  const fresh = state.questionDay === today();
-  const answered = fresh && !!state.questionAnswer;
-  return (
-    <Card>
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <Kicker>Tonight's question</Kicker>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Icon
-            name={answered && state.partnerAnswered ? "check" : "lock"}
-            size={14}
-            color={colors.textSecondary}
-          />
-          <Text style={{ fontFamily: font.body, fontSize: 12, color: colors.textSecondary }}>
-            {answered
-              ? state.partnerAnswered
-                ? "Both answered"
-                : `Waiting for ${PARTNER}`
-              : `${PARTNER} answered`}
-          </Text>
-        </View>
-      </View>
-      <Serif size={20}>{questions[index]}</Serif>
-      {answered ? (
-        <Button
-          label={state.partnerAnswered ? `See ${PARTNER}'s answer` : "See your answer"}
-          variant="quiet"
-          onPress={() => router.push("/us/question")}
-        />
-      ) : (
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: space.sm,
-            marginLeft: -12,
-            marginVertical: -12,
-          }}
-        >
-          <MicButton
-            listening={false}
-            size={56}
-            label="Answer by voice"
-            onPress={() => router.push({ pathname: "/us/question", params: { voice: "1" } })}
-          />
-          <Pressable accessibilityRole="button" onPress={() => router.push("/us/question")}>
-            <Text style={{ fontFamily: font.bodySemibold, fontSize: 15, color: colors.text }}>
-              Tap to answer out loud
-            </Text>
-            <Text style={{ fontFamily: font.body, fontSize: 13, color: colors.textSecondary }}>
-              or type it
-            </Text>
-          </Pressable>
-        </View>
-      )}
-    </Card>
-  );
-}
-
 function Ritual() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const day = today();
   const done = state.ritualsDone[day] ?? [];
   const time = partOfDay() === "morning" ? "am" : "pm";

@@ -9,7 +9,7 @@ import { colors, font } from "@/lib/theme";
 import { RowCard } from "@/components/kit";
 import { lessonsFor } from "@/learn/personal";
 import { useLifeStage } from "@/lib/stage";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * Grow: the member's own growth. The ten principles are each a short module; text is data,
@@ -23,7 +23,7 @@ export default function Grow() {
   const completed = new Set((progress ?? []).filter((p) => p.completedAt).map((p) => p.lessonId));
   const done = (lessons ?? []).filter((l) => completed.has(l.id)).length;
   const { me, look } = useLifeStage();
-  const { state } = usePreview();
+  const { state } = useMember();
   const growth = lessonsFor(me);
   const yours = [...growth.mine, ...growth.everyone];
   const tried = yours.filter((l) => state.growthTried.includes(l.id)).length;

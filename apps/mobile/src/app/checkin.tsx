@@ -13,7 +13,7 @@ import { useLook } from "@/lib/look-context";
 import { keys, useCheckins } from "@/lib/queries";
 import { colors, font, space } from "@/lib/theme";
 import { PickedForYou } from "@/components/insight-card";
-import { Chip, Chips } from "@/preview/ui";
+import { Chip, Chips } from "@/components/tool-screen";
 
 const behind = ["Work", "Family", "Partner", "Friends", "Money", "Health", "Sleep", "Nothing big"];
 

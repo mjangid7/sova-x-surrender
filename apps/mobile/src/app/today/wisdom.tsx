@@ -4,9 +4,9 @@ import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
 import { shareText } from "@/lib/share";
 import { daysBetween, today } from "@/lib/dates";
-import { wisdom } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { wisdom } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 const skies = [
   { name: "Dawn", bg: "#FBE3D6", fg: "#5E1730" },
@@ -17,7 +17,7 @@ const skies = [
 
 /** Daily wisdom with a plain-English decoder and a shareable card (Daily Quotes, Vesper, Virtus). */
 export default function Wisdom() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const [index, setIndex] = useState(daysBetween("2026-01-01", today()) % wisdom.length);
   const [sky, setSky] = useState(0);
   const [reflection, setReflection] = useState("");
@@ -27,7 +27,7 @@ export default function Wisdom() {
   const saved = state.wisdomSaved.includes(w.id);
 
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Daily wisdom"
       who="private"
       intro="Every quote comes from a verified list, with its source. This sample list is checked before launch."
@@ -88,6 +88,6 @@ export default function Wisdom() {
         variant="quiet"
         onPress={() => setIndex((i) => (i + 1) % wisdom.length)}
       />
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

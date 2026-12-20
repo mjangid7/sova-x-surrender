@@ -4,7 +4,7 @@ import { registerStories } from "@/learn/stories";
 import { useInsight } from "@/learn/use-insight";
 import { agent, type AgentMember } from "@/lib/agent";
 import { useLifeStage } from "@/lib/stage";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /** Who the member is, for the coach agent: profile and what they're going through. */
 export function useAgentMember(): AgentMember {
@@ -24,7 +24,7 @@ export function useAgentMember(): AgentMember {
  */
 export function AgentSync() {
   const member = useAgentMember();
-  const { state } = usePreview();
+  const { state } = useMember();
 
   useEffect(() => {
     setCoachReplier(async (message, history) => {

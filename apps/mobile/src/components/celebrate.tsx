@@ -14,7 +14,7 @@ import { Button } from "@/components/ui";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * Feedback for finishing something. Research on apps people keep for years points the same
@@ -56,7 +56,7 @@ export function useCelebrate(): CelebrateContext {
 
 /** Today's three: which of check-in, question and story are done today. */
 export function useDaily(): { done: Set<DailyKind>; mark(kind: DailyKind): void } {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const day = today();
   const done = useMemo(
     () => new Set<DailyKind>(state.daily?.day === day ? state.daily.done : []),

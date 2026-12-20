@@ -16,7 +16,7 @@ import type { Gender } from "./growth";
 import { lean } from "./personal";
 import { useInsight } from "./use-insight";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 export interface Feed {
   questions: Question[];
@@ -124,7 +124,7 @@ const situationStageDefault: Record<Stage, Situation> = {
 /** The member's own feed: changes with their gender, age, situation and the day. */
 export function useFeed(stageOverride?: Stage): Feed {
   const { age, stage, gender, situation, kids } = useLifeStage();
-  const { state } = usePreview();
+  const { state } = useMember();
   const boost = useInsight().plan.boost;
   const boostKey = boost.join(",");
   const day = today();

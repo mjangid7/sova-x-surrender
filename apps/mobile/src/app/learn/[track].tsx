@@ -5,14 +5,14 @@ import { Icon } from "@/components/icons";
 import { IconButton, Ring, RowCard, Scene } from "@/components/kit";
 import { storiesIn, storyMinutes, trackOf, type TrackId } from "@/learn/stories";
 import { colors, font, space } from "@/lib/theme";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /** One track: its stories in order, each with a small scene. */
 export default function TrackScreen() {
   const { track: id } = useLocalSearchParams<{ track: TrackId }>();
   const track = trackOf(id ?? "talk");
   const list = storiesIn(track.id);
-  const { state } = usePreview();
+  const { state } = useMember();
   const read = new Set(state.storiesRead);
   const practiced = new Set(state.practiced);
   const done = list.filter((s) => read.has(s.id)).length;

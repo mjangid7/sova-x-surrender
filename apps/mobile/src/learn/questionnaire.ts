@@ -456,15 +456,6 @@ export const languageWords: Record<Language, string> = {
   gifts: "thoughtful surprises",
 };
 
-/** The sample partner the preview compares against. */
-export const partnerProfile: Profile = {
-  attachment: "anxious",
-  language: "time",
-  conflict: "reflective",
-  money: "family",
-  areas: [0.85, 0.9, 0.6, 0.8, 0.75],
-};
-
 /** One concrete thing to try, from the biggest difference between two profiles. */
 export function oneThing(me: Profile, partner: Profile, name: string): string {
   if (me.language !== partner.language)

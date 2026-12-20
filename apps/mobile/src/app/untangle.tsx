@@ -22,7 +22,7 @@ import { useAiAnswer } from "@/learn/use-ai-answer";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 const tone = { jade: colors.jade, gold: colors.gold, rose: colors.rose } as const;
 
@@ -32,7 +32,7 @@ const tone = { jade: colors.jade, gold: colors.gold, rose: colors.rose } as cons
  */
 export default function Untangle() {
   const { look, age, kids } = useLifeStage();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { celebrate } = useCelebrate();
   const saved = state.untangle;
   const [kind, setKind] = useState<Kind | null>(saved?.kind ?? null);

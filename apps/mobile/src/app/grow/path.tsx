@@ -3,28 +3,28 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import { struggles } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Callout, PreviewScreen } from "@/preview/ui";
+import { struggles } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Callout, ToolScreen } from "@/components/tool-screen";
 
 /** A 7-day starter path: guided prompts that open up to free writing (Virtus, Vesper plans). */
 export default function Path() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const path = state.path ? struggles.find((s) => s.id === state.path?.struggle) : null;
   const done = state.path?.done ?? [];
   const [open, setOpen] = useState(Math.min(6, done.length));
   const [text, setText] = useState("");
   if (!path) {
     return (
-      <PreviewScreen title="No path yet">
+      <ToolScreen title="No path yet">
         <Button label="Choose a path" onPress={() => router.replace("/grow/paths")} />
-      </PreviewScreen>
+      </ToolScreen>
     );
   }
   const title = path.days[open] ?? "";
   const isDone = done.includes(open);
   return (
-    <PreviewScreen title={path.name} who="private" intro={`${done.length} of 7 days done`}>
+    <ToolScreen title={path.name} who="private" intro={`${done.length} of 7 days done`}>
       <View style={{ flexDirection: "row", gap: space.sm }}>
         {path.days.map((_, i) => (
           <Pressable
@@ -93,6 +93,6 @@ export default function Path() {
           />
         </>
       )}
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

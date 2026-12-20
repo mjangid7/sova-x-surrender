@@ -16,7 +16,7 @@ import { GuideRow, QuestionCard, StageTabs, StoryRow } from "@/components/stage-
 import { Glow } from "@/components/ui";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 type Kind = "stories" | "questions" | "guides";
 
@@ -24,7 +24,7 @@ type Kind = "stories" | "questions" | "guides";
 export default function Library() {
   const params = useLocalSearchParams<{ kind?: Kind; stage?: Stage }>();
   const mine = useLifeStage();
-  const { state } = usePreview();
+  const { state } = useMember();
   const [kind, setKind] = useState<Kind>(params.kind ?? "stories");
   const [stage, setStage] = useState<Stage>(params.stage ?? mine.stage);
   const [allAges, setAllAges] = useState(false);

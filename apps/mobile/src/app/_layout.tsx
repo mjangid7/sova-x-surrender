@@ -15,9 +15,8 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
 import { LockProvider } from "@/lib/lock";
-import { config } from "@/lib/config";
 import { colors } from "@/lib/theme";
-import { PreviewProvider } from "@/preview/store";
+import { MemberProvider } from "@/member/store";
 import { AgentSync } from "@/components/agent-sync";
 import { PushSetup } from "@/components/push-setup";
 import { startContent } from "@/lib/content";
@@ -82,9 +81,7 @@ function RootLayout() {
         <I18nProvider>
           <AuthProvider>
             <LockProvider>
-              {/* Preview (sample data) never mounts in staging/production builds:
-                  config.previewEnabled is always false there. See docs/kill-list-audit.md. */}
-              {config.previewEnabled ? <PreviewProvider>{content}</PreviewProvider> : content}
+              <MemberProvider>{content}</MemberProvider>
             </LockProvider>
           </AuthProvider>
         </I18nProvider>

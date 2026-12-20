@@ -4,9 +4,9 @@ import { Text, View } from "react-native";
 import { Body, Button, Field, Heading, Small } from "@/components/ui";
 import { colors, font, radius } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { desiredFeelings, emotions } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Callout, Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { desiredFeelings, emotions } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Callout, Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 const BREATH = [
   { label: "Breathe in", secs: 4 },
@@ -16,7 +16,7 @@ const BREATH = [
 
 /** Five steps to regulate before reacting (HowMe): name, breathe, unpack, reframe, purpose. */
 export default function Calm() {
-  const { update } = usePreview();
+  const { update } = useMember();
   const [step, setStep] = useState(0);
   const [emotion, setEmotion] = useState<string | null>(null);
   const [feeling, setFeeling] = useState("");
@@ -47,7 +47,7 @@ export default function Calm() {
   }
 
   return (
-    <PreviewScreen title="Calm down" who="private" steps={{ current: step + 1, total: 5 }}>
+    <ToolScreen title="Calm down" who="private" steps={{ current: step + 1, total: 5 }}>
       {step === 0 && (
         <>
           <Heading>What's strongest right now?</Heading>
@@ -137,6 +137,6 @@ export default function Calm() {
           />
         </>
       )}
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

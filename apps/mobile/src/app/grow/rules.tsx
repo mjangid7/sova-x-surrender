@@ -2,22 +2,16 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { Card, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import {
-  evidenceInfo,
-  ruleCategories,
-  rules,
-  type Evidence,
-  type RuleCategory,
-} from "@/preview/rules";
-import { EvidenceBadge, RhythmCard, RuleRow, RuleTip } from "@/preview/rules-ui";
-import { usePreview } from "@/preview/store";
-import { Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { evidenceInfo, ruleCategories, rules, type Evidence, type RuleCategory } from "@/lib/rules";
+import { EvidenceBadge, RhythmCard, RuleRow, RuleTip } from "@/components/rules-ui";
+import { useMember } from "@/member/store";
+import { Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 const order: Evidence[] = ["strong", "good", "some", "practice", "unproven"];
 
 /** The relationship playbook: rules and habits, each with an honest evidence label. */
 export default function Rules() {
-  const { state } = usePreview();
+  const { state } = useMember();
   const [category, setCategory] = useState<RuleCategory | "all">("all");
   const [showKey, setShowKey] = useState(false);
   const shown = rules
@@ -26,7 +20,7 @@ export default function Rules() {
   const tried = rules.filter((r) => state.rulesTried.includes(r.id));
 
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Relationship playbook"
       who="private"
       intro="Habits that help couples stay close, with how sure we are about each one. Strongest evidence first."
@@ -91,6 +85,6 @@ export default function Rules() {
         A guide, not a scorecard. If things feel unsafe or stuck, a counsellor can help more than
         any rule.
       </Small>
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

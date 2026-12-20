@@ -2,18 +2,18 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { today } from "@/lib/dates";
-import { desiredFeelings, emotions } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Chip, Chips, PreviewScreen, Tag } from "@/preview/ui";
+import { desiredFeelings, emotions } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Chip, Chips, ToolScreen, Tag } from "@/components/tool-screen";
 
 /** The two-prompt emotion diary (HowMe): what am I feeling, and how do I want to feel? */
 export default function Feelings() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const [emotion, setEmotion] = useState<string | null>(null);
   const [feeling, setFeeling] = useState("");
   const [want, setWant] = useState<string | null>(null);
   return (
-    <PreviewScreen title="Feelings diary" who="private">
+    <ToolScreen title="Feelings diary" who="private">
       <Card>
         <Heading>What am I actually feeling right now?</Heading>
         <Chips>
@@ -74,6 +74,6 @@ export default function Feelings() {
           <Body>{e.feeling}</Body>
         </Card>
       ))}
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

@@ -6,11 +6,10 @@ import {
   evidenceInfo,
   nextDue,
   rules,
-  sampleRhythm,
   tipFor,
   weekStart,
   type CadenceLog,
-} from "../src/preview/rules";
+} from "../src/lib/rules";
 
 const NOW = "2026-11-18"; // a Wednesday
 
@@ -62,10 +61,10 @@ describe("2-2-2-2 rhythm", () => {
     expect(nextDue([{ id: "d", kind: "date", day: dayOffset(-20, NOW) }], NOW).id).toBe("date");
   });
 
-  it("has sample history with something due", () => {
-    const log = sampleRhythm(NOW);
+  it("counts logged minutes this week from an empty log up", () => {
+    expect(cadenceStatus("hours", [], NOW).minutesThisWeek).toBe(0);
+    const log: CadenceLog[] = [{ id: "h", kind: "hours", day: NOW, minutes: 75 }];
     expect(cadenceStatus("hours", log, NOW).minutesThisWeek).toBe(75);
-    expect(nextDue(log, NOW).daysLeft).toBeLessThan(15);
   });
 });
 

@@ -108,7 +108,7 @@ export const needInfo: Record<NeedId, NeedInfo> = {
     plain: "You mentioned feeling unsafe, controlled or hurt by someone",
     topics: ["safety"],
     lessons: ["w-red-flags", "m-anger-not-control", "e-decide-slowly"],
-    tool: { label: "Find a counsellor", href: "/coach/counsellors", icon: "shield" },
+    tool: { label: "Find a counsellor", href: "/coach", icon: "shield" },
     words: [
       "hit me",
       "hits me",

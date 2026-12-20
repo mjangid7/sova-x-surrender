@@ -11,7 +11,7 @@ import { useInsight } from "@/learn/use-insight";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * "Picked for you": what the coach chose today from the member's check-ins and answers.
@@ -155,7 +155,7 @@ export function QuickCheck(props: {
   options: [string, string, string];
 }) {
   const look = useLook();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { toast } = useCelebrate();
   const day = today();
   const done = state.quickChecks.find((q) => q.day === day && q.need === props.need);
@@ -208,7 +208,7 @@ export function QuickCheck(props: {
 /** A question the coach wrote from the member's own words, answered right here. */
 export function FollowUp({ id, text }: { id: string; text: string }) {
   const look = useLook();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { toast } = useCelebrate();
   const saved = state.followUpAnswers[id]?.text;
   const [answer, setAnswer] = useState(saved ?? "");
