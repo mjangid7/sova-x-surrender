@@ -143,6 +143,10 @@ export class RemoteApi implements MeApi {
     }
   }
 
+  async deleteThread(id: string) {
+    await this.call(`/me/coach/threads/${id}`, { method: "DELETE" });
+  }
+
   async getThreads() {
     return (await this.call<{ threads: ThreadSummary[] }>("/me/coach/threads")).threads;
   }

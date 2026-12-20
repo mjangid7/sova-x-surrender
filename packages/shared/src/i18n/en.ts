@@ -339,6 +339,17 @@ export const en = {
       thinking: "Your coach is replying",
       you: "You",
       coach: "Coach",
+      past: "Past conversations",
+      hidePast: "Hide past conversations",
+      noPast: "No other conversations yet.",
+      pastRow: "{date}",
+      ended: "Ended",
+      open: "Open",
+      delete: "Delete",
+      deleteTitle: "Delete this conversation?",
+      deleteBody:
+        "It's removed for good. Anything your coach remembers from it stays until you forget it in Settings.",
+      cancel: "Cancel",
     },
     learn: {
       intro: "What has kept couples strong for generations.",

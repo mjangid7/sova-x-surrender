@@ -113,6 +113,8 @@ export interface MeApi {
   checkIn(mood: number, note: string | null): Promise<CheckinResult>;
   getThreads(): Promise<ThreadSummary[]>;
   getThread(id: string): Promise<ThreadData | null>;
+  /** Deletes one coach conversation for good. */
+  deleteThread(id: string): Promise<void>;
   sendCoachMessage(
     message: string,
     threadId: string | null,

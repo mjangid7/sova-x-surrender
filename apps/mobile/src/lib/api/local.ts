@@ -204,6 +204,10 @@ export class LocalApi implements MeApi {
       }));
   }
 
+  async deleteThread(threadId: string) {
+    await this.update((d) => void (d.threads = d.threads.filter((t) => t.id !== threadId)));
+  }
+
   async getThread(threadId: string) {
     const thread = (await this.load()).threads.find((t) => t.id === threadId);
     return thread ? { id: thread.id, stopped: thread.stopped, messages: thread.messages } : null;

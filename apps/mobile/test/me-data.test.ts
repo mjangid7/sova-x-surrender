@@ -97,6 +97,16 @@ describe("LocalApi", () => {
     expect(over).toMatchObject({ ok: false, error: "daily_limit" });
   });
 
+  it("deletes one coach conversation and keeps the others", async () => {
+    const api = new LocalApi(memoryStore(), "u1", 0);
+    const first = await api.sendCoachMessage("hello", null, () => undefined);
+    const second = await api.sendCoachMessage("another topic", null, () => undefined);
+    if (!first.ok || !second.ok) throw new Error("not sent");
+    await api.deleteThread(first.threadId);
+    expect((await api.getThreads()).map((t) => t.id)).toEqual([second.threadId]);
+    expect(await api.getThread(first.threadId)).toBeNull();
+  });
+
   it("saves lesson progress and deletes everything with the account", async () => {
     const store = memoryStore();
     const api = new LocalApi(store, "u1", 0);
