@@ -55,7 +55,18 @@ const fromDoc = (doc: Doc): PreviewState => ({
   ...(doc as Partial<PreviewState>),
 });
 
+/**
+ * Production guard (kill-list audit, issue #3): when preview is disabled — always the
+ * case in staging/production builds — the provider does not mount at all, so sample
+ * state is neither loaded from this device nor synced to the server. usePreview()
+ * then returns the inert default context above.
+ */
 export function PreviewProvider({ children }: { children: ReactNode }) {
+  if (!config.previewEnabled) return <>{children}</>;
+  return <PreviewProviderInner>{children}</PreviewProviderInner>;
+}
+
+function PreviewProviderInner({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PreviewState>(initialPreview);
   const [loaded, setLoaded] = useState(false);
   const { session } = useAuth();

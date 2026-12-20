@@ -4,6 +4,7 @@ import { Animated, Pressable, Text, View } from "react-native";
 import { Icon, type IconName } from "@/components/icons";
 import { PageHero, SampleNote, Steps } from "@/components/page";
 import { BackButton, Screen, Small, styles, usePressScale } from "@/components/ui";
+import { config } from "@/lib/config";
 import { useLook } from "@/lib/look-context";
 import { colors, font, radius, space } from "@/lib/theme";
 import { dayOffset, today } from "./content";
@@ -43,6 +44,15 @@ export function PreviewScreen(props: {
   steps?: { current: number; total: number };
   children: ReactNode;
 }) {
+  // Production guard (kill-list audit, issue #3): preview screens render sample data,
+  // so they are unreachable when preview is disabled (always, in store builds) —
+  // including by deep link. Children are not rendered, so no sample data is read.
+  if (!config.previewEnabled)
+    return (
+      <Screen>
+        <PageHero title="Not available yet" intro="This part of SOVA is still being built." />
+      </Screen>
+    );
   return (
     <Screen>
       {props.steps && <Steps current={props.steps.current} total={props.steps.total} />}
