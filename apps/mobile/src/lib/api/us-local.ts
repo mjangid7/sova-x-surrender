@@ -279,11 +279,21 @@ export class LocalUsApi implements UsApi {
     });
   }
 
-  async createAgreement(input: { title: string; body: string; reviewInDays: number }) {
+  async createAgreement(input: {
+    title: string;
+    body: string;
+    reviewInDays: number;
+    topicId?: string;
+  }) {
     return this.update((d): Result<Agreement> => {
+      const topic = input.topicId ? d.topics.find((x) => x.id === input.topicId) : undefined;
+      if (topic) {
+        topic.step = 5;
+        topic.turn = null;
+      }
       const a: Agreement = {
         id: id(),
-        topicId: null,
+        topicId: topic?.id ?? null,
         title: input.title,
         body: input.body,
         status: "draft",

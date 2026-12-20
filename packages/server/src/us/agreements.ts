@@ -39,6 +39,9 @@ export const agreementInput = z.object({
   reviewInDays: z.number().int().min(7).max(90).default(21),
 });
 
+/** A new agreement can come from a mediated topic stuck at choosing a way forward. */
+const createInput = agreementInput.extend({ topicId: z.string().uuid().optional() });
+
 const reviewInput = z.object({ outcome: z.enum(["working", "needs_change"]) });
 
 function view(
@@ -158,19 +161,30 @@ async function withAgreement(
 
 /**
  * POST /us/agreements: an agreement written by hand, accepted by its writer. It is saved
- * only when both accept (01-product-plan.md, "Agreements").
+ * only when both accept (01-product-plan.md, "Agreements"). With a topicId, it is the
+ * couple's own write-up of a mediated topic at step 4: the topic moves to its draft, as
+ * when the mediator writes one, and goes back to step 4 if the draft is turned down.
  */
 export async function createAgreement(deps: UsDeps, memberId: string, body: unknown) {
-  const parsed = agreementInput.safeParse(body);
+  const parsed = createInput.safeParse(body);
   if (!parsed.success) return errors.invalid(parsed.error.issues.map((i) => i.path.join(".")));
-  const { title, body: text, reviewInDays } = parsed.data;
+  const { title, body: text, reviewInDays, topicId } = parsed.data;
   const created = await asMember(deps.sql, memberId, async (tx) => {
     const space = await loadSpace(tx, memberId);
     if (!space || space.members.length < 2) return null;
     const side = sideOf(space, memberId);
+    let fromTopic: string | null = null;
+    if (topicId) {
+      const [topic] = await tx<{ id: string }[]>`
+        update shared.topics set step = 5, turn_member = null
+         where id = ${topicId} and space_id = ${space.id} and status = 'open' and step = 4
+         returning id`;
+      if (!topic) return "topic_not_ready" as const;
+      fromTopic = topic.id;
+    }
     const [row] = await tx`
-      insert into shared.agreements (space_id, title, body, review_on, accepted_a_at, accepted_b_at)
-      values (${space.id}, ${title}, ${text},
+      insert into shared.agreements (space_id, topic_id, title, body, review_on, accepted_a_at, accepted_b_at)
+      values (${space.id}, ${fromTopic}, ${title}, ${text},
               (now() at time zone 'Asia/Kolkata')::date + ${reviewInDays}::int,
               ${side === "a" ? new Date() : null}, ${side === "b" ? new Date() : null})
       returning id`;
@@ -178,6 +192,7 @@ export async function createAgreement(deps: UsDeps, memberId: string, body: unkn
     return { row: created as AgreementRow, side, spaceId: space.id };
   });
   if (!created) return errors.conflict("no_partner");
+  if (created === "topic_not_ready") return errors.conflict("topic_not_open");
   await notifyPartner(
     deps,
     memberId,

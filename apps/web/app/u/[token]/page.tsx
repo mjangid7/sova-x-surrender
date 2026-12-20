@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { robots: { index: false }, referrer: "no-referrer" };
+
+/** Store or beta-testing links for the app, when set (APP_ANDROID_URL, APP_IOS_URL). https only. */
+function appStoreLinks(): { android: string | null; ios: string | null } {
+  const https = (v: string | undefined) => (v && /^https:\/\/[^\s"<>]+$/.test(v) ? v : null);
+  return { android: https(process.env.APP_ANDROID_URL), ios: https(process.env.APP_IOS_URL) };
+}
 
 /**
  * Where a partner's in-app invitation link lands. The token is handed to the app; the
@@ -18,6 +23,7 @@ export default async function PartnerInvitePage({
   const { token } = await params;
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) notFound();
   const m = await t();
+  const stores = appStoreLinks();
   return (
     <main>
       <p className="wordmark">{m.brand}</p>
@@ -32,11 +38,20 @@ export default async function PartnerInvitePage({
         </a>
       </div>
       <p>{m.invite.noApp}</p>
-      <div className="actions">
-        <Link className="button button-quiet" href="/join">
-          {m.landing.joinWaitlist}
-        </Link>
-      </div>
+      {(stores.android || stores.ios) && (
+        <div className="actions">
+          {stores.android && (
+            <a className="button button-quiet" href={stores.android}>
+              {m.invite.getAndroid}
+            </a>
+          )}
+          {stores.ios && (
+            <a className="button button-quiet" href={stores.ios}>
+              {m.invite.getIos}
+            </a>
+          )}
+        </div>
+      )}
     </main>
   );
 }
