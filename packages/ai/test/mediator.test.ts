@@ -3,6 +3,7 @@ import {
   FakeModel,
   draftAgreement,
   mediatorFixed,
+  mediatorFixedForBoth,
   mediatorReply,
   type MediationInput,
 } from "../src/index";
@@ -67,5 +68,25 @@ describe("mediator", () => {
       "Asha, could you",
     );
     expect(mediatorFixed("pause", "hi")).toMatch(/rokte/);
+  });
+
+  it("speaks to each partner in their own language when they differ", async () => {
+    const same = new FakeModel(() => "ok");
+    await mediatorReply(same, input);
+    expect(same.textRequests[0]?.system.map((b) => b.text).join("\n")).toContain(
+      "Usual language: English",
+    );
+    const mixed = new FakeModel(() => "ok");
+    await mediatorReply(mixed, { ...input, partnerLocale: "hi" });
+    const system = mixed.textRequests[0]?.system.map((b) => b.text).join("\n") ?? "";
+    expect(system).toContain("Asha usually writes in English and Ravi in Hinglish");
+    expect(system).not.toContain("Usual language");
+  });
+
+  it("gives a shared fixed line in both languages only when they differ", () => {
+    expect(mediatorFixedForBoth("draft", ["en", "en"])).toBe(mediatorFixed("draft", "en"));
+    const both = mediatorFixedForBoth("draft", ["en", "hi"]);
+    expect(both).toContain(mediatorFixed("draft", "en"));
+    expect(both).toContain(mediatorFixed("draft", "hi"));
   });
 });

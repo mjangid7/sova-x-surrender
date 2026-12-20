@@ -1,6 +1,6 @@
 import {
   draftAgreement,
-  mediatorFixed,
+  mediatorFixedForBoth,
   mediatorReply,
   type ChatMessage,
   type MediationInput,
@@ -139,6 +139,7 @@ async function mediatorTurn(
       step: topic.step,
       title: topic.title,
       locale: opener.language,
+      partnerLocale: other.language,
       names: { a: firstName(opener.name), b: firstName(other.name) },
       messages: lines.map((l): SharedLine => ({
         author: l.author_kind === "mediator" ? "mediator" : l.author_id === opener.id ? "a" : "b",
@@ -182,7 +183,9 @@ async function mediatorTurn(
                 (now() at time zone 'Asia/Kolkata')::date + ${draft.reviewInDays}::int)
         returning id`;
       agreementId = row?.id ?? null;
-      const line = await deps.envelope.encrypt(mediatorFixed("draft", opener.language));
+      const line = await deps.envelope.encrypt(
+        mediatorFixedForBoth("draft", [opener.language, other.language]),
+      );
       await tx`insert into shared.topic_messages (topic_id, space_id, author_kind, body, created_at)
                values (${topicId}, ${space.id}, 'mediator', ${line}, clock_timestamp() + interval '1 millisecond')`;
       [step, turn] = [5, null];
@@ -196,7 +199,9 @@ async function mediatorTurn(
     return;
   }
   if (saved.agreementId) {
-    stream.send("delta", { text: `\n\n${mediatorFixed("draft", opener.language)}` });
+    stream.send("delta", {
+      text: `\n\n${mediatorFixedForBoth("draft", [opener.language, other.language])}`,
+    });
     await notifyPartner(
       deps,
       memberId,

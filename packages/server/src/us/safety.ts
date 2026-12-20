@@ -1,4 +1,10 @@
-import { classifySafety, mediatorFixed, type ChatMessage, type SafetyVerdict } from "@surrender/ai";
+import {
+  classifySafety,
+  mediatorFixed,
+  mediatorFixedForBoth,
+  type ChatMessage,
+  type SafetyVerdict,
+} from "@surrender/ai";
 import type { Envelope } from "../crypto";
 import type { TransactionSql } from "../db";
 import { firstName, partnerOf, type Space } from "./space";
@@ -47,7 +53,13 @@ export async function applyFlag(
   const neutral = async (status: "paused" | "closed") => {
     if (!topicId) return;
     await tx`update shared.topics set status = ${status} where id = ${topicId}`;
-    const line = await envelope.encrypt(mediatorFixed("pause", locale));
+    // Both partners read this line in the topic, each in their own language.
+    const line = await envelope.encrypt(
+      mediatorFixedForBoth(
+        "pause",
+        space.members.map((m) => m.language),
+      ),
+    );
     await tx`insert into shared.topic_messages (topic_id, space_id, author_kind, body)
              values (${topicId}, ${space.id}, 'mediator', ${line})`;
   };

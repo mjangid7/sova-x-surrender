@@ -16,7 +16,10 @@ export interface SharedLine {
 export interface MediationInput {
   step: MediationStep;
   title: string;
+  /** The language of the partner who opened the topic. */
   locale: Locale;
+  /** The other partner's language, when it differs from the opener's. */
+  partnerLocale?: Locale;
   names: { a: string; b: string };
   /** The topic's messages so far, oldest first, including the newest one. */
   messages: SharedLine[];
@@ -38,11 +41,22 @@ function transcript(input: MediationInput): string {
     .join("\n\n");
 }
 
+const LANGUAGE_NAME = { en: "English", hi: "Hinglish" } as const;
+const languageName = (l: Locale) => LANGUAGE_NAME[l === "hi" ? "hi" : "en"];
+
+/** Which language to answer in. Partners who write in different languages each get their own. */
+function languageLine(input: MediationInput): string {
+  const a = languageName(input.locale);
+  const b = languageName(input.partnerLocale ?? input.locale);
+  if (a === b) return `Usual language: ${a}`;
+  return `Languages: ${input.names.a} usually writes in ${a} and ${input.names.b} in ${b}. They read the same reply, so speak to each of them in their own language: what you say to or about ${input.names.a} in ${a}, and to or about ${input.names.b} in ${b}. Anything meant for both, say briefly in both. If either of them writes in the other language, follow what they actually write.`;
+}
+
 function context(input: MediationInput): string {
   return [
     "## This couple",
     `Partners: ${input.names.a} (opened this topic) and ${input.names.b}`,
-    `Usual language: ${input.locale === "hi" ? "Hinglish" : "English"}`,
+    languageLine(input),
     input.comparison ? `Expectations they both chose to compare: ${input.comparison}` : null,
     input.agreements.length
       ? `Their current agreements:\n${input.agreements.map((a) => `- ${a}`).join("\n")}`
@@ -148,4 +162,17 @@ export function mediatorFixed(
   return fixed[locale === "hi" ? "hi" : "en"][kind]
     .replace("{name}", names.name ?? "")
     .replace("{other}", names.other ?? "");
+}
+
+/**
+ * A fixed line both partners read: once in each of their languages when they differ, so
+ * neither is left reading the other's language.
+ */
+export function mediatorFixedForBoth(
+  kind: MediatorFixed,
+  locales: Locale[],
+  names: { name?: string; other?: string } = {},
+): string {
+  const distinct = [...new Set(locales.map((l) => (l === "hi" ? "hi" : "en")))];
+  return distinct.map((l) => mediatorFixed(kind, l, names)).join("\n\n");
 }
