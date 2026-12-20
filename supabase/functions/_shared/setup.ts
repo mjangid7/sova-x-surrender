@@ -12,7 +12,7 @@ import {
   reportingLogger,
   type Sql,
   supabaseVerifier,
-} from "@surrender/server";
+} from "@sova/server";
 import { startCrashReporting } from "./sentry.ts";
 
 export const config = loadConfig((name) => Deno.env.get(name));

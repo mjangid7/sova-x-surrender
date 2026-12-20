@@ -1,6 +1,6 @@
 /**
- * The ten principles (docs/03-principles-and-curriculum.md) and the coach's map from
- * what a member says to the one principle that fits (docs/07-ai-coach-framework.md).
+ * The ten principles (docs/prd-and-roadmap.md) and the coach's map from
+ * what a member says to the one principle that fits (docs/prd-and-roadmap.md).
  */
 export interface Principle {
   number: number;
@@ -34,7 +34,7 @@ export const principles: readonly Principle[] = [
     number: 3,
     title: "Trust and acceptance",
     meaning:
-      'Each lets the other lead where they are stronger and accepts them as they are. This is the "surrender" in the name',
+      "Each lets the other lead where they are stronger and accepts them as they are: not giving up yourself, but giving up the need to control everything",
     exercise: "Name two areas where you would trust a partner's lead",
     userSays: "I cannot let them handle this, I have to control it",
     coachAsks: "What would it cost you to trust them with this once?",

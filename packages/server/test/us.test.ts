@@ -4,7 +4,7 @@
  * (05-security-and-privacy.md, layer 4) and unsafe mediation. Skipped unless
  * TEST_DATABASE_URL points at a superuser connection.
  */
-import { FakeModel, type JsonRequest, type TextRequest } from "@surrender/ai";
+import { FakeModel, type JsonRequest, type TextRequest } from "@sova/ai";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {

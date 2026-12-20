@@ -1,6 +1,6 @@
 /**
  * English interface text. Every string shown to a person lives here and in the
- * Hinglish file, from the first day (docs/implementation/01-product-plan.md).
+ * Hinglish file, from the first day (docs/prd-and-roadmap.md).
  * Placeholders use {name} and are filled by `format`.
  */
 export const en = {

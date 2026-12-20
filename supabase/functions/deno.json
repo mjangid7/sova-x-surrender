@@ -1,12 +1,12 @@
 {
   "unstable": ["sloppy-imports"],
   "imports": {
-    "@surrender/server": "../../packages/server/src/index.ts",
-    "@surrender/ai": "../../packages/ai/src/index.ts",
-    "@surrender/shared": "../../packages/shared/src/index.ts",
-    "@surrender/shared/engine": "../../packages/shared/src/engine/index.ts",
-    "@surrender/shared/content": "../../packages/shared/src/content/index.ts",
-    "@surrender/shared/insight": "../../packages/shared/src/insight.ts",
+    "@sova/server": "../../packages/server/src/index.ts",
+    "@sova/ai": "../../packages/ai/src/index.ts",
+    "@sova/shared": "../../packages/shared/src/index.ts",
+    "@sova/shared/engine": "../../packages/shared/src/engine/index.ts",
+    "@sova/shared/content": "../../packages/shared/src/content/index.ts",
+    "@sova/shared/insight": "../../packages/shared/src/insight.ts",
     "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.8.0",
     "@anthropic-ai/sdk/": "npm:/@anthropic-ai/sdk@1.8.0/",
     "postgres": "npm:postgres@4.1.1",

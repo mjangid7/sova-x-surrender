@@ -2,7 +2,7 @@
  * The state document and the coach agent gateway. The pure helpers always run; the rest
  * runs against a real database (TEST_DATABASE_URL, as in db.test.ts).
  */
-import { FakeModel } from "@surrender/ai";
+import { FakeModel } from "@sova/ai";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {

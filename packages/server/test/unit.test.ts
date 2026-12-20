@@ -102,16 +102,12 @@ describe("loadConfig", () => {
   });
 
   it("refuses to start staging or production without their settings", () => {
-    expect(() => loadConfig(from({ SURRENDER_ENV: "staging" }))).toThrow(/required in staging/);
-    expect(() => loadConfig(from({ SURRENDER_ENV: "production" }))).toThrow(
-      /required in production/,
-    );
+    expect(() => loadConfig(from({ SOVA_ENV: "staging" }))).toThrow(/required in staging/);
+    expect(() => loadConfig(from({ SOVA_ENV: "production" }))).toThrow(/required in production/);
   });
 
   it("rejects an unknown environment name", () => {
-    expect(() => loadConfig(from({ SURRENDER_ENV: "prod" }))).toThrow(
-      /local, staging or production/,
-    );
+    expect(() => loadConfig(from({ SOVA_ENV: "prod" }))).toThrow(/local, staging or production/);
   });
 });
 

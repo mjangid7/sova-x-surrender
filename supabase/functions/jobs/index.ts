@@ -1,5 +1,5 @@
 // The `jobs` function: memory, reminders and monthly reflections, called by pg_cron.
-import { createJobsHandler, expoPush } from "@surrender/server";
+import { createJobsHandler, expoPush } from "@sova/server";
 import { batch, coachSql, config, envelope, log, model } from "../_shared/setup.ts";
 
 Deno.serve(

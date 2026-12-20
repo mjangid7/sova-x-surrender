@@ -10,11 +10,11 @@
     },
     "lint": {},
     "test": {},
-    "@surrender/web#build": {
-      "dependsOn": ["^build", "@surrender/mobile#build"],
+    "@sova/web#build": {
+      "dependsOn": ["^build", "@sova/mobile#build"],
       "outputs": [".next/**", "!.next/cache/**"]
     },
-    "@surrender/mobile#build": {
+    "@sova/mobile#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"],
       "env": ["EXPO_PUBLIC_*"]

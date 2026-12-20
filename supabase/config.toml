@@ -3,7 +3,7 @@
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
 # working directory name when running `supabase init`.
-project_id = "surrender-app"
+project_id = "sova"
 
 [api]
 enabled = true
@@ -268,7 +268,7 @@ enabled = true
 # If enabled, users need to confirm their phone number before signing in.
 enable_confirmations = false
 # Template for sending OTP to users
-template = "{{ .Code }} is your Surrender login code. Do not share it with anyone."
+template = "{{ .Code }} is your SOVA login code. Do not share it with anyone."
 # Controls the minimum amount of time that must pass before sending another sms otp.
 max_frequency = "5s"
 
@@ -320,7 +320,7 @@ verify_enabled = false
 enroll_enabled = false
 verify_enabled = false
 otp_length = 6
-template = "{{ .Code }} is your Surrender login code. Do not share it with anyone."
+template = "{{ .Code }} is your SOVA login code. Do not share it with anyone."
 max_frequency = "5s"
 
 # Configure MFA via WebAuthn

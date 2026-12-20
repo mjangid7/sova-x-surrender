@@ -4,7 +4,7 @@ import {
   mediatorFixedForBoth,
   type ChatMessage,
   type SafetyVerdict,
-} from "@surrender/ai";
+} from "@sova/ai";
 import type { Envelope } from "../crypto";
 import type { TransactionSql } from "../db";
 import { firstName, partnerOf, type Space } from "./space";

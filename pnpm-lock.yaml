@@ -59,10 +59,10 @@ importers:
       '@supabase/supabase-js':
         specifier: ^2.119.0
         version: 2.119.0(@opentelemetry/api@1.10.0)
-      '@surrender/shared':
+      '@sova/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@surrender/ui':
+      '@sova/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -147,10 +147,10 @@ importers:
       '@supabase/supabase-js':
         specifier: ^2.119.0
         version: 2.119.0(@opentelemetry/api@1.10.0)
-      '@surrender/shared':
+      '@sova/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@surrender/ui':
+      '@sova/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -187,7 +187,7 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^1.8.0
         version: 1.8.0(zod@4.6.7)
-      '@surrender/shared':
+      '@sova/shared':
         specifier: workspace:*
         version: link:../shared
       zod:
@@ -203,10 +203,10 @@ importers:
 
   packages/server:
     dependencies:
-      '@surrender/ai':
+      '@sova/ai':
         specifier: workspace:*
         version: link:../ai
-      '@surrender/shared':
+      '@sova/shared':
         specifier: workspace:*
         version: link:../shared
       jose:
