@@ -6,7 +6,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SOVA",
-  description: "SOVA — a calm relationship app: understand yourself, learn, talk to a coach, and grow together.",
+  description:
+    "SOVA — a calm relationship app: understand yourself, learn, talk to a coach, and grow together.",
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
