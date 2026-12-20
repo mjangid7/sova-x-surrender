@@ -2,7 +2,7 @@ import type { Messages } from "./en";
 
 /** Hinglish interface text: Hindi in Latin script, as people type it. */
 export const hi: Messages = {
-  brand: "Surrender",
+  brand: "SOVA",
   languageName: "Hinglish",
   headlines: {
     a: "Ek rishta jo roz kaam kare, uske liye daily app",
@@ -150,27 +150,27 @@ export const hi: Messages = {
     relationship: "Kya aap relationship mein ho?",
     relationships: { single: "Single", partnered: "Relationship mein" },
     consent:
-      "Main maanta/maanti hoon ki Surrender app ke baare mein contact karne ke liye yeh details rakh sakta hai. Main kabhi bhi inhe delete karwa sakta/sakti hoon.",
+      "Main maanta/maanti hoon ki SOVA app ke baare mein contact karne ke liye yeh details rakh sakta hai. Main kabhi bhi inhe delete karwa sakta/sakti hoon.",
     submit: "Join karo",
     done: "Aap list mein ho.",
     alreadyJoined: "Aap pehle se list mein ho.",
     error: "Kuch gadbad ho gayi. Phir se try karo.",
-    minAge: "Surrender 18 saal aur usse upar ke logon ke liye hai.",
+    minAge: "SOVA 18 saal aur usse upar ke logon ke liye hai.",
   },
   invite: {
     title: "Apne partner ko invite karo",
     detail: "Us tab kaam karta hai jab aap dono saath ho. Partner ko ek personal invitation bhejo.",
     defaultMessage:
-      "Maine Surrender ki waitlist join ki hai. Yeh app couples ko kaun kya karega tay karne aur nibhane mein madad karta hai. Kya tum bhi 3 minute ka quiz loge? {link}",
+      "Maine SOVA ki waitlist join ki hai. Yeh app couples ko kaun kya karega tay karne aur nibhane mein madad karta hai. Kya tum bhi 3 minute ka quiz loge? {link}",
     edit: "Aapka message",
     whatsapp: "WhatsApp par bhejo",
     sms: "SMS se bhejo",
-    landingTitle: "{name} ne aapko Surrender par invite kiya hai",
-    landingTitleAnonymous: "Aapke partner ne aapko Surrender par invite kiya hai",
+    landingTitle: "{name} ne aapko SOVA par invite kiya hai",
+    landingTitleAnonymous: "Aapke partner ne aapko SOVA par invite kiya hai",
     landingDetail: "Quiz lo, phir apne styles compare karo. Aapke jawab aapke hi rahenge.",
-    appLandingTitle: "Aapke partner ne aapko Surrender par ek shared space mein invite kiya hai",
+    appLandingTitle: "Aapke partner ne aapko SOVA par ek shared space mein invite kiya hai",
     appLandingDetail:
-      "Join karne ke liye invitation Surrender app mein kholo. Aap topics, agreements aur notes share karoge; aapka private coach private hi rahega.",
+      "Join karne ke liye invitation SOVA app mein kholo. Aap topics, agreements aur notes share karoge; aapka private coach private hi rahega.",
     openInBrowser: "Ya browser mein aage badho",
     openApp: "App mein kholo",
     noApp:
@@ -249,13 +249,13 @@ export const hi: Messages = {
       genderHint:
         "Sabko wahi core lessons milte hain. Isse woh lessons judte hain jo aksar purushon aur mahilaon ko sikhaye nahi jaate. Sirf aap dekh sakte hain.",
       dobTitle: "Aapka janam kab hua?",
-      dobHint: "Surrender 18 saal aur usse upar ke logon ke liye hai.",
+      dobHint: "SOVA 18 saal aur usse upar ke logon ke liye hai.",
       dobLabel: "Janam tithi (DD-MM-YYYY)",
       dobInvalid: "Sahi date daalo, jaise 02-04-1995.",
       dobPick: "Calendar se chuno",
       dobDone: "Ho gaya",
       underAge:
-        "Surrender sirf 18 saal aur usse upar ke logon ke liye hai, isliye hum aapka account nahi bana sakte. Agar kuch pareshan kar raha hai, toh Childline 1098 free hai.",
+        "SOVA sirf 18 saal aur usse upar ke logon ke liye hai, isliye hum aapka account nahi bana sakte. Agar kuch pareshan kar raha hai, toh Childline 1098 free hai.",
       statusTitle: "Rishton mein aap abhi kahan ho?",
       statusHint:
         "Aapke sawaal, kahaniyan aur check-ups aapki situation ke hisaab se likhe jaate hain. Kabhi bhi badal sakte hain.",
@@ -370,7 +370,7 @@ export const hi: Messages = {
       reminderWeb:
         "Reminders phone par aayenge jab aap app install karoge. Browser inhe nahi bhej sakta.",
       notificationsOff:
-        "Save ho gaya, par Surrender ke notifications band hain. Reminders aur partner ki khabar ke liye phone ki settings mein on karo.",
+        "Save ho gaya, par SOVA ke notifications band hain. Reminders aur partner ki khabar ke liye phone ki settings mein on karo.",
       reminderHint:
         "Iss time par check-in ka reminder. Notification mein kabhi aapka likha nahi dikhta.",
       reminderLabel: "Time (HH:MM, 24-ghante)",
@@ -387,7 +387,7 @@ export const hi: Messages = {
       appLockOn: "App lock chalu karo",
       appLockOff: "App lock band karo",
       unlock: "Unlock karo",
-      locked: "Surrender locked hai",
+      locked: "SOVA locked hai",
       expectations: "Expectations badlo",
       exportTitle: "Mera data download karo",
       exportHint: "Pehle hum ek naya login code maangenge.",
@@ -435,7 +435,7 @@ export const hi: Messages = {
         "WhatsApp ya SMS se ek personal invitation bhejo. Link ek hi baar chalta hai aur saat din mein expire ho jaata hai.",
       messageLabel: "Aapka message",
       defaultMessage:
-        "Maine humare liye Surrender use karna shuru kiya hai. Kya tum bhi join karoge? Jo private hona chahiye woh private hai, aur jo share karna madad karta hai woh shared: {link}",
+        "Maine humare liye SOVA use karna shuru kiya hai. Kya tum bhi join karoge? Jo private hona chahiye woh private hai, aur jo share karna madad karta hai woh shared: {link}",
       share: "Invitation share karo",
       waiting: "Aapke partner ke join karne ka intezaar hai. Link {date} tak chalega.",
       newLink: "Naya link bhejo",
@@ -696,7 +696,7 @@ export const hi: Messages = {
         "Yeh message nahi bheja gaya. Lagta hai aap mushkil waqt se guzar rahe ho. Tele-MANAS 14416 free hai aur din-raat khula hai. Agar aap khatre mein ho, toh 112 par call karo.",
       restricted: "Aapka account review mein hai, isliye abhi messages ruke hue hain.",
       holding: "Hum abhi yeh message check nahi kar paaye. Thodi der mein phir bhejo.",
-      guideName: "Surrender",
+      guideName: "SOVA",
       reported: "Shukriya. Ab woh aapse contact nahi kar sakte.",
     },
     family: {
