@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+design/
+docs/
+supabase/.temp/
+.next/
+.turbo/
+README.md
+apps/web/public/app/

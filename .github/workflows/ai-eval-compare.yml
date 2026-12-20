@@ -1,0 +1,56 @@
+name: AI model comparison
+
+# Run by hand from the Actions tab: runs the coaching, mediation and safety evaluation
+# on each model and keeps the reports, so the coach and mediator models can be chosen on
+# results (docs/implementation/04-ai-system.md). Any model id in
+# packages/ai/src/gateway/registry.ts works. Needs the ANTHROPIC_API_KEY repository secret
+# (the safety check and grader stay on Claude), and GEMINI_API_KEY for Gemini models.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Models to run, as a JSON list"
+        default: '["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "gemini-3.8-flash"]'
+      grade:
+        description: "Grade transcripts against the rubric"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Evaluate ${{ matrix.model }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run the evaluation
+        shell: bash
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "Add the ANTHROPIC_API_KEY repository secret first."; exit 1; fi
+          if [[ "$MODEL" == gemini-* && -z "$GEMINI_API_KEY" ]]; then echo "Add the GEMINI_API_KEY repository secret to evaluate $MODEL."; exit 1; fi
+          pnpm --filter @surrender/ai eval --model "$MODEL" ${{ inputs.grade && '--grade' || '' }} | tee "eval-$MODEL.log"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-${{ matrix.model }}
+          path: |
+            eval-${{ matrix.model }}.log
+            packages/ai/evals/results/

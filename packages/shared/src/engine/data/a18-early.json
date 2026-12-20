@@ -1,0 +1,2909 @@
+{
+  "sources": [
+    {
+      "id": "lefebvre-2019-ghosting",
+      "kind": "paper",
+      "author": "Leah E. LeFebvre, Mike Allen, Ryan D. Rasner, Shelby Garstad, Aleksander Wilms, Callie Parrish",
+      "title": "Ghosting in Emerging Adults' Romantic Relationships: The Digital Dissolution Disappearance Strategy",
+      "year": 2019,
+      "publisher": "Imagination, Cognition and Personality",
+      "note": "Ghosting is common among emerging adults, chosen mostly to avoid an uncomfortable conversation; the person left behind is stuck with ambiguity and often blames themselves."
+    },
+    {
+      "id": "shulman-connolly-2013-emerging-romance",
+      "kind": "paper",
+      "author": "Shmuel Shulman, Jennifer Connolly",
+      "title": "The Challenge of Romantic Relationships in Emerging Adulthood: Reconceptualization of the Field",
+      "year": 2013,
+      "publisher": "Emerging Adulthood",
+      "note": "Short, exploratory and on-off relationships in the late teens and early twenties are a normal part of learning what you want, not a failure."
+    },
+    {
+      "id": "field-2009-breakup-distress",
+      "kind": "paper",
+      "author": "Tiffany Field, Miguel Diego, Martha Pelaez, Osvelia Deeds, Jeannette Delgado",
+      "title": "Breakup distress in university students",
+      "year": 2009,
+      "publisher": "Adolescence",
+      "note": "Breakup distress is common among university students and travels with intrusive thoughts, low mood and disturbed sleep, so it deserves real care, not 'just move on'."
+    },
+    {
+      "id": "rhoades-2011-breaking-up",
+      "kind": "paper",
+      "author": "Galena K. Rhoades, Claire M. Kamp Dush, David C. Atkins, Scott M. Stanley, Howard J. Markman",
+      "title": "Breaking up is hard to do: The impact of unmarried relationship dissolution on mental health and life satisfaction",
+      "year": 2011,
+      "publisher": "Journal of Family Psychology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3115386",
+      "note": "Ending an unmarried relationship is followed by a rise in psychological distress and a dip in life satisfaction, so breakups in your twenties count and need support."
+    },
+    {
+      "id": "sbarra-2012-self-compassion",
+      "kind": "paper",
+      "author": "David A. Sbarra, Hillary L. Smith, Matthias R. Mehl",
+      "title": "When leaving your ex, love yourself: Observational ratings of self-compassion predict the course of emotional recovery following marital separation",
+      "year": 2012,
+      "publisher": "Psychological Science",
+      "note": "People who spoke about their separation with self-compassion recovered better over the following months than those who were harsh with themselves."
+    },
+    {
+      "id": "kross-2011-rejection-pain",
+      "kind": "paper",
+      "author": "Ethan Kross, Marc G. Berman, Walter Mischel, Edward E. Smith, Tor D. Wager",
+      "title": "Social rejection shares somatosensory representations with physical pain",
+      "year": 2011,
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21444827/",
+      "note": "Looking at a photo of an ex who rejected you activates brain regions that also process physical pain; rejection hurting is real, not drama."
+    },
+    {
+      "id": "baumeister-1993-unrequited-love",
+      "kind": "paper",
+      "author": "Roy F. Baumeister, Sara R. Wotman, Arlene M. Stillwell",
+      "title": "Unrequited love: On heartbreak, anger, guilt, scriptlessness, and humiliation",
+      "year": 1993,
+      "publisher": "Journal of Personality and Social Psychology",
+      "note": "Both sides of unrequited love suffer: the one who loves feels heartbreak, the one who doesn't feel guilt and has no script for saying no, so they often stay vague."
+    },
+    {
+      "id": "kansky-allen-2018-breakup-growth",
+      "kind": "paper",
+      "author": "Jessica Kansky, Joseph P. Allen",
+      "title": "Making Sense and Moving On: The Potential for Individual and Interpersonal Growth Following Emerging Adult Breakups",
+      "year": 2018,
+      "publisher": "Emerging Adulthood",
+      "note": "Young adults who make sense of a breakup, rather than only replaying it, often report growth and carry useful lessons into later relationships."
+    },
+    {
+      "id": "neff-2003-self-compassion",
+      "kind": "paper",
+      "author": "Kristin D. Neff",
+      "title": "Self-Compassion: An Alternative Conceptualization of a Healthy Attitude Toward Oneself",
+      "year": 2003,
+      "publisher": "Self and Identity",
+      "note": "Self-compassion means kindness to yourself, seeing pain as part of being human, and noticing feelings without drowning in them; it steadies people more than self-esteem chasing."
+    },
+    {
+      "id": "stanley-2010-commitment-functions",
+      "kind": "paper",
+      "author": "Scott M. Stanley, Galena K. Rhoades, Sarah W. Whitton",
+      "title": "Commitment: Functions, formation, and the securing of romantic attachment",
+      "year": 2010,
+      "publisher": "Journal of Family Theory & Review",
+      "note": "Clear, mutual commitment gives a relationship security; ambiguity and asymmetry (one person more in than the other) leave both people anxious."
+    },
+    {
+      "id": "owen-2010-hooking-up",
+      "kind": "paper",
+      "author": "Jesse J. Owen, Galena K. Rhoades, Scott M. Stanley, Frank D. Fincham",
+      "title": "\"Hooking up\" among college students: Demographic and psychosocial correlates",
+      "year": 2010,
+      "publisher": "Archives of Sexual Behavior",
+      "note": "Hookups are common in college but leave people with mixed feelings; how someone feels afterwards varies a lot, so checking in with yourself matters."
+    }
+  ],
+  "questions": [
+    {
+      "id": "a18e-q-first-week-hostel",
+      "ages": [18, 18],
+      "stages": ["exploring"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 1,
+      "text": "First week in the hostel: who did you actually feel like yourself around, and who were you performing for?",
+      "hinglish": "Hostel ke pehle hafte mein kiske saath tum sach mein khud jaise lage, aur kiske saamne bas act kar rahe the?",
+      "why": "Arnett calls the late teens the age of identity exploration. Noticing where you relax and where you perform is the raw data for figuring out who you are, and later who suits you.",
+      "sourceIds": ["arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a18e-q-home-rules-gone",
+      "ages": [18, 19],
+      "stages": ["exploring"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "Now that nobody at home checks what time you're back, which of their rules do you still keep because you actually agree with them?",
+      "why": "Building an identity means choosing values instead of only inheriting them or rebelling against them. The rules you keep by choice tell you what is really yours.",
+      "sourceIds": ["erikson-1950-childhood-society", "arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a18e-q-crush-or-loneliness",
+      "ages": [18, 20],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "kind": "self",
+      "depth": 2,
+      "text": "Is it this person you're drawn to, or the relief of not feeling alone in a new city?",
+      "hinglish": "Tumhe sach mein yeh insaan pasand hai, ya naye sheher mein akele na hone ka sukoon?",
+      "why": "Moving away from home stirs up the attachment system, the same one that bonds us to partners. Loneliness can make a nice conversation feel like destiny, so it helps to know which is which.",
+      "sourceIds": ["hazan-shaver-1987-attachment", "levine-heller-2010-attached"]
+    },
+    {
+      "id": "a18e-q-first-app-profile",
+      "ages": [18, 19],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "kind": "self",
+      "depth": 1,
+      "text": "If your first dating app profile could say only one true thing about you, not your marks or your college, what would it be?",
+      "hinglish": "Agar tumhari pehli dating profile pe sirf ek sach likh sakte, marks ya college nahi, toh kya likhte?",
+      "why": "With endless profiles to scroll, people skim. Specific, real details give someone something to reply to, and they attract people who like the actual you.",
+      "sourceIds": ["ansari-klinenberg-2015-modern-romance"]
+    },
+    {
+      "id": "a18e-q-good-first-hangout",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "kind": "date",
+      "depth": 1,
+      "text": "What does a good first hangout look like to you: chai at the canteen, a long walk, a movie with friends around?",
+      "why": "Low-pressure, slightly new activities make it easier to feel close. Asking makes the plan fit both of you instead of copying what reels say a date should be.",
+      "sourceIds": ["aron-2000-novel-activities"]
+    },
+    {
+      "id": "a18e-q-why-you-swipe",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "kind": "self",
+      "depth": 2,
+      "text": "When you open the app at 1 am, what are you actually looking for: a person, attention, or a break from something you're avoiding?",
+      "hinglish": "Raat 1 baje app kholte ho toh asal mein kya dhoondh rahe ho: koi insaan, attention, ya kisi cheez se bachne ka bahana?",
+      "why": "Too many choices can leave people more anxious and less satisfied. Knowing your motive lets you use the app on purpose instead of letting it use you.",
+      "sourceIds": ["schwartz-2004-paradox-of-choice", "ansari-klinenberg-2015-modern-romance"]
+    },
+    {
+      "id": "a18e-q-ghosted-story",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 2,
+      "text": "Someone went quiet on you. What story did you tell yourself about why, and how sure are you it's true?",
+      "hinglish": "Kisi ne achanak reply karna band kar diya. Tumne khud ko kya wajah batayi, aur woh kitni sach hai?",
+      "why": "Research on ghosting finds people usually disappear to avoid an awkward conversation. The person left behind fills the silence, often with self-blame that has nothing to do with them.",
+      "sourceIds": ["lefebvre-2019-ghosting"]
+    },
+    {
+      "id": "a18e-q-have-you-ghosted",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 2,
+      "text": "Have you ever ghosted someone? What made a two-line goodbye feel harder than disappearing?",
+      "why": "Ghosting mostly protects the ghoster from discomfort. Seeing your own reasons makes it easier to send the short, kind ending you'd want to receive.",
+      "sourceIds": ["lefebvre-2019-ghosting"]
+    },
+    {
+      "id": "a18e-q-situationship-name",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 3,
+      "text": "If your situationship had to be named in one honest sentence today, what would it be, and would the other person write the same sentence?",
+      "hinglish": "Agar tumhari situationship ko aaj ek imaandaar line mein bolna ho, toh kya bologe? Aur kya woh bhi wahi line likhega?",
+      "why": "Stanley's work on 'sliding versus deciding' shows that drifting into things without a clear choice leaves people unsure where they stand. Asymmetry, one person more in than the other, is what hurts most.",
+      "sourceIds": ["stanley-2006-sliding-deciding", "stanley-2010-commitment-functions"]
+    },
+    {
+      "id": "a18e-q-friend-group-crush",
+      "ages": [18, 20],
+      "stages": ["exploring"],
+      "topic": "friends",
+      "kind": "friends",
+      "depth": 2,
+      "text": "Your crush is in your friend group. What would you need to protect the friendships if it goes nowhere?",
+      "why": "Good friendships are one of the strongest predictors of a happy, healthy life. Thinking about them before you act keeps a crush from costing you your people.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a18e-q-parents-find-out",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "family",
+      "kind": "self",
+      "depth": 2,
+      "text": "What would happen if your parents found out you liked someone? Is the fear about them, about the person, or about you?",
+      "hinglish": "Agar ghar pe pata chal jaaye ki tumhe koi pasand hai toh kya hoga? Darr unka hai, us insaan ka, ya khud ka?",
+      "why": "In India parents still play a big role in who their children marry, even as choice grows. Naming exactly what you fear helps you decide what to share and when.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a18e-q-caste-religion-crush",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "family",
+      "kind": "self",
+      "depth": 3,
+      "text": "Does your crush's caste or religion matter to you, or only to the people you think will object? Have you separated the two?",
+      "why": "Pew's 2021 India survey found most people want to stop members of their community from marrying across religion or caste. Knowing your own view, apart from that pressure, is the first step to any honest choice.",
+      "sourceIds": ["pew-2021-religion-india"]
+    },
+    {
+      "id": "a18e-q-rejection-48-hours",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 2,
+      "text": "When a crush said no, what did you do in the first 48 hours that helped, and what made it worse?",
+      "hinglish": "Jab crush ne mana kiya, pehle do din mein kya kiya jisse madad mili, aur kya cheez ne aur bura kiya?",
+      "why": "Rejection activates brain areas that also process physical pain. Knowing your own first-aid kit for that pain makes the next one easier.",
+      "sourceIds": ["kross-2011-rejection-pain"]
+    },
+    {
+      "id": "a18e-q-saying-no-kindly",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "consent",
+      "kind": "self",
+      "depth": 2,
+      "text": "When someone likes you and you don't feel the same, how do you say no clearly without being cruel?",
+      "why": "Studies of unrequited love find the person saying no also suffers, mostly from guilt and having no script, so they stay vague. A clear, kind no is the gentler option.",
+      "sourceIds": ["baumeister-1993-unrequited-love"]
+    },
+    {
+      "id": "a18e-q-endsem-headspace",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "wellbeing",
+      "kind": "self",
+      "depth": 1,
+      "text": "During end-sems, how much head space does your crush take, and how much would you like it to take?",
+      "hinglish": "End-sems mein crush dimaag ki kitni jagah le raha hai, aur tum kitni dena chahte ho?",
+      "why": "Stress is high for students in this age group. Deciding where your attention goes protects both your marks and your mood.",
+      "sourceIds": ["who-2021-adolescent-mental-health"]
+    },
+    {
+      "id": "a18e-q-insta-check",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "kind": "self",
+      "depth": 2,
+      "text": "After you check their stories for the fifth time today, do you feel closer to them or further from yourself?",
+      "hinglish": "Paanchvi baar unki story check karne ke baad tum unke kareeb mehsoos karte ho ya khud se door?",
+      "why": "When we feel unsure of someone, the anxious side of attachment pushes us to monitor them. It brings short relief and longer worry.",
+      "sourceIds": ["levine-heller-2010-attached"]
+    },
+    {
+      "id": "a18e-q-want-or-want-to-want",
+      "ages": [19, 20],
+      "stages": ["exploring"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 3,
+      "text": "Do you want a relationship right now, or do you want to want one because everyone in the hostel seems to have one?",
+      "why": "Researchers describe short and on-off relationships at this age as normal exploration. There is no timetable you are behind on.",
+      "sourceIds": ["shulman-connolly-2013-emerging-romance", "arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a18e-q-hookup-morning",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "intimacy",
+      "kind": "self",
+      "depth": 3,
+      "text": "If something physical happened without a label, how did you feel the next morning, and did you tell anyone?",
+      "hinglish": "Bina kisi label ke kuch physical hua, toh agli subah kaisa laga? Kisi ko bataya?",
+      "why": "Hookups are common in college, and how people feel afterwards varies widely. Checking in honestly with yourself tells you what you want next time.",
+      "sourceIds": ["owen-2010-hooking-up"]
+    },
+    {
+      "id": "a18e-q-checking-comfort",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "consent",
+      "kind": "self",
+      "depth": 2,
+      "text": "How do you check that someone is comfortable, in person and over text, without it feeling awkward?",
+      "why": "Desire is shaped by context and feeling safe. Asking is not a mood-killer; it is part of what makes someone able to relax with you.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a18e-q-who-knows-where",
+      "ages": [18, 20],
+      "stages": ["exploring"],
+      "topic": "safety",
+      "kind": "self",
+      "depth": 1,
+      "text": "Before meeting an app match for the first time, who knows where you'll be and when you'll be back?",
+      "hinglish": "App match se pehli baar milne se pehle, kisi ko pata hai tum kahan ho aur kab tak lautoge?",
+      "why": "Cyber crime and online fraud reports in India keep rising. A friend who knows your plan is the simplest safety step there is.",
+      "sourceIds": ["ncrb-crime-in-india"]
+    },
+    {
+      "id": "a18e-q-trusted-advice-friend",
+      "ages": [18, 20],
+      "stages": ["exploring"],
+      "topic": "friends",
+      "kind": "friends",
+      "depth": 1,
+      "text": "Which friend gives you love advice you actually trust, and what makes them different?",
+      "why": "The quality of close relationships, friends included, shapes how well people cope. Knowing who gives you honest advice is worth a lot when your heart gets loud.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a18e-q-chase-or-shutdown",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "attachment",
+      "kind": "self",
+      "depth": 3,
+      "text": "When someone you like goes quiet, do you chase, shut down, or wait calmly? Where did you learn that?",
+      "hinglish": "Jab koi pasand wala chup ho jaata hai, tum peeche bhaagte ho, band ho jaate ho, ya shaanti se wait karte ho? Yeh kahan se seekha?",
+      "why": "Hazan and Shaver found adults bond in patterns much like children do with parents: roughly 56% secure, 25% avoidant, 19% anxious in their sample. Seeing your pattern is the start of changing it.",
+      "sourceIds": ["hazan-shaver-1987-attachment"]
+    },
+    {
+      "id": "a18e-q-heartbreak-body",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "wellbeing",
+      "kind": "self",
+      "depth": 2,
+      "text": "Since the breakup or the rejection, what's happening with your sleep, food and classes?",
+      "why": "Breakup distress in university students goes with intrusive thoughts and disturbed sleep. Your body is part of the story, and looking after it is part of getting through.",
+      "sourceIds": ["field-2009-breakup-distress"]
+    },
+    {
+      "id": "a18e-q-alone-joy",
+      "ages": [20, 21],
+      "stages": ["exploring"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "What do you enjoy doing alone that you'd want to keep even if you were in a relationship?",
+      "hinglish": "Akele kya karna pasand hai jo relationship mein aake bhi nahi chhodna chahoge?",
+      "why": "Arnett describes this age as self-focused in a healthy way. People who keep their own interests bring more to a relationship later.",
+      "sourceIds": ["arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a18e-q-before-placements",
+      "ages": [21, 21],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "kind": "self",
+      "depth": 2,
+      "text": "Placements will scatter your batch across cities. Is there something you want to say to someone before that happens?",
+      "hinglish": "Placements ke baad sab alag sheharon mein chale jaayenge. Kisi ko kuch kehna hai usse pehle?",
+      "why": "Vulnerability feels risky, but Brené Brown's research links it with real connection. Saying it kindly, with no demands, rarely ends as badly as staying quiet feels.",
+      "sourceIds": ["brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a18e-q-final-year-start",
+      "ages": [21, 22],
+      "stages": ["exploring"],
+      "topic": "distance",
+      "kind": "self",
+      "depth": 2,
+      "text": "If you start something in final year, are you ready to try it across two cities, or would you rather wait?",
+      "why": "Deciding, rather than sliding, into a relationship, especially before a big change like a move, is linked with more commitment and less regret later.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a18e-q-tell-anything",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "friends",
+      "kind": "self",
+      "depth": 2,
+      "text": "Who in your life could you tell anything about who you like, without having to explain or defend it?",
+      "hinglish": "Aisa kaun hai jisse tum bina explain ya defend kiye bata sako ki tumhe kaun pasand hai?",
+      "why": "Whether the person you like is a boy, a girl or anyone else, having one safe person to tell protects your wellbeing. Close ties are what keep people well over a lifetime.",
+      "sourceIds": ["waldinger-schulz-2023-good-life", "brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a18e-q-ex-in-lecture",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 2,
+      "text": "Your ex sits two rows ahead in every lecture. What boundary would make this semester livable?",
+      "why": "Boundaries are about what you will do, not what the other person must do. A small rule like muting their stories gives your mind room to heal.",
+      "sourceIds": ["cloud-townsend-1992-boundaries"]
+    },
+    {
+      "id": "a18e-q-lesson-from-almost",
+      "ages": [20, 21],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "kind": "self",
+      "depth": 3,
+      "text": "What did your last almost-relationship teach you about what you need next time?",
+      "hinglish": "Pichhli almost-relationship ne tumhe kya sikhaya ki agli baar tumhe kya chahiye?",
+      "why": "Young adults who make sense of a breakup, instead of only replaying it, often report real growth and take better lessons into the next one.",
+      "sourceIds": ["kansky-allen-2018-breakup-growth"]
+    },
+    {
+      "id": "a18e-q-take-compliment",
+      "ages": [18, 19],
+      "stages": ["exploring"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 1,
+      "text": "When someone compliments you, do you accept it or explain it away?",
+      "why": "Self-compassion, being as kind to yourself as to a friend, steadies people more than chasing self-esteem. Letting a compliment land is a small practice of it.",
+      "sourceIds": ["neff-2003-self-compassion"]
+    },
+    {
+      "id": "a18e-q-clear-interest",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "kind": "self",
+      "depth": 2,
+      "text": "What would clear interest look like from them? Have you actually seen it, or are you decoding signals?",
+      "hinglish": "Unki taraf se clear interest kaisa dikhega? Tumne sach mein dekha hai, ya bas signals decode kar rahe ho?",
+      "why": "Mixed signals keep the anxious attachment system switched on. Someone who is interested usually makes it easy to know.",
+      "sourceIds": ["levine-heller-2010-attached"]
+    },
+    {
+      "id": "a18e-q-first-stipend-date",
+      "ages": [21, 22],
+      "stages": ["exploring"],
+      "topic": "money",
+      "kind": "self",
+      "depth": 1,
+      "text": "Once the first stipend or salary lands, what would you happily spend on a date, and what would you rather not?",
+      "why": "Money is one of the most common things couples argue about. Knowing your own comfort before you're with someone makes the talk easier later.",
+      "sourceIds": ["markman-2010-prep"]
+    },
+    {
+      "id": "a18e-q-family-ally",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "Is there a cousin or sibling who could be on your side if your love life ever became a family conversation?",
+      "hinglish": "Koi cousin ya bhai-behen hai jo tumhare saath khade honge agar kabhi tumhari love life ghar mein discussion ban jaaye?",
+      "why": "Families remain closely involved in partner choice in India. An ally inside the family often changes how such a conversation goes.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a18e-qd-what-together-means",
+      "ages": [18, 19],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What does 'being together' mean to each of us: exclusive, on Instagram, meeting friends, all of it?",
+      "hinglish": "Hum dono ke liye 'together' ka matlab kya hai: exclusive, Insta pe, doston se milna, sab kuch?",
+      "why": "Unclear commitment leaves both people anxious. Saying out loud what you each mean is how two people decide instead of slide.",
+      "sourceIds": ["stanley-2010-commitment-functions", "stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a18e-qd-text-rhythm",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "How often do we each like to text in a day, and does a late reply mean anything to you?",
+      "hinglish": "Din mein kitna text karna pasand hai tumhe, aur late reply ka tumhare liye koi matlab hota hai?",
+      "why": "A text is often a small bid for connection. Couples who turn toward each other's bids do better, and matching expectations prevents a lot of silent hurt.",
+      "sourceIds": ["gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "a18e-qd-two-curfews",
+      "ages": [18, 20],
+      "stages": ["dating"],
+      "topic": "boundaries",
+      "kind": "partner",
+      "depth": 1,
+      "text": "Your hostel closes at 9, mine at 10:30. How do we plan time so neither of us is always rushing?",
+      "why": "Small, regular moments of attention build closeness more than rare big ones. Planning around real limits shows the other person they matter.",
+      "sourceIds": ["gottman-driver-2004-bids"]
+    },
+    {
+      "id": "a18e-qd-good-news",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "When something good happens to me, how do you like me to react, and how should I react to your good news?",
+      "why": "Gable's research shows that responding to a partner's good news with real enthusiasm and questions strengthens relationships, sometimes more than support in bad times.",
+      "sourceIds": ["gable-2004-capitalization"]
+    },
+    {
+      "id": "a18e-qd-exam-support",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "wellbeing",
+      "kind": "partner",
+      "depth": 2,
+      "text": "During exams, what kind of support actually helps you: calls, space, food drops, or a silent study date?",
+      "hinglish": "Exams ke time tumhe kaisa support chahiye: calls, space, khana pahunchana, ya saath baith ke chup-chaap padhai?",
+      "why": "Turning toward a partner under stress means giving the support they want, not the one you'd want. Asking ahead saves guessing.",
+      "sourceIds": ["gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "a18e-qd-us-vs-friends",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "friends",
+      "kind": "partner",
+      "depth": 1,
+      "text": "How much of our weekend should be just us, and how much with our friends?",
+      "why": "Friendships protect health and happiness over a lifetime. Couples who keep their friends keep more of themselves.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a18e-qd-uneasy-friendship",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "trust",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Is there a friendship of mine that makes you uneasy? Can we talk about the feeling without me having to drop the friend?",
+      "hinglish": "Meri koi dosti tumhe uncomfortable karti hai? Kya hum us feeling pe baat kar sakte hain bina mujhe dost chhodne ko kahe?",
+      "why": "Nonviolent Communication separates the feeling and the need underneath from the demand. Jealousy talked about this way can be met without control.",
+      "sourceIds": ["rosenberg-2003-nvc"]
+    },
+    {
+      "id": "a18e-qd-phone-privacy",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "trust",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What's private on our phones, and do we both agree that checking each other's phone is off the table?",
+      "why": "Healthy boundaries mean each person owns their own space. Trust grows from what someone chooses to share, not from what the other can check.",
+      "sourceIds": ["cloud-townsend-1992-boundaries"]
+    },
+    {
+      "id": "a18e-qd-pda-places",
+      "ages": [18, 20],
+      "stages": ["dating"],
+      "topic": "boundaries",
+      "kind": "partner",
+      "depth": 1,
+      "text": "How comfortable are you holding hands on campus, in the city, in your hometown? Does it change by place?",
+      "hinglish": "Campus pe, sheher mein, apne hometown mein haath pakadna kitna theek lagta hai? Jagah ke hisaab se badalta hai?",
+      "why": "Boundaries depend on context, and in India family and neighbourhood eyes are real. Knowing each other's comfort avoids hurt that looks like rejection.",
+      "sourceIds": ["cloud-townsend-1992-boundaries"]
+    },
+    {
+      "id": "a18e-qd-parents-plan",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "family",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Do your parents know about us? If not, what's your plan, and what's mine?",
+      "why": "Parents remain deeply involved in partner choice in India. Talking about the plan early means neither of you is surprised by the other's family.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a18e-qd-faith-beliefs",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "family",
+      "kind": "partner",
+      "depth": 3,
+      "text": "We come from different religions or castes. What do we each believe, separate from what our families expect?",
+      "hinglish": "Hum alag dharm ya caste se hain. Families ki umeedon se alag, hum dono khud kya maante hain?",
+      "why": "Pew's 2021 India survey shows strong family and community pressure against marrying across religion or caste. Knowing your own beliefs first keeps that pressure from deciding for you.",
+      "sourceIds": ["pew-2021-religion-india"]
+    },
+    {
+      "id": "a18e-qd-physical-pace",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 3,
+      "text": "What pace feels right to you physically, and how will you tell me if something isn't okay, even midway?",
+      "hinglish": "Physically kaunsi speed tumhe theek lagti hai, aur agar beech mein kuch theek na lage toh mujhe kaise bataoge?",
+      "why": "Desire depends on feeling safe and unpressured. Agreeing that either person can stop at any point is what consent looks like in practice.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a18e-qd-cool-off",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When we disagree, do you need to talk it out right now or cool off first? How long a break is okay?",
+      "hinglish": "Jab jhagda hota hai, tumhe turant baat karni hoti hai ya pehle thanda hona? Kitna break theek hai?",
+      "why": "Gottman found that when people get flooded, heart racing, they can't listen. A break of at least 20 minutes, with a promise to come back, helps.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a18e-qd-first-fight",
+      "ages": [18, 20],
+      "stages": ["dating"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What did our first real fight teach us about how each of us gets defensive?",
+      "why": "How a disagreement starts largely predicts how it ends. Looking back calmly at the first one helps you both start softer next time.",
+      "sourceIds": ["gottman-1994-what-predicts-divorce"]
+    },
+    {
+      "id": "a18e-qd-repair-sign",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What's a sign from me that tells you a fight is over and we're okay?",
+      "hinglish": "Mera kaunsa signal tumhe batata hai ki jhagda khatam ho gaya aur hum theek hain?",
+      "why": "Gottman's research shows repair attempts, small gestures that de-escalate, matter more than avoiding fights. Knowing each other's repair signals makes them work.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a18e-qd-who-pays",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "money",
+      "kind": "partner",
+      "depth": 1,
+      "text": "Who pays on dates? Should we split, take turns, or go by who has more pocket money this month?",
+      "hinglish": "Date pe kaun pay karega? Split, baari-baari, ya jiske paas is mahine zyada pocket money ho?",
+      "why": "Money is a top source of couple conflict, and unspoken assumptions do the damage. An agreed system, whatever it is, keeps it fair.",
+      "sourceIds": ["markman-2010-prep"]
+    },
+    {
+      "id": "a18e-qd-never-told",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "attraction",
+      "kind": "date",
+      "depth": 2,
+      "text": "What's something about you that nobody at college knows yet?",
+      "why": "Aron's 36 questions showed that taking turns sharing a little more each time builds closeness quickly, even between strangers.",
+      "sourceIds": ["aron-1997-36-questions"]
+    },
+    {
+      "id": "a18e-qd-new-thing",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "attraction",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What's one thing in this city neither of us has tried that we could do together this month?",
+      "hinglish": "Is sheher mein aisi kaunsi cheez hai jo humne kabhi try nahi ki, is mahine saath mein karein?",
+      "why": "Couples who do new and slightly exciting things together report feeling more satisfied. Novelty keeps a relationship from going stale between classes.",
+      "sourceIds": ["aron-2000-novel-activities"]
+    },
+    {
+      "id": "a18e-qd-ldr-dealbreaker",
+      "ages": [20, 21],
+      "stages": ["dating"],
+      "topic": "distance",
+      "kind": "partner",
+      "depth": 2,
+      "text": "If placements send us to different cities, what would make long distance work for you, and what would be a dealbreaker?",
+      "hinglish": "Agar placements humein alag sheharon mein bhej dein, toh LDR kaise chalega tumhare liye, aur kya dealbreaker hoga?",
+      "why": "Deciding together, instead of drifting into long distance, gives commitment a clear shape. Talking dealbreakers early is kinder than discovering them late.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a18e-qd-offer-vs-us",
+      "ages": [21, 22],
+      "stages": ["dating"],
+      "topic": "career",
+      "kind": "partner",
+      "depth": 3,
+      "text": "If your dream offer and our relationship pulled in different directions, how would you want us to decide?",
+      "why": "Commitment works best when both people feel they chose it. Agreeing how you'll decide before a real offer arrives keeps it from becoming a fight about who matters more.",
+      "sourceIds": ["stanley-2010-commitment-functions"]
+    },
+    {
+      "id": "a18e-qd-mental-health",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "wellbeing",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Is there something about your mental health you'd like me to know so I can support you better?",
+      "hinglish": "Tumhari mental health ke baare mein kuch hai jo mujhe pata hona chahiye taaki main better support kar sakoon?",
+      "why": "Many mental health conditions begin by the early twenties. Partners who know what helps can support without trying to fix or replace a professional.",
+      "sourceIds": ["who-2021-adolescent-mental-health"]
+    },
+    {
+      "id": "a18e-qd-secure-apart",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "attachment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What helps you feel secure when we're apart: a goodnight text, a call, nothing at all?",
+      "why": "Attachment needs differ. Meeting your partner's need for reassurance, without giving up your own space, is what secure couples do.",
+      "sourceIds": ["levine-heller-2010-attached"]
+    },
+    {
+      "id": "a18e-qd-cared-for",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What's one small thing I did this week that made you feel cared for?",
+      "hinglish": "Is hafte maine kya chhoti si cheez ki jisse tumhe care feel hua?",
+      "why": "Research does not support fixed 'love language' types. Asking about specific moments works better than guessing a category.",
+      "sourceIds": ["impett-2024-love-languages-critique", "gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "a18e-qd-friends-view",
+      "ages": [18, 20],
+      "stages": ["dating"],
+      "topic": "friends",
+      "kind": "self",
+      "depth": 2,
+      "text": "What do your closest friends say about how you've been since you started dating? Do you agree with them?",
+      "why": "Friends often see changes in us before we do. Their view, good or worried, is useful information.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a18e-qd-free-or-checking",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "safety",
+      "kind": "self",
+      "depth": 2,
+      "text": "Do you feel free to wear what you like, go where you want and talk to whom you want, or do you check their mood first?",
+      "hinglish": "Kya tum jo chaho pehen, jahan chaho jaa, jisse chaho baat kar sakte ho, ya pehle unka mood check karte ho?",
+      "why": "Control over clothes, movement and friends is a warning sign, not a sign of love. Noticing it early is protective.",
+      "sourceIds": ["cloud-townsend-1992-boundaries", "ncrb-crime-in-india"]
+    },
+    {
+      "id": "a18e-qd-choosing-or-stuck",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 3,
+      "text": "Are you together because you're choosing it, or because breaking up would mean losing the whole friend group?",
+      "why": "Stanley's 'sliding versus deciding' idea: inertia keeps people in relationships they would not choose today. Breakups hurt, but staying for the wrong reasons costs more over time.",
+      "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-2011-breaking-up"]
+    },
+    {
+      "id": "a18e-qd-year-two",
+      "ages": [19, 20],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "On our first anniversary, what's one thing you want more of in year two?",
+      "hinglish": "Pehli anniversary pe, doosre saal mein tumhe kis cheez ki zyada zaroorat hai?",
+      "why": "Happy couples keep updating what they know about each other. A yearly check-in turns small wishes into plans before they turn into complaints.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a18e-qd-safe-to-tell",
+      "ages": [20, 21],
+      "stages": ["dating"],
+      "topic": "family",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Would you want me to meet a sibling or cousin before your parents? Who's safe to tell first?",
+      "why": "Families are still closely involved in partner choice in India. Starting with someone sympathetic often makes the bigger conversation easier.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a18e-qd-own-goal",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "What's a goal of your own you've quietly put on hold since you started dating?",
+      "hinglish": "Dating shuru karne ke baad apna kaunsa goal chupchaap side mein rakh diya hai?",
+      "why": "This age is for building yourself as well as relationships. Partners who keep their own goals tend to bring more energy to the relationship, not less.",
+      "sourceIds": ["arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a18e-qd-contraception-talk",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 3,
+      "text": "If we become sexually active, how will we handle contraception and testing so neither of us carries it alone?",
+      "why": "Shared responsibility for sexual health is part of consent. Talking before, not in the moment, makes it easier for both people to be honest.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a18e-qd-noticed-not-said",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What's something about me you noticed this week but didn't say out loud?",
+      "why": "Gottman found stable couples have around five positive moments for every negative one during conflict. Saying the good things you notice builds that bank.",
+      "sourceIds": ["gottman-1994-what-predicts-divorce"]
+    },
+    {
+      "id": "a18e-qd-fear-yes",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "attachment",
+      "kind": "self",
+      "depth": 3,
+      "text": "Is a fear of losing them making you say yes to things you don't actually want?",
+      "hinglish": "Kya unhe khone ka darr tumse aisi cheezon ke liye haan bulwa raha hai jo tum sach mein nahi chahte?",
+      "why": "When the anxious attachment system is on, people often trade their own needs for closeness. Spotting it is the first step to asking for what you need.",
+      "sourceIds": ["levine-heller-2010-attached", "brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a18e-qd-first-relationship-learn",
+      "ages": [18, 18],
+      "stages": ["dating"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "This is your first relationship. What do you want to learn about yourself from it, however it turns out?",
+      "why": "First relationships are part of learning who you are and what you want. Researchers describe them as practice for intimacy, not a test you pass or fail.",
+      "sourceIds": ["shulman-connolly-2013-emerging-romance"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "a18e-s-first-week-crush",
+      "ages": [18, 19],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "title": "The senior from orientation",
+      "hook": "Why a new city makes every crush feel huge",
+      "cast": ["Meher", "Tanvi"],
+      "frames": [
+        {
+          "kicker": "Week one, girls' hostel, Pune",
+          "caption": "Meher came from Jabalpur four days ago. A senior helped her find the library and asked about her hometown.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "11:30 pm, room 214",
+          "caption": "She has watched all his stories. Twice.",
+          "lines": [
+            {
+              "who": "Meher",
+              "text": "He liked my story. That means something, no?",
+              "side": "left"
+            },
+            {
+              "who": "Tanvi",
+              "text": "It means he saw it, yaar.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Next evening, mess queue",
+          "caption": "Meher skipped the dance club trial in case he came to the canteen.",
+          "lines": [
+            {
+              "who": "Tanvi",
+              "text": "You said you wanted to join dance.",
+              "side": "right"
+            },
+            {
+              "who": "Meher",
+              "text": "Later. What if he comes?",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Sunday call with mummy",
+          "caption": "She cries on the call and can't say why. She misses home more than she misses him.",
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Monday, dance trial",
+          "caption": "Tanvi drags her along. Meher laughs for the first time all week.",
+          "lines": [
+            {
+              "who": "Meher",
+              "text": "Okay. I think I was just lonely.",
+              "side": "left"
+            },
+            {
+              "who": "Tanvi",
+              "text": "Same. Let's be lonely at dance.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "He liked my story. That means something, no?",
+        "meant": "I'm far from home and I want someone here to feel like mine.",
+        "title": "Loneliness turns up the volume",
+        "insight": "Moving away switches on the same attachment system that bonds us to partners. A small kindness can feel like a sign when you're homesick. The crush may be real, but build your week around your own life first.",
+        "tryThis": "This week, say yes to one club, class or plan that has nothing to do with your crush."
+      },
+      "guide": {
+        "short": "Enjoy the crush, but build your new life first.",
+        "steps": [
+          "Notice when you check their profile and what you were feeling just before.",
+          "Join one club or group in the first month, even if it feels awkward.",
+          "Call home or a school friend when homesickness hits, instead of scrolling.",
+          "If you like the person, have a real conversation in person before deciding what it means."
+        ],
+        "say": [
+          "Hey, thanks again for the library help. Want to grab chai sometime this week?",
+          "Mummy, I'm okay, just missing home today. Can we talk for five minutes?"
+        ],
+        "avoid": [
+          "Skipping your own plans in case they show up.",
+          "Reading meaning into likes and story views.",
+          "Hiding homesickness from everyone around you."
+        ]
+      },
+      "practice": {
+        "as": "Tanvi",
+        "line": "You're skipping dance again because of him?",
+        "skill": "Name the real feeling",
+        "tip": "Say what you're actually feeling (lonely, homesick) before talking about the crush."
+      },
+      "sourceIds": [
+        "arnett-2000-emerging-adulthood",
+        "hazan-shaver-1987-attachment",
+        "levine-heller-2010-attached"
+      ]
+    },
+    {
+      "id": "a18e-s-seen-at-1104",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "title": "Seen at 11:04",
+      "hook": "What ghosting says, and what it doesn't",
+      "cast": ["Karthik", "Joel"],
+      "frames": [
+        {
+          "kicker": "Saturday, after the third date",
+          "caption": "Karthik and Aditi had idli at the old place near Vadapalani. She laughed at his jokes. He texted that night.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Sunday, 11:04 am",
+          "caption": "Seen. No reply. Then nothing for five days.",
+          "lines": [
+            {
+              "who": "Karthik",
+              "text": "Was it the joke about her college? I knew it.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Thursday, terrace",
+          "caption": "He has drafted four long messages. Joel takes the phone.",
+          "lines": [
+            {
+              "who": "Joel",
+              "text": "Bro, you've written an essay to someone who wrote nothing.",
+              "side": "right"
+            },
+            {
+              "who": "Karthik",
+              "text": "I just want to know what I did.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Same night",
+          "caption": "Joel helps him send one short line instead.",
+          "lines": [
+            {
+              "who": "Karthik",
+              "text": "Hey, I enjoyed our time. Seems like you've moved on, and that's okay. All the best.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "A week later",
+          "caption": "No reply came. But Karthik is sleeping again and back at Sunday football.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I just want to know what I did.",
+        "meant": "If I find the reason, I can stop feeling rejected.",
+        "title": "Silence is about them, not you",
+        "insight": "People mostly ghost to avoid an awkward conversation. The silence tells you about their comfort with endings, not your worth. One short closing text gives you an ending even if they never do.",
+        "fact": {
+          "value": "Same pain",
+          "text": "Rejection activates brain regions that also process physical pain"
+        },
+        "tryThis": "If you're ghosted, send one kind closing line, mute the chat, and tell a friend you've done it."
+      },
+      "guide": {
+        "short": "Close it yourself with one short, kind message, then step away.",
+        "steps": [
+          "Wait a few days so you're not writing from panic.",
+          "Send one closing line, with no questions and no blame.",
+          "Mute or archive the chat so you're not checking it.",
+          "Tell one friend what happened so you're not carrying it alone.",
+          "Do something with your body: a walk, a game, sleep."
+        ],
+        "say": [
+          "Hey, I enjoyed meeting you. Seems like you've moved on, and that's okay. Take care.",
+          "I got ghosted and it stings more than I expected. Can we hang out tonight?"
+        ],
+        "avoid": [
+          "Sending long messages asking what you did wrong.",
+          "Checking their last-seen or stories.",
+          "Deciding it proves you're unlovable."
+        ]
+      },
+      "practice": {
+        "as": "Joel",
+        "line": "Just send one more message asking why. What's the harm?",
+        "skill": "Close with dignity",
+        "tip": "Keep it to one line. No question marks."
+      },
+      "sourceIds": ["lefebvre-2019-ghosting", "kross-2011-rejection-pain"]
+    },
+    {
+      "id": "a18e-s-endless-talking-stage",
+      "ages": [19, 20],
+      "stages": ["exploring"],
+      "topic": "commitment",
+      "title": "Four months of 'talking'",
+      "hook": "How to ask what you are without a fight",
+      "cast": ["Zoya", "Dev"],
+      "frames": [
+        {
+          "kicker": "Month four, Lucknow",
+          "caption": "Zoya and Dev text every day, watch films on call and go for biryani on Fridays. Nobody has said what they are.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Friday, Idrees biryani",
+          "caption": "Dev mentions a party. He says he's going 'with some people'.",
+          "lines": [
+            {
+              "who": "Zoya",
+              "text": "Some people?",
+              "side": "left"
+            },
+            {
+              "who": "Dev",
+              "text": "Arre, just friends. Why?",
+              "side": "right"
+            }
+          ],
+          "prop": "food"
+        },
+        {
+          "kicker": "That night",
+          "caption": "Zoya scrolls his followers to see who 'some people' are. She hates that she's doing it.",
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Sunday, campus lawn",
+          "caption": "She decides to ask, plainly, without an ultimatum.",
+          "lines": [
+            {
+              "who": "Zoya",
+              "text": "I like you and I'd like us to be exclusive. Where are you at?",
+              "side": "left"
+            },
+            {
+              "who": "Dev",
+              "text": "Honestly? I'm not sure I want a relationship right now.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "A week later",
+          "caption": "It hurt, and she said she needed some distance. She also stopped checking his followers.",
+          "mood": "apart"
+        }
+      ],
+      "lesson": {
+        "heard": "Some people? ... Arre, just friends. Why?",
+        "meant": "Zoya: Am I one of the people, or the one? Dev: Please don't make me decide.",
+        "title": "Decide, don't slide",
+        "insight": "When nobody names a relationship, it can drift for months while one person is more in than the other. Asking clearly is not needy. It gives both of you the truth, even when the answer isn't the one you wanted.",
+        "tryThis": "Write down what you want in one sentence before you ask them anything."
+      },
+      "guide": {
+        "short": "Say what you want first, then ask where they are.",
+        "steps": [
+          "Get clear on what you want: exclusive, or open to seeing what happens.",
+          "Pick a calm time in person, not in the middle of a jealous moment.",
+          "Say your side in one or two sentences, then ask theirs.",
+          "Listen to the answer you get, not the one you hoped for.",
+          "Decide what you'll do with their answer: stay, change the terms, or step back."
+        ],
+        "say": [
+          "I really like what we have, and I'd like us to be exclusive. Where are you at?",
+          "Thanks for being honest. I need some space to work out what I want now."
+        ],
+        "avoid": [
+          "Asking in the middle of a fight or over text at 2 am.",
+          "Pretending you're fine with casual when you're not.",
+          "Checking followers and tags to find answers."
+        ]
+      },
+      "practice": {
+        "as": "Dev",
+        "line": "Why do we need a label? We're having fun, no?",
+        "skill": "Ask for clarity",
+        "tip": "Agree that it's fun, then say what you want calmly. No ultimatum."
+      },
+      "sourceIds": ["stanley-2006-sliding-deciding", "stanley-2010-commitment-functions"]
+    },
+    {
+      "id": "a18e-s-friend-confessed",
+      "ages": [20, 21],
+      "stages": ["exploring"],
+      "topic": "consent",
+      "title": "When your best friend says 'I like you'",
+      "hook": "Saying no without losing kindness",
+      "cast": ["Ishita", "Raghav"],
+      "frames": [
+        {
+          "kicker": "Third year, Kolkata, coffee house",
+          "caption": "Raghav and Ishita have been study partners since first year. Today he's quiet.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "He says it",
+          "caption": "His hands are shaking.",
+          "lines": [
+            {
+              "who": "Raghav",
+              "text": "I've liked you for a year. I had to say it before placements.",
+              "side": "right"
+            },
+            {
+              "who": "Ishita",
+              "text": "Oh. I... let me think.",
+              "side": "left"
+            }
+          ],
+          "prop": "tea"
+        },
+        {
+          "kicker": "Two weeks of 'thinking'",
+          "caption": "She knows her answer. She avoids the library so she doesn't have to say it.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Saturday, Prinsep Ghat",
+          "caption": "She finally tells him, plainly.",
+          "lines": [
+            {
+              "who": "Ishita",
+              "text": "I don't feel the same way. I care about you a lot, and I didn't want to keep you waiting.",
+              "side": "left"
+            },
+            {
+              "who": "Raghav",
+              "text": "Okay. It hurts, but thanks for telling me straight.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "A month later",
+          "caption": "They are not quite study partners yet. But they say hi, and the waiting is over.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Let me think.",
+        "meant": "I don't feel the same, and I'm scared of hurting you.",
+        "title": "A clear no is the kind no",
+        "insight": "When someone says no to love, they often feel guilty and don't know what to say, so they stay vague. Vague answers keep the other person hoping. A clear, warm no lets both people start healing.",
+        "fact": {
+          "value": "Both hurt",
+          "text": "People who reject a confession also report guilt and distress, not only the person rejected"
+        },
+        "tryThis": "If you already know your answer, give it within a few days, in person or on a call."
+      },
+      "guide": {
+        "short": "Be clear and kind, and soon.",
+        "steps": [
+          "Thank them for telling you; it took courage.",
+          "Give a clear answer in plain words, without a long list of reasons.",
+          "Don't promise 'maybe later' unless it's true.",
+          "Ask what they need: space, or to keep things normal.",
+          "Give the friendship time; don't force normal the next day."
+        ],
+        "say": [
+          "Thank you for telling me. I don't feel the same way, and I didn't want to leave you guessing.",
+          "I'd like to stay friends if you want that, but take whatever space you need."
+        ],
+        "avoid": [
+          "Ghosting or avoiding them while you 'think'.",
+          "Saying 'maybe someday' to soften it.",
+          "Telling the friend group before you tell them."
+        ]
+      },
+      "practice": {
+        "as": "Raghav",
+        "line": "So is there any chance? Even later?",
+        "skill": "Hold a clear no",
+        "tip": "Answer honestly and gently. Don't fill the silence with false hope."
+      },
+      "sourceIds": ["baumeister-1993-unrequited-love", "brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a18e-s-video-call-trap",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "safety",
+      "title": "The video call from a stranger",
+      "hook": "What to do in the first hour of sextortion",
+      "cast": ["Sahil", "Tenzin"],
+      "frames": [
+        {
+          "kicker": "Thursday night, boys' hostel, Bhopal",
+          "caption": "A new match moved fast to WhatsApp and asked for a video call. Sahil picked up.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Ten minutes later",
+          "caption": "The call cuts. A screen-recording arrives with a demand: pay ₹15,000 or it goes to his contacts.",
+          "lines": [
+            {
+              "who": "Sahil",
+              "text": "I'll just pay. Nobody can see this.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Tenzin's room",
+          "caption": "Sahil is shaking. Tenzin listens before saying anything.",
+          "lines": [
+            {
+              "who": "Tenzin",
+              "text": "Don't pay. Paying makes them ask again. We report it.",
+              "side": "right"
+            },
+            {
+              "who": "Sahil",
+              "text": "What if my parents see?",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Midnight",
+          "caption": "They take screenshots, block the number, call 1930 and file on cybercrime.gov.in.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "Next morning",
+          "caption": "Sahil tells the hostel warden. He's scared, but he isn't alone with it anymore.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I'll just pay. Nobody can see this.",
+        "meant": "I'm ashamed and I want this to disappear before anyone knows.",
+        "title": "Shame is the scammer's tool",
+        "insight": "Sextortion works by making you feel too ashamed to tell anyone. It is a crime against you, not something you did wrong. Paying rarely ends it; reporting and telling one trusted person does far more.",
+        "tryThis": "Save the cyber crime helpline 1930 in your phone today, before you ever need it."
+      },
+      "guide": {
+        "short": "Don't pay, save evidence, block, and report to 1930.",
+        "steps": [
+          "Stop replying. Do not pay anything, even a small amount.",
+          "Screenshot the chats, profile, number and any payment requests.",
+          "Report on cybercrime.gov.in or call 1930, then block the account.",
+          "Report the profile on the app or platform too.",
+          "Tell one trusted person: a friend, sibling, warden or counsellor."
+        ],
+        "say": [
+          "I'm being blackmailed with a video. Can you sit with me while I report it?",
+          "I want to file a sextortion complaint. I have screenshots of the chats and the number."
+        ],
+        "avoid": [
+          "Paying 'just once' to make it stop.",
+          "Deleting the chats before saving evidence.",
+          "Handling it alone because of shame."
+        ],
+        "redFlags": [
+          "A new match quickly pushes you off the app to WhatsApp or video.",
+          "Pressure to undress or show your face on camera early.",
+          "Stories that move too fast, then a sudden money request."
+        ],
+        "getHelp": "Call 1930 or report at cybercrime.gov.in. If you feel overwhelmed or unsafe, call Tele MANAS on 14416 or police on 112."
+      },
+      "practice": {
+        "as": "Sahil",
+        "line": "Bro, I'll just pay them, it's only fifteen thousand.",
+        "skill": "Calm a friend in panic",
+        "tip": "Stay calm, say 'don't pay', and offer to do the reporting together."
+      },
+      "sourceIds": ["ncrb-crime-in-india", "tele-manas"]
+    },
+    {
+      "id": "a18e-s-before-the-batch-scatters",
+      "ages": [21, 21],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "title": "Before the batch scatters",
+      "hook": "Saying it, with no demands",
+      "cast": ["Aditya", "Sam"],
+      "frames": [
+        {
+          "kicker": "Final year, IIIT hostel, Hyderabad",
+          "caption": "Aditya and Sam have done every assignment together for three years. Placements are in six weeks.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "Late night, maggi",
+          "caption": "Aditya has wanted to say it all semester.",
+          "lines": [
+            {
+              "who": "Aditya",
+              "text": "Can I tell you something, and you don't have to say anything back?",
+              "side": "left"
+            },
+            {
+              "who": "Sam",
+              "text": "Okay, now I'm scared.",
+              "side": "right"
+            }
+          ],
+          "prop": "food"
+        },
+        {
+          "kicker": "Then, all at once",
+          "caption": "He says it before he can back out.",
+          "lines": [
+            {
+              "who": "Aditya",
+              "text": "I've had feelings for you for a while. I didn't want to leave without saying it.",
+              "side": "left"
+            },
+            {
+              "who": "Sam",
+              "text": "I don't know what I feel. But I'm really glad you told me.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "The next week",
+          "caption": "Things are a bit awkward. Then Sam texts him a meme like always.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Convocation",
+          "caption": "They don't know what they are yet. They know they're still friends.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Can I tell you something, and you don't have to say anything back?",
+        "meant": "I'm scared of losing you, but I'm more scared of never saying it.",
+        "title": "Vulnerability without a demand",
+        "insight": "Saying how you feel, without needing a particular answer, is one of the bravest things you can do. It lets the other person respond honestly. Most regrets people carry are about what they didn't say.",
+        "tryThis": "If you're going to say it, say what you feel and leave out what they should do about it."
+      },
+      "guide": {
+        "short": "Say how you feel, ask for nothing, and let them take time.",
+        "steps": [
+          "Pick a private, calm moment, not a party or a group chat.",
+          "Say what you feel in one or two sentences.",
+          "Make it clear they don't have to answer now.",
+          "Accept any answer, including silence, with grace.",
+          "Keep treating them like your friend afterwards."
+        ],
+        "say": [
+          "I've had feelings for you for a while. I'm not asking for anything, I just didn't want to leave without saying it.",
+          "Take your time. Nothing has to change between us."
+        ],
+        "avoid": [
+          "Confessing drunk or over a long text at 3 am.",
+          "Pushing for an answer on the spot.",
+          "Telling others before you tell them."
+        ]
+      },
+      "practice": {
+        "as": "Sam",
+        "line": "Wait, why are you telling me this now?",
+        "skill": "Speak without pressure",
+        "tip": "Answer simply: you didn't want to leave without saying it, and they owe you nothing."
+      },
+      "sourceIds": ["brown-2012-daring-greatly", "baumeister-1993-unrequited-love"]
+    },
+    {
+      "id": "a18e-s-heartbreak-endsems",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "wellbeing",
+      "title": "Heartbreak in end-sems",
+      "hook": "How to get through exams with a broken heart",
+      "cast": ["Fatima", "Rukhsar"],
+      "frames": [
+        {
+          "kicker": "Two days before end-sems, Aligarh",
+          "caption": "Fatima's boyfriend of eight months ended it over a voice note.",
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "3 am",
+          "caption": "She hasn't slept. The notes are open. She has read one page six times.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "Video call with her older sister",
+          "caption": "Rukhsar notices before Fatima says anything.",
+          "lines": [
+            {
+              "who": "Fatima",
+              "text": "I'm so stupid. I'll fail and it's my fault.",
+              "side": "left"
+            },
+            {
+              "who": "Rukhsar",
+              "text": "You're heartbroken, not stupid. What did you eat today?",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "The plan",
+          "caption": "They make a tiny plan: sleep by 1, two hours of study blocks, phone with a friend during study, talk again tomorrow.",
+          "lines": [
+            {
+              "who": "Rukhsar",
+              "text": "Would you talk to me like that if I was the one crying?",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "After the last paper",
+          "caption": "She didn't top. She passed. She also booked a session at the campus counselling centre.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I'm so stupid. I'll fail and it's my fault.",
+        "meant": "I'm in pain and I don't know how to carry it and study at the same time.",
+        "title": "Be the friend you'd be to someone else",
+        "insight": "Breakup distress hits sleep, focus and mood; it's not weakness. People who treat themselves with kindness after a breakup recover better than those who are harsh with themselves. Small routines carry you when motivation can't.",
+        "fact": {
+          "value": "Real distress",
+          "text": "Ending an unmarried relationship is followed by a rise in distress and a dip in life satisfaction"
+        },
+        "tryThis": "Talk to yourself the way you'd talk to a friend who just got dumped before an exam."
+      },
+      "guide": {
+        "short": "Shrink the plan, look after your body, and let someone help.",
+        "steps": [
+          "Sleep and eat first; a rested brain studies better than a tired one.",
+          "Study in short blocks with breaks, and aim to pass, not to top.",
+          "Mute their chats and stories until exams are over.",
+          "Tell one person what happened so they can check on you.",
+          "If you can't function for more than a couple of weeks, see the campus counsellor."
+        ],
+        "say": [
+          "I just went through a breakup and exams are in two days. Can you study with me tonight?",
+          "Can I talk to someone at the counselling centre this week?"
+        ],
+        "avoid": [
+          "Calling yourself stupid or weak.",
+          "Pulling all-nighters fuelled by crying and coffee.",
+          "Rereading the old chats between subjects."
+        ],
+        "getHelp": "If you can't sleep, eat or function, or you have thoughts of harming yourself, call Tele MANAS on 14416 (free, 24x7) or see your campus counsellor."
+      },
+      "practice": {
+        "as": "Fatima",
+        "line": "I'm such an idiot, I can't even study.",
+        "skill": "Self-compassion",
+        "tip": "Name the pain without insults, then say one small next step."
+      },
+      "sourceIds": [
+        "field-2009-breakup-distress",
+        "sbarra-2012-self-compassion",
+        "neff-2003-self-compassion",
+        "rhoades-2011-breaking-up",
+        "tele-manas"
+      ]
+    },
+    {
+      "id": "a18e-s-two-curfews",
+      "ages": [18, 19],
+      "stages": ["dating"],
+      "topic": "communication",
+      "title": "Two curfews",
+      "hook": "Small moments matter more than big plans",
+      "cast": ["Lavanya", "Noel"],
+      "frames": [
+        {
+          "kicker": "First year, Manipal",
+          "caption": "Lavanya's hostel shuts at 9. Noel's at 10:30. They have about 40 minutes a day.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "8:20 pm, outside the food court",
+          "caption": "Lavanya wants to tell him about her lab partner fight. Noel is planning Saturday.",
+          "lines": [
+            {
+              "who": "Lavanya",
+              "text": "Today was so bad, my lab partner...",
+              "side": "left"
+            },
+            {
+              "who": "Noel",
+              "text": "Wait, let's book the Malpe trip first, slots are going.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "8:55 pm",
+          "caption": "She runs to make curfew. She's annoyed and can't explain why.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Next day",
+          "caption": "Noel asks what happened. She tells him.",
+          "lines": [
+            {
+              "who": "Noel",
+              "text": "You were trying to tell me something and I was on BookMyShow. Sorry. Tell me now?",
+              "side": "right"
+            },
+            {
+              "who": "Lavanya",
+              "text": "Okay. So my lab partner...",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "The new rule",
+          "caption": "First ten minutes: just how was your day. Plans after.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Today was so bad, my lab partner...",
+        "meant": "I need you to be with me in my day before we plan anything.",
+        "title": "Turn toward the small bids",
+        "insight": "When time is short, it's tempting to use it for big plans. But closeness is built in tiny moments: answering when someone reaches for you. Gottman found couples who stayed together turned toward each other's bids far more often.",
+        "fact": {
+          "value": "86%",
+          "text": "of bids were turned toward by newlyweds still married six years later, versus 33% for those who divorced"
+        },
+        "tryThis": "For the first minutes you get together, ask about their day and put the phone away."
+      },
+      "guide": {
+        "short": "Use the little time you have for each other's day, not just for plans.",
+        "steps": [
+          "Agree on a small ritual: first ten minutes are just 'how was your day'.",
+          "Put the phone away when the other person starts talking.",
+          "Plan dates and trips in a separate quick chat, not in the only time you have.",
+          "If you miss a bid, own it the next day."
+        ],
+        "say": [
+          "Before we plan anything, how was your day, really?",
+          "I think I missed you trying to tell me something yesterday. Tell me now?"
+        ],
+        "avoid": [
+          "Spending your 40 minutes on logistics.",
+          "Saying 'nothing' when you're upset and expecting them to guess."
+        ]
+      },
+      "practice": {
+        "as": "Lavanya",
+        "line": "Today was so bad, my lab partner literally...",
+        "skill": "Turn toward",
+        "tip": "Put the plan aside and ask one question about what she just said."
+      },
+      "sourceIds": ["gottman-2001-relationship-cure", "gottman-driver-2004-bids"]
+    },
+    {
+      "id": "a18e-s-six-hour-reply",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "attachment",
+      "title": "The six-hour reply",
+      "hook": "When late replies feel like rejection",
+      "cast": ["Kavya", "Rohan"],
+      "frames": [
+        {
+          "kicker": "2 pm, Indore",
+          "caption": "Kavya sends Rohan a meme and a 'miss you'.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "5 pm",
+          "caption": "Still no reply. He's online. She checks every few minutes.",
+          "lines": [
+            {
+              "who": "Kavya",
+              "text": "Online but not replying. Great.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "8 pm",
+          "caption": "He finally replies with a thumbs up. She replies 'k'.",
+          "lines": [
+            {
+              "who": "Rohan",
+              "text": "👍 sorry, was at cricket practice",
+              "side": "right"
+            },
+            {
+              "who": "Kavya",
+              "text": "k",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Next day, college canteen",
+          "caption": "She tells him how it felt, without blaming.",
+          "lines": [
+            {
+              "who": "Kavya",
+              "text": "When I don't hear from you, my brain goes to the worst place. Can you just say 'busy, talk later'?",
+              "side": "left"
+            },
+            {
+              "who": "Rohan",
+              "text": "Oh. I didn't know it felt like that. Yeah, I can do that.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "A month later",
+          "caption": "'Practice, talk at 8' takes him three seconds. She checks her phone a lot less.",
+          "prop": "phone",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "k",
+        "meant": "I felt forgotten, and I'm scared I matter less to you than you do to me.",
+        "title": "Ask for what calms you",
+        "insight": "Some people need more reassurance when apart; that's an attachment style, not a flaw. Saying exactly what would help, instead of punishing silence with silence, gives your partner an easy way to show up.",
+        "fact": {
+          "value": "19%",
+          "text": "of adults in Hazan and Shaver's study described an anxious style; many more feel it under stress"
+        },
+        "tryThis": "Instead of 'k', tell them the one small thing that would help you feel okay."
+      },
+      "guide": {
+        "short": "Name the feeling and ask for one small, specific thing.",
+        "steps": [
+          "Notice what you're telling yourself while you wait.",
+          "Do something else for an hour instead of checking.",
+          "Later, say how it felt using 'I', not 'you always'.",
+          "Ask for one specific, easy thing, like a 'busy' text.",
+          "Agree on what each of you finds normal for texting."
+        ],
+        "say": [
+          "When I don't hear from you, I start worrying. Could you just send 'busy, talk later'?",
+          "I'm not upset with you, I just get anxious. Can we figure out a texting rhythm that works for both of us?"
+        ],
+        "avoid": [
+          "Replying 'k' or going cold to make a point.",
+          "Checking last seen and online status.",
+          "Treating every late reply as proof they don't care."
+        ]
+      },
+      "practice": {
+        "as": "Rohan",
+        "line": "I was at practice, why are you making it a big deal?",
+        "skill": "Ask without blaming",
+        "tip": "Say the feeling and the request in two sentences. No 'you always'."
+      },
+      "sourceIds": ["levine-heller-2010-attached", "hazan-shaver-1987-attachment"]
+    },
+    {
+      "id": "a18e-s-location-always-on",
+      "ages": [19, 20],
+      "stages": ["dating"],
+      "topic": "safety",
+      "title": "Location, always on",
+      "hook": "When 'caring' starts to look like control",
+      "cast": ["Omkar", "Bhavna"],
+      "frames": [
+        {
+          "kicker": "Second year, Nagpur",
+          "caption": "Bhavna asked Omkar to share live location 'for safety'. He said yes.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Saturday",
+          "caption": "He's at a friend's birthday. Eleven calls.",
+          "lines": [
+            {
+              "who": "Bhavna",
+              "text": "Why are you at Sneha's? You said you were at the hostel.",
+              "side": "right"
+            },
+            {
+              "who": "Omkar",
+              "text": "It's Pranav's birthday, everyone's here.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Sunday",
+          "caption": "She asks him to stop talking to two classmates and to send photos of who he's with.",
+          "lines": [
+            {
+              "who": "Bhavna",
+              "text": "If you loved me you wouldn't hide anything.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "Monday, with his cousin",
+          "caption": "Omkar mentions it as a joke. His cousin doesn't laugh.",
+          "third": true
+        },
+        {
+          "kicker": "That week",
+          "caption": "Omkar turns off location sharing and tells Bhavna calmly that he won't be tracked. He also tells his cousin and a friend what's happening.",
+          "lines": [
+            {
+              "who": "Omkar",
+              "text": "I'm not hiding anything. But I'm not going to be tracked or checked.",
+              "side": "left"
+            }
+          ]
+        }
+      ],
+      "lesson": {
+        "heard": "If you loved me you wouldn't hide anything.",
+        "meant": "I want to control where you go and who you see, and I'm calling it love.",
+        "title": "Control is not care",
+        "insight": "Wanting to know you're safe is one thing. Tracking, checking and cutting off friends is control, whoever does it. It is a safety issue, not a communication problem, and it tends to grow, not shrink.",
+        "tryThis": "Ask yourself: am I changing where I go or who I talk to because of their reaction?"
+      },
+      "guide": {
+        "short": "Name it as control, set the limit, and tell people you trust.",
+        "steps": [
+          "Turn off location sharing and change passwords they know.",
+          "Say the limit once, calmly, without long explanations.",
+          "Tell a friend or family member what has been happening.",
+          "Watch what happens next: respect is a good sign, escalation is a warning.",
+          "If you feel afraid, threatened or watched, get help early."
+        ],
+        "say": [
+          "I'm not hiding anything, but I won't be tracked or checked.",
+          "Something's been happening in my relationship that doesn't feel okay. Can I tell you?"
+        ],
+        "avoid": [
+          "Proving loyalty by sending photos or passwords.",
+          "Dropping friends to keep the peace.",
+          "Thinking it will stop once they feel secure."
+        ],
+        "redFlags": [
+          "Demands for live location, passwords or photos of who you're with.",
+          "Asking you to cut off friends.",
+          "Many calls when you don't reply, anger at normal plans.",
+          "Threats, including threats to hurt themselves if you leave."
+        ],
+        "getHelp": "If you feel unsafe, call 112. For women, the helpline is 181. For stalking or online harassment, report at cybercrime.gov.in or 1930. Tele MANAS on 14416 or a campus counsellor can help you think it through."
+      },
+      "practice": {
+        "as": "Bhavna",
+        "line": "If you have nothing to hide, why can't I see your location?",
+        "skill": "Hold a boundary",
+        "tip": "Say it once, calmly. Don't argue the details or defend yourself."
+      },
+      "sourceIds": ["cloud-townsend-1992-boundaries", "ncrb-crime-in-india", "tele-manas"]
+    },
+    {
+      "id": "a18e-s-different-gods",
+      "ages": [20, 21],
+      "stages": ["dating"],
+      "topic": "family",
+      "title": "Different gods, same canteen",
+      "hook": "Getting clear with each other before the families",
+      "cast": ["Farhan", "Divya"],
+      "frames": [
+        {
+          "kicker": "Third year, Bengaluru",
+          "caption": "Farhan and Divya have dated for a year. Her parents think he's 'a friend from the project group'.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "Sunday call",
+          "caption": "Divya's mother asks about 'that Farhan boy' in the photos.",
+          "lines": [
+            {
+              "who": "Divya",
+              "text": "He's just in my group, Amma.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone",
+          "mood": "apart"
+        },
+        {
+          "kicker": "That evening",
+          "caption": "Farhan heard the call.",
+          "lines": [
+            {
+              "who": "Farhan",
+              "text": "Just in your group?",
+              "side": "left"
+            },
+            {
+              "who": "Divya",
+              "text": "What should I say? You know what she'd say.",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Next weekend, Cubbon Park",
+          "caption": "They talk about what they each believe, and what each family will ask.",
+          "lines": [
+            {
+              "who": "Farhan",
+              "text": "Before your parents, I want to know what we think. About festivals, food, kids someday, everything.",
+              "side": "left"
+            },
+            {
+              "who": "Divya",
+              "text": "And when we tell them, we decide together. Not because someone found a photo.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "The plan",
+          "caption": "Tell her older brother first. Then her parents, by the end of next year, together.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "He's just in my group, Amma.",
+        "meant": "I'm scared, and I haven't figured out where I stand yet.",
+        "title": "Get clear with each other first",
+        "insight": "Most Indians say it matters to stop people in their community marrying across religion. That pressure is real. Couples do better when they've talked about their own beliefs and made a shared plan, instead of reacting when the family finds out.",
+        "fact": {
+          "value": "2 in 3",
+          "text": "Hindus in Pew's 2021 India survey said stopping interreligious marriage for women was very important"
+        },
+        "tryThis": "Have one honest talk about what each of you believes and wants, before you plan what to tell anyone."
+      },
+      "guide": {
+        "short": "Talk to each other first, then decide together who to tell and when.",
+        "steps": [
+          "Talk honestly about faith, festivals, food and family expectations.",
+          "Ask whether either of you would be expected to convert, and how you each feel.",
+          "Decide who in each family is most likely to be on your side.",
+          "Plan the timing together; don't let one person get ambushed.",
+          "Agree how you'll respond if a family reacts badly."
+        ],
+        "say": [
+          "Before we tell anyone, can we talk about what we each believe and want?",
+          "Bhaiya, I want to tell you something important about someone I'm seeing."
+        ],
+        "avoid": [
+          "Lying to protect each other without agreeing on it.",
+          "Letting one person carry all the family pressure.",
+          "Ultimatums like 'tell them this week or we're done'."
+        ],
+        "getHelp": "If anyone threatens violence, confinement or forced marriage, call 112 immediately. For women, the helpline is 181."
+      },
+      "practice": {
+        "as": "Divya",
+        "line": "What do you want me to say to my mother? You know how she is.",
+        "skill": "Build a shared plan",
+        "tip": "Don't argue. Ask what she's afraid of, then suggest one small first step."
+      },
+      "sourceIds": ["pew-2021-religion-india", "allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a18e-s-internship-news",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "communication",
+      "title": "The internship news",
+      "hook": "How you react to good news matters",
+      "cast": ["Rhea", "Sneha"],
+      "frames": [
+        {
+          "kicker": "Second year, Delhi University",
+          "caption": "Rhea gets a summer internship at a design studio. She calls Sneha first.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "The call",
+          "caption": "Sneha is cramming for a test.",
+          "lines": [
+            {
+              "who": "Rhea",
+              "text": "I got it! The studio one!",
+              "side": "left"
+            },
+            {
+              "who": "Sneha",
+              "text": "Nice. Can I call you later? Test tomorrow.",
+              "side": "right"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "That night",
+          "caption": "Rhea doesn't bring it up again. It feels smaller now.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Next day, Kamla Nagar",
+          "caption": "Sneha realises, and asks properly.",
+          "lines": [
+            {
+              "who": "Sneha",
+              "text": "Wait, tell me everything. What did they say? What will you work on?",
+              "side": "right"
+            },
+            {
+              "who": "Rhea",
+              "text": "Okay so, they loved my portfolio...",
+              "side": "left"
+            }
+          ],
+          "prop": "food"
+        },
+        {
+          "kicker": "An hour later",
+          "caption": "Rhea is still talking. Sneha is grinning.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Nice. Can I call you later?",
+        "meant": "Sneha: I'm stressed and distracted. Rhea heard: it doesn't matter much.",
+        "title": "Celebrate out loud",
+        "insight": "Gable's research shows how a partner reacts to good news, with real interest and questions, builds the relationship as much as support in hard times. A flat 'nice' can sting more than it seems.",
+        "tryThis": "Next time your partner shares good news, ask two questions about it before you say anything about yourself."
+      },
+      "guide": {
+        "short": "Show you're glad and ask about it.",
+        "steps": [
+          "Stop what you're doing for a minute, even if busy.",
+          "Say you're happy for them in specific words.",
+          "Ask questions: how did it happen, how do they feel.",
+          "If you can't talk, say so warmly and set a time.",
+          "Bring it up again later to show it stuck."
+        ],
+        "say": [
+          "That's huge! Tell me everything. How did you find out?",
+          "I'm so proud of you. I've got a test now, but I want the full story at 8."
+        ],
+        "avoid": [
+          "One-word replies like 'nice' or 'cool'.",
+          "Turning it to your own news or worries.",
+          "Pointing out the downsides first."
+        ]
+      },
+      "practice": {
+        "as": "Rhea",
+        "line": "I got the internship!",
+        "skill": "Active-constructive response",
+        "tip": "Show excitement and ask one real question."
+      },
+      "sourceIds": ["gable-2004-capitalization"]
+    },
+    {
+      "id": "a18e-s-bangalore-or-delhi",
+      "ages": [21, 22],
+      "stages": ["dating"],
+      "topic": "distance",
+      "title": "Bengaluru or Delhi",
+      "hook": "Deciding long distance, not drifting into it",
+      "cast": ["Arjun", "Nandini"],
+      "frames": [
+        {
+          "kicker": "Final year, Chandigarh",
+          "caption": "Placement week. Arjun gets Bengaluru. Nandini gets Gurugram.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "That night",
+          "caption": "Neither wants to say the scary thing first.",
+          "lines": [
+            {
+              "who": "Arjun",
+              "text": "We'll manage. Lots of people do long distance.",
+              "side": "left"
+            },
+            {
+              "who": "Nandini",
+              "text": "Yeah. Sure.",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "A week later",
+          "caption": "Nandini brings it up properly.",
+          "lines": [
+            {
+              "who": "Nandini",
+              "text": "I don't want to just 'manage'. Can we actually decide how this works?",
+              "side": "right"
+            },
+            {
+              "who": "Arjun",
+              "text": "Okay. Honestly, I'm scared we'll fade.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "The plan",
+          "caption": "Calls on fixed days, one visit every six weeks, a shared budget for flights, and a check-in after six months.",
+          "prop": "money"
+        },
+        {
+          "kicker": "Six months later",
+          "caption": "It's hard. They're also still choosing it, out loud.",
+          "prop": "suitcase",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "We'll manage. Lots of people do long distance.",
+        "meant": "I'm scared, and I don't want to look at it.",
+        "title": "Decide, don't slide",
+        "insight": "Big transitions are when couples drift. Deciding together what you want, and how, builds commitment that holds; sliding into it leaves both unsure. Clear plans make long distance easier to carry.",
+        "tryThis": "Agree on one concrete thing, like when you'll see each other next, before you leave campus."
+      },
+      "guide": {
+        "short": "Make the decision together and turn it into a plan.",
+        "steps": [
+          "Ask each other honestly: do we both want to try this?",
+          "Agree a call rhythm that fits both your work hours.",
+          "Fix the next visit date and a travel budget you can both afford.",
+          "Set a check-in date to review how it's going.",
+          "Keep your own lives in the new city too: friends, hobbies, sleep."
+        ],
+        "say": [
+          "I want to try long distance. Do you? Let's decide properly, not just hope.",
+          "Can we put the next visit on the calendar now?"
+        ],
+        "avoid": [
+          "Assuming 'we'll manage' is a plan.",
+          "Tracking each other's every hour to feel close.",
+          "Staying out of guilt when one of you wants out."
+        ]
+      },
+      "practice": {
+        "as": "Arjun",
+        "line": "We'll manage, don't overthink it.",
+        "skill": "Decide together",
+        "tip": "Agree with the hope, then ask for one concrete decision."
+      },
+      "sourceIds": ["stanley-2006-sliding-deciding", "stanley-2010-commitment-functions"]
+    },
+    {
+      "id": "a18e-s-first-real-fight",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "conflict",
+      "title": "The first real fight",
+      "hook": "How a fight starts decides how it ends",
+      "cast": ["Lalit", "Anjali"],
+      "frames": [
+        {
+          "kicker": "Second year, Jaipur",
+          "caption": "Lalit forgot Anjali's dance performance. He was at a friend's gaming night.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Next morning, how she opens",
+          "caption": "She's been hurt all night.",
+          "lines": [
+            {
+              "who": "Anjali",
+              "text": "You never care about anything that's mine. You only care about your friends.",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "How he responds",
+          "caption": "He hears an attack.",
+          "lines": [
+            {
+              "who": "Lalit",
+              "text": "Never? I came to your last two. You're so dramatic.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Twenty minutes later",
+          "caption": "Both are shouting. Lalit says he needs a break, and that he'll come back in an hour.",
+          "lines": [
+            {
+              "who": "Lalit",
+              "text": "I need to cool down. I'll call you at 12. I'm not leaving this.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "12 pm, a call",
+          "caption": "Softer this time.",
+          "lines": [
+            {
+              "who": "Anjali",
+              "text": "I felt invisible last night. I really wanted you there.",
+              "side": "right"
+            },
+            {
+              "who": "Lalit",
+              "text": "I'm sorry. I messed up. Can I see the video?",
+              "side": "left"
+            }
+          ],
+          "prop": "phone",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "You never care about anything that's mine.",
+        "meant": "I felt invisible and I wanted you to see me.",
+        "title": "Start soft, take a break, come back",
+        "insight": "The first few minutes of a fight largely predict how it goes. A complaint about one thing works better than criticism of the whole person. When you're both flooded, a break with a set time to return helps more than pushing through.",
+        "fact": {
+          "value": "5 to 1",
+          "text": "Stable couples have about five positive moments for every negative one during conflict"
+        },
+        "tryThis": "Next time you're upset, start with 'I felt' and one specific moment."
+      },
+      "guide": {
+        "short": "Start with your feeling about one thing, and take breaks when flooded.",
+        "steps": [
+          "Wait until you can talk without shouting.",
+          "Start with 'I felt ___ when ___', about one moment.",
+          "If either of you is flooded, take at least 20 minutes and say when you'll return.",
+          "Use a repair line: 'Can we start over?'",
+          "Once calm, agree one thing that would help next time."
+        ],
+        "say": [
+          "I felt invisible last night when you didn't come. I really wanted you there.",
+          "I'm getting too heated. Can we take a break and talk at 12?"
+        ],
+        "avoid": [
+          "Words like 'always', 'never', 'you're so dramatic'.",
+          "Walking away without saying you'll come back.",
+          "Bringing up every old mistake."
+        ]
+      },
+      "practice": {
+        "as": "Anjali",
+        "line": "You never care about anything that's mine.",
+        "skill": "Respond without defending",
+        "tip": "Name her feeling first, then own your part."
+      },
+      "sourceIds": ["gottman-1994-what-predicts-divorce", "gottman-1999-seven-principles"]
+    }
+  ],
+  "guides": [
+    {
+      "id": "a18e-g-everyone-pairing-up",
+      "ages": [18, 19],
+      "stages": ["exploring"],
+      "topic": "self",
+      "ask": "First year and it feels like everyone in my hostel is pairing up except me. Is something wrong with me?",
+      "hinglishAsk": "First year mein lag raha hai hostel mein sab pair ho rahe hain, sirf main nahi. Kya mujh mein kuch gadbad hai?",
+      "why": "Researchers describe the late teens and early twenties as a time of exploration; short relationships, long gaps and no relationship at all are all normal. Many first-year couples don't last the year.",
+      "short": "Nothing is wrong with you. There's no timetable.",
+      "steps": [
+        "Notice who you're comparing yourself to, and how much you actually know about their relationships.",
+        "Put energy into friendships, clubs and things you like; that's where people meet anyway.",
+        "Say yes to group plans, even awkward ones.",
+        "If you like someone, talk to them as a person first, not as a project."
+      ],
+      "say": [
+        "Honestly I feel a bit left out with everyone coupling up. Anyone up for a movie this weekend?"
+      ],
+      "avoid": [
+        "Dating someone just to not be single.",
+        "Measuring yourself by Instagram couple posts."
+      ],
+      "sourceIds": ["shulman-connolly-2013-emerging-romance", "arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a18e-g-double-text",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "apps",
+      "ask": "He replies after 6 hours but posts stories. Should I double text?",
+      "hinglishAsk": "Woh 6 ghante baad reply karta hai par stories daalta rehta hai. Kya main double text karoon?",
+      "why": "When someone is interested but inconsistent, the anxious side of attachment switches on and we start decoding. People who are into you usually make it easy to tell. Your energy is better spent noticing patterns than single replies.",
+      "short": "One friendly double text is fine. Then watch the pattern, not the minutes.",
+      "steps": [
+        "Ask yourself: over two weeks, is the effort roughly equal?",
+        "If you want to, send one light, specific message, not 'hello??'.",
+        "Then put the phone away and do something else.",
+        "If replies stay late and short, take it as information and slow down.",
+        "If you're unsure, ask directly what they're looking for."
+      ],
+      "say": [
+        "Saw this and thought of you. How did the presentation go?",
+        "I like talking to you. Are you up for meeting this week, or is texting more your speed?"
+      ],
+      "avoid": [
+        "Counting minutes between replies.",
+        "Watching their stories to figure out if they're 'really busy'.",
+        "Sending a string of texts in a row."
+      ],
+      "sourceIds": ["levine-heller-2010-attached"]
+    },
+    {
+      "id": "a18e-g-ghosted-three-dates",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "breakup",
+      "ask": "We went on three dates, it was going great, and then she just stopped replying. How do I stop replaying it?",
+      "why": "Ghosting is usually about the other person avoiding an uncomfortable talk, not about something you did. Rejection really does hurt; it activates brain regions that also process physical pain. Closing it yourself helps your mind move on.",
+      "short": "Give yourself an ending, since they didn't.",
+      "steps": [
+        "Accept that you may never know why, and that's about them.",
+        "Send one short, kind closing message if it helps you.",
+        "Mute or archive the chat.",
+        "Tell a friend and do something physical: a walk, a match, the gym.",
+        "When the replay starts, name it ('replay again') and redirect."
+      ],
+      "say": ["Hey, I enjoyed our dates. Seems like you've moved on, and that's fine. Take care."],
+      "avoid": [
+        "Asking 'what did I do wrong?' over and over.",
+        "Checking her online status.",
+        "Turning it into proof you're not good enough."
+      ],
+      "sourceIds": ["lefebvre-2019-ghosting", "kross-2011-rejection-pain"]
+    },
+    {
+      "id": "a18e-g-talking-stage-ask",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "commitment",
+      "ask": "We've been 'talking' for four months. How do I ask what we are without scaring her off?",
+      "hinglishAsk": "Chaar mahine se 'baatein' chal rahi hain. Bina darraye kaise poochoon ki hum kya hain?",
+      "why": "When nobody names what's happening, relationships drift, and usually one person ends up more invested. Stanley's research on sliding versus deciding suggests that clear, spoken choices lead to more security for both.",
+      "short": "Say what you want first, then ask. Clear isn't clingy.",
+      "steps": [
+        "Decide what you want before you ask.",
+        "Pick a calm, in-person moment.",
+        "Say your side in a sentence, then ask for hers.",
+        "Take her answer at face value.",
+        "Decide what you'll do if you want different things."
+      ],
+      "say": [
+        "I really like spending time with you, and I'd like us to be exclusive. How do you feel?",
+        "It sounds like we want different things right now. I need to step back a bit."
+      ],
+      "avoid": [
+        "Asking during a jealous moment.",
+        "Pretending casual is fine when it isn't.",
+        "Waiting for her to bring it up."
+      ],
+      "sourceIds": ["stanley-2006-sliding-deciding", "stanley-2010-commitment-functions"]
+    },
+    {
+      "id": "a18e-g-first-app-meet-safe",
+      "ages": [18, 20],
+      "stages": ["exploring"],
+      "topic": "safety",
+      "ask": "I'm meeting my first app match this weekend. How do I stay safe without being paranoid?",
+      "hinglishAsk": "Is weekend pehli baar app match se mil rahi hoon. Bina paranoid hue safe kaise rahoon?",
+      "why": "Online fraud and cyber crime reports in India keep rising, and dating apps are one route. A few simple habits protect you without killing the fun.",
+      "short": "Public place, your own ride, a friend in the loop.",
+      "steps": [
+        "Video call briefly first to check they're who they say.",
+        "Meet in a busy café or mall, in daylight if possible.",
+        "Share your live location and their profile with a friend.",
+        "Get there and back on your own; don't share your hostel or home address.",
+        "Keep your drink with you. Leave whenever you want; you don't owe anyone a reason."
+      ],
+      "say": [
+        "Hey, meeting someone from the app at 5 at the café near the station. Will text you by 7.",
+        "I've had fun, but I'm heading back now."
+      ],
+      "avoid": [
+        "Going to their place on a first meet.",
+        "Sending money for any reason.",
+        "Shifting to private video calls quickly."
+      ],
+      "redFlags": [
+        "Refuses a video call but pushes to meet somewhere private.",
+        "Asks for money, or for intimate photos.",
+        "Gets angry when you set a limit."
+      ],
+      "getHelp": "If something feels wrong during the date, leave and call a friend. In danger, call 112. For online fraud or blackmail, call 1930.",
+      "sourceIds": ["ncrb-crime-in-india"]
+    },
+    {
+      "id": "a18e-g-sextortion",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "safety",
+      "ask": "Someone I met online recorded our video call and is threatening to send it to my family unless I pay. What do I do?",
+      "hinglishAsk": "Online mile kisi ne video call record kar li aur paise maang raha hai, warna family ko bhej dega. Kya karoon?",
+      "why": "Sextortion is a crime against you, not a mistake you need to be ashamed of. Scammers rely on shame and panic. Paying rarely ends it; reporting and telling someone does far more.",
+      "short": "Don't pay. Save evidence, report to 1930, block, and tell someone.",
+      "steps": [
+        "Stop replying and do not pay, not even once.",
+        "Screenshot the chats, profile, number, payment IDs.",
+        "Report at cybercrime.gov.in or call 1930.",
+        "Block and report the account on the platform.",
+        "Tell one trusted person so you're not handling it alone."
+      ],
+      "say": [
+        "I'm being blackmailed with a video call recording. I need help reporting it.",
+        "I'm not going to pay. I've reported this to cyber crime."
+      ],
+      "avoid": ["Paying to make it stop.", "Deleting evidence first.", "Hiding it out of shame."],
+      "getHelp": "Call 1930 or file at cybercrime.gov.in. Police: 112. Women's helpline: 181. If it's affecting your sleep or you feel hopeless, call Tele MANAS on 14416.",
+      "sourceIds": ["ncrb-crime-in-india", "tele-manas"]
+    },
+    {
+      "id": "a18e-g-friend-confessed",
+      "ages": [20, 21],
+      "stages": ["exploring"],
+      "topic": "consent",
+      "ask": "My close friend just told me he likes me. I don't feel the same. How do I say it without losing him?",
+      "why": "Research on unrequited love shows the person saying no often feels guilty and has no script, so they stay vague, which keeps the other person hoping. A clear, warm answer is kinder for both.",
+      "short": "Thank him, say it clearly, and let the friendship find its own pace.",
+      "steps": [
+        "Answer within a few days, not weeks.",
+        "Thank him for his honesty.",
+        "Say no in plain words, without a long list of reasons.",
+        "Ask what he needs, space or normal.",
+        "Don't discuss it with the group first."
+      ],
+      "say": [
+        "Thank you for telling me. I don't feel the same way, and I didn't want to leave you guessing.",
+        "I'd love to stay friends, but take all the space you need."
+      ],
+      "avoid": [
+        "Saying 'maybe later' if you mean no.",
+        "Avoiding him while you work up courage.",
+        "Over-apologising until he has to comfort you."
+      ],
+      "sourceIds": ["baumeister-1993-unrequited-love"]
+    },
+    {
+      "id": "a18e-g-crush-other-religion",
+      "ages": [18, 21],
+      "stages": ["exploring"],
+      "topic": "family",
+      "ask": "My crush is from another religion and my parents would freak out. Should I even try?",
+      "hinglishAsk": "Mera crush doosre dharm ka hai aur ghar wale pagal ho jaayenge. Kya try bhi karoon?",
+      "why": "Pew's 2021 survey found most Indians think it's important to stop people in their community from marrying across religion. That pressure is real. But a crush isn't a wedding; you can get to know someone and decide later, with clear eyes.",
+      "short": "You can get to know them. Just be clear with yourself about what you want.",
+      "steps": [
+        "Separate your own feelings from your fear of your parents.",
+        "Get to know the person as a person first.",
+        "Think about what you'd do if it became serious.",
+        "Find one ally, a sibling, cousin or friend.",
+        "Don't hide it with lies you can't sustain."
+      ],
+      "say": [
+        "I like someone and I'm worried about how home will react. Can I talk to you about it?"
+      ],
+      "avoid": [
+        "Deciding everything based on the worst-case reaction.",
+        "Making promises about the future too early.",
+        "Keeping it secret from everyone."
+      ],
+      "getHelp": "If anyone threatens you with violence, confinement or forced marriage, call 112. Women can call 181.",
+      "sourceIds": ["pew-2021-religion-india", "allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a18e-g-breakup-during-exams",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "wellbeing",
+      "ask": "We broke up two days before my exams. I can't stop crying and I can't study.",
+      "hinglishAsk": "Exams se do din pehle breakup ho gaya. Rona band nahi ho raha aur padhai nahi ho rahi.",
+      "why": "Breakup distress hits sleep, focus and mood; it's real. People who treat themselves with kindness after a breakup recover better than those who are hard on themselves. A smaller plan and support beat willpower.",
+      "short": "Shrink the plan, look after your body, and get help.",
+      "steps": [
+        "Sleep and eat first.",
+        "Study in short blocks with breaks; aim to pass.",
+        "Mute their chats and stories till exams end.",
+        "Tell one person so they can check on you.",
+        "If it lasts weeks or feels unbearable, see a counsellor."
+      ],
+      "say": [
+        "Just went through a breakup and exams are in two days. Can I study with you?",
+        "I'm struggling. Can I book a counselling session this week?"
+      ],
+      "avoid": [
+        "All-nighters on crying and coffee.",
+        "Rereading old chats.",
+        "Calling yourself weak."
+      ],
+      "getHelp": "If you can't function or have thoughts of harming yourself, call Tele MANAS on 14416 (free, 24x7), or talk to your campus counsellor.",
+      "sourceIds": ["field-2009-breakup-distress", "sbarra-2012-self-compassion", "tele-manas"]
+    },
+    {
+      "id": "a18e-g-confess-before-placements",
+      "ages": [21, 22],
+      "stages": ["exploring"],
+      "topic": "attraction",
+      "ask": "Placements are in three months and we'll all scatter. Should I tell my crush how I feel?",
+      "hinglishAsk": "Teen mahine mein placements hain, sab bikhar jaayenge. Crush ko bata doon?",
+      "why": "Saying how you feel without demanding a particular answer takes courage, and Brené Brown's research links that kind of vulnerability with connection. People tend to regret what they didn't say more than what they did.",
+      "short": "If you want to, say it simply and ask for nothing.",
+      "steps": [
+        "Pick a calm, private moment.",
+        "Say it in one or two sentences.",
+        "Make it clear they don't need to answer now.",
+        "Accept any reply gracefully.",
+        "Keep being a good friend afterwards."
+      ],
+      "say": [
+        "I've liked you for a while. I'm not asking for anything; I just didn't want to leave without saying it."
+      ],
+      "avoid": [
+        "Confessing drunk at the farewell party.",
+        "Pushing for an answer right away.",
+        "Telling the group first."
+      ],
+      "sourceIds": ["brown-2012-daring-greatly", "baumeister-1993-unrequited-love"]
+    },
+    {
+      "id": "a18e-g-hookup-awkward-group",
+      "ages": [19, 21],
+      "stages": ["exploring"],
+      "topic": "intimacy",
+      "ask": "We hooked up after a party and now it's weird in our friend group. What now?",
+      "why": "Hookups are common in college and how people feel afterwards varies a lot, from fine to regretful. Being honest, first with yourself and then with them, is what clears the air.",
+      "short": "Check how you feel, then have one short honest chat.",
+      "steps": [
+        "Ask yourself what you actually want: more, nothing, or friendship as before.",
+        "Talk to them privately, not in the group.",
+        "Say your side plainly and ask theirs.",
+        "Agree on how to act around the group.",
+        "Keep it private unless both agree otherwise."
+      ],
+      "say": [
+        "Hey, about the other night, I want things to be normal between us. How are you feeling about it?"
+      ],
+      "avoid": [
+        "Pretending nothing happened while acting weird.",
+        "Discussing it with the group first.",
+        "Avoiding them for weeks."
+      ],
+      "sourceIds": ["owen-2010-hooking-up"]
+    },
+    {
+      "id": "a18e-g-senior-late-messages",
+      "ages": [18, 19],
+      "stages": ["exploring"],
+      "topic": "boundaries",
+      "ask": "A senior keeps messaging me late at night and asking to meet alone. I don't want to, but I'm scared of being rude.",
+      "hinglishAsk": "Ek senior raat ko message karta rehta hai aur akele milne bolta hai. Mujhe nahi milna par rude lagne se darr lagta hai.",
+      "why": "Boundaries are about what you will do, not about pleasing someone. Unwanted persistent attention is not a politeness test. Colleges are required to have an Internal Complaints Committee for sexual harassment, and ragging is banned.",
+      "short": "You can say no plainly. It's not rude.",
+      "steps": [
+        "Reply once, clearly, during the day.",
+        "Stop replying after that; you don't owe explanations.",
+        "Save the messages.",
+        "Tell a friend, warden or faculty mentor.",
+        "If it continues or feels threatening, report to the college committee."
+      ],
+      "say": [
+        "I'm not interested in meeting. Please stop messaging me.",
+        "A senior keeps messaging me even after I said no. I've saved the chats. What should I do?"
+      ],
+      "avoid": [
+        "Softening with 'maybe later'.",
+        "Meeting alone to 'clear it up'.",
+        "Deleting the evidence."
+      ],
+      "redFlags": [
+        "Ignoring a clear no.",
+        "Using seniority or marks as pressure.",
+        "Messages turning angry or threatening."
+      ],
+      "getHelp": "Report to your college's Internal Complaints Committee or anti-ragging cell. If you feel unsafe, call 112; women can call 181; for online harassment, 1930.",
+      "sourceIds": ["cloud-townsend-1992-boundaries", "ncrb-crime-in-india"]
+    },
+    {
+      "id": "a18e-gd-first-relationship",
+      "ages": [18, 19],
+      "stages": ["dating"],
+      "topic": "commitment",
+      "ask": "This is my first relationship ever. How do I not mess it up?",
+      "hinglishAsk": "Yeh meri pehli relationship hai. Kaise na bigaadoon?",
+      "why": "First relationships are where people practise intimacy: talking about feelings, handling disagreements, keeping their own life. Small daily moments of attention matter more than grand gestures.",
+      "short": "You don't need to get it perfect. Be kind, honest and still yourself.",
+      "steps": [
+        "Talk early about what you each mean by 'together'.",
+        "Answer small reaches for attention: a message, a story, a look.",
+        "Keep your friends and your own goals.",
+        "When something bothers you, say it soon and gently.",
+        "Remember: whatever happens, you'll learn from it."
+      ],
+      "say": ["What does being together mean to you? I want us on the same page."],
+      "avoid": [
+        "Spending every free minute together.",
+        "Hiding hurt to avoid a fight.",
+        "Comparing with couples online."
+      ],
+      "sourceIds": ["shulman-connolly-2013-emerging-romance", "gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "a18e-gd-passwords-loyalty",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "trust",
+      "ask": "My partner wants my Instagram password to 'prove' I'm loyal. Is that normal?",
+      "hinglishAsk": "Mera partner loyalty prove karne ke liye Insta password maang raha hai. Kya yeh normal hai?",
+      "why": "Trust grows from what each person chooses to share, not from surveillance. Demanding passwords, location and checking is a known early sign of controlling behaviour.",
+      "short": "No. You can be loyal and still keep your passwords private.",
+      "steps": [
+        "Say no, kindly and once.",
+        "Ask what's making them anxious, and listen.",
+        "Offer reassurance that isn't surveillance.",
+        "Notice if it escalates to checking, anger or threats.",
+        "Talk to a friend you trust about it."
+      ],
+      "say": [
+        "I'm not cheating, and I won't share my passwords. What's making you worried? Let's talk about that."
+      ],
+      "avoid": [
+        "Sharing passwords to keep the peace.",
+        "Checking their phone in return.",
+        "Thinking it shows love."
+      ],
+      "redFlags": [
+        "Demands for passwords, location or photos.",
+        "Anger when you say no.",
+        "Isolation from friends."
+      ],
+      "getHelp": "If it turns into threats, stalking or fear, call 112 or cyber crime 1930. Women can call 181. Talk to a counsellor or Tele MANAS on 14416.",
+      "sourceIds": ["cloud-townsend-1992-boundaries"]
+    },
+    {
+      "id": "a18e-gd-late-replies-fights",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "communication",
+      "ask": "We keep fighting about late replies. I feel ignored, he feels nagged.",
+      "why": "Texts are small bids for attention; Gottman found partners who turn toward bids do better. Mismatched texting habits are common, and the fix is agreeing on a rhythm, not winning the argument.",
+      "short": "Agree on a texting rhythm that works for both of you.",
+      "steps": [
+        "Each say what a normal texting day looks like for you.",
+        "Name what a late reply makes you feel, without blame.",
+        "Agree on a quick 'busy' signal.",
+        "Fix one call or meeting time each day.",
+        "Review in two weeks."
+      ],
+      "say": [
+        "When I don't hear from you I start worrying. Could you send 'busy, talk later'?",
+        "I'm not ignoring you, I just get lost in practice. Can we fix a call time?"
+      ],
+      "avoid": [
+        "Counting minutes.",
+        "Punishing silence with silence.",
+        "Making every slow reply a referendum."
+      ],
+      "sourceIds": ["gottman-2001-relationship-cure", "levine-heller-2010-attached"]
+    },
+    {
+      "id": "a18e-gd-parents-took-phone",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "family",
+      "ask": "My parents found out I'm dating and took my phone away. What do I do?",
+      "hinglishAsk": "Ghar walon ko pata chal gaya ki main date kar rahi hoon aur phone le liya. Ab kya karoon?",
+      "why": "In India families stay closely involved in partner choice. Parents often react out of fear, about safety, reputation or the future. A calm conversation, with an ally if possible, usually goes further than a fight.",
+      "short": "Stay calm, find an ally, and show maturity rather than defiance.",
+      "steps": [
+        "Let the first wave of anger pass before arguing.",
+        "Ask what they're most worried about.",
+        "Answer those worries honestly: safety, studies, who the person is.",
+        "Bring in a sibling, cousin or relative they respect.",
+        "Tell your partner what's happening so they don't panic."
+      ],
+      "say": [
+        "I know you're worried. Can you tell me what scares you most about this?",
+        "My studies come first and I'm being safe. I'd like you to know who he is."
+      ],
+      "avoid": [
+        "Lying and sneaking more.",
+        "Big threats like leaving home.",
+        "Your partner contacting your parents on their own."
+      ],
+      "getHelp": "If you're being hit, locked in, or threatened with forced marriage, call 112. Women can call 181. Tele MANAS 14416 can help with the stress.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage", "pew-2021-religion-india"]
+    },
+    {
+      "id": "a18e-gd-jealous-of-best-friend",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "trust",
+      "ask": "My boyfriend gets jealous of my best friend, who's a guy. Do I have to choose?",
+      "why": "Nonviolent Communication separates feelings and needs from demands. Jealousy can be talked about and met with reassurance. Being asked to drop a friend is a demand, and a red flag if it comes with pressure.",
+      "short": "No. Talk about the feeling, not about dropping your friend.",
+      "steps": [
+        "Ask what exactly makes him uneasy.",
+        "Reassure with specifics, like including him sometimes.",
+        "Say clearly the friendship stays.",
+        "Watch whether it eases or escalates.",
+        "If he insists you cut the friend off, take it seriously."
+      ],
+      "say": [
+        "I hear that it bothers you. What would help you feel secure, other than me dropping him?",
+        "He's my best friend and that won't change. You matter to me too."
+      ],
+      "avoid": [
+        "Hiding time with your friend.",
+        "Ending the friendship to keep the peace.",
+        "Mocking the jealousy."
+      ],
+      "sourceIds": ["rosenberg-2003-nvc", "cloud-townsend-1992-boundaries"]
+    },
+    {
+      "id": "a18e-gd-caste-tell-parents",
+      "ages": [20, 21],
+      "stages": ["dating"],
+      "topic": "family",
+      "ask": "We're from different castes. My partner wants to tell our parents now. I'm not ready.",
+      "hinglishAsk": "Hum alag caste se hain. Partner abhi ghar pe batana chahta hai, main ready nahi hoon.",
+      "why": "Pew's 2021 survey found most Indians consider it important to stop people in their community from marrying across caste. Couples who agree on a plan and timing together cope better than those who rush under pressure.",
+      "short": "Agree on the plan together. Neither of you decides alone.",
+      "steps": [
+        "Each say what you're scared of.",
+        "Agree on who to tell first and roughly when.",
+        "Prepare for questions and reactions.",
+        "Decide how you'll support each other if it goes badly.",
+        "Set a time to revisit the plan."
+      ],
+      "say": [
+        "I want to tell them too, just not unprepared. Can we plan it together?",
+        "Let's pick who to tell first, maybe my sister."
+      ],
+      "avoid": [
+        "Ultimatums.",
+        "One person telling without the other's agreement.",
+        "Hiding forever without a plan."
+      ],
+      "getHelp": "If anyone threatens violence or forced marriage, call 112. Women: 181.",
+      "sourceIds": ["pew-2021-religion-india", "allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a18e-gd-physical-pressure",
+      "ages": [19, 21],
+      "stages": ["dating"],
+      "topic": "consent",
+      "ask": "My partner keeps pushing to go further physically and says everyone our age does it. I'm not ready.",
+      "hinglishAsk": "Partner aage badhne ke liye pressure karta hai, kehta hai sab karte hain. Main ready nahi hoon.",
+      "why": "Desire depends on feeling safe and unpressured. Consent has to be freely given and can be withdrawn any time. Repeated pushing after a no is pressure, not romance.",
+      "short": "Your pace is yours. 'Not ready' is a full answer.",
+      "steps": [
+        "Say it clearly, outside the heat of the moment.",
+        "You don't need to justify or promise a date.",
+        "Notice whether they respect it or keep pushing.",
+        "Talk to someone you trust.",
+        "If you're forced or threatened, get help."
+      ],
+      "say": [
+        "I'm not ready and I don't want to be pushed. If you care about me, that has to be okay.",
+        "I want to be close in other ways for now."
+      ],
+      "avoid": [
+        "Agreeing to stop the pressure.",
+        "Promising a future date to get them to stop.",
+        "Blaming yourself."
+      ],
+      "redFlags": [
+        "Pushing after a no, sulking, guilt-tripping.",
+        "Threats to leave or share photos.",
+        "Anything without your consent."
+      ],
+      "getHelp": "Forced sex is a crime. Call 112; women can call 181. For leaked or threatened images, 1930 or cybercrime.gov.in. Talk to a counsellor or Tele MANAS on 14416.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a18e-gd-different-cities",
+      "ages": [21, 22],
+      "stages": ["dating"],
+      "topic": "distance",
+      "ask": "We both got placed, me in Pune and her in Hyderabad. Can long distance even work?",
+      "hinglishAsk": "Mujhe Pune mila, use Hyderabad. Kya LDR chal bhi sakta hai?",
+      "why": "Couples who decide on long distance deliberately, with a plan, tend to do better than those who drift into it. Commitment that's spoken and mutual gives both people security.",
+      "short": "It can, if you both decide it and make a plan.",
+      "steps": [
+        "Ask each other honestly if you both want to try.",
+        "Fix call times around both work schedules.",
+        "Plan the next visit and split travel costs fairly.",
+        "Set a review date.",
+        "Build friends and routines in each city."
+      ],
+      "say": [
+        "Do you want to try this? Let's decide, not just hope.",
+        "Can we book the next visit before we leave?"
+      ],
+      "avoid": [
+        "Assuming 'we'll manage' is a plan.",
+        "Constant check-ins to feel close.",
+        "Staying out of guilt."
+      ],
+      "sourceIds": ["stanley-2006-sliding-deciding", "stanley-2010-commitment-functions"]
+    },
+    {
+      "id": "a18e-gd-only-support",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "wellbeing",
+      "ask": "My girlfriend is struggling with anxiety and I'm her only support. I'm exhausted and my grades are falling.",
+      "why": "Many mental health conditions start by the early twenties. Partners can help a lot, but no one person can replace professional support. Looking after yourself is part of looking after her.",
+      "short": "Support her, and help her get more support than just you.",
+      "steps": [
+        "Tell her you care and want her to have more help.",
+        "Help her book a counsellor or call Tele MANAS.",
+        "Encourage her to lean on friends and family too.",
+        "Set some limits on your time and sleep.",
+        "Talk to someone yourself."
+      ],
+      "say": [
+        "I love you and I want to help, but I can't be your only support. Can we find you a counsellor together?",
+        "I need a few hours to study tonight. I'll call you at 10."
+      ],
+      "avoid": [
+        "Trying to be her therapist.",
+        "Hiding your own exhaustion.",
+        "Threatening to leave if she doesn't get help."
+      ],
+      "getHelp": "If she talks about harming herself, don't leave her alone: call Tele MANAS 14416 or 112. Campus counselling is a good start.",
+      "sourceIds": ["who-2021-adolescent-mental-health", "tele-manas"]
+    },
+    {
+      "id": "a18e-gd-drifting-canteen",
+      "ages": [19, 20],
+      "stages": ["dating"],
+      "topic": "attraction",
+      "ask": "Same campus, but we only ever meet in the canteen now. It feels flat.",
+      "hinglishAsk": "Same campus hai, par ab sirf canteen mein milte hain. Sab boring lag raha hai.",
+      "why": "Aron's research shows couples who do new, slightly exciting things together feel more satisfied. Flatness after the first year is common and fixable.",
+      "short": "Do something new together this week.",
+      "steps": [
+        "Make a list of things in your city neither of you has tried.",
+        "Pick one this week: a trek, a food street, a workshop.",
+        "Take turns planning.",
+        "Put phones away for part of it.",
+        "Talk about what you enjoyed afterwards."
+      ],
+      "say": ["Let's do something we've never done this weekend. Your pick or mine?"],
+      "avoid": [
+        "Blaming the other for being boring.",
+        "Only meeting with friends around.",
+        "Waiting for the spark to come back on its own."
+      ],
+      "sourceIds": ["aron-2000-novel-activities"]
+    },
+    {
+      "id": "a18e-gd-unsure-stay",
+      "ages": [18, 21],
+      "stages": ["dating"],
+      "topic": "breakup",
+      "ask": "I'm not unhappy, but I'm not sure I want to be in this anymore. Do I break up?",
+      "why": "Inertia keeps people in relationships they wouldn't choose today. Breakups do bring a rise in distress, so it's worth deciding carefully, but staying for the wrong reasons also costs.",
+      "short": "Get honest with yourself first, then decide.",
+      "steps": [
+        "Write down why you're staying and why you'd leave.",
+        "Ask: if we met today, would I choose this?",
+        "Talk to a trusted friend.",
+        "If you stay, tell your partner what needs to change.",
+        "If you leave, do it in person, kindly and clearly."
+      ],
+      "say": [
+        "I've been feeling unsure and I need to talk honestly about us.",
+        "I care about you, but I don't want to be in this relationship anymore."
+      ],
+      "avoid": [
+        "Staying because breaking up is awkward.",
+        "Picking fights to make them leave.",
+        "Ghosting your own partner."
+      ],
+      "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-2011-breaking-up"]
+    },
+    {
+      "id": "a18e-gd-threat-self-harm",
+      "ages": [20, 21],
+      "stages": ["dating"],
+      "topic": "safety",
+      "ask": "My partner says they'll hurt themselves if I break up. I feel trapped.",
+      "hinglishAsk": "Partner kehta hai agar breakup kiya toh khud ko nuksaan pahunchayega. Main phansa hua mehsoos karta hoon.",
+      "why": "Threats of self-harm to stop someone leaving are a form of control, even when the distress is real. You're not responsible for keeping them safe alone. Bringing in other people and professionals protects both of you.",
+      "short": "Take the threat seriously, get others involved, and don't carry it alone.",
+      "steps": [
+        "If there's immediate danger, call 112.",
+        "Tell someone close to them, like a family member or friend.",
+        "Share Tele MANAS 14416 with them.",
+        "Get support for yourself too.",
+        "Your decision about the relationship is still yours."
+      ],
+      "say": [
+        "I care about your safety, so I'm going to call someone who can help.",
+        "I'm worried about you. Tele MANAS is free: 14416. Can we call together?"
+      ],
+      "avoid": [
+        "Staying only because of the threat.",
+        "Keeping it secret.",
+        "Trying to be their only lifeline."
+      ],
+      "redFlags": [
+        "Repeated threats when you set limits.",
+        "Isolation from others.",
+        "Threats to hurt you too."
+      ],
+      "getHelp": "Immediate danger: 112. Tele MANAS: 14416, free and 24x7. Women's helpline: 181. A campus counsellor can help you.",
+      "sourceIds": ["tele-manas", "cloud-townsend-1992-boundaries"]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "chores-weekday",
+    "title": "Splitting household chores",
+    "a": "I do the cooking and laundry every weekday and I'm exhausted.",
+    "b": "I handle the big weekend jobs. I didn't realise the weekdays felt so heavy."
+  },
+  {
+    "id": "inlaws-visits",
+    "title": "How often we visit family",
+    "a": "We go to his parents every Sunday. I never get a weekend to rest.",
+    "b": "My parents are getting old. I want to see them while I can."
+  },
+  {
+    "id": "money-split",
+    "title": "Who pays for what",
+    "a": "I pay the rent and most bills, and I feel taken for granted.",
+    "b": "I send money home every month, so I have less left over. I thought we'd agreed on that."
+  },
+  {
+    "id": "city-move",
+    "title": "Moving for a job",
+    "a": "I have an offer in Bengaluru and it's the job I've wanted for years.",
+    "b": "My whole family is in Jaipur. Moving away feels like leaving them."
+  },
+  {
+    "id": "phones-dinner",
+    "title": "Phones at dinner",
+    "a": "Every dinner you're on your phone and I feel like I'm eating alone.",
+    "b": "Work messages come at night. If I don't answer, I get in trouble."
+  },
+  {
+    "id": "savings-goal",
+    "title": "Saving for a house",
+    "a": "I want us to save half of what we earn for a house.",
+    "b": "I want to save too, but half means we never go out or travel."
+  },
+  {
+    "id": "kids-timing",
+    "title": "When to have children",
+    "a": "My parents keep asking about children and honestly I'm ready.",
+    "b": "I want to be settled in my career first, maybe in three years."
+  },
+  {
+    "id": "festival-split",
+    "title": "Where we spend Diwali",
+    "a": "Every Diwali we go to your family. Just once I'd like to be with mine.",
+    "b": "My mother expects us. It has always been that way in our family."
+  },
+  {
+    "id": "friends-time",
+    "title": "Time with friends",
+    "a": "You go out with your friends every Friday and I'm left at home.",
+    "b": "Friday is the only time I see them. I don't want to lose my friends."
+  },
+  {
+    "id": "cleaning-standards",
+    "title": "How clean the house should be",
+    "a": "I can't relax when the house is messy.",
+    "b": "I think the house is fine. I don't want to spend every evening cleaning."
+  },
+  {
+    "id": "hinglish-ghar-kaam",
+    "title": "Ghar ka kaam",
+    "a": "Main roz khana banati hoon aur kapde dhoti hoon, thak jaati hoon.",
+    "b": "Main weekend pe bade kaam karta hoon, mujhe pata nahi tha weekdays itne heavy hain."
+  },
+  {
+    "id": "hinglish-paise",
+    "title": "Paise ka hisaab",
+    "a": "Rent aur bills main bharta hoon, mujhe lagta hai koi dhyaan nahi deta.",
+    "b": "Main ghar paise bhejti hoon, isliye mere paas kam bachta hai."
+  },
+  {
+    "id": "hinglish-sasural",
+    "title": "Sasural kab jaana hai",
+    "a": "Har Sunday hum unke ghar jaate hain, mujhe aaram nahi milta.",
+    "b": "Mere parents boodhe ho rahe hain, main unse milna chahta hoon."
+  },
+  {
+    "id": "one-sided",
+    "title": "Planning holidays",
+    "a": "I always plan every holiday, book everything and nobody helps. Every single time. I'm tired of being the only one who thinks ahead, and I don't think that's fair at all.",
+    "b": "Okay."
+  },
+  {
+    "id": "insult-check",
+    "title": "Being late",
+    "a": "You're always late because you're lazy and selfish.",
+    "b": "I'm late because the traffic is bad and my boss keeps me back."
+  }
+]

@@ -1,0 +1,3 @@
+
+# The app's web build, copied in at build time (scripts/copy-app.mjs)
+public/app/

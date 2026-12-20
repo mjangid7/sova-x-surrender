@@ -1,0 +1,3105 @@
+{
+  "sources": [
+    {
+      "id": "gov-1954-special-marriage-act",
+      "kind": "report",
+      "author": "Government of India",
+      "title": "The Special Marriage Act, 1954",
+      "year": 1954,
+      "publisher": "Ministry of Law and Justice",
+      "note": "Civil marriage for any two adults regardless of religion or caste: 30 days' notice to the district Marriage Officer, a window for objections, three witnesses, minimum ages 21 and 18."
+    },
+    {
+      "id": "gov-1961-dowry-prohibition-act",
+      "kind": "report",
+      "author": "Government of India",
+      "title": "The Dowry Prohibition Act, 1961",
+      "year": 1961,
+      "publisher": "Ministry of Law and Justice",
+      "url": "https://www.mahapolice.gov.in/uploads/acts_rules/TheDowryProhibitionAct,1961.pdf",
+      "note": "Giving, taking and even demanding dowry are offences; gifts must be voluntary and listed."
+    },
+    {
+      "id": "sc-2006-lata-singh",
+      "kind": "report",
+      "author": "Supreme Court of India",
+      "title": "Lata Singh v. State of U.P. and Another",
+      "year": 2006,
+      "url": "https://clpr.org.in/wp-content/uploads/2024/12/68.-Lata_Singh__vs_State_of_UP_and_Ors_07072006__SCS060459COM473164.pdf",
+      "note": "An adult is free to marry anyone of their choice; inter-caste and inter-religious couples must not be harassed or threatened."
+    },
+    {
+      "id": "sc-2018-shakti-vahini",
+      "kind": "report",
+      "author": "Supreme Court of India",
+      "title": "Shakti Vahini v. Union of India",
+      "year": 2018,
+      "url": "https://www.scconline.com/blog/post/2018/03/27/khap-panchayats-have-no-authority-to-order-honour-killings-their-activities-are-to-be-stopped-in-entirety-sc/",
+      "note": "Two consenting adults' choice to marry is protected; police must protect couples threatened by family or community bodies."
+    },
+    {
+      "id": "sc-2023-supriyo",
+      "kind": "report",
+      "author": "Supreme Court of India",
+      "title": "Supriyo @ Supriya Chakraborty v. Union of India",
+      "year": 2023,
+      "url": "https://www.scobserver.in/journal/court-in-review-queer-persons-right-to-marry/",
+      "note": "The Court did not recognise same-sex marriage, leaving it to Parliament, while affirming queer couples' right to live together free of harassment."
+    },
+    {
+      "id": "mospi-2020-time-use-india",
+      "kind": "survey",
+      "author": "National Statistical Office, Ministry of Statistics and Programme Implementation",
+      "title": "Time Use in India-2019",
+      "year": 2020,
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1660028",
+      "note": "First national time-use survey: women aged 6+ who did unpaid domestic work spent about 299 minutes a day on it, men about 97."
+    },
+    {
+      "id": "shapiro-gottman-carrere-2000-baby-marriage",
+      "kind": "paper",
+      "author": "Alyson Fearnley Shapiro, John M. Gottman and Sybil Carrère",
+      "title": "The baby and the marriage: Identifying factors that buffer against decline in marital satisfaction after the first baby arrives",
+      "year": 2000,
+      "publisher": "Journal of Family Psychology 14(1)",
+      "note": "About two-thirds of new mothers in the study reported a drop in marital satisfaction within three years; fondness and awareness of each other's lives buffered it."
+    },
+    {
+      "id": "stanley-2006-premarital-education-survey",
+      "kind": "paper",
+      "author": "Scott M. Stanley, Paul R. Amato, Christine A. Johnson and Howard J. Markman",
+      "title": "Premarital education, marital quality, and marital stability: Findings from a large, random household survey",
+      "year": 2006,
+      "publisher": "Journal of Family Psychology 20(1)",
+      "note": "Couples who had premarital education reported higher satisfaction, less conflict and lower odds of divorce."
+    }
+  ],
+  "questions": [
+    {
+      "id": "a26l-q-biodata-true-lines",
+      "ages": [27, 28],
+      "stages": ["settling"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "If your biodata went out this month, which three lines would you want on it that are actually about you, not your height and package?",
+      "hinglish": "Agar is mahine tumhara biodata bheja jaaye, toh kaunsi teen lines tum chahoge jo sach mein tumhare baare mein ho, height aur package nahi?",
+      "why": "Most matches in India are now 'joint': parents introduce, the couple decides. Knowing what you want seen keeps your voice in a process others are running.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a26l-q-non-negotiables",
+      "ages": [26, 27],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "kind": "self",
+      "depth": 2,
+      "text": "Before the next introduction: what are your two non-negotiables and three nice-to-haves? Which one did you borrow from your parents without checking?",
+      "why": "Long wish-lists make every option feel lacking. A short list you have actually tested makes choosing easier and less regretful.",
+      "sourceIds": ["schwartz-2004-paradox-of-choice", "allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a26l-q-normal-sunday",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "kind": "date",
+      "depth": 1,
+      "text": "What does a normal Sunday look like for you, from waking up to dinner?",
+      "hinglish": "Tumhara normal Sunday kaisa hota hai, subah uthne se raat ke khaane tak?",
+      "why": "Couples who know each other's everyday world (Gottman's 'love maps') do better than couples who only matched on big values. Daily rhythm is where marriage is lived.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-q-money-now",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "money",
+      "kind": "date",
+      "depth": 2,
+      "text": "How do you handle money right now: do you send some home, pay EMIs, save for something specific?",
+      "hinglish": "Abhi paison ka kya system hai tumhara: ghar bhejte ho, EMI hai, kisi cheez ke liye save kar rahe ho?",
+      "why": "Money is one of the conversations Gottman's team recommends having on purpose. Asking how someone handles it today tells you more than asking their salary.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a26l-q-where-live",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "date",
+      "depth": 2,
+      "text": "After marriage, where do you picture living, and how close to your parents?",
+      "hinglish": "Shaadi ke baad tum kahaan rehna imagine karte ho, aur parents se kitna paas?",
+      "why": "Living with or near parents after marriage is still common in India. Couples who say their picture out loud early avoid a fight that shows up later as an in-law problem.",
+      "sourceIds": ["ihds-desai-2010", "allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a26l-q-job-other-city",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "career",
+      "kind": "date",
+      "depth": 2,
+      "text": "If one of us got a great job in another city, how would you want us to decide?",
+      "why": "Big moves often 'slide' instead of being decided together. Stanley's research links deliberate decisions to stronger commitment later.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a26l-q-chores-growing-up",
+      "ages": [26, 28],
+      "stages": ["settling"],
+      "topic": "home",
+      "kind": "date",
+      "depth": 2,
+      "text": "Who did the cooking and cleaning in your house growing up, and what would you copy or change?",
+      "hinglish": "Tumhare ghar mein khaana aur safai kaun karta tha, aur tum usmein se kya copy ya change karoge?",
+      "why": "India's Time Use Survey found unpaid housework falls very unevenly at home. What each of you saw growing up quietly becomes the default unless you talk about it.",
+      "sourceIds": ["mospi-2020-time-use-india"]
+    },
+    {
+      "id": "a26l-q-children-views",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "parenting",
+      "kind": "date",
+      "depth": 3,
+      "text": "How do you feel about children: if, when, how many, and what if it doesn't happen easily?",
+      "hinglish": "Bachchon ke baare mein tum kya sochte ho: chahiye ya nahi, kab, kitne, aur agar aasaani se na ho toh?",
+      "why": "Wanting different things about children is one of the few gaps that rarely closes by itself. It is kinder to know early, and to hear how someone handles the 'what if'.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a26l-q-upset-style",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "conflict",
+      "kind": "date",
+      "depth": 2,
+      "text": "When you are upset, do you want to talk it out right away or have some time alone first?",
+      "why": "People differ in how they handle stress in closeness. Knowing each other's pattern early stops one person's need for space reading as rejection.",
+      "sourceIds": ["gottman-1999-seven-principles", "levine-heller-2010-attached"]
+    },
+    {
+      "id": "a26l-q-talk-closeness",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 3,
+      "text": "Once we are comfortable, how do we want to talk about sex and closeness: openly, slowly, with jokes?",
+      "hinglish": "Jab hum comfortable ho jaayein, toh sex aur closeness ke baare mein kaise baat karna chahenge: khul ke, dheere dheere, mazaak mein?",
+      "why": "Desire works differently for different people, and many arrive at marriage never having talked about it. Agreeing how to talk is the first step.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a26l-q-spark-or-self",
+      "ages": [26, 27],
+      "stages": ["settling"],
+      "topic": "attachment",
+      "kind": "self",
+      "depth": 2,
+      "text": "After a first meeting, are you judging by the spark, or by how you felt about yourself around them?",
+      "why": "Attachment research suggests the 'spark' is sometimes anxiety about whether someone will stay. Feeling calm and like yourself is a better signal than it looks.",
+      "sourceIds": ["levine-heller-2010-attached", "hazan-shaver-1987-attachment"]
+    },
+    {
+      "id": "a26l-q-five-in-three",
+      "ages": [27, 28],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "kind": "self",
+      "depth": 2,
+      "text": "You have met five people in three months. Are you still curious, or just ticking boxes? What would make the next one feel less like an interview?",
+      "hinglish": "Teen mahine mein paanch log mil liye. Ab bhi curious ho ya bas boxes tick kar rahe ho? Agla milna interview jaisa kam kaise lage?",
+      "why": "Too many options in a short time can lower satisfaction with any of them. Slowing the pace often helps more than widening the search.",
+      "sourceIds": ["schwartz-2004-paradox-of-choice"]
+    },
+    {
+      "id": "a26l-q-parents-match-story",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "Ma, Papa, what mattered most when your match was fixed, and what do you wish someone had asked you?",
+      "hinglish": "Mummy, Papa, jab aapka rishta tay hua tha toh sabse zyada kya matter karta tha, aur aap kya chahte the ki koi aapse poochta?",
+      "why": "Hearing your parents' own story softens the 'us versus them' feel of marriage talk, and often shows how much has changed since.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a26l-q-different-community",
+      "ages": [27, 28],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "What would help you feel okay about someone even if their caste or community is different from ours?",
+      "hinglish": "Agar koi alag caste ya community ka ho, toh aapko kis baat se tasalli milegi?",
+      "why": "Inter-caste marriages are still around 5% in India, and many parents fear what relatives will say. Asking what would reassure them moves the talk from 'no' to conditions.",
+      "sourceIds": ["ihds-desai-2010", "pew-2021-religion-india"]
+    },
+    {
+      "id": "a26l-q-married-friend-wish",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "kind": "friends",
+      "depth": 1,
+      "text": "To a married friend: what do you wish you had asked your partner before the wedding?",
+      "why": "Premarital programmes help mostly because they get couples talking about things they assumed. Friends a few years ahead are a free version.",
+      "sourceIds": ["carroll-doherty-2003-premarital-education"]
+    },
+    {
+      "id": "a26l-q-whose-timeline",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "self",
+      "depth": 3,
+      "text": "Whose timeline are you on right now: yours, your parents', or your cousin's wedding calendar?",
+      "hinglish": "Abhi tum kiski timeline pe chal rahe ho: apni, parents ki, ya cousin ki shaadi ke calendar ki?",
+      "why": "Arnett's work on emerging adulthood shows the late 20s as the time people make choices for themselves. Pressure from outside is real, but the pace can still be yours.",
+      "sourceIds": ["arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a26l-q-changed-mind",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "self",
+      "kind": "date",
+      "depth": 2,
+      "text": "What is something you have changed your mind about in the last two years?",
+      "why": "Aron's closeness research shows that gradually more personal questions build connection faster than small talk. This one also shows whether someone can grow.",
+      "sourceIds": ["aron-1997-36-questions"]
+    },
+    {
+      "id": "a26l-q-past-relationship",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "trust",
+      "kind": "date",
+      "depth": 2,
+      "text": "Have you been in a serious relationship before, and what did you learn about yourself from it?",
+      "hinglish": "Pehle koi serious relationship raha hai? Usse apne baare mein kya seekha?",
+      "why": "How someone talks about a past relationship, with blame or with reflection, tells you how they will handle hard things with you.",
+      "sourceIds": ["johnson-2008-hold-me-tight"]
+    },
+    {
+      "id": "a26l-q-mental-health",
+      "ages": [26, 28],
+      "stages": ["settling"],
+      "topic": "wellbeing",
+      "kind": "date",
+      "depth": 2,
+      "text": "How do you look after your mind when work gets heavy? Have you ever spoken to a therapist?",
+      "why": "The Harvard adult development study links good relationships with handling stress well. Talking openly about mental health early makes it easier to ask for help later.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a26l-q-we-decide",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 3,
+      "text": "What will 'we decide' and 'I decide' look like after the wedding: money, travel, our parents, work?",
+      "hinglish": "Shaadi ke baad kaun se decisions 'hum' lenge aur kaun se 'main': paise, travel, parents, kaam?",
+      "why": "Couples where both partners accept each other's influence are far more stable in Gottman's research. Sorting it now beats discovering it in a fight.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-q-mother-calls",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "inlaws",
+      "kind": "partner",
+      "depth": 2,
+      "text": "If my mother calls you about wedding plans, do you want to answer her yourself or go through me?",
+      "hinglish": "Agar meri mummy tumhe wedding plans ke liye call karein, toh tum khud jawab doge ya mere through?",
+      "why": "Couples who act as one team with their families protect each other from being pulled apart. Agreeing on who handles whom is a small, practical start.",
+      "sourceIds": ["tatkin-2011-wired-for-love"]
+    },
+    {
+      "id": "a26l-q-wedding-budget",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "money",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Wedding budget: what number feels fine, what feels like a stretch, and who is paying for what?",
+      "hinglish": "Wedding budget: kaunsa number theek lagta hai, kaunsa zyada, aur kaun kis cheez ka kharcha uthayega?",
+      "why": "Money talks go better when they happen before the bills. A clear split prevents the wedding turning into a family score-card.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a26l-q-lena-dena",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "safety",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Is there anything about gifts, 'lena-dena' or expectations from either family that we should clear up now?",
+      "hinglish": "Lena-dena ya gifts ko lekar kisi family ki koi umeed hai jo hume abhi clear kar leni chahiye?",
+      "why": "Under the Dowry Prohibition Act, 1961, even demanding dowry is an offence. Talking early lets you both say a clear no together, before anyone is embarrassed.",
+      "sourceIds": ["gov-1961-dowry-prohibition-act", "ncrb-crime-in-india"]
+    },
+    {
+      "id": "a26l-q-marriage-fix",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 3,
+      "text": "What am I hoping marriage will fix that I should really work on myself?",
+      "hinglish": "Main shaadi se kya theek hone ki umeed kar raha/rahi hoon jo mujhe khud theek karna chahiye?",
+      "why": "Finkel shows modern couples expect a partner to meet more needs than ever. Marriage can support your growth; it cannot do it for you.",
+      "sourceIds": ["finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a26l-q-intro-process-feel",
+      "ages": [26, 27],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "kind": "date",
+      "depth": 1,
+      "text": "How has the whole introductions process felt for you so far?",
+      "hinglish": "Ab tak yeh poora rishta-dekhna wala process tumhe kaisa laga?",
+      "why": "Most matches now mix parents' introductions with the couple's choice. Asking about the process gives you both something honest to bond over.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a26l-q-house-admin",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Who will handle house admin once we live together: bills, house help, groceries, repairs? Can we split it on paper?",
+      "hinglish": "Saath rehne ke baad ghar ka admin kaun dekhega: bills, kaamwali, grocery, repairs? Kagaz pe baant lein?",
+      "why": "Unpaid household work in India falls heavily on one person in most homes. Writing the split down early is easier than undoing a habit.",
+      "sourceIds": ["mospi-2020-time-use-india"]
+    },
+    {
+      "id": "a26l-q-families-clash",
+      "ages": [27, 28],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "partner",
+      "depth": 3,
+      "text": "If our families clash over the wedding, whose call is it, and how do we tell them as one team?",
+      "why": "The couple bubble: partners who put each other first and speak to families together feel safer and fight less with each other.",
+      "sourceIds": ["tatkin-2011-wired-for-love"]
+    },
+    {
+      "id": "a26l-q-parents-involved",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "date",
+      "depth": 2,
+      "text": "How involved are your parents in your decisions now, and how involved do you want them after marriage?",
+      "hinglish": "Abhi tumhare decisions mein parents kitne involved hain, aur shaadi ke baad kitna chahoge?",
+      "why": "IHDS data shows families stay closely involved in married couples' lives in India. Knowing each other's expectations avoids a shock later.",
+      "sourceIds": ["ihds-desai-2010"]
+    },
+    {
+      "id": "a26l-q-not-telling",
+      "ages": [26, 28],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "self",
+      "depth": 2,
+      "text": "If you are seeing someone your parents have not met, what is the real fear behind not telling them yet?",
+      "hinglish": "Agar tum kisi ko dekh rahe ho jisse parents nahi mile, toh unhe na batane ke peeche asli darr kya hai?",
+      "why": "Large shares of Indians say marrying outside one's religion or caste should be stopped. Naming your exact fear helps you plan instead of waiting forever.",
+      "sourceIds": ["pew-2021-religion-india"]
+    },
+    {
+      "id": "a26l-q-work-five-years",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "career",
+      "kind": "date",
+      "depth": 2,
+      "text": "How do you see work in five years: same pace, slower, a break, studies abroad?",
+      "why": "Two careers are now the norm for many urban couples. Plans about pace and breaks shape where you live and how you share the home.",
+      "sourceIds": ["finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a26l-q-profile-boundaries",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "boundaries",
+      "kind": "self",
+      "depth": 2,
+      "text": "Which questions on a matrimonial profile or chat are fine to answer, and which feel too personal for a first chat?",
+      "hinglish": "Matrimonial profile ya chat mein kaunse sawaal theek hain, aur kaunse first chat ke liye bahut personal?",
+      "why": "You are allowed to share at your own pace. Knowing your lines before the chats start makes it easier to hold them politely.",
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a26l-q-fight-really-about",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Which wedding-planning fight was really about something else, like respect for our families?",
+      "hinglish": "Wedding planning ki kaunsi ladaai asal mein kisi aur cheez ke baare mein thi, jaise family ki izzat?",
+      "why": "Gottman found most recurring couple conflicts are about deeper values, not the surface issue. Finding the deeper one makes the fight smaller.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-q-truth-friend",
+      "ages": [26, 27],
+      "stages": ["settling"],
+      "topic": "friends",
+      "kind": "friends",
+      "depth": 1,
+      "text": "Which friend will tell you the truth about someone you are seeing, and have you asked them yet?",
+      "why": "Close friendships protect wellbeing across life in the Harvard study. A friend who sees clearly is worth asking before you decide.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a26l-q-roka-relatives",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "kind": "family",
+      "depth": 2,
+      "text": "When relatives start asking about grandchildren at our roka or engagement, can we agree how you will answer?",
+      "hinglish": "Roka ya engagement pe jab rishtedaar bachchon ka poochenge, kya hum pehle se tay kar lein ki aap kya kahoge?",
+      "why": "Agreeing on one family answer in advance protects the couple and spares parents an awkward moment.",
+      "sourceIds": ["tatkin-2011-wired-for-love"]
+    },
+    {
+      "id": "a26l-q-good-marriage-picture",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "kind": "date",
+      "depth": 3,
+      "text": "What does a good marriage look like to you, and whose marriage gave you that picture?",
+      "why": "People carry models of marriage from home. Hearing someone's model tells you what they will try to repeat or avoid.",
+      "sourceIds": ["hazan-shaver-1987-attachment"]
+    },
+    {
+      "id": "a26l-q-pace-of-yes",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "commitment",
+      "kind": "self",
+      "depth": 3,
+      "text": "What do you need to know about this person before you feel ready to say yes, and is it something more meetings can tell you?",
+      "hinglish": "Haan bolne se pehle tumhe is insaan ke baare mein kya jaanna hai, aur kya woh aur milne se pata chalega?",
+      "why": "Deciding instead of sliding means naming what you need to know. Some things only time shows, and it is fair to ask for that time.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a26l-q-invisible-chores",
+      "ages": [26, 27],
+      "stages": ["committed"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What is one chore I do that you do not even notice? Let's each list ours.",
+      "hinglish": "Ek kaam batao jo main karta/karti hoon aur tumhe dikhta bhi nahi. Chalo dono apni list banate hain.",
+      "why": "Unpaid work at home is large and uneven in India's Time Use Survey. Making it visible is the first step to sharing it.",
+      "sourceIds": ["mospi-2020-time-use-india"]
+    },
+    {
+      "id": "a26l-q-best-hardest-day",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What was the best and the hardest part of your day?",
+      "hinglish": "Aaj ke din ka sabse accha aur sabse mushkil part kya tha?",
+      "why": "Small, daily turning toward each other predicts which couples stay together in Gottman's studies.",
+      "sourceIds": ["gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "a26l-q-when-parents-stay",
+      "ages": [26, 28],
+      "stages": ["committed"],
+      "topic": "inlaws",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When my parents stay with us, what do you need from me that you are not getting?",
+      "hinglish": "Jab mere parents humare saath rehte hain, tab tumhe mujhse kya chahiye jo mil nahi raha?",
+      "why": "Partners who protect each other in front of family feel safer together. Asking directly beats guessing.",
+      "sourceIds": ["tatkin-2011-wired-for-love"]
+    },
+    {
+      "id": "a26l-q-joint-separate",
+      "ages": [27, 29],
+      "stages": ["committed"],
+      "topic": "money",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Joint account, separate, or both: what feels fair to you, and why?",
+      "hinglish": "Joint account, alag alag, ya dono: tumhe kya fair lagta hai, aur kyun?",
+      "why": "There is no one right system. Couples do better when the system is chosen together and both have a real say.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a26l-q-mood-helps-kills",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 3,
+      "text": "What helps you get in the mood, and what kills it fastest?",
+      "hinglish": "Kis cheez se tumhara mood banta hai, aur kya sabse jaldi kharaab kar deta hai?",
+      "why": "Nagoski describes desire as accelerators and brakes. Stress, chores and in-laws in the next room are brakes; knowing each other's helps more than trying harder.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a26l-q-good-news-answer",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 3,
+      "text": "When relatives keep asking about 'good news', how do we want to answer, together?",
+      "hinglish": "Jab rishtedaar 'good news kab' poochte hain, hum dono milke kya jawab dena chahte hain?",
+      "why": "Answering as one team shields the couple and keeps a private decision private.",
+      "sourceIds": ["tatkin-2011-wired-for-love"]
+    },
+    {
+      "id": "a26l-q-before-baby",
+      "ages": [27, 29],
+      "stages": ["committed"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 3,
+      "text": "What do we want to be true about our life before we try for a baby: money, sleep, work, us?",
+      "why": "In Gottman's newlywed research about two-thirds of new mothers reported falling marital satisfaction after the first baby. Couples who kept fondness and knew each other's world fell less.",
+      "sourceIds": ["shapiro-gottman-carrere-2000-baby-marriage"]
+    },
+    {
+      "id": "a26l-q-afraid-in-fight",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "conflict",
+      "kind": "self",
+      "depth": 2,
+      "text": "In our last fight, what was I actually afraid of?",
+      "why": "Emotionally focused therapy finds most fights are protests about connection: 'Do I matter to you?' Naming the fear changes the conversation.",
+      "sourceIds": ["johnson-2008-hold-me-tight"]
+    },
+    {
+      "id": "a26l-q-first-big-fight",
+      "ages": [26, 27],
+      "stages": ["committed"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Our first big fight after the wedding: what do we each think it was really about?",
+      "hinglish": "Shaadi ke baad pehli badi ladaai: humein lagta hai woh asal mein kis baare mein thi?",
+      "why": "Most couple conflicts are perpetual and about deeper values. Understanding that early makes the next round less scary.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-q-transfer-fair",
+      "ages": [27, 28],
+      "stages": ["committed"],
+      "topic": "career",
+      "kind": "partner",
+      "depth": 3,
+      "text": "If one of us got a transfer to another city, what would make the move feel fair to both?",
+      "hinglish": "Agar kisi ek ka transfer doosre shehar mein ho jaaye, toh move dono ke liye fair kaise lagega?",
+      "why": "Decisions made deliberately, not by default, build commitment. Fairness is about both feeling heard, not equal sacrifice every time.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a26l-q-privacy-phones",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "trust",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What does privacy mean to us: phones, passwords, chats with friends?",
+      "hinglish": "Humare liye privacy ka matlab kya hai: phone, password, dosto ke saath chats?",
+      "why": "Perel argues closeness and some separateness can live together. Agreeing on privacy beats checking, which erodes trust.",
+      "sourceIds": ["perel-2006-mating-in-captivity"]
+    },
+    {
+      "id": "a26l-q-mental-load",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Who remembers the gas cylinder, birthdays, the house help's leave, the car service? Is that fair?",
+      "hinglish": "Gas cylinder, birthdays, kaamwali ki chhutti, car service: yeh sab kaun yaad rakhta hai? Kya yeh fair hai?",
+      "why": "The planning and remembering, not just the doing, is unpaid work too. Naming it is how couples start sharing it.",
+      "sourceIds": ["mospi-2020-time-use-india"]
+    },
+    {
+      "id": "a26l-q-traditions-keep",
+      "ages": [26, 28],
+      "stages": ["committed"],
+      "topic": "inlaws",
+      "kind": "family",
+      "depth": 2,
+      "text": "To your parents: which traditions matter most to you, so we can choose which ones we keep?",
+      "why": "Families in India remain closely tied after marriage. Asking what matters most lets a couple keep the important things without taking on everything.",
+      "sourceIds": ["ihds-desai-2010"]
+    },
+    {
+      "id": "a26l-q-admire-month",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 1,
+      "text": "What is one thing you admired about how I handled this month?",
+      "why": "Fondness and admiration are among the strongest buffers Gottman found against a marriage going sour.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-q-real-say-money",
+      "ages": [27, 29],
+      "stages": ["committed"],
+      "topic": "money",
+      "kind": "self",
+      "depth": 2,
+      "text": "Do I feel I have a real say in how our money is spent, or do I feel I have to ask permission?",
+      "hinglish": "Kya mujhe lagta hai ki paison ke faislon mein meri asli awaaz hai, ya mujhe permission leni padti hai?",
+      "why": "NFHS-5 tracks who has a say in household spending. Feeling shut out of money decisions is a warning sign, whoever earns more.",
+      "sourceIds": ["nfhs5-2021"]
+    },
+    {
+      "id": "a26l-q-sex-since-wedding",
+      "ages": [26, 27],
+      "stages": ["committed"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Has sex changed since the wedding? What do you miss, and what is better?",
+      "hinglish": "Shaadi ke baad sex mein kya badla hai? Kya miss karte ho, aur kya behtar hua hai?",
+      "why": "Perel writes that desire needs some mystery and space, which everyday married life squeezes. Talking about it early prevents silent drift.",
+      "sourceIds": ["perel-2006-mating-in-captivity"]
+    },
+    {
+      "id": "a26l-q-just-us",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "wellbeing",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When were we last just us: no family, no laptops, no plans?",
+      "hinglish": "Aakhri baar kab sirf hum dono the: na family, na laptop, na plans?",
+      "why": "Aron's studies show new, shared experiences lift relationship satisfaction. Time alone together is not a luxury in a full house.",
+      "sourceIds": ["aron-2000-novel-activities"]
+    },
+    {
+      "id": "a26l-q-money-to-parents",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "money",
+      "kind": "partner",
+      "depth": 2,
+      "text": "How much do we each send our parents, and are we both comfortable with it?",
+      "hinglish": "Hum dono apne parents ko kitna bhejte hain, aur kya dono is se comfortable hain?",
+      "why": "Supporting parents is common and often valued. Agreeing on the amount openly keeps it from turning into a secret or a score.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a26l-q-resent-career",
+      "ages": [27, 28],
+      "stages": ["committed"],
+      "topic": "career",
+      "kind": "self",
+      "depth": 2,
+      "text": "Am I resenting my partner's career for something we never actually decided together?",
+      "why": "Resentment often grows from choices that slid into place. Naming the decision you never made lets you make it now.",
+      "sourceIds": ["stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a26l-q-healthy-friends",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "friends",
+      "kind": "friends",
+      "depth": 1,
+      "text": "Which married friends seem happy to you, and what do they do that we don't?",
+      "why": "The Harvard study finds relationships shape wellbeing more than almost anything else. Friends' good habits are easy to borrow.",
+      "sourceIds": ["waldinger-schulz-2023-good-life"]
+    },
+    {
+      "id": "a26l-q-fertility-fears",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 3,
+      "text": "If having a child does not happen easily, what are we each scared of? Have we ever said it out loud?",
+      "why": "Fears shared tend to bring couples closer; fears hidden turn into blame. Johnson's work shows reaching for each other under stress is what bonds.",
+      "sourceIds": ["johnson-2008-hold-me-tight"]
+    },
+    {
+      "id": "a26l-q-defensive-phrase",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "conflict",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Which phrase of mine instantly makes you defensive?",
+      "hinglish": "Mera kaunsa ek line tumhe turant defensive bana deta hai?",
+      "why": "Criticism and defensiveness are two of Gottman's 'four horsemen' that predict divorce. Knowing your triggers lets you soften the start.",
+      "sourceIds": ["gottman-1994-what-predicts-divorce"]
+    },
+    {
+      "id": "a26l-q-family-way",
+      "ages": [26, 27],
+      "stages": ["committed"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 1,
+      "text": "Your family's way or mine: which small habit at home are we still arguing about?",
+      "why": "Small daily differences (when to eat, how to fold, what to cook) are often the first perpetual problems. Laughing about them early helps.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-q-line-with-family",
+      "ages": [27, 29],
+      "stages": ["committed"],
+      "topic": "boundaries",
+      "kind": "partner",
+      "depth": 3,
+      "text": "Is there a line with your family I have asked you to hold that you haven't yet? What makes it hard?",
+      "hinglish": "Kya koi boundary hai jo maine tumse tumhari family ke saath rakhne ko kaha aur tumne abhi tak nahi rakhi? Kya mushkil lagta hai?",
+      "why": "Holding boundaries with one's own parents can feel like betrayal. Couples who face it together, without blame, stay closer.",
+      "sourceIds": ["tatkin-2011-wired-for-love", "cloud-townsend-1992-boundaries"]
+    },
+    {
+      "id": "a26l-q-given-up-me",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 2,
+      "text": "What part of me have I quietly given up since we started living together?",
+      "why": "Finkel finds the best modern marriages help both people grow. Losing yourself is a sign to bring something back, not to blame the marriage.",
+      "sourceIds": ["finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a26l-q-five-year-plan",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "money",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Home loan, gold, investments, parents' medical costs: what is our five-year money plan?",
+      "hinglish": "Home loan, sona, investments, parents ke medical kharche: humara paanch saal ka money plan kya hai?",
+      "why": "Talking money before a crisis lowers conflict. A shared plan turns 'your money' and 'my money' into choices you both made.",
+      "sourceIds": ["gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a26l-q-not-tonight",
+      "ages": [26, 28],
+      "stages": ["committed"],
+      "topic": "intimacy",
+      "kind": "partner",
+      "depth": 2,
+      "text": "How can we say 'not tonight' without the other person feeling rejected?",
+      "why": "A no said warmly keeps desire safe for both. Nagoski stresses that feeling safe is what lets desire show up.",
+      "sourceIds": ["nagoski-2015-come-as-you-are"]
+    },
+    {
+      "id": "a26l-q-celebrate-me",
+      "ages": [27, 29],
+      "stages": ["committed"],
+      "topic": "communication",
+      "kind": "partner",
+      "depth": 2,
+      "text": "When I share good news, how do you react? Do you feel celebrated by me?",
+      "hinglish": "Jab main koi acchi khabar sunata/sunati hoon, tum kaise react karte ho? Kya tumhe lagta hai main tumhe celebrate karta/karti hoon?",
+      "why": "Gable's research shows enthusiastic responses to good news build relationships more than support in bad times.",
+      "sourceIds": ["gable-2004-capitalization"]
+    },
+    {
+      "id": "a26l-q-daily-ritual",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "distance",
+      "kind": "partner",
+      "depth": 2,
+      "text": "If we work different shifts or in different cities, what is our daily ritual to stay connected?",
+      "hinglish": "Agar alag shifts ya alag shehar mein kaam karte hain, toh roz judne ka humara ritual kya hai?",
+      "why": "Small bids answered every day keep couples connected. A fixed ritual makes it easier when schedules don't match.",
+      "sourceIds": ["gottman-2001-relationship-cure"]
+    },
+    {
+      "id": "a26l-q-thirties-picture",
+      "ages": [29, 29],
+      "stages": ["committed"],
+      "topic": "self",
+      "kind": "self",
+      "depth": 3,
+      "text": "At 29, what do I want our thirties to look like that I haven't said out loud yet?",
+      "hinglish": "29 pe, main humare 30s ke baare mein kya chahta/chahti hoon jo maine abhi tak bola nahi?",
+      "why": "Turning 30 often brings stock-taking. Saying your hopes aloud gives your partner a chance to share them, not guess.",
+      "sourceIds": ["waldinger-schulz-2023-good-life", "arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a26l-q-inlaws-respected",
+      "ages": [26, 27],
+      "stages": ["committed"],
+      "topic": "inlaws",
+      "kind": "family",
+      "depth": 2,
+      "text": "To your parents: what would make you feel respected by us, even if we don't live your way?",
+      "why": "Respect and independence can go together. Asking parents what respect looks like to them often shows it is smaller than feared.",
+      "sourceIds": ["ihds-desai-2010"]
+    },
+    {
+      "id": "a26l-q-not-told-yet",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "trust",
+      "kind": "self",
+      "depth": 3,
+      "text": "Is there something from before we married that I still haven't told you because I'm scared?",
+      "why": "Brown's work on vulnerability: being seen is the risk that makes closeness possible. Choose a calm moment, not a fight.",
+      "sourceIds": ["brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a26l-q-wedding-promises",
+      "ages": [27, 28],
+      "stages": ["committed"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 2,
+      "text": "What did we promise each other at the wedding, and which one are we keeping best?",
+      "hinglish": "Shaadi mein humne ek doosre se kya vaade kiye the, aur kaunsa sabse accha nibha rahe hain?",
+      "why": "Remembering shared meaning is a core part of Gottman's 'sound relationship house'. It reminds you what you are building.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-q-leave-plan",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "parenting",
+      "kind": "partner",
+      "depth": 2,
+      "text": "If we have a child, who takes leave, who adjusts work, and how do we keep it fair?",
+      "hinglish": "Agar bachcha hota hai, toh chhutti kaun lega, kaam kaun adjust karega, aur ise fair kaise rakhenge?",
+      "why": "The transition to parenthood is when chores and careers split most unevenly. Planning before the baby keeps both of you with a real say.",
+      "sourceIds": ["shapiro-gottman-carrere-2000-baby-marriage", "mospi-2020-time-use-india"]
+    },
+    {
+      "id": "a26l-q-couple-space",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "home",
+      "kind": "partner",
+      "depth": 2,
+      "text": "Living with family, where in this house and in our week do we get to be just a couple?",
+      "hinglish": "Joint family mein, ghar mein aur hafte mein kahaan aur kab hum sirf couple ho sakte hain?",
+      "why": "Joint families bring support and less privacy. Couples who protect some time and space for themselves stay closer.",
+      "sourceIds": ["tatkin-2011-wired-for-love", "ihds-desai-2010"]
+    },
+    {
+      "id": "a26l-q-new-ritual",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "commitment",
+      "kind": "partner",
+      "depth": 1,
+      "text": "Which ritual from your family would you like us to start in ours, and which one would you drop?",
+      "why": "Shared rituals give a couple their own culture. Gottman calls this creating shared meaning.",
+      "sourceIds": ["gottman-1999-seven-principles"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "a26l-s-five-meetings",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "title": "The meeting that wasn't an interview",
+      "hook": "How to learn about someone in one coffee",
+      "cast": ["Meera", "Karthik"],
+      "frames": [
+        {
+          "kicker": "Saturday, 11 am, a cafe in Adyar",
+          "caption": "Meera's fourth introduction this month. Both families are waiting for a phone call by evening.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "Ten minutes in",
+          "caption": "It is going like the other three.",
+          "lines": [
+            {
+              "who": "Karthik",
+              "text": "So, you're in analytics? Nice. And hobbies?",
+              "side": "right"
+            },
+            {
+              "who": "Meera",
+              "text": "Reading. Travel. You?",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "She changes the question",
+          "caption": "Meera remembers what her cousin told her: ask about ordinary days.",
+          "lines": [
+            {
+              "who": "Meera",
+              "text": "Okay, forget hobbies. What does a normal Sunday look like for you?",
+              "side": "left"
+            },
+            {
+              "who": "Karthik",
+              "text": "Honestly? Sleep till ten, then I cook for my dad. My mom passed two years ago.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "The next hour",
+          "caption": "They talk about his dad, her sister's divorce, who does the dishes. Neither checks the phone.",
+          "prop": "food"
+        },
+        {
+          "kicker": "That evening",
+          "caption": "Her mother asks if he was 'good'. Meera says she doesn't know yet, but she wants a second meeting.",
+          "third": true
+        }
+      ],
+      "lesson": {
+        "heard": "And hobbies?",
+        "meant": "Can I see who you really are in an hour?",
+        "title": "Ask about Tuesdays, not dreams",
+        "insight": "Gottman calls knowing someone's everyday world a love map. A first meeting cannot tell you everything, but small, specific questions show far more than the biodata does.",
+        "fact": {
+          "value": "1 hour",
+          "text": "is enough to know if you want a second meeting, not whether to marry"
+        },
+        "tryThis": "Bring two everyday questions to your next meeting: a normal Sunday, and who did what at home growing up."
+      },
+      "guide": {
+        "short": "Swap interview questions for everyday ones, and judge by whether you want to know more.",
+        "steps": [
+          "Before the meeting, write two everyday questions you actually care about.",
+          "Share something real about yourself first; it gives the other person permission.",
+          "Notice how they talk about family, past people and money: with blame or with care.",
+          "Afterwards, ask yourself how you felt being you around them.",
+          "Tell your family you need a second meeting before any answer."
+        ],
+        "say": [
+          "Can I ask something different? What does a normal Sunday look like for you?",
+          "I'd like to meet once more before we tell the families anything."
+        ],
+        "avoid": [
+          "Running through a checklist of salary, height and hobbies.",
+          "Deciding by spark alone in the first hour.",
+          "Letting both families set a deadline for your answer."
+        ]
+      },
+      "practice": {
+        "as": "Karthik",
+        "line": "So, what are your hobbies?",
+        "skill": "Ask an everyday question",
+        "tip": "Answer briefly, then ask about his normal Sunday or his home."
+      },
+      "sourceIds": ["gottman-1999-seven-principles", "allendorf-pandian-2016-arranged-marriage"]
+    },
+    {
+      "id": "a26l-s-aai-and-siddharth",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "title": "Telling Aai about Siddharth",
+      "hook": "When the no is really a fear",
+      "cast": ["Pooja", "Aai"],
+      "frames": [
+        {
+          "kicker": "Sunday night, Nashik",
+          "caption": "Pooja has been seeing Siddharth for two years. He is from a different caste. Tonight she tells her mother.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "The first answer",
+          "caption": "Aai puts the cup down.",
+          "lines": [
+            {
+              "who": "Aai",
+              "text": "Impossible. What will your Kaka say? Who will marry your sister then?",
+              "side": "right"
+            },
+            {
+              "who": "Pooja",
+              "text": "Aai, he's a good person. You haven't even met him.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Pooja almost leaves",
+          "caption": "She wants to say 'it's my life'. Instead she sits back down.",
+          "lines": [
+            {
+              "who": "Pooja",
+              "text": "What scares you most about this, Aai?",
+              "side": "left"
+            },
+            {
+              "who": "Aai",
+              "text": "That you'll be alone if they treat you badly. That we won't be able to help.",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "Two weeks later",
+          "caption": "Siddharth's parents come for tea. Aai watches how his mother talks to Pooja.",
+          "prop": "food",
+          "third": true
+        },
+        {
+          "kicker": "Not a yes yet",
+          "caption": "Aai says she needs time. But she asks Pooja what Siddharth likes to eat.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "What will your Kaka say?",
+        "meant": "I'm scared you'll be hurt and I won't be able to protect you.",
+        "title": "Under the no is a fear",
+        "insight": "Parents' objections often carry a fear about safety, status or losing their child. When you answer the fear instead of the 'no', the conversation can move.",
+        "fact": {
+          "value": "about 5%",
+          "text": "of marriages in India are inter-caste, so many parents have no example to lean on"
+        },
+        "tryThis": "Ask your parent one question this week: what worries you most?"
+      },
+      "guide": {
+        "short": "Treat it as a series of talks, not one fight, and answer the fear under the objection.",
+        "steps": [
+          "Tell one parent first, the one more likely to listen.",
+          "Ask what worries them most, and write the answer down.",
+          "Answer that worry with facts: his work, his family, how he treats you.",
+          "Arrange small, low-pressure meetings: tea, not a formal visit.",
+          "Give it months, not days, and keep showing up warmly.",
+          "Know your rights: adults can marry by choice, and threats are never okay."
+        ],
+        "say": [
+          "Aai, I'm not asking you to agree tonight. I want to understand what worries you.",
+          "Would you meet his family once, just for tea?"
+        ],
+        "avoid": [
+          "Ultimatums in the first conversation.",
+          "Asking your partner to hide who they are.",
+          "Comparing your parents to 'modern' families."
+        ],
+        "redFlags": ["Threats of violence, locking you in, taking your phone or documents."],
+        "getHelp": "If family threatens you or your partner, call 112. The Supreme Court has said adults may marry by choice and must not be harassed for it. Tele MANAS 14416 for support."
+      },
+      "practice": {
+        "as": "Aai",
+        "line": "What will people say? Your father will never agree.",
+        "skill": "Ask about the fear",
+        "tip": "Stay calm and ask, 'What worries you most?' before you defend him."
+      },
+      "sourceIds": ["ihds-desai-2010", "pew-2021-religion-india", "sc-2006-lata-singh"]
+    },
+    {
+      "id": "a26l-s-calm-felt-boring",
+      "ages": [26, 27],
+      "stages": ["settling"],
+      "topic": "attachment",
+      "title": "The calm one felt boring",
+      "hook": "Why the anxious buzz isn't always chemistry",
+      "cast": ["Tanvi", "Riddhi"],
+      "frames": [
+        {
+          "kicker": "Thursday, Pune, a flat with two flatmates",
+          "caption": "Tanvi has met two men through a matrimonial site this month. She is comparing notes with her flatmate.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Option one",
+          "caption": "Rahul replies at midnight, cancels twice, then sends a song. She checks her phone forty times a day.",
+          "lines": [
+            {
+              "who": "Tanvi",
+              "text": "With Rahul there's this spark, you know?",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Option two",
+          "caption": "Aniket calls when he says he will. He asked about her dad's surgery.",
+          "lines": [
+            {
+              "who": "Tanvi",
+              "text": "Aniket is nice. Too nice. It's a bit boring.",
+              "side": "left"
+            },
+            {
+              "who": "Riddhi",
+              "text": "Boring, or calm? When did you last sleep well during the Rahul thing?",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "kicker": "She thinks",
+          "caption": "She realises the 'spark' feels exactly like the wait before exam results.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Next Saturday",
+          "caption": "She says yes to a second coffee with Aniket. She notices she is laughing more.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "With Rahul there's this spark.",
+        "meant": "His unpredictability keeps me anxious, and I'm reading that as attraction.",
+        "title": "Anxiety can pose as chemistry",
+        "insight": "Attachment researchers note that inconsistent attention switches on our attachment system, which feels like intense longing. Steady, responsive people can feel flat at first, then turn out to be the ones who feel safe.",
+        "tryThis": "After each meeting, notice how calm you felt, not just how excited."
+      },
+      "guide": {
+        "short": "Notice the difference between excitement and anxiety before you decide.",
+        "steps": [
+          "After a meeting, note how you slept and how often you checked your phone.",
+          "Give the steady person two or three more meetings before judging.",
+          "Ask a friend who knows your history what pattern they see.",
+          "Look for consistency: do their words and actions match?"
+        ],
+        "say": [
+          "I'd like to meet again. Saturday?",
+          "I realised I enjoy how easy it is to talk to you."
+        ],
+        "avoid": [
+          "Mistaking unpredictability for passion.",
+          "Dropping someone kind because there is no drama.",
+          "Judging after one meeting."
+        ]
+      },
+      "practice": {
+        "as": "Riddhi",
+        "line": "So which one are you meeting again?",
+        "skill": "Name what you want",
+        "tip": "Say what you felt with each person, then choose based on calm and respect."
+      },
+      "sourceIds": ["levine-heller-2010-attached", "hazan-shaver-1987-attachment"]
+    },
+    {
+      "id": "a26l-s-what-will-you-give",
+      "ages": [26, 27],
+      "stages": ["settling"],
+      "topic": "safety",
+      "title": "What will you give?",
+      "hook": "A red flag at the second meeting",
+      "cast": ["Lavanya", "Appa"],
+      "frames": [
+        {
+          "kicker": "Sunday, Vijayawada",
+          "caption": "Second meeting with Srinivas's family. The talk has been pleasant.",
+          "prop": "tea",
+          "third": true
+        },
+        {
+          "kicker": "His aunt leans in",
+          "caption": "'Of course we don't ask for anything. But you'll do what is right for your daughter, no? Car, gold, it is your wish.'",
+          "third": true
+        },
+        {
+          "kicker": "In the car home",
+          "caption": "Lavanya is quiet. Her father is trying to be positive.",
+          "lines": [
+            {
+              "who": "Appa",
+              "text": "They didn't really ask. It's just how people talk.",
+              "side": "right"
+            },
+            {
+              "who": "Lavanya",
+              "text": "Appa, they did ask. Just politely.",
+              "side": "left"
+            }
+          ],
+          "prop": "car",
+          "mood": "apart"
+        },
+        {
+          "kicker": "That night",
+          "caption": "She calls Srinivas to ask what he thinks. He says, 'Ignore her, it's normal.'",
+          "lines": [
+            {
+              "who": "Lavanya",
+              "text": "Normal for whom?",
+              "side": "left"
+            }
+          ],
+          "prop": "phone"
+        },
+        {
+          "kicker": "Next morning",
+          "caption": "Lavanya and her father decide together to say no. He admits he's relieved she said it first.",
+          "lines": [
+            {
+              "who": "Appa",
+              "text": "I'm proud of you, kanna.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "It is your wish.",
+        "meant": "We expect dowry and we're testing whether you'll pay.",
+        "title": "A polite demand is still a demand",
+        "insight": "Under the Dowry Prohibition Act, 1961, demanding dowry, even indirectly, is an offence. How a match responds when their family does it tells you how they will handle every family pressure after marriage.",
+        "fact": {
+          "value": "1961",
+          "text": "the year India made giving, taking and demanding dowry illegal"
+        },
+        "tryThis": "If gifts come up, ask your match directly what they think, and listen for whether they take a clear side."
+      },
+      "guide": {
+        "short": "Treat hints about 'giving' as a red flag and check where your match stands.",
+        "steps": [
+          "Ask your match privately what they think of what was said.",
+          "A clear 'no, we don't want anything' is a green flag; 'it's normal' is not.",
+          "Talk with your parents as a team before anyone replies.",
+          "If you go ahead, put 'no dowry, no gifts expected' in plain words now.",
+          "Saying no to a match is okay, even after several meetings."
+        ],
+        "say": [
+          "We won't be giving or taking anything in the name of dowry. I'd like to know you feel the same.",
+          "Thank you for your time. We don't think this is the right match."
+        ],
+        "avoid": [
+          "Brushing it off to keep peace.",
+          "Hoping it will stop after the wedding.",
+          "Agreeing to 'small' gifts that are really demands."
+        ],
+        "redFlags": [
+          "Asking for a car, cash, flat or gold, however politely.",
+          "A match who defends the demand or stays silent.",
+          "Pressure that grows after engagement."
+        ],
+        "getHelp": "Women helpline 181 or police 112. You can file a complaint under the Dowry Prohibition Act. Tele MANAS 14416 if the stress is heavy."
+      },
+      "practice": {
+        "as": "Srinivas",
+        "line": "Ignore my aunt, it's just how people talk.",
+        "skill": "State your line clearly",
+        "tip": "Say calmly what you heard, what you won't accept, and ask where he stands."
+      },
+      "sourceIds": ["gov-1961-dowry-prohibition-act", "ncrb-crime-in-india"]
+    },
+    {
+      "id": "a26l-s-thirty-day-notice",
+      "ages": [27, 28],
+      "stages": ["settling"],
+      "topic": "family",
+      "title": "Thirty days",
+      "hook": "An interfaith couple and the Special Marriage Act",
+      "cast": ["Zoya", "Aditya"],
+      "frames": [
+        {
+          "kicker": "Monday, Lucknow, a lawyer's office",
+          "caption": "Zoya and Aditya have decided to marry under the Special Marriage Act. Their families are split.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "The fine print",
+          "caption": "The lawyer explains the 30-day notice to the Marriage Officer.",
+          "lines": [
+            {
+              "who": "Aditya",
+              "text": "So the notice goes up on a board? Your uncle could see it.",
+              "side": "right"
+            },
+            {
+              "who": "Zoya",
+              "text": "Then we plan for that, instead of hoping he won't.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "They make a list",
+          "caption": "Witnesses, address proof, a friend's flat in case they need it, the police helpline saved.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Day 21",
+          "caption": "Her uncle calls Aditya's father. Aditya's father calls Aditya.",
+          "lines": [
+            {
+              "who": "Aditya",
+              "text": "Papa's asking if we're sure.",
+              "side": "right"
+            },
+            {
+              "who": "Zoya",
+              "text": "Tell him we are. And that we'd like him there.",
+              "side": "left"
+            }
+          ],
+          "prop": "phone",
+          "mood": "close"
+        },
+        {
+          "kicker": "Day 31",
+          "caption": "Three friends as witnesses. Aditya's father comes, late, holding a box of mithai.",
+          "prop": "food",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Your uncle could see it.",
+        "meant": "I'm scared, and I want us to have a plan.",
+        "title": "Plan for the hard part together",
+        "insight": "Special Marriage Act weddings have a notice period with a window for objections. Couples who plan for it together, with safety steps, go through it with less fear.",
+        "fact": {
+          "value": "30 days",
+          "text": "of notice under the Special Marriage Act, 1954, before the marriage can be solemnised"
+        },
+        "tryThis": "Make your practical list together: documents, witnesses, a safe place, numbers saved."
+      },
+      "guide": {
+        "short": "Know the process, plan for the notice period and keep safety steps ready.",
+        "steps": [
+          "Visit the district Marriage Officer's office or a lawyer to learn your state's process.",
+          "At least one of you must have lived in that district for 30 days before giving notice.",
+          "Line up three witnesses and your ID, age and address proofs.",
+          "Ask your lawyer how the notice will be displayed and what your options are.",
+          "Save police 112 and a trusted friend's address in case of threats.",
+          "Keep talking to the family members who are open."
+        ],
+        "say": [
+          "We've decided to register our marriage. We'd love you to be there.",
+          "Neither of us is being asked to change religion."
+        ],
+        "avoid": [
+          "Telling no one and handling it alone.",
+          "Ignoring threats as 'just anger'.",
+          "Pressuring your partner to convert to make it easier."
+        ],
+        "redFlags": ["Threats, confinement, being forced to travel 'home', documents taken."],
+        "getHelp": "If threatened, call 112 and ask for protection; the Supreme Court has directed police to protect couples. Women helpline 181. Tele MANAS 14416 for stress."
+      },
+      "practice": {
+        "as": "Aditya",
+        "line": "What if your family files an objection?",
+        "skill": "Calm planning",
+        "tip": "Name the fear, then name one concrete step you'll take together."
+      },
+      "sourceIds": [
+        "gov-1954-special-marriage-act",
+        "sc-2018-shakti-vahini",
+        "pew-2021-religion-india"
+      ]
+    },
+    {
+      "id": "a26l-s-guest-list",
+      "ages": [27, 28],
+      "stages": ["settling"],
+      "topic": "conflict",
+      "title": "The guest list",
+      "hook": "The fight that wasn't about numbers",
+      "cast": ["Simran", "Joel"],
+      "frames": [
+        {
+          "kicker": "Thursday, 10 pm, video call",
+          "caption": "Simran is in Ludhiana, Joel in Goa. The wedding is in five months.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "The number",
+          "caption": "They have been avoiding this for weeks.",
+          "lines": [
+            {
+              "who": "Simran",
+              "text": "My side alone is 600, Joel. That's just family.",
+              "side": "left"
+            },
+            {
+              "who": "Joel",
+              "text": "We said 150. My whole parish isn't 600!",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Ten minutes later",
+          "caption": "They are fighting about whose family is more 'dramatic'.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Joel stops",
+          "caption": "He takes a breath.",
+          "lines": [
+            {
+              "who": "Joel",
+              "text": "Wait. What happens if your mum can't invite everyone?",
+              "side": "right"
+            },
+            {
+              "who": "Simran",
+              "text": "She'll feel ashamed. Like she's hiding my wedding.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Next weekend",
+          "caption": "They split it: a big reception in Ludhiana, a small church wedding in Goa. Each mother gets a real say in one event.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "My side alone is 600.",
+        "meant": "I'm scared my mother will feel disrespected.",
+        "title": "Find the dream inside the fight",
+        "insight": "Gottman found most couple conflicts are perpetual: they come from different values and won't be solved once. Couples do well when they find what each side means, then build a compromise around it.",
+        "fact": {
+          "value": "69%",
+          "text": "of couple conflicts in Gottman's research are perpetual, about deeper differences"
+        },
+        "tryThis": "In your next wedding fight, ask: what would it mean to you if we did it your way?"
+      },
+      "guide": {
+        "short": "Look for the meaning under each position before you compromise.",
+        "steps": [
+          "Pause the fight when it turns to whose family is worse.",
+          "Each of you says what the event means to you and your parents.",
+          "List what matters most for each side; drop the rest.",
+          "Build a plan that gives each side its most important thing.",
+          "Tell both families together, as a team."
+        ],
+        "say": [
+          "What does a big wedding mean to your mum?",
+          "Can we each pick the one thing we won't give up?"
+        ],
+        "avoid": [
+          "Insulting each other's families.",
+          "Keeping score of who gave up more.",
+          "Letting parents negotiate without you."
+        ]
+      },
+      "practice": {
+        "as": "Simran",
+        "line": "My family will never accept a small wedding.",
+        "skill": "Ask about the dream",
+        "tip": "Ask what a big wedding means to her family, before arguing numbers."
+      },
+      "sourceIds": ["gottman-1999-seven-principles", "markman-2010-prep"]
+    },
+    {
+      "id": "a26l-s-lease-ends",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "commitment",
+      "title": "The lease ends in March",
+      "hook": "Moving in because it's easier, or because you chose to",
+      "cast": ["Rhea", "Dev"],
+      "frames": [
+        {
+          "kicker": "Sunday, Hyderabad",
+          "caption": "Engaged for four months, wedding in October. Rhea's flat lease ends in March.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "The easy answer",
+          "caption": "Dev has it figured out in one line.",
+          "lines": [
+            {
+              "who": "Dev",
+              "text": "Just move into mine. Rent saved, makes sense.",
+              "side": "right"
+            },
+            {
+              "who": "Rhea",
+              "text": "Our parents think I'm moving to a PG.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "She hesitates",
+          "caption": "Rhea wants to live with Dev. She also wants to decide it, not slip into it.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "They sit down properly",
+          "caption": "Notebook, chai, no phones.",
+          "lines": [
+            {
+              "who": "Rhea",
+              "text": "If we do this, let's agree rent, chores, and what we tell our parents.",
+              "side": "left"
+            },
+            {
+              "who": "Dev",
+              "text": "Okay. And if it's hard, we talk before we panic.",
+              "side": "right"
+            }
+          ],
+          "prop": "money",
+          "mood": "close"
+        },
+        {
+          "kicker": "March",
+          "caption": "She moves in with a written chore list on the fridge and a plan to tell both mothers together.",
+          "prop": "suitcase",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Rent saved, makes sense.",
+        "meant": "Let's skip a hard conversation by calling it practical.",
+        "title": "Decide, don't slide",
+        "insight": "Stanley and Rhoades found couples who slide into living together without talking it through tend to report lower commitment later. The same move, made as a clear decision, works differently.",
+        "tryThis": "Before any big move, say out loud what you are choosing and why."
+      },
+      "guide": {
+        "short": "Make big steps on purpose: say what you're choosing and agree the basics.",
+        "steps": [
+          "Talk about why you want to live together, beyond rent.",
+          "Agree on money: rent, bills, groceries, savings.",
+          "Write down the chore split and review it after a month.",
+          "Decide together what you tell your families, and when.",
+          "Agree what you'll do if it gets hard."
+        ],
+        "say": [
+          "I want to live with you, and I want us to decide it properly.",
+          "Let's tell both our mothers together, in person."
+        ],
+        "avoid": [
+          "Moving in only because a lease ended.",
+          "Hiding it and getting found out.",
+          "Leaving chores to 'whoever notices'."
+        ]
+      },
+      "practice": {
+        "as": "Dev",
+        "line": "Why make it complicated? Just move in.",
+        "skill": "Name the decision",
+        "tip": "Say yes to the move and ask for one talk about money and chores first."
+      },
+      "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-stanley-2009-cohabitation"]
+    },
+    {
+      "id": "a26l-s-roka-without-me",
+      "ages": [28, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "title": "The date was fixed without me",
+      "hook": "When the pace is not yours",
+      "cast": ["Aditi", "Mummy"],
+      "frames": [
+        {
+          "kicker": "Wednesday, Jaipur",
+          "caption": "Aditi has met Kunal three times. She likes him. She comes home to sweets on the table.",
+          "prop": "food"
+        },
+        {
+          "kicker": "The news",
+          "caption": "Mummy is beaming.",
+          "lines": [
+            {
+              "who": "Mummy",
+              "text": "Panditji says the 14th is perfect for the roka! Kunal's mother agreed.",
+              "side": "right"
+            },
+            {
+              "who": "Aditi",
+              "text": "Mummy, I haven't said yes.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Mummy is hurt",
+          "caption": "The sweets sit untouched.",
+          "lines": [
+            {
+              "who": "Mummy",
+              "text": "You're 29. What more is there to see?",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Aditi stays calm",
+          "caption": "She sits next to her mother.",
+          "lines": [
+            {
+              "who": "Aditi",
+              "text": "I like him. I want to be sure, so I can be happy, not just married. Give me one month.",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "kicker": "Two days later",
+          "caption": "Aditi calls Kunal. He says he'd also like more time. They tell both families together.",
+          "prop": "phone",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "You're 29. What more is there to see?",
+        "meant": "I'm scared time is running out for you, and I want you settled.",
+        "title": "Your pace is allowed",
+        "insight": "Family pressure is often love mixed with fear. Most matches now combine parents' introductions with the couple's own choice, and asking for time is part of making that choice well.",
+        "tryThis": "Ask for a specific amount of time, with a plan for how you'll use it."
+      },
+      "guide": {
+        "short": "Ask for a clear, short extension and use it to get to know the person.",
+        "steps": [
+          "Thank your parent for caring before you push back.",
+          "Ask for a specific time, like one month, not 'later'.",
+          "Tell your match directly what you're feeling.",
+          "Plan two or three meetings or calls with real questions.",
+          "Give your answer when you said you would."
+        ],
+        "say": [
+          "I like him. I need one more month so I can say yes properly.",
+          "Kunal, I'm enjoying this. Can we take a few more weeks before the roka?"
+        ],
+        "avoid": [
+          "Going along and resenting it later.",
+          "Going silent on the match to avoid saying it.",
+          "Fighting with your parent in front of the other family."
+        ]
+      },
+      "practice": {
+        "as": "Mummy",
+        "line": "Everything is fixed. Don't create drama now.",
+        "skill": "Ask for time warmly",
+        "tip": "Thank her first, then ask for one specific month."
+      },
+      "sourceIds": ["allendorf-pandian-2016-arranged-marriage", "arnett-2000-emerging-adulthood"]
+    },
+    {
+      "id": "a26l-s-invisible-list",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "home",
+      "title": "The invisible list",
+      "hook": "Doing chores versus carrying them",
+      "cast": ["Nandini", "Vikram"],
+      "frames": [
+        {
+          "kicker": "Tuesday, 8:30 pm, Bengaluru",
+          "caption": "Both work from home. Vikram cooked dinner tonight and feels good about it.",
+          "prop": "food"
+        },
+        {
+          "kicker": "Nandini is still on her phone",
+          "caption": "She's booking the gas cylinder, texting the house help, fixing his mother's eye check-up.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "He notices",
+          "caption": "He puts the plates down.",
+          "lines": [
+            {
+              "who": "Vikram",
+              "text": "Why are you so tense? I made dinner.",
+              "side": "right"
+            },
+            {
+              "who": "Nandini",
+              "text": "You made dinner. I made everything else happen.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Later, on the balcony",
+          "caption": "She opens her notes app and shows him the list in her head: 43 things.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "Sunday",
+          "caption": "They split the list. He owns the cylinder, his mother's appointments and the car. Both sleep better.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "I made dinner.",
+        "meant": "I'm helping, but I'm not carrying any of it.",
+        "title": "Remembering is work too",
+        "insight": "Unpaid work at home includes the planning and remembering, not only the doing. When one person holds the whole list, it feels like being alone in the marriage.",
+        "fact": {
+          "value": "299 min",
+          "text": "a day of unpaid domestic work by women who did it, in India's 2019 Time Use Survey, against about 97 for men"
+        },
+        "tryThis": "Write down everything that keeps your home running, then split ownership, not tasks."
+      },
+      "guide": {
+        "short": "Split ownership of whole jobs, including the remembering.",
+        "steps": [
+          "Each of you writes the full list of home jobs for a week.",
+          "Combine the lists; notice what one of you never saw.",
+          "Split by ownership: one person owns a job start to end.",
+          "Put it where you both see it, and check in every Sunday.",
+          "Don't redo each other's jobs your own way."
+        ],
+        "say": [
+          "Can you own the cylinder and the car fully, including remembering?",
+          "I need to stop being the manager of our home."
+        ],
+        "avoid": [
+          "Saying 'just tell me what to do'.",
+          "Keeping score instead of sharing ownership.",
+          "Fixing your partner's way of doing it."
+        ]
+      },
+      "practice": {
+        "as": "Vikram",
+        "line": "Just tell me what to do and I'll do it.",
+        "skill": "Ask for ownership",
+        "tip": "Thank him, then ask him to own whole jobs, including remembering."
+      },
+      "sourceIds": ["mospi-2020-time-use-india", "gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-s-mummys-knock",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "inlaws",
+      "title": "The door without a knock",
+      "hook": "Boundaries in a joint family",
+      "cast": ["Priyanka", "Aman"],
+      "frames": [
+        {
+          "kicker": "Sunday, 7 am, Indore",
+          "caption": "Priyanka and Aman live with his parents. The bedroom door opens. His mother brings tea, again.",
+          "prop": "tea",
+          "third": true
+        },
+        {
+          "kicker": "Later",
+          "caption": "Priyanka waits until they're alone.",
+          "lines": [
+            {
+              "who": "Priyanka",
+              "text": "I can't live like this. She doesn't even knock.",
+              "side": "left"
+            },
+            {
+              "who": "Aman",
+              "text": "She's just being caring. Adjust a bit.",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Priyanka goes quiet",
+          "caption": "For a week, she avoids his mother and Aman.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Aman thinks it over",
+          "caption": "He realises 'adjust' leaves Priyanka alone. He talks to his mother himself.",
+          "lines": [
+            {
+              "who": "Aman",
+              "text": "Mummy, we love the tea. Can you knock first? It's our room now.",
+              "side": "right"
+            }
+          ],
+          "third": true
+        },
+        {
+          "kicker": "Next Sunday",
+          "caption": "A knock. Tea outside the door. His mother is a bit stiff, then fine.",
+          "prop": "tea",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Adjust a bit.",
+        "meant": "I don't want conflict with my mother, so I'm leaving you to deal with it.",
+        "title": "Each handles their own family",
+        "insight": "Tatkin describes a 'couple bubble' where partners protect each other first. A simple rule helps: each person speaks to their own parents about boundaries, kindly and clearly.",
+        "tryThis": "Pick one small boundary and let the partner whose family it is say it."
+      },
+      "guide": {
+        "short": "Agree the boundary as a couple, then let the son or daughter of the house say it.",
+        "steps": [
+          "Talk as a couple first, away from the family.",
+          "Name one specific, small boundary.",
+          "The person whose parent it is raises it, kindly.",
+          "Thank the parent when it is respected.",
+          "Make couple time outside the house too."
+        ],
+        "say": [
+          "Mummy, we love that you do this. Could you knock before coming in?",
+          "I've got this with my parents. You don't have to fight it alone."
+        ],
+        "avoid": [
+          "'Adjust' as the only answer.",
+          "Complaining about in-laws to your own parents first.",
+          "Raising it in front of relatives."
+        ]
+      },
+      "practice": {
+        "as": "Aman",
+        "line": "She means well. Why make a big deal?",
+        "skill": "Ask for teamwork",
+        "tip": "Say how it feels for you, then ask him to speak to his mother himself."
+      },
+      "sourceIds": ["tatkin-2011-wired-for-love", "ihds-desai-2010"]
+    },
+    {
+      "id": "a26l-s-first-big-fight",
+      "ages": [26, 27],
+      "stages": ["committed"],
+      "topic": "conflict",
+      "title": "The first fight that felt huge",
+      "hook": "When it seems like the marriage is wrong",
+      "cast": ["Aparna", "Joseph"],
+      "frames": [
+        {
+          "kicker": "Friday, 11:40 pm, Kochi",
+          "caption": "Married three months. Joseph said he'd be home by nine.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "He walks in",
+          "caption": "Aparna is at the door.",
+          "lines": [
+            {
+              "who": "Aparna",
+              "text": "Twenty calls. You couldn't send one message?",
+              "side": "left"
+            },
+            {
+              "who": "Joseph",
+              "text": "I was with the boys! Do I need permission now?",
+              "side": "right"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "It escalates",
+          "caption": "Her heart is pounding. He wants to walk out. Both say things about 'what this marriage is'.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Aparna stops",
+          "caption": "She holds up a hand.",
+          "lines": [
+            {
+              "who": "Aparna",
+              "text": "I'm too angry to talk. Let's stop for twenty minutes.",
+              "side": "left"
+            },
+            {
+              "who": "Joseph",
+              "text": "Okay. I'll make tea.",
+              "side": "right"
+            }
+          ],
+          "prop": "tea"
+        },
+        {
+          "kicker": "Later",
+          "caption": "They sit on the floor of the hall.",
+          "lines": [
+            {
+              "who": "Aparna",
+              "text": "I wasn't angry about the boys. I was scared something happened to you.",
+              "side": "left"
+            },
+            {
+              "who": "Joseph",
+              "text": "I should have texted. I'm sorry.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Do I need permission now?",
+        "meant": "Am I still allowed to be me now that I'm married?",
+        "title": "Flooded, not finished",
+        "insight": "When a fight floods you, your body goes into alarm and you stop hearing each other. A break of at least 20 minutes, agreed and kept, lets both come back calmer.",
+        "fact": {
+          "value": "20 min",
+          "text": "the minimum break Gottman suggests when a fight floods you"
+        },
+        "tryThis": "Agree a break word now, for the next fight."
+      },
+      "guide": {
+        "short": "Take a real break, then talk about the fear under the anger.",
+        "steps": [
+          "Agree a signal for 'I need a break' when you are both calm.",
+          "Take at least 20 minutes; do something soothing, not rehearsing arguments.",
+          "Come back and say what you felt underneath.",
+          "Agree one small change, like a quick text when plans move.",
+          "Remember that one fight doesn't mean the marriage is wrong."
+        ],
+        "say": [
+          "I'm flooded. Can we stop for twenty minutes and come back?",
+          "I wasn't angry, I was scared."
+        ],
+        "avoid": [
+          "Walking out without saying when you'll be back.",
+          "Saying 'this marriage was a mistake' in a fight.",
+          "Bringing in parents that night."
+        ]
+      },
+      "practice": {
+        "as": "Joseph",
+        "line": "Do I need permission now?",
+        "skill": "Name the fear",
+        "tip": "Say what you felt under the anger, without accusing."
+      },
+      "sourceIds": ["gottman-1999-seven-principles", "johnson-2008-hold-me-tight"]
+    },
+    {
+      "id": "a26l-s-quiet-bedroom",
+      "ages": [26, 27],
+      "stages": ["committed"],
+      "topic": "intimacy",
+      "title": "The bedroom got quiet",
+      "hook": "When desire doesn't arrive by itself",
+      "cast": ["Ritika", "Farhan"],
+      "frames": [
+        {
+          "kicker": "Saturday night, Delhi",
+          "caption": "Married eight months. Both tired. Farhan reaches for Ritika; she turns over.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "The next morning",
+          "caption": "Chai, and a question he's been holding.",
+          "lines": [
+            {
+              "who": "Farhan",
+              "text": "Is it me? You never want to anymore.",
+              "side": "right"
+            },
+            {
+              "who": "Ritika",
+              "text": "I don't know. I'm just never in the mood.",
+              "side": "left"
+            }
+          ],
+          "prop": "tea",
+          "mood": "apart"
+        },
+        {
+          "kicker": "She reads something",
+          "caption": "Ritika learns that for many people desire comes after touch starts, not before.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "They try differently",
+          "caption": "No goal. A slow evening, phones away, a massage that doesn't have to lead anywhere.",
+          "mood": "close"
+        },
+        {
+          "kicker": "A week later",
+          "caption": "They're laughing in bed.",
+          "lines": [
+            {
+              "who": "Ritika",
+              "text": "Turns out I wasn't broken. I just needed to start slower.",
+              "side": "left"
+            },
+            {
+              "who": "Farhan",
+              "text": "And I need to not take a no as rejection.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "You never want to anymore.",
+        "meant": "I feel rejected and I'm afraid you don't desire me.",
+        "title": "Responsive desire is normal",
+        "insight": "Nagoski explains that many people have responsive desire: it shows up once closeness has begun, rather than out of the blue. Stress and chores are brakes; easing them helps more than pushing harder.",
+        "tryThis": "Plan one evening with touch and no goal, and notice what eases your brakes."
+      },
+      "guide": {
+        "short": "Ease the brakes, add the accelerators, and talk without blame.",
+        "steps": [
+          "Talk about it outside the bedroom, at a calm time.",
+          "Each name what turns you on and what turns you off.",
+          "Plan unhurried time with no goal.",
+          "Take a no warmly; offer closeness another way.",
+          "If pain or worry continues, see a doctor or sex therapist together."
+        ],
+        "say": [
+          "What helps you feel in the mood these days?",
+          "No pressure tonight. Want to just be close?"
+        ],
+        "avoid": [
+          "Keeping count of how often.",
+          "Sulking after a no.",
+          "Comparing to porn or other couples."
+        ],
+        "getHelp": "If sex is painful, or one of you feels pressured, see a gynaecologist, urologist or qualified sex therapist. Sex always needs consent, in marriage too."
+      },
+      "practice": {
+        "as": "Farhan",
+        "line": "You're never in the mood anymore.",
+        "skill": "Talk about desire without blame",
+        "tip": "Say what you want more of, and what helps you feel close."
+      },
+      "sourceIds": ["nagoski-2015-come-as-you-are", "perel-2006-mating-in-captivity"]
+    },
+    {
+      "id": "a26l-s-pune-transfer",
+      "ages": [27, 28],
+      "stages": ["committed"],
+      "topic": "career",
+      "title": "The Pune transfer",
+      "hook": "Deciding a move together",
+      "cast": ["Neha", "Sandeep"],
+      "frames": [
+        {
+          "kicker": "Monday, Gurugram",
+          "caption": "Sandeep's company offers him a promotion in Pune. Neha just got a new team lead role here.",
+          "prop": "laptop"
+        },
+        {
+          "kicker": "He's excited",
+          "caption": "He reads the email out loud.",
+          "lines": [
+            {
+              "who": "Sandeep",
+              "text": "It's a big jump! You can find something there easily.",
+              "side": "right"
+            },
+            {
+              "who": "Neha",
+              "text": "Easily? I just got this role.",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Two days of silence",
+          "caption": "Both feel unheard. Neither has said what they're afraid of.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "They sit with a notebook",
+          "caption": "Pros and cons, both columns.",
+          "lines": [
+            {
+              "who": "Neha",
+              "text": "What would make this fair for both of us?",
+              "side": "left"
+            },
+            {
+              "who": "Sandeep",
+              "text": "Maybe I ask for a six-month delay, and you test the Pune market.",
+              "side": "right"
+            }
+          ],
+          "prop": "laptop",
+          "mood": "close"
+        },
+        {
+          "kicker": "Six months later",
+          "caption": "Neha gets a remote-first role. They move to Pune with a plan to review in a year.",
+          "prop": "suitcase",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "You can find something there easily.",
+        "meant": "My career feels more urgent than yours right now.",
+        "title": "Whose career leads, and for how long",
+        "insight": "Big moves made by default leave resentment. Couples who decide together, with timelines and a review point, feel the sacrifice is shared rather than taken.",
+        "tryThis": "Write down what each of you gains and loses, then agree a review date."
+      },
+      "guide": {
+        "short": "Treat the move as a joint decision with a timeline and a review point.",
+        "steps": [
+          "Each list what you gain and lose by moving.",
+          "Explore options: delay, remote work, a trial period, living apart for a while.",
+          "Agree whose career leads this time, and when it's the other's turn.",
+          "Set a review date.",
+          "Tell families after you've decided, together."
+        ],
+        "say": [
+          "What would make this move fair for both of us?",
+          "Let's agree that next time, your career leads."
+        ],
+        "avoid": [
+          "Assuming one career matters more.",
+          "Deciding before talking.",
+          "Using parents' opinions to win."
+        ]
+      },
+      "practice": {
+        "as": "Sandeep",
+        "line": "You'll find something in Pune easily.",
+        "skill": "Ask for a fair process",
+        "tip": "Acknowledge his excitement, then ask to plan it together."
+      },
+      "sourceIds": ["stanley-2006-sliding-deciding", "finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a26l-s-one-emi",
+      "ages": [27, 28],
+      "stages": ["committed"],
+      "topic": "money",
+      "title": "Two salaries, one EMI",
+      "hook": "Merging money without losing your say",
+      "cast": ["Anjali", "Mohit"],
+      "frames": [
+        {
+          "kicker": "Sunday, Ahmedabad",
+          "caption": "They're looking at a 2BHK. The EMI would be nearly half their combined salary.",
+          "prop": "money"
+        },
+        {
+          "kicker": "Mohit is keen",
+          "caption": "He has already told his father.",
+          "lines": [
+            {
+              "who": "Mohit",
+              "text": "Papa says rent is a waste. He'll help with the down payment.",
+              "side": "right"
+            },
+            {
+              "who": "Anjali",
+              "text": "And then he has a say in our home?",
+              "side": "left"
+            }
+          ],
+          "mood": "apart"
+        },
+        {
+          "kicker": "Another thing unsaid",
+          "caption": "Anjali sends money to her parents every month. Mohit has never asked how much.",
+          "prop": "phone"
+        },
+        {
+          "kicker": "They lay it all out",
+          "caption": "Salaries, EMIs, what each sends home, savings goals. Nothing hidden.",
+          "lines": [
+            {
+              "who": "Anjali",
+              "text": "Okay. All the numbers, both of us.",
+              "side": "left"
+            },
+            {
+              "who": "Mohit",
+              "text": "Then we decide what we can actually afford.",
+              "side": "right"
+            }
+          ],
+          "prop": "laptop",
+          "mood": "close"
+        },
+        {
+          "kicker": "A month later",
+          "caption": "They choose a smaller flat, a joint account for bills, and separate accounts for the rest.",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Rent is a waste.",
+        "meant": "My parents' views shape how I see money, and I haven't checked if they're ours.",
+        "title": "Money talks are values talks",
+        "insight": "Money fights are often about security, independence and family loyalty. Laying out all the numbers together turns a fight into a shared plan.",
+        "tryThis": "Have one money date: both salaries, debts, what goes home, and your goals."
+      },
+      "guide": {
+        "short": "Put every number on the table, then choose a system you both agree.",
+        "steps": [
+          "Share salaries, loans, savings and money sent to family.",
+          "Name what money means to each of you: safety, freedom, duty.",
+          "Pick a system; joint for shared costs and personal for the rest is common.",
+          "Agree on parents' help and what strings come with it.",
+          "Review every six months."
+        ],
+        "say": [
+          "Can we do a money date this Sunday, all the numbers?",
+          "I want us both to have a say in big spends."
+        ],
+        "avoid": [
+          "Hiding money sent home.",
+          "Letting parents decide your loan.",
+          "One person controlling all accounts."
+        ],
+        "redFlags": ["One partner taking the other's salary, card or PIN without agreement."],
+        "getHelp": "If a partner controls your money against your will, that is economic abuse under the Domestic Violence Act, 2005. Women helpline 181."
+      },
+      "practice": {
+        "as": "Mohit",
+        "line": "Papa says rent is a waste of money.",
+        "skill": "Open the numbers",
+        "tip": "Agree warmly, then ask to see all the numbers together first."
+      },
+      "sourceIds": ["gottman-2018-eight-dates", "ipc-498a-dv-act-2005"]
+    },
+    {
+      "id": "a26l-s-good-news-diwali",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "parenting",
+      "title": "Good news kab?",
+      "hook": "Answering relatives as a team",
+      "cast": ["Ishita", "Pranav"],
+      "frames": [
+        {
+          "kicker": "Diwali, Kolkata, a full living room",
+          "caption": "Married three years. Every mashi has one question.",
+          "prop": "food",
+          "third": true
+        },
+        {
+          "kicker": "Here it comes",
+          "caption": "Her mashi, loudly: 'So, good news kab? You're not getting younger, Ishita.'",
+          "third": true
+        },
+        {
+          "kicker": "Ishita freezes",
+          "caption": "She and Pranav have been trying for a year. No one knows.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Pranav steps in",
+          "caption": "He passes a plate.",
+          "lines": [
+            {
+              "who": "Pranav",
+              "text": "Mashi, when we have news, you'll hear it from us. Now, have you tried these sandesh?",
+              "side": "right"
+            }
+          ],
+          "prop": "food"
+        },
+        {
+          "kicker": "On the drive home",
+          "caption": "The car is quiet, then not.",
+          "lines": [
+            {
+              "who": "Ishita",
+              "text": "Thank you. I couldn't breathe.",
+              "side": "left"
+            },
+            {
+              "who": "Pranav",
+              "text": "Let's agree one line for everyone. And let's see a doctor together, both of us.",
+              "side": "right"
+            }
+          ],
+          "prop": "car",
+          "mood": "close"
+        }
+      ],
+      "lesson": {
+        "heard": "Good news kab?",
+        "meant": "Your private life is our business.",
+        "title": "A shared answer shields you",
+        "insight": "Couples who face outside pressure as a team protect each other. Fertility worries are private, and both partners deserve support and tests, not only one.",
+        "tryThis": "Agree one sentence you'll both use when relatives ask."
+      },
+      "guide": {
+        "short": "Agree one family answer, and handle the private part together.",
+        "steps": [
+          "Agree a short, friendly line you'll both use.",
+          "The partner whose relative it is answers first.",
+          "Talk to each other about what the questions bring up.",
+          "If you're worried, see a doctor together; both partners get checked.",
+          "Share with family only when you are ready."
+        ],
+        "say": ["When there's news, we'll tell you.", "We're happy as we are right now."],
+        "avoid": [
+          "Explaining medical details to relatives.",
+          "Blaming each other in private.",
+          "Assuming it's one person's 'problem'."
+        ],
+        "getHelp": "A gynaecologist or fertility specialist can guide tests for both partners. If the stress is heavy, Tele MANAS 14416 or a counsellor."
+      },
+      "practice": {
+        "as": "Mashi",
+        "line": "So, good news kab? Time is running out.",
+        "skill": "Answer as a team",
+        "tip": "Use your agreed line with a smile, then change the subject."
+      },
+      "sourceIds": ["tatkin-2011-wired-for-love", "shapiro-gottman-carrere-2000-baby-marriage"]
+    },
+    {
+      "id": "a26l-s-not-roommates",
+      "ages": [28, 29],
+      "stages": ["committed"],
+      "topic": "family",
+      "title": "Not a flatmate",
+      "hook": "When family won't name what you are",
+      "cast": ["Kabir", "Dhruv"],
+      "frames": [
+        {
+          "kicker": "Saturday, Mumbai, their flat in Andheri",
+          "caption": "Kabir and Dhruv have lived together for three years. Dhruv's mother is visiting from Bhopal.",
+          "prop": "tea"
+        },
+        {
+          "kicker": "At dinner",
+          "caption": "Dhruv's mother, smiling: 'Kabir beta, it's so nice Dhruv has such a good flatmate.'",
+          "prop": "food",
+          "third": true
+        },
+        {
+          "kicker": "Kabir smiles, says nothing",
+          "caption": "Later he is quiet. Dhruv knows why.",
+          "mood": "apart"
+        },
+        {
+          "kicker": "Late night",
+          "caption": "They talk in whispers.",
+          "lines": [
+            {
+              "who": "Kabir",
+              "text": "Three years, and I'm the flatmate.",
+              "side": "left"
+            },
+            {
+              "who": "Dhruv",
+              "text": "I'll talk to her. Not to fight. Just to tell her who you are to me.",
+              "side": "right"
+            }
+          ],
+          "mood": "close"
+        },
+        {
+          "kicker": "Next morning, the kitchen",
+          "caption": "Dhruv tells her. She is quiet for a long time. Then she asks Kabir how he takes his tea.",
+          "prop": "tea",
+          "third": true
+        }
+      ],
+      "lesson": {
+        "heard": "Such a good flatmate.",
+        "meant": "I'm not ready to see what your relationship is.",
+        "title": "Name it, gently and steadily",
+        "insight": "Families sometimes need time and repetition to accept a partner they didn't expect. The partner whose family it is can say it clearly, without a fight, and again if needed.",
+        "tryThis": "Ask your partner what they need from you when your family visits."
+      },
+      "guide": {
+        "short": "Let the partner whose family it is name the relationship, kindly and more than once.",
+        "steps": [
+          "Talk as a couple about what each of you needs during visits.",
+          "The partner whose parent it is speaks, in private, calmly.",
+          "Accept slow change; look for small signs of warmth.",
+          "Protect your partner from repeated hurt; shorter visits are okay.",
+          "Find community and support for both of you."
+        ],
+        "say": [
+          "Ma, Kabir isn't my flatmate. He's my partner, and he's family to me.",
+          "I need you beside me when my family visits."
+        ],
+        "avoid": [
+          "Hiding the relationship to keep peace.",
+          "Expecting acceptance in one talk.",
+          "Leaving your partner to handle your parents."
+        ]
+      },
+      "practice": {
+        "as": "Dhruv's mother",
+        "line": "He's your friend, no? Why make it complicated?",
+        "skill": "Name your relationship",
+        "tip": "Say who he is to you, calmly, and that you want her to know him."
+      },
+      "sourceIds": ["sc-2023-supriyo", "tatkin-2011-wired-for-love"]
+    }
+  ],
+  "guides": [
+    {
+      "id": "a26l-g-first-meeting-questions",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "compatibility",
+      "ask": "My parents shortlisted a biodata and we're meeting for coffee on Saturday. What do I even ask in one hour?",
+      "hinglishAsk": "Parents ne biodata shortlist kiya hai, Saturday coffee hai. Ek ghante mein kya poochun?",
+      "short": "Skip the interview. Ask about everyday life, money, family and how they handle a bad day.",
+      "steps": [
+        "Write down your three non-negotiables before you go, so you notice them, not the nerves.",
+        "Start light: work, city, what a good Sunday looks like for them.",
+        "Ask how they picture daily life: where to live, who does what at home, both careers.",
+        "Ask about family: how close, how decisions get made, what their parents expect.",
+        "Listen for how they talk about others, like an ex, a boss, a waiter. Contempt shows early.",
+        "Agree on how you'll each tell the families after, so nobody is surprised."
+      ],
+      "say": [
+        "What does a normal weekday look like for you?",
+        "How do decisions get made in your family?",
+        "What would you want from a partner on a really bad day?"
+      ],
+      "avoid": [
+        "Treating it like a job interview with a checklist.",
+        "Deciding on chemistry alone in one meeting.",
+        "Letting parents speak for you in the room."
+      ],
+      "why": "Couples who know each other's inner world (Gottman's 'love maps') do better over time, and premarital education shows talking through expectations early helps. Introductions work best when both people have a real say.",
+      "sourceIds": [
+        "gottman-1999-seven-principles",
+        "carroll-doherty-2003-premarital-education",
+        "allendorf-pandian-2016-arranged-marriage"
+      ]
+    },
+    {
+      "id": "a26l-g-matrimonial-red-flags",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "safety",
+      "ask": "A match on a matrimonial site wants to move to WhatsApp fast, says he's abroad, and is now asking for help with a 'customs fee'. Am I overthinking?",
+      "short": "No. A request for money from someone you haven't met is the classic scam pattern. Stop and verify.",
+      "steps": [
+        "Do not send money, gift cards or OTPs, whatever the story.",
+        "Ask for a video call. Excuses again and again are an answer.",
+        "Reverse-search their photos and check the profile's verification.",
+        "Tell a friend or family member what is happening; scams thrive on secrecy.",
+        "Report the profile to the site and to cybercrime.gov.in or 1930 if you've lost money."
+      ],
+      "say": ["I don't send money to anyone I haven't met. Let's video call first."],
+      "avoid": [
+        "Paying 'just once' to keep the connection.",
+        "Sharing intimate photos or bank details.",
+        "Feeling embarrassed and staying quiet."
+      ],
+      "why": "Romance and matrimonial fraud are a recognised and growing cybercrime in India. The pattern is fast intimacy, a reason they can't meet, then an urgent money request.",
+      "sourceIds": ["ncrb-crime-in-india"],
+      "redFlags": [
+        "Refuses video calls",
+        "Urgent money or 'fee' requests",
+        "Pushes to leave the platform quickly",
+        "Story keeps changing"
+      ],
+      "getHelp": "Report on cybercrime.gov.in or call 1930 within hours if money has gone; the faster you report, the better the chance of freezing it."
+    },
+    {
+      "id": "a26l-g-meeting-fatigue",
+      "ages": [27, 29],
+      "stages": ["settling"],
+      "topic": "self",
+      "ask": "I've met five people in three months. Everyone is 'nice' and I feel nothing. Is something wrong with me?",
+      "hinglishAsk": "Teen mahine mein paanch log mile. Sab 'nice' hain par kuch feel nahi hota. Kya mujhme kuch gadbad hai?",
+      "short": "Probably not. You're tired and comparing. Slow the pace and give one good person a second meeting.",
+      "steps": [
+        "Pause new introductions for two or three weeks and rest.",
+        "Write what you actually felt after each meeting, not what looked right on paper.",
+        "Give anyone who felt safe and kind a second or third meeting before deciding.",
+        "Notice whether you're chasing a spark that, in the past, came with anxiety.",
+        "Tell your parents the pace you can manage."
+      ],
+      "say": ["Mummy, I want to meet fewer people and give each one a proper chance."],
+      "avoid": [
+        "Saying yes to every biodata to keep the peace.",
+        "Writing off calm as boring after one coffee."
+      ],
+      "why": "Too many options lower satisfaction with any one choice (Schwartz). Attraction often grows with familiarity, and a calm, secure partner can feel flat to someone used to anxious highs (Levine and Heller).",
+      "sourceIds": ["schwartz-2004-paradox-of-choice", "levine-heller-2010-attached"]
+    },
+    {
+      "id": "a26l-g-parents-reject-caste",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "ask": "We've been together four years. My parents said no the moment they heard his caste. How do I even start?",
+      "hinglishAsk": "Chaar saal se saath hain. Caste sunte hi mummy-papa ne mana kar diya. Shuru kahan se karun?",
+      "short": "Go slow and steady: one parent first, their real worry in their words, and time. Stay safe while you do it.",
+      "steps": [
+        "Talk to the more open parent first, alone.",
+        "Ask what exactly they fear: society, rituals, your future. Write it down.",
+        "Answer the worry, not the caste: show stability, respect, plans.",
+        "Let them meet your partner in a low-pressure setting.",
+        "Give it months, not one conversation. Keep your relationship steady meanwhile.",
+        "If there are threats or confinement, put safety first and get help."
+      ],
+      "say": [
+        "I'm not asking you to agree today. I'm asking you to meet him.",
+        "What worries you most about this, in your own words?"
+      ],
+      "avoid": [
+        "Ultimatums in the first talk.",
+        "Hiding the relationship for years hoping it solves itself.",
+        "Making your partner fight your family for you."
+      ],
+      "why": "Most Indians still say stopping inter-caste marriage matters (Pew 2021), so resistance is common, but self-arranged and joint marriages are rising. The Supreme Court has held that adults may marry whom they choose and that police must protect threatened couples.",
+      "sourceIds": [
+        "pew-2021-religion-india",
+        "allendorf-pandian-2016-arranged-marriage",
+        "sc-2006-lata-singh",
+        "sc-2018-shakti-vahini"
+      ],
+      "redFlags": [
+        "Phone taken away or locked in",
+        "Threats to you or your partner",
+        "Sudden forced engagement"
+      ],
+      "getHelp": "If threatened, call 112. Courts have ordered police protection for couples; a lawyer or District Legal Services Authority gives free legal aid."
+    },
+    {
+      "id": "a26l-g-special-marriage-act",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "ask": "We're inter-faith and want a court marriage without anyone converting. How does it work?",
+      "short": "The Special Marriage Act lets two adults of any religion marry as they are. Plan the 30-day notice carefully.",
+      "steps": [
+        "Check eligibility: both adults, not already married, and of legal age.",
+        "File a notice of intended marriage with the Marriage Officer of the district where one of you has lived for 30 days.",
+        "The notice is displayed for 30 days and objections can be raised. Think about safety during this window.",
+        "After 30 days, marry before the officer with three witnesses.",
+        "Talk to a lawyer if you expect family opposition."
+      ],
+      "say": [
+        "Neither of us has to give up our faith to marry.",
+        "Let's plan how we'll honour both families' festivals."
+      ],
+      "avoid": [
+        "Converting under pressure just to make it easier.",
+        "Going ahead without a safety plan if families are hostile."
+      ],
+      "why": "The Special Marriage Act, 1954 provides civil marriage across religions. Courts have repeatedly affirmed adults' right to choose a spouse.",
+      "sourceIds": [
+        "gov-1954-special-marriage-act",
+        "sc-2006-lata-singh",
+        "pew-2021-religion-india"
+      ],
+      "getHelp": "District Legal Services Authority offers free legal advice. Call 112 if threatened."
+    },
+    {
+      "id": "a26l-g-dowry-ask",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "safety",
+      "ask": "The boy's side keeps hinting at a car and 'whatever you wish to give'. My parents want to just agree. What do I do?",
+      "hinglishAsk": "Ladke wale car ki 'hint' de rahe hain. Mummy-papa maan jaana chahte hain. Kya karun?",
+      "short": "A demand dressed as a hint is still a demand, and it's illegal. How they handle a no tells you a lot.",
+      "steps": [
+        "Talk to your parents first: you don't want a marriage that starts with a price.",
+        "Say a clear, polite no to any demand, in writing if needed.",
+        "Watch how the family reacts. Respect now predicts respect later.",
+        "Keep any voluntary gifts listed and in your name.",
+        "If pressure grows, pause the alliance. That's not failure, it's information."
+      ],
+      "say": [
+        "We won't be giving or taking dowry. We hope you understand.",
+        "Gifts are a choice, not a condition."
+      ],
+      "avoid": [
+        "Agreeing 'to avoid trouble'; demands tend to grow.",
+        "Hiding the hints from your parents."
+      ],
+      "why": "Giving, taking and demanding dowry are offences under the Dowry Prohibition Act, 1961, and NCRB still records thousands of dowry deaths each year.",
+      "sourceIds": [
+        "gov-1961-dowry-prohibition-act",
+        "ncrb-crime-in-india",
+        "ipc-498a-dv-act-2005"
+      ],
+      "redFlags": [
+        "Demands grow after engagement",
+        "Your partner stays silent or agrees",
+        "Threats to break the alliance over money"
+      ],
+      "getHelp": "Call 181 (women helpline) or 112 if threatened. A complaint can be filed with the police or the Dowry Prohibition Officer."
+    },
+    {
+      "id": "a26l-g-roka-too-fast",
+      "ages": [26, 28],
+      "stages": ["settling"],
+      "topic": "commitment",
+      "ask": "We met twice and the families already want a roka next month. I like her but it's too fast. How do I slow it down without offending anyone?",
+      "hinglishAsk": "Do baar mile aur ghar wale agle mahine roka chahte hain. Thoda dheere kaise karein bina kisi ko bura lage?",
+      "short": "Ask for time to know each other, with a date. Deciding on purpose beats sliding in under pressure.",
+      "steps": [
+        "Tell your partner first; ask how they feel about the pace.",
+        "Agree together on what you need: more meetings, calls, meeting friends.",
+        "Ask families for a clear, short window, like two months.",
+        "Use the time well: talk money, careers, city, family roles, children.",
+        "Revisit together at the end and decide."
+      ],
+      "say": [
+        "We both like this. We want a little more time to do it right.",
+        "Can we fix the roka after Diwali?"
+      ],
+      "avoid": ["Saying yes to avoid awkwardness.", "Stalling forever without saying why."],
+      "why": "Stanley's research on 'sliding versus deciding' shows couples who make transitions deliberately report stronger commitment than those who drift into them.",
+      "sourceIds": ["stanley-2006-sliding-deciding", "rhoades-stanley-2009-cohabitation"]
+    },
+    {
+      "id": "a26l-g-disclose-past",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "trust",
+      "ask": "Should I tell the person I'm about to marry about my past relationship? My mother says never.",
+      "hinglishAsk": "Jisse shaadi hone wali hai, kya use apne past relationship ke baare mein batana chahiye?",
+      "short": "Share what affects your life together; you don't owe every detail. Lying about something important costs more later.",
+      "steps": [
+        "Decide what matters for the future: an ex still in your life, a health issue, debts, a past marriage.",
+        "Share those before commitment, in private, calmly.",
+        "Leave out graphic detail; share the facts and what you learned.",
+        "Ask them what they'd want to know too, so it's two-way.",
+        "Notice how they respond: curiosity or contempt."
+      ],
+      "say": ["Before we go ahead, there's something about my past I want you to hear from me."],
+      "avoid": [
+        "Confessing on the wedding night.",
+        "Asking for a full list of their past as a test."
+      ],
+      "why": "Trust grows from honesty and responsiveness, and secrets found later damage it more than facts shared early (Gottman's trust research, Brown on vulnerability).",
+      "sourceIds": ["gottman-1999-seven-principles", "brown-2012-daring-greatly"]
+    },
+    {
+      "id": "a26l-g-wedding-budget",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "money",
+      "ask": "Our wedding budget has doubled, both families want different things, and we're fighting about money we don't even have.",
+      "hinglishAsk": "Shaadi ka budget double ho gaya, dono families alag cheez chahti hain. Paise pe ladai ho rahi hai.",
+      "short": "Agree on your joint number and priorities first, then take one shared answer to both families.",
+      "steps": [
+        "Sit down as a couple; each name your top three things that matter.",
+        "Set a ceiling that won't leave you in debt.",
+        "Decide who is paying for what, in writing, kindly.",
+        "Cut what neither of you cares about.",
+        "Present it to families together."
+      ],
+      "say": [
+        "We'd rather start married life without a loan.",
+        "These three things matter to us; let's spend there."
+      ],
+      "avoid": [
+        "Taking a personal loan to keep up.",
+        "Each negotiating with your own family separately."
+      ],
+      "why": "Money disagreements are among the strongest predictors of later conflict, and starting with debt adds stress. A shared plan is a first rehearsal of teamwork.",
+      "sourceIds": ["gottman-2018-eight-dates", "markman-2010-prep"]
+    },
+    {
+      "id": "a26l-g-move-in-first",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "commitment",
+      "ask": "Our lease ends and it's cheaper to move in together. We haven't talked about marriage or the future. Fine?",
+      "hinglishAsk": "Lease khatam ho raha hai, saath rehna sasta hai. Future pe baat nahi ki. Theek hai?",
+      "short": "It can be, if you decide it on purpose, not just because of rent. Talk about what it means first.",
+      "steps": [
+        "Ask each other what moving in means: a step toward forever, a test, or just convenience.",
+        "Talk about money: rent split, groceries, savings.",
+        "Agree on chores before you move, not after the first fight.",
+        "Decide what you'll tell families, and be prepared.",
+        "Set a check-in in three months."
+      ],
+      "say": ["Before we sign, can we talk about what this means for us?"],
+      "avoid": [
+        "Sliding in because the lease timing was easy.",
+        "Assuming you both mean the same thing."
+      ],
+      "why": "Couples who move in before a clear shared commitment report lower quality on average; the risk shrinks when the move is a mutual decision (Rhoades, Stanley and Markman).",
+      "sourceIds": ["rhoades-stanley-2009-cohabitation", "stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a26l-g-same-sex-family",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "family",
+      "ask": "My partner and I want a life together, but my parents still call him my 'flatmate'. How do I bring them along?",
+      "short": "Name the relationship clearly and kindly, more than once, and protect your partner while they adjust.",
+      "steps": [
+        "Decide together how out you both are and with whom.",
+        "Tell your parent privately: who he is to you, not a debate.",
+        "Expect slow change; acknowledge small steps.",
+        "Keep visits short if they turn hurtful.",
+        "Build support: friends, community groups, counselling."
+      ],
+      "say": ["He's not my flatmate. He's my partner, and he's family to me."],
+      "avoid": ["Hiding to keep peace for years.", "Letting your partner take the hurt alone."],
+      "why": "The Supreme Court in 2023 left marriage to Parliament but affirmed queer couples' right to live together without harassment. Couples who put their bond first through family stress cope better (Tatkin).",
+      "sourceIds": ["sc-2023-supriyo", "tatkin-2011-wired-for-love"],
+      "getHelp": "If family pressure turns to threats or forced 'treatment', call 112, and reach an LGBTQ+ affirming counsellor or support group."
+    },
+    {
+      "id": "a26l-g-calm-not-boring",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "attachment",
+      "ask": "He's kind and steady and I'm not anxious at all. My ex made my heart race. Am I settling?",
+      "hinglishAsk": "Woh kind aur steady hai, mujhe koi anxiety nahi hoti. Ex ke saath dil dhadakta tha. Kya main settle kar rahi hoon?",
+      "short": "Calm isn't the same as no attraction. Ask whether you enjoy, respect and want to know more about him.",
+      "steps": [
+        "Separate anxiety from attraction: did the 'spark' with your ex come with fear?",
+        "Spend time doing new things together and see what grows.",
+        "Ask: do I respect him, laugh with him, feel safe being myself?",
+        "Talk about desire honestly if it's missing; it can be built.",
+        "If there's no warmth at all after time, that's real information."
+      ],
+      "say": ["I really like how safe I feel with you. Can we try something new this weekend?"],
+      "avoid": [
+        "Mistaking anxiety for chemistry.",
+        "Staying only because it's 'sensible' with no warmth."
+      ],
+      "why": "People with anxious attachment can misread a secure partner's steadiness as dullness. Novel shared activities raise closeness and attraction (Aron 2000).",
+      "sourceIds": [
+        "levine-heller-2010-attached",
+        "aron-2000-novel-activities",
+        "fisher-2016-anatomy-of-love"
+      ]
+    },
+    {
+      "id": "a26l-g-planning-fights",
+      "ages": [26, 29],
+      "stages": ["settling"],
+      "topic": "conflict",
+      "ask": "We fight about every wedding detail and I'm scared this is what marriage will be.",
+      "hinglishAsk": "Shaadi ki har detail pe ladai ho rahi hai. Darr lagta hai shaadi aisi hi hogi.",
+      "short": "Wedding fights are rarely about the menu. Find the feeling under them, and practise repair now.",
+      "steps": [
+        "Pick one recurring fight and ask what it means to each of you.",
+        "Use a soft start: 'I feel... about... I need...'",
+        "Take a 20-minute break when either of you is flooded.",
+        "Repair after: an apology, a joke, a hand on the shoulder.",
+        "Hand some decisions to a planner or a sibling to lower the load."
+      ],
+      "say": [
+        "I don't care about the flowers. I care that my family feels welcome.",
+        "Can we take a break and come back to this?"
+      ],
+      "avoid": ["Criticising their family.", "Keeping score of who 'won'."],
+      "why": "Gottman found that how a conflict starts predicts how it ends, and that repair attempts, not the absence of fights, separate happy couples from unhappy ones.",
+      "sourceIds": ["gottman-1999-seven-principles", "gottman-1994-what-predicts-divorce"]
+    },
+    {
+      "id": "a26l-g-first-big-fight",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "conflict",
+      "ask": "Six months married and we had our first huge fight. He went silent for two days. Is this normal?",
+      "hinglishAsk": "Shaadi ko chhe mahine hue, pehli badi ladai hui. Woh do din chup raha. Normal hai?",
+      "short": "Big fights happen. Two days of silence is stonewalling. Agree on how you'll fight and how you'll come back.",
+      "steps": [
+        "When calm, talk about the fight, not the topic: what each of you felt.",
+        "Agree a time-out rule: 20-30 minutes, then return.",
+        "Use soft start-ups: complaint, not criticism.",
+        "Make and accept repair attempts.",
+        "Agree that silence over a day needs a check-in."
+      ],
+      "say": [
+        "I need a break, and I'll come back in half an hour.",
+        "Can we talk about how we fight, not who was right?"
+      ],
+      "avoid": ["The silent treatment as punishment.", "Bringing in parents during the fight."],
+      "why": "Stonewalling is one of Gottman's four predictors of divorce. Physiological flooding makes listening impossible; short breaks and returning help.",
+      "sourceIds": [
+        "gottman-1994-what-predicts-divorce",
+        "gottman-levenson-2000-timing-divorce",
+        "markman-2010-prep"
+      ]
+    },
+    {
+      "id": "a26l-g-mother-in-law-knock",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "inlaws",
+      "ask": "We live with my in-laws and my mother-in-law walks into our room without knocking. My husband says I'm overreacting.",
+      "hinglishAsk": "Saas bina knock kiye room mein aa jaati hain. Pati kehte hain main overreact kar rahi hoon.",
+      "short": "Wanting privacy is normal. Ask your partner to be on your side, and let him speak to his own mother.",
+      "steps": [
+        "Explain to your partner how it feels, not what his mother is doing wrong.",
+        "Agree on one or two small, clear asks: knocking, a closed-door hour.",
+        "The partner whose parent it is raises it, warmly.",
+        "Thank her when it changes.",
+        "Plan regular couple time outside the house."
+      ],
+      "say": [
+        "I love your mother. I also need a place where it's just us.",
+        "Can you talk to her? It'll land better from you."
+      ],
+      "avoid": ["Complaining about her to your own parents first.", "Huge demands all at once."],
+      "why": "Couples who protect their 'couple bubble' while respecting family cope better with joint-family life (Tatkin). Kakar describes how Indian families shape space and intimacy between spouses.",
+      "sourceIds": [
+        "tatkin-2011-wired-for-love",
+        "kakar-1989-intimate-relations",
+        "ihds-desai-2010"
+      ]
+    },
+    {
+      "id": "a26l-g-invisible-load",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "home",
+      "ask": "We both work full time but I remember everything: bills, groceries, birthdays, the maid's leave. I'm exhausted.",
+      "hinglishAsk": "Dono full time kaam karte hain par sab kuch main yaad rakhti hoon. Thak gayi hoon.",
+      "short": "Make the invisible work visible, then share whole jobs, not just tasks.",
+      "steps": [
+        "List everything for a week, including planning and remembering.",
+        "Sit down together and look at the list without blame.",
+        "Hand over whole areas, start to finish (for example, all groceries).",
+        "Let them do it their way.",
+        "Review every month."
+      ],
+      "say": [
+        "I don't want help. I want us to share it.",
+        "Can you own the groceries, from the list to the order?"
+      ],
+      "avoid": [
+        "Taking it back when it's done differently.",
+        "Keeping score in silence until you explode."
+      ],
+      "why": "India's Time Use Survey shows women do far more unpaid household work than men. Sharing household labour fairly is linked with better relationship satisfaction.",
+      "sourceIds": ["mospi-2020-time-use-india", "finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a26l-g-intimacy-dropped",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "intimacy",
+      "ask": "We barely have sex since the wedding. Joint family, no privacy, both tired. I feel rejected.",
+      "hinglishAsk": "Shaadi ke baad mushkil se intimacy hoti hai. Joint family, privacy nahi, dono thake hue. Rejected feel hota hai.",
+      "short": "It's common and fixable. Talk about it outside the bedroom and plan for closeness on purpose.",
+      "steps": [
+        "Bring it up gently at a calm time, with 'I miss you', not 'you never'.",
+        "Ask what helps and what gets in the way for each of you.",
+        "Make room: a lock, a weekend away, a regular evening.",
+        "Treat desire as something that can respond to touch and context, not only arrive on its own.",
+        "If pain or anxiety is involved, see a doctor or a sex-positive counsellor."
+      ],
+      "say": ["I miss being close to you. What would make it easier for you?"],
+      "avoid": ["Keeping score or pressuring.", "Assuming it means they don't love you."],
+      "why": "Many people experience responsive rather than spontaneous desire, and stress and lack of privacy dampen it (Nagoski). Perel argues desire needs space and novelty.",
+      "sourceIds": ["nagoski-2015-come-as-you-are", "perel-2006-mating-in-captivity"],
+      "getHelp": "If there's pain, fear or any pressure to have sex, talk to a gynaecologist or counsellor. Forced sex is never okay."
+    },
+    {
+      "id": "a26l-g-merging-money",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "money",
+      "ask": "One joint account, or two? We keep arguing about who spends on what.",
+      "hinglishAsk": "Ek joint account ya do alag? Kaun kis cheez pe kharch kare, is pe ladai hoti hai.",
+      "short": "There's no right system. Choose one together, on purpose: yours, mine and ours works for many couples.",
+      "steps": [
+        "Share your full picture: salary, loans, EMIs, family support.",
+        "Agree on a shared pot for joint costs, in proportion to income.",
+        "Keep some money each person spends without asking.",
+        "Set shared goals: emergency fund, home, travel.",
+        "Hold a monthly money date."
+      ],
+      "say": ["Let's figure out a system that feels fair to both of us."],
+      "avoid": ["Hiding debts or family transfers.", "One person controlling all access."],
+      "why": "Money is one of the most common conflicts for couples. Transparent, agreed systems reduce it; control over money is a warning sign.",
+      "sourceIds": ["gottman-2018-eight-dates", "markman-2010-prep"],
+      "redFlags": ["Your salary taken from you", "Being kept from your own bank details"]
+    },
+    {
+      "id": "a26l-g-relocation-career",
+      "ages": [27, 29],
+      "stages": ["committed"],
+      "topic": "career",
+      "ask": "I got a promotion in Pune; he's settled in Delhi. Families say the wife should adjust. What's fair?",
+      "short": "Fair is what you both choose with a real say, not what a rule assigns by gender.",
+      "steps": [
+        "List the options: move, stay, long distance for a time, both look for new roles.",
+        "Each say what the move means to you beyond money.",
+        "Look at the long term: whose turn is it, what's next.",
+        "Decide together and set a review date.",
+        "Present it to families as a joint decision."
+      ],
+      "say": ["This is our decision. We'd like your blessing."],
+      "avoid": ["Letting relatives decide by default.", "Saying yes and resenting it."],
+      "why": "Couples where both partners accept each other's influence do better (Gottman). Supporting a partner's growth is a large part of modern marriage (Finkel).",
+      "sourceIds": ["gottman-1999-seven-principles", "finkel-2017-all-or-nothing"]
+    },
+    {
+      "id": "a26l-g-baby-questions",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "parenting",
+      "ask": "Every relative asks 'good news kab?' We haven't even decided if we want kids yet.",
+      "hinglishAsk": "Har rishtedaar poochta hai 'good news kab?' Humne abhi decide bhi nahi kiya.",
+      "short": "Talk to each other first, then share one light, united line with family.",
+      "steps": [
+        "Have the real conversation: do we want children, when, what would need to be true?",
+        "Agree on what's private.",
+        "Use a short, friendly reply together.",
+        "If one partner wants kids and the other doesn't, take time; a counsellor helps.",
+        "Protect each other from pressure in front of relatives."
+      ],
+      "say": [
+        "When there's news, you'll hear it from us!",
+        "We're enjoying this time. Thank you for caring."
+      ],
+      "avoid": [
+        "Snapping at relatives and fighting later.",
+        "Deciding to have a child to stop the questions."
+      ],
+      "why": "The arrival of a first baby lowers marital satisfaction for many couples; those who keep friendship and fondness strong do better (Shapiro, Gottman and Carrere).",
+      "sourceIds": ["shapiro-gottman-carrere-2000-baby-marriage", "stanley-2006-sliding-deciding"]
+    },
+    {
+      "id": "a26l-g-partner-sides-mother",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "inlaws",
+      "ask": "Whenever there's tension, my husband sides with his mother. I feel alone in my own home.",
+      "hinglishAsk": "Jab bhi tension hoti hai, pati apni maa ki side lete hain. Apne hi ghar mein akeli lagti hoon.",
+      "short": "Ask for partnership, not a verdict: you don't need him to choose, you need him beside you.",
+      "steps": [
+        "Describe a specific moment and how you felt.",
+        "Ask him what he fears in standing up for you.",
+        "Agree on what you'll handle together, in private, before family discussions.",
+        "Ask that disagreements with you be raised with you, not in front of others.",
+        "If nothing shifts, try a couples counsellor."
+      ],
+      "say": ["I'm not asking you to choose. I'm asking you to stand with me."],
+      "avoid": [
+        "Making him choose between you and his mother.",
+        "Fighting with his mother directly about him."
+      ],
+      "why": "Tatkin's couple bubble: partners who protect each other first, while staying respectful to family, feel safer and fight less. Sue Johnson describes fights as protests against disconnection.",
+      "sourceIds": ["tatkin-2011-wired-for-love", "johnson-2008-hold-me-tight"]
+    },
+    {
+      "id": "a26l-g-parents-money",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "family",
+      "ask": "My wife's parents ask her for money every month, and she doesn't tell me how much. How do I raise it without sounding greedy?",
+      "short": "Supporting family is common and good. The issue is openness. Agree on a plan you both know.",
+      "steps": [
+        "Start with respect for her care for her parents.",
+        "Ask about the need, not the number, first.",
+        "Agree on a monthly amount you both plan for.",
+        "Be open about your own family support too.",
+        "Review together when something changes."
+      ],
+      "say": ["I want to help your parents too. Can we plan it together?"],
+      "avoid": ["Calling her parents greedy.", "Secret transfers on either side."],
+      "why": "In India many adult children support parents, and family obligations are part of marriage. Secrecy about money erodes trust more than the money itself.",
+      "sourceIds": ["kakar-2007-the-indians", "gottman-2018-eight-dates"]
+    },
+    {
+      "id": "a26l-g-lonely-married",
+      "ages": [27, 29],
+      "stages": ["committed"],
+      "topic": "communication",
+      "ask": "We're married two years. No big fights, but we only talk about chores. I feel lonely next to him.",
+      "hinglishAsk": "Shaadi ko do saal hue. Badi ladai nahi, par sirf kaam ki baat hoti hai. Uske paas hoke bhi akelapan lagta hai.",
+      "short": "Small daily moments rebuild closeness: turn toward each other's bids and ask real questions again.",
+      "steps": [
+        "Notice and respond to small bids: a comment, a meme, a sigh.",
+        "Start a 20-minute daily chat with no logistics.",
+        "Ask open questions about dreams, worries, work.",
+        "Plan one new thing together each month.",
+        "Tell him you miss him, without blame."
+      ],
+      "say": ["I miss us. Can we have tea together tonight, phones away?"],
+      "avoid": ["Waiting for a big gesture.", "Assuming silence means he doesn't care."],
+      "why": "Couples who stayed together turned toward each other's bids 86% of the time in Gottman's studies, versus 33% for those who later divorced.",
+      "sourceIds": [
+        "gottman-driver-2004-bids",
+        "gottman-2001-relationship-cure",
+        "aron-2000-novel-activities"
+      ]
+    },
+    {
+      "id": "a26l-g-coworker-jealousy",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "trust",
+      "ask": "My wife texts a male colleague late at night. She says it's work. I'm jealous and don't want to snoop.",
+      "hinglishAsk": "Wife raat ko colleague ko text karti hai. Kehti hai kaam hai. Jealous hoon par phone check nahi karna chahta.",
+      "short": "Don't snoop. Say what you feel, ask openly, and agree on boundaries you both believe in.",
+      "steps": [
+        "Name your feeling, not an accusation.",
+        "Ask what the friendship means to her.",
+        "Agree on what feels respectful to you both: timing, openness.",
+        "Notice if you're getting less of her attention and say so.",
+        "If trust is broken, see a counsellor together."
+      ],
+      "say": ["When you text late, I feel left out. Can we talk about it?"],
+      "avoid": ["Checking her phone.", "Ultimatums out of fear."],
+      "why": "Perel and Gottman both find that affairs often start with secrecy and emotional distance at home. Open agreements protect trust better than surveillance.",
+      "sourceIds": ["perel-2017-state-of-affairs", "gottman-1999-seven-principles"]
+    },
+    {
+      "id": "a26l-g-see-a-counsellor",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "wellbeing",
+      "ask": "We keep having the same fight. Is going to a couples counsellor admitting defeat?",
+      "hinglishAsk": "Ek hi ladai baar baar hoti hai. Couples counsellor ke paas jaana haar maanna hai?",
+      "short": "No. Most problems couples have are recurring; counselling helps you handle them better, and earlier is better.",
+      "steps": [
+        "Agree that going is for 'us', not to prove who is wrong.",
+        "Look for a qualified counsellor or psychologist; ask about their approach.",
+        "Try three or four sessions before judging.",
+        "Practise what you learn at home.",
+        "Choose online sessions if privacy at home is hard."
+      ],
+      "say": ["I want us to get better at this, together. Will you come with me?"],
+      "avoid": ["Waiting until it's a crisis.", "Using sessions to complain about each other."],
+      "why": "Gottman found about 69% of couple conflicts are perpetual. Emotionally Focused Therapy and PREP-style programmes help couples manage them.",
+      "sourceIds": [
+        "gottman-1999-seven-principles",
+        "johnson-2008-hold-me-tight",
+        "markman-2010-prep"
+      ],
+      "getHelp": "Tele MANAS (14416) can point you to mental health support; many hospitals and NGOs have family counselling services."
+    },
+    {
+      "id": "a26l-g-violence-at-home",
+      "ages": [26, 29],
+      "stages": ["committed"],
+      "topic": "safety",
+      "ask": "He pushed me during a fight and said sorry. His family says all couples fight. Is this a 'communication problem'?",
+      "short": "No. Pushing is violence, not communication. Your safety comes first.",
+      "steps": [
+        "Tell someone you trust what happened.",
+        "Keep a record: dates, photos, messages.",
+        "Plan where you'd go and keep important documents and money ready.",
+        "Don't do couples counselling while violence is happening; get individual support.",
+        "You have legal protection, including from in-laws."
+      ],
+      "say": ["What happened isn't okay, and I'm going to get support."],
+      "avoid": [
+        "Accepting 'it won't happen again' without change.",
+        "Blaming yourself for 'provoking' it."
+      ],
+      "why": "NFHS-5 shows spousal violence remains widespread in India. The Protection of Women from Domestic Violence Act, 2005 covers physical, emotional, sexual and economic abuse.",
+      "sourceIds": ["nfhs5-2021", "ipc-498a-dv-act-2005", "ncrb-crime-in-india"],
+      "redFlags": [
+        "Any pushing, hitting or threats",
+        "Control of money, phone or movement",
+        "Being cut off from family and friends"
+      ],
+      "getHelp": "If you feel unsafe, call police 112 or the women helpline 181. For stress or panic, Tele MANAS (14416) is free, confidential and open all day. A Protection Officer under the DV Act or a lawyer can explain your options."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+name: Deploy
+
+# Deploys the database migrations and server functions. Nothing is deployed from a laptop
+# (docs/implementation/06-engineering-and-delivery.md):
+#
+# - Staging: every push to main, once CI has passed on it.
+# - Production: a version tag (v1.2.3) on a commit that is on main and passed CI, or a manual
+#   run on such a commit. The "production" GitHub environment should require a reviewer.
+#
+# Each GitHub environment (staging, production) holds three secrets:
+#   SUPABASE_ACCESS_TOKEN  a personal access token for the Supabase account
+#   SUPABASE_PROJECT_REF   the project's reference id (the subdomain of its URL)
+#   SUPABASE_DB_PASSWORD   the project's database password
+# Server function settings (MESSAGE_KEYS, ANTHROPIC_API_KEY, ...) live in each project's
+# own secret store, set once with `supabase secrets set`, never here. See docs/ops/environments.md.
+#
+# The website (apps/web, with the app's web build at /app) deploys to Vercel after the
+# database and functions. Each GitHub environment also holds:
+#   VERCEL_TOKEN           a Vercel access token
+#   VERCEL_ORG_ID          the Vercel team or account id
+#   VERCEL_PROJECT_ID      that environment's Vercel project (one project per environment)
+# and three environment variables (not secrets, since the app ships them anyway):
+#   SITE_URL, EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY
+# The site's own server settings (SITE_SECRET, SUPABASE_SERVICE_ROLE_KEY, DASHBOARD_*) live
+# in the Vercel project, never here.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Where to deploy"
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+
+jobs:
+  target:
+    name: Choose the environment
+    runs-on: ubuntu-latest
+    # A failed CI run on main deploys nothing.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    outputs:
+      environment: ${{ steps.pick.outputs.environment }}
+      sha: ${{ steps.pick.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        name: Pick the environment and commit
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.environment }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          case "$EVENT" in
+            workflow_run) env=staging; sha="$RUN_SHA" ;;
+            push) env=production; sha="$GITHUB_SHA" ;;
+            *) env="$INPUT"; sha="$GITHUB_SHA" ;;
+          esac
+          echo "environment=$env" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Deploying $sha to $env."
+      - name: Production only ships commits that are on main and passed CI
+        if: steps.pick.outputs.environment == 'production'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.pick.outputs.sha }}
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "::error::$SHA is not on main. Merge it first."; exit 1
+          fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SHA&status=success&per_page=1" --jq '.total_count')
+          if [ "$runs" = "0" ]; then
+            echo "::error::CI has not passed on $SHA."; exit 1
+          fi
+
+  deploy:
+    name: Deploy to ${{ needs.target.outputs.environment }}
+    needs: target
+    runs-on: ubuntu-latest
+    environment: ${{ needs.target.outputs.environment }}
+    # One deploy per environment at a time, and never cancel one halfway through.
+    concurrency:
+      group: deploy-${{ needs.target.outputs.environment }}
+      cancel-in-progress: false
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      ENVIRONMENT: ${{ needs.target.outputs.environment }}
+      SUPABASE_YES: "1"
+    steps:
+      - name: Check the environment is set up
+        id: ready
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ] && [ -n "$PROJECT_REF" ] && [ -n "$DB_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$ENVIRONMENT" = "production" ]; then
+            echo "::error::Add SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF and SUPABASE_DB_PASSWORD to the production environment."; exit 1
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::The $ENVIRONMENT environment has no Supabase secrets yet, so nothing was deployed. See docs/ops/environments.md."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          ref: ${{ needs.target.outputs.sha }}
+      - uses: supabase/setup-cli@v1
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          version: 3.1.0
+      - name: Migrations that will be applied
+        if: steps.ready.outputs.ready == 'true'
+        run: supabase db push --remote="$PROJECT_REF" --password "$DB_PASSWORD" --dry-run
+      - name: Apply migrations
+        if: steps.ready.outputs.ready == 'true'
+        run: supabase db push --remote="$PROJECT_REF" --password "$DB_PASSWORD"
+      - name: Mark the project's environment
+        if: steps.ready.outputs.ready == 'true'
+        # With SURRENDER_ENV set, a function missing any of its settings refuses to start
+        # instead of running on the local defaults.
+        run: supabase secrets set --remote="$PROJECT_REF" "SURRENDER_ENV=$ENVIRONMENT"
+      - name: Deploy server functions
+        if: steps.ready.outputs.ready == 'true'
+        run: supabase functions deploy --remote="$PROJECT_REF" --use-api
+      - name: Check the functions answer
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          # /me without a login must say 401: the function is up and still checks tokens.
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://$PROJECT_REF.supabase.co/functions/v1/me/history")
+          echo "me answered $code"
+          if [ "$code" != "401" ]; then echo "::error::Expected 401 from /me without a login, got $code. A 5xx usually means a server function setting is missing: see docs/ops/environments.md."; exit 1; fi
+
+  website:
+    name: Deploy the website to ${{ needs.target.outputs.environment }}
+    needs: [target, deploy]
+    runs-on: ubuntu-latest
+    environment: ${{ needs.target.outputs.environment }}
+    concurrency:
+      group: website-${{ needs.target.outputs.environment }}
+      cancel-in-progress: false
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      ENVIRONMENT: ${{ needs.target.outputs.environment }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+    steps:
+      - name: Check the website host is set up
+        id: ready
+        run: |
+          if [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ] && [ -n "$SITE_URL" ] && [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$ENVIRONMENT" = "production" ]; then
+            echo "::error::Add the Vercel secrets and the SITE_URL and EXPO_PUBLIC_SUPABASE_* variables to the production environment."; exit 1
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::The $ENVIRONMENT environment has no website host yet, so the website was not deployed. See docs/ops/environments.md."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          ref: ${{ needs.target.outputs.sha }}
+      - name: Build and deploy on Vercel
+        if: steps.ready.outputs.ready == 'true'
+        # The app inside the site is a store-grade build: its real Supabase project, no
+        # development login and no preview features.
+        run: |
+          npx --yes vercel@69.5.1 deploy --prod --yes --token "$VERCEL_TOKEN" \
+            --cwd apps/web \
+            --build-env "EXPO_PUBLIC_APP_ENV=$ENVIRONMENT" \
+            --build-env "EXPO_PUBLIC_PREVIEW_FEATURES=false" \
+            --build-env "EXPO_PUBLIC_SUPABASE_URL=$SUPABASE_URL" \
+            --build-env "EXPO_PUBLIC_SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+      - name: Check the site answers
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          for path in / /privacy /terms /grievance; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")
+            echo "$path answered $code"
+            if [ "$code" != "200" ]; then echo "::error::Expected 200 from $SITE_URL$path, got $code."; exit 1; fi
+          done

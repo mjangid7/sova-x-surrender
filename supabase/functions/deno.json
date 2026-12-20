@@ -1,0 +1,15 @@
+{
+  "unstable": ["sloppy-imports"],
+  "imports": {
+    "@surrender/server": "../../packages/server/src/index.ts",
+    "@surrender/ai": "../../packages/ai/src/index.ts",
+    "@surrender/shared": "../../packages/shared/src/index.ts",
+    "@surrender/shared/engine": "../../packages/shared/src/engine/index.ts",
+    "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.8.0",
+    "@anthropic-ai/sdk/": "npm:/@anthropic-ai/sdk@1.8.0/",
+    "postgres": "npm:postgres@4.1.1",
+    "jose": "npm:jose@6.2.17",
+    "zod": "npm:zod@4.6.7",
+    "@sentry/deno": "npm:@sentry/deno@11.12.0"
+  }
+}
