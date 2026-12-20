@@ -2,7 +2,7 @@ import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { expectationAreas, type ExpectationArea } from "@surrender/shared";
+import { expectationAreas, type ExpectationArea } from "@sova/shared";
 import { PlanPrompt, SharedLine, usErrorText } from "@/components/us";
 import { Body, Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useUsApi, type UsError } from "@/lib/api";

@@ -35,3 +35,11 @@ Match last behind layered verification and a safety gate.
 - [Decision log (Q1–Q8)](docs/decisions.md)
 - [Parity analysis and super-app blueprint](docs/parity-and-super-app-blueprint.md)
 - [Phase 0 checklist](docs/phase-0-checklist.md)
+- [Kill-list audit](docs/kill-list-audit.md)
+- [Environments and deploys](docs/ops/environments.md)
+- [Launch checklist](docs/ops/launch-checklist.md)
+- [Helplines](docs/ops/helplines.md)
+
+Pre-unification Surrender-era docs (founding docs 01–11, implementation plans,
+pitch deck) were deleted in the Phase 0 docs sweep; they remain in git history.
+The PRD above is the live product document.

@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { SharedLine } from "@/components/us";
 import { Body, Button, Card, Choice, ErrorText, Small, Title, styles } from "@/components/ui";
 import { useMatchApi, type MatchFlag, type MatchLine, type ReportReason } from "@/lib/api";

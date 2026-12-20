@@ -2,7 +2,7 @@ import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { LoadFailed, PlanPrompt, usErrorText } from "@/components/us";
 import { Body, Button, Card, ErrorText, Field, Heading, Screen, Small } from "@/components/ui";
 import { useUsApi, type WeeklyAnswers } from "@/lib/api";

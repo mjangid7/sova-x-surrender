@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/page";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { displayIndianMobile, format, isLoginCode } from "@surrender/shared";
+import { displayIndianMobile, format, isLoginCode } from "@sova/shared";
 import { Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { authErrorMessage } from "@/lib/auth/messages";

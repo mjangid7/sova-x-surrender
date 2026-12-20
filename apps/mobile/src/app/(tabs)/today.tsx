@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router, type Href } from "expo-router";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { Icon, type IconName } from "@/components/icons";
 import {
   DayGrid,

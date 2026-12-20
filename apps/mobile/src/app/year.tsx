@@ -8,7 +8,7 @@ import {
   MAX_AGE,
   MIN_AGE,
   yearProfileFor,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { IconButton, Kicker, Serif } from "@/components/kit";
 import { Sources } from "@/components/sources";
 import { Button, Glow } from "@/components/ui";

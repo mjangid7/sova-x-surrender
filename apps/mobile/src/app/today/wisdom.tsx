@@ -70,7 +70,7 @@ export default function Wisdom() {
           “{w.text}”
         </Text>
         <Text style={{ fontFamily: font.bodySemibold, fontSize: 13, color: s.fg }}>
-          {w.source} · Surrender
+          {w.source} · SOVA
         </Text>
       </View>
       <Chips>

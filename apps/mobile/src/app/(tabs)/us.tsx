@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { LoadFailed, SharedBadge, usErrorText } from "@/components/us";
 import {
   Body,

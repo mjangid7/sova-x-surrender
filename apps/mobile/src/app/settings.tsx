@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Linking, Platform, View } from "react-native";
-import { displayIndianMobile, format, locales, messages } from "@surrender/shared";
+import { displayIndianMobile, format, locales, messages } from "@sova/shared";
 import { ConfirmLogin } from "@/components/ConfirmLogin";
 import {
   Body,

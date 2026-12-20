@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Body, Button, Screen, Title } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
 import { colors, font, radius, space } from "@/lib/theme";
-import { locales, messages } from "@surrender/shared";
+import { locales, messages } from "@sova/shared";
 
 /** The Welcome mockup (design/mockups/Main.dc.html). */
 export default function Welcome() {

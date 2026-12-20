@@ -2,7 +2,7 @@ import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { View } from "react-native";
-import { format, type ExpectationStance } from "@surrender/shared";
+import { format, type ExpectationStance } from "@sova/shared";
 import { Body, Button, Card, Heading, Screen, Small } from "@/components/ui";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";

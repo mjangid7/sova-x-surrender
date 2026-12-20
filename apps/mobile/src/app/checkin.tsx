@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { useCelebrate } from "@/components/celebrate";
 import { MoodDots, Orb } from "@/components/kit";
 import { PageHero } from "@/components/page";

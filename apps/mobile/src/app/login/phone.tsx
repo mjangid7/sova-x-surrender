@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/page";
 import { router } from "expo-router";
 import { useState } from "react";
-import { normaliseIndianMobile } from "@surrender/shared";
+import { normaliseIndianMobile } from "@sova/shared";
 import { Body, Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
