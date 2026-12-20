@@ -21,7 +21,7 @@ export default function PhoneScreen() {
     setError(null);
     const result = await service.sendCode(phone);
     setBusy(false);
-    if (!result.ok) return setError(authErrorMessage(m, result.error));
+    if (!result.ok) return setError(authErrorMessage(m, result.error, result.retryAfterSeconds));
     router.push({ pathname: "/login/code", params: { phone } });
   }
 

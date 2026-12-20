@@ -43,7 +43,8 @@ export interface GuardOptions {
   name: string;
 }
 
-const ALLOWED_HEADERS = "authorization, content-type, x-client-info, apikey, idempotency-key";
+const ALLOWED_HEADERS =
+  "authorization, content-type, x-client-info, apikey, idempotency-key, x-device-id";
 const ALLOWED_METHODS = "GET, POST, PUT, DELETE, OPTIONS";
 
 /** Short, irreversible key for a token or an address, so neither is ever stored. */

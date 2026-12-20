@@ -200,15 +200,15 @@ password_requirements = ""
 # Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
 email_sent = 2
 # Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
-sms_sent = 30
+sms_sent = 30 # per hour per IP; per-number/device caps are stricter (ops.otp_*)
 # Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
 anonymous_users = 30
 # Number of sessions that can be refreshed in a 5 minute interval per IP address.
 token_refresh = 150
 # Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
-sign_in_sign_ups = 30
+sign_in_sign_ups = 10
 # Number of OTP / Magic link verifications that can be made in a 5 minute interval per IP address.
-token_verifications = 30
+token_verifications = 10
 # Number of Web3 logins that can be made in a 5 minute interval per IP address.
 web3 = 30
 
@@ -233,11 +233,11 @@ secure_password_change = false
 # they signed in with a one-time password, magic link, or recovery link.
 # require_current_password = true
 # Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-max_frequency = "1s"
+max_frequency = "60s"
 # Number of characters used in the email OTP.
 otp_length = 6
 # Number of seconds before the email OTP expires (defaults to 1 hour).
-otp_expiry = 3600
+otp_expiry = 600
 
 # Use a production-ready SMTP server
 # [auth.email.smtp]
@@ -270,7 +270,8 @@ enable_confirmations = false
 # Template for sending OTP to users
 template = "{{ .Code }} is your SOVA login code. Do not share it with anyone."
 # Controls the minimum amount of time that must pass before sending another sms otp.
-max_frequency = "5s"
+# Matches the 60s resend cooldown enforced server-side in ops.otp_claim_send.
+max_frequency = "60s"
 
 # Use pre-defined map of phone number to OTP for testing.
 # Keys are the phone number with country code and without the + prefix.
@@ -321,7 +322,7 @@ enroll_enabled = false
 verify_enabled = false
 otp_length = 6
 template = "{{ .Code }} is your SOVA login code. Do not share it with anyone."
-max_frequency = "5s"
+max_frequency = "60s"
 
 # Configure MFA via WebAuthn
 # [auth.mfa.web_authn]
@@ -456,5 +457,9 @@ verify_jwt = false
 import_map = "./functions/deno.json"
 
 [functions.verification]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.auth]
 verify_jwt = false
 import_map = "./functions/deno.json"

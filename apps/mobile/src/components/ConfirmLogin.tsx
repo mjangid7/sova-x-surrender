@@ -30,7 +30,7 @@ export function ConfirmLogin(props: {
     const result = await service.sendCode(phone);
     setBusy(false);
     if (result.ok) setSent(true);
-    else setError(authErrorMessage(m, result.error));
+    else setError(authErrorMessage(m, result.error, result.retryAfterSeconds));
   }
 
   async function confirm() {
@@ -39,7 +39,7 @@ export function ConfirmLogin(props: {
     const result = await service.verifyCode(phone, code);
     if (!result.ok) {
       setBusy(false);
-      return setError(authErrorMessage(m, result.error));
+      return setError(authErrorMessage(m, result.error, result.retryAfterSeconds));
     }
     try {
       await props.onConfirmed();

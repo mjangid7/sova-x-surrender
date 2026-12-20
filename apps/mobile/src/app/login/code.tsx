@@ -1,13 +1,13 @@
 import { PageHero } from "@/components/page";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { displayIndianMobile, format, isLoginCode } from "@sova/shared";
+import { displayIndianMobile, format, isLoginCode, OTP_POLICY } from "@sova/shared";
 import { Button, ErrorText, Field, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { authErrorMessage } from "@/lib/auth/messages";
 import { useI18n } from "@/lib/i18n";
 
-const RESEND_SECONDS = 30;
+const RESEND_SECONDS = OTP_POLICY.resendCooldownSeconds;
 
 export default function CodeScreen() {
   const { m } = useI18n();
@@ -16,7 +16,7 @@ export default function CodeScreen() {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [wait, setWait] = useState(RESEND_SECONDS);
+  const [wait, setWait] = useState<number>(RESEND_SECONDS);
 
   useEffect(() => {
     if (wait <= 0) return;
@@ -30,7 +30,11 @@ export default function CodeScreen() {
     setError(null);
     const result = await service.verifyCode(phone, value);
     setBusy(false);
-    if (!result.ok) return setError(authErrorMessage(m, result.error));
+    if (!result.ok) {
+      if (result.error === "rate_limited" && result.retryAfterSeconds)
+        setWait(Math.max(wait, result.retryAfterSeconds));
+      return setError(authErrorMessage(m, result.error, result.retryAfterSeconds));
+    }
     router.replace("/today");
   }
 
@@ -38,7 +42,10 @@ export default function CodeScreen() {
     if (!phone) return;
     setWait(RESEND_SECONDS);
     const result = await service.sendCode(phone);
-    if (!result.ok) setError(authErrorMessage(m, result.error));
+    if (!result.ok) {
+      if (result.retryAfterSeconds) setWait(result.retryAfterSeconds);
+      setError(authErrorMessage(m, result.error, result.retryAfterSeconds));
+    }
   }
 
   return (

@@ -223,6 +223,7 @@ export const hi: Messages = {
     devHint: "Development mode: code 123456 use karo.",
     networkError: "Connect nahi ho paya. Internet check karke phir try karo.",
     tooMany: "Bahut zyada koshishein. Ek minute ruk kar phir try karo.",
+    lockedOut: "Bahut zyada koshishein ho gayi. Lagbhag {minutes} minute baad phir try karo.",
     tabs: { today: "Aaj", coach: "Coach", grow: "Grow", us: "Us" },
     comingSoon: "Jald aa raha hai",
     todayTitle: "Aaj",
@@ -249,7 +250,8 @@ export const hi: Messages = {
       genderHint:
         "Sabko wahi core lessons milte hain. Isse woh lessons judte hain jo aksar purushon aur mahilaon ko sikhaye nahi jaate. Sirf aap dekh sakte hain.",
       dobTitle: "Aapka janam kab hua?",
-      dobHint: "SOVA 18 saal aur usse upar ke logon ke liye hai.",
+      dobHint:
+        "SOVA 18 saal aur usse upar ke logon ke liye hai. Yeh date save hone ke baad badli nahi ja sakti, dhyaan se daalo.",
       dobLabel: "Janam tithi (DD-MM-YYYY)",
       dobInvalid: "Sahi date daalo, jaise 02-04-1995.",
       dobPick: "Calendar se chuno",

@@ -7,7 +7,7 @@ export interface Session {
 
 export type AuthError = "invalid_code" | "rate_limited" | "network";
 
-export type AuthResult = { ok: true } | { ok: false; error: AuthError };
+export type AuthResult = { ok: true } | { ok: false; error: AuthError; retryAfterSeconds?: number };
 
 /** Phone login. Supabase in deployed builds, a development stand-in otherwise. */
 export interface AuthService {

@@ -9,3 +9,4 @@ export * from "./quiz";
 export * from "./i18n/index";
 export * from "./phone";
 export * from "./principles";
+export * from "./otp";

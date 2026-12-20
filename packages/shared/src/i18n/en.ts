@@ -223,6 +223,7 @@ export const en = {
     devHint: "Development mode: use code 123456.",
     networkError: "Could not connect. Check your internet and try again.",
     tooMany: "Too many attempts. Please wait a minute and try again.",
+    lockedOut: "Too many attempts. Try again in about {minutes} minutes.",
     tabs: { today: "Today", coach: "Coach", grow: "Grow", us: "Us" },
     comingSoon: "Coming soon",
     todayTitle: "Today",
@@ -249,7 +250,8 @@ export const en = {
       genderHint:
         "Everyone gets the same core lessons. This adds ones written for what men and women often weren't taught. Only you see it.",
       dobTitle: "When were you born?",
-      dobHint: "SOVA is for adults aged 18 and over.",
+      dobHint:
+        "SOVA is for adults aged 18 and over. This date is locked once saved, so enter it carefully.",
       dobLabel: "Date of birth (DD-MM-YYYY)",
       dobInvalid: "Enter a real date, like 02-04-1995.",
       dobPick: "Pick from a calendar",
