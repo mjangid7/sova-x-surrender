@@ -73,24 +73,26 @@ select ok(not has_function_privilege('authenticated', 'ops.otp_claim_send(text,t
 select ok(has_function_privilege('service_role', 'ops.otp_claim_send(text,text)', 'execute'),
   'auth function can claim OTP sends');
 
-select is((select allowed from ops.otp_claim_send('phonehash16aaaaaaaa', 'devicehash16aaaaaa')),
-  true, 'first OTP send is allowed');
+select ok((select allowed from ops.otp_claim_send('phonehash16aaaaaaaa', 'devicehash16aaaaaa')),
+  'first OTP send is allowed');
 select is((select reason from ops.otp_claim_send('phonehash16aaaaaaaa', 'devicehash16aaaaaa')),
   'cooldown', 'immediate resend hits the 60s cooldown');
 select ok((select retry_after from ops.otp_claim_send('phonehash16aaaaaaaa', 'devicehash16aaaaaa'))
     between 1 and 60, 'cooldown reports a retry delay within a minute');
 
 -- Five wrong codes lock verification; the sixth attempt never reaches Auth.
-select lives_ok($$ select ops.otp_record_verify('phonehash16bbbbbbbb', null, false),
-                     ops.otp_record_verify('phonehash16bbbbbbbb', null, false),
-                     ops.otp_record_verify('phonehash16bbbbbbbb', null, false),
-                     ops.otp_record_verify('phonehash16bbbbbbbb', null, false),
-                     ops.otp_record_verify('phonehash16bbbbbbbb', null, false) $$,
+select lives_ok($$ do $do$ begin
+    perform ops.otp_record_verify('phonehash16bbbbbbbb', null, false);
+    perform ops.otp_record_verify('phonehash16bbbbbbbb', null, false);
+    perform ops.otp_record_verify('phonehash16bbbbbbbb', null, false);
+    perform ops.otp_record_verify('phonehash16bbbbbbbb', null, false);
+    perform ops.otp_record_verify('phonehash16bbbbbbbb', null, false);
+  end $do$ $$,
   'wrong-code attempts are recorded');
 select is((select reason from ops.otp_claim_verify('phonehash16bbbbbbbb')),
   'lockout', 'verification locks after 5 wrong codes in 15 minutes');
-select is((select allowed from ops.otp_claim_verify('phonehash16cccccccc')),
-  true, 'a different number is not locked by another number''s failures');
+select ok((select allowed from ops.otp_claim_verify('phonehash16cccccccc')),
+  'a different number is not locked by another number''s failures');
 
 select * from finish();
 rollback;

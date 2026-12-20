@@ -86,6 +86,8 @@ $$;
 revoke all on function core.correct_date_of_birth(uuid, date, text)
   from public, anon, authenticated, coach_service, mediator_service, match_service;
 grant execute on function core.correct_date_of_birth(uuid, date, text) to service_role;
+revoke all on function core.enforce_adult(), core.lock_date_of_birth()
+  from public, anon, authenticated, coach_service, mediator_service, match_service;
 
 -- Match age eligibility, derived server-side from the locked DOB. The pool requires
 -- 24+ (stricter than the PRD's 21+ floor; the match functions already enforce 24).
@@ -97,6 +99,9 @@ set search_path = ''
 as $$
   select dob <= ((now() at time zone 'Asia/Kolkata')::date - interval '24 years');
 $$;
+revoke all on function core.match_age_eligible(date)
+  from public, anon, authenticated, coach_service, mediator_service;
+grant execute on function core.match_age_eligible(date) to service_role, match_service;
 
 -- 2. OTP attempt counting -------------------------------------------------------------
 
@@ -113,6 +118,11 @@ create index otp_attempts_device_idx on ops.otp_attempts (device_hash, kind, cre
 alter table ops.otp_attempts enable row level security;
 comment on table ops.otp_attempts is
   'OTP send/verify counting by peppered phone/device hash. Never raw numbers or codes.';
+-- Explicit, not relying on default privileges (which differ between a bare
+-- Postgres and Supabase): only the auth function, as service_role, touches counters.
+revoke all on table ops.otp_attempts
+  from public, anon, authenticated, coach_service, mediator_service, match_service;
+grant select, insert, delete on table ops.otp_attempts to service_role;
 
 -- Start of the current IST day, as a timestamptz.
 create or replace function ops.ist_day_start()
@@ -245,3 +255,4 @@ revoke all on function ops.ist_day_start() from public, anon, authenticated;
 grant execute on function ops.otp_claim_send(text, text) to service_role;
 grant execute on function ops.otp_claim_verify(text) to service_role;
 grant execute on function ops.otp_record_verify(text, text, boolean) to service_role;
+grant execute on function ops.ist_day_start() to service_role;
