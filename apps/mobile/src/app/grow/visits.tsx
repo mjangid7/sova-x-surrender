@@ -2,14 +2,8 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
-import {
-  EXPECTANCY,
-  daysBetween,
-  today,
-  visitNotes,
-  visitsLabel,
-  visitsLeft,
-} from "@/preview/content";
+import { daysBetween, today } from "@/lib/dates";
+import { EXPECTANCY, visitNotes, visitsLabel, visitsLeft } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { Chip, Chips, PreviewScreen } from "@/preview/ui";
 

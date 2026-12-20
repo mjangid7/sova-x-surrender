@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { visitsLeft, cyclePhase, dayOffset, daysBetween } from "../src/preview/content";
+import { dayOffset, daysBetween } from "../src/lib/dates";
+import { visitsLeft, cyclePhase } from "../src/preview/content";
 import { oneThing, partnerProfile, profileFrom, questions } from "../src/learn/questionnaire";
 import { practiceFeedback, stories, storyOfTheDay, tracks } from "../src/learn/stories";
 import { rewrite, tagsFor, temperatureOf } from "../src/preview/cooling";

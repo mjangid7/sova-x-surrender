@@ -10,7 +10,6 @@ import { GuidePlan } from "@/components/guide-plan";
 import { nextStory, storyById, trackOf, type Story } from "@/learn/stories";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { ShareWithPartner } from "@/preview/chat-ui";
 import { usePreview } from "@/preview/store";
 import { at } from "@/lib/at";
 
@@ -359,7 +358,6 @@ function Lesson(props: { story: Story; onBack(): void; onFinish(): void }) {
             Practise it out loud
           </Text>
         </Pressable>
-        <ShareWithPartner share="story" id={story.id} />
         <Button
           label="Finish story"
           variant="quiet"

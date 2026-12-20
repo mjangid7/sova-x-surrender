@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayOffset } from "../src/preview/content";
+import { dayOffset } from "../src/lib/dates";
 import {
   cadenceStatus,
   dueText,

@@ -59,3 +59,18 @@ export function parseIndiaDateTime(input: string): Date | null {
   const check = new Date(utc + (5 * 60 + 30) * 60_000);
   return check.getUTCDate() === d && check.getUTCMonth() === mo - 1 ? date : null;
 }
+
+const IST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" });
+
+/** Today as YYYY-MM-DD in India time. */
+export const today = () => IST.format(new Date());
+
+export function dayOffset(days: number, from = today()): string {
+  const d = new Date(`${from}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+export function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+}

@@ -18,7 +18,6 @@ import {
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { keys, useLessonProgress, useLessons } from "@/lib/queries";
-import { ShareWithPartner } from "@/preview/chat-ui";
 import { Kicker } from "@/components/kit";
 import { principleNotes } from "@/learn/growth";
 import { colors } from "@/lib/theme";
@@ -110,12 +109,6 @@ export default function LessonScreen() {
       {last ? (
         <>
           <Button label={t.finish} onPress={() => void finish()} busy={busy} />
-          <ShareWithPartner
-            share="lesson"
-            id={lesson.id}
-            title={lesson.title}
-            quote={sections[0]?.text ?? ""}
-          />
         </>
       ) : (
         <Button label={m.me.next} onPress={() => setStep(step + 1)} />

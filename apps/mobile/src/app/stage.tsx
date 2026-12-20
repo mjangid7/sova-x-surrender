@@ -22,7 +22,7 @@ import { situationInfo } from "@/lib/situation";
 import { useProfile } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 
 /**

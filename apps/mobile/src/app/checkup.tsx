@@ -13,7 +13,7 @@ import { CoachRead } from "@/components/coach-read";
 import { situationHelp } from "@/lib/situation";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 
 const tone = [

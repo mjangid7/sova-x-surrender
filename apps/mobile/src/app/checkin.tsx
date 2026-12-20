@@ -12,7 +12,6 @@ import { useI18n } from "@/lib/i18n";
 import { useLook } from "@/lib/look-context";
 import { keys, useCheckins } from "@/lib/queries";
 import { colors, font, space } from "@/lib/theme";
-import { ShareWithPartner } from "@/preview/chat-ui";
 import { PickedForYou } from "@/components/insight-card";
 import { Chip, Chips } from "@/preview/ui";
 
@@ -101,12 +100,6 @@ export default function Checkin() {
         <PickedForYou compact />
         <View style={{ flex: 1 }} />
         <Button label={t.finish} onPress={() => router.back()} />
-        <ShareWithPartner
-          label="Let my partner know how I am"
-          share="checkin"
-          title={t.moods[String(todays?.mood ?? mood ?? 3) as "3"]}
-          quote={note.trim() || todays?.note || ""}
-        />
         <Button
           label={t.talkMore}
           variant="quiet"

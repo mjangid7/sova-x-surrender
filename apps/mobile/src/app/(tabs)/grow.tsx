@@ -6,8 +6,6 @@ import { Heading, Screen, Small, styles } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
 import { useLessonProgress, useLessons } from "@/lib/queries";
 import { colors, font } from "@/lib/theme";
-import { config } from "@/lib/config";
-import { GrowSections } from "@/preview/grow-sections";
 import { RowCard } from "@/components/kit";
 import { lessonsFor } from "@/learn/personal";
 import { useLifeStage } from "@/lib/stage";
@@ -15,7 +13,7 @@ import { usePreview } from "@/preview/store";
 
 /**
  * Grow: the member's own growth. The ten principles are each a short module; text is data,
- * so it changes without a release. The preview adds paths, feelings, goals and more.
+ * so it changes without a release.
  */
 export default function Grow() {
   const { m } = useI18n();
@@ -32,7 +30,6 @@ export default function Grow() {
 
   return (
     <Screen>
-      {config.previewEnabled && <GrowSections />}
       <RowCard
         kicker={`${tried} of ${yours.length} tried`}
         kickerColor={look.accent}

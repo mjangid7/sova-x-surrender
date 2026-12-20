@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { engine, forYou } from "@surrender/shared/engine";
 import { useCheckins } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 import { rulesModel, type Plan, type Reading, type Signal } from "./insight";
 import { lessonsFor } from "./personal";

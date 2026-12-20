@@ -6,7 +6,7 @@
  * Kept free of React Native imports so it can be tested.
  */
 import { at } from "../lib/at";
-import { dayOffset, daysBetween, today } from "./content";
+import { dayOffset, daysBetween, today } from "../lib/dates";
 
 export type Evidence = "strong" | "good" | "some" | "practice" | "unproven";
 

@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Choice, Small } from "@/components/ui";
-import { struggles, today } from "@/preview/content";
+import { today } from "@/lib/dates";
+import { struggles } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { PreviewScreen } from "@/preview/ui";
 

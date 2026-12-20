@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import { dayOffset, daysBetween, today } from "@/preview/content";
+import { dayOffset, daysBetween, today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 import { Callout, PreviewScreen } from "@/preview/ui";
 

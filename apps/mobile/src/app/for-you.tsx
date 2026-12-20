@@ -11,7 +11,7 @@ import { Button, Screen } from "@/components/ui";
 import { useInsight } from "@/learn/use-insight";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 
 /**

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import { daysBetween, today } from "@/preview/content";
+import { daysBetween, today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 import { PreviewScreen } from "@/preview/ui";
 

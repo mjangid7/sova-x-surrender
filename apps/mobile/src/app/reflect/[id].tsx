@@ -12,7 +12,7 @@ import { useLook } from "@/lib/look-context";
 import { shareText } from "@/lib/share";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 import { Chip, Chips } from "@/preview/ui";
 

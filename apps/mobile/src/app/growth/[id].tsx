@@ -9,7 +9,7 @@ import { growthLesson } from "@/learn/growth";
 import { stageInfo } from "@/lib/look";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 
 /** One growth lesson: the idea, why it holds, one thing to try, a line to say, a question. */

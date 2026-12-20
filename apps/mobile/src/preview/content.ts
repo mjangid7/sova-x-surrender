@@ -5,23 +5,12 @@
  */
 import type { Situation, Stage, Story as EngineStory } from "@surrender/shared/engine";
 import type { CadenceLog } from "./rules";
-import type { ChatMessage } from "./partner-chat";
 import type { Gender } from "@/learn/growth";
 import type { NeedId } from "@/learn/insight";
 import type { Kind as UntangleKind } from "@/learn/untangle";
+import { dayOffset, today } from "../lib/dates";
 
 export const PARTNER = "Meera";
-
-const IST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" });
-export const today = () => IST.format(new Date());
-export function dayOffset(days: number, from = today()): string {
-  const d = new Date(`${from}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-export function daysBetween(a: string, b: string): number {
-  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
-}
 
 // ---------- Today ----------
 
@@ -1033,10 +1022,6 @@ export interface PreviewState {
   rhythm: CadenceLog[] | null;
   /** Relationship rules the member said they would try. */
   rulesTried: string[];
-  /** Partner chat: null until first opened, then the sample thread plus what was sent. */
-  chat: ChatMessage[] | null;
-  /** When the member last looked at the chat, for the unread count on Us. */
-  chatSeenAt: string | null;
   /**
    * Man or woman, from onboarding, the stage check-in or settings; null when not given.
    * It adds lessons, tips and a gentle lean in the feed on top of the shared content.
@@ -1142,8 +1127,6 @@ export function initialPreview(): PreviewState {
     daily: null,
     rhythm: null,
     rulesTried: [],
-    chat: null,
-    chatSeenAt: null,
     gender: null,
     growthTried: [],
     growthNotes: {},
