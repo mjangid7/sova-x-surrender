@@ -17,6 +17,7 @@ import { useApi, type ChatLine } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { keys, useThreads } from "@/lib/queries";
 import { recoverExchange } from "@/lib/coach-recover";
+import { confirmAction } from "@/lib/share";
 import { colors, font, radius, space } from "@/lib/theme";
 
 /**
@@ -40,6 +41,7 @@ export function CoachChat({
   const [streaming, setStreaming] = useState<string | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [showPast, setShowPast] = useState(false);
   const list = useRef<FlatList<ChatLine>>(null);
   const voice = useVoice((said) => setInput((v) => appendSpoken(v, said)));
 
@@ -118,6 +120,30 @@ export function CoachChat({
     setStopped(false);
     setNotice(null);
   }
+
+  function open(id: string) {
+    setShowPast(false);
+    setNotice(null);
+    setLines([]);
+    setThreadId(id);
+  }
+
+  function remove(id: string) {
+    confirmAction(t.deleteTitle, t.deleteBody, { cancel: t.cancel, confirm: t.delete }, () => {
+      void (async () => {
+        if (!api) return;
+        try {
+          await api.deleteThread(id);
+          if (id === threadId) startNew();
+          await queryClient.invalidateQueries({ queryKey: keys.threads });
+        } catch {
+          setNotice(m.me.tryAgain);
+        }
+      })();
+    });
+  }
+
+  const past = (threads ?? []).filter((th) => th.id !== threadId);
 
   const shown =
     streaming !== null
@@ -236,6 +262,44 @@ export function CoachChat({
         )}
         {lines.length > 0 && !stopped && (
           <Button label={t.newConversation} variant="quiet" onPress={startNew} />
+        )}
+        {(threads?.length ?? 0) > 0 && (
+          <Button
+            label={showPast ? t.hidePast : t.past}
+            variant="quiet"
+            onPress={() => setShowPast((v) => !v)}
+          />
+        )}
+        {showPast && (
+          <View style={{ gap: space.xs, maxHeight: 260 }}>
+            {past.length === 0 && <Small>{t.noPast}</Small>}
+            {past.slice(0, 20).map((th) => (
+              <View
+                key={th.id}
+                style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}
+              >
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t.open}: ${new Date(th.lastMessageAt).toLocaleString("en-IN")}`}
+                  onPress={() => open(th.id)}
+                  style={{ flex: 1, paddingVertical: space.sm }}
+                >
+                  <Body>
+                    {format(t.pastRow, {
+                      date: new Date(th.lastMessageAt).toLocaleString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        hour: "numeric",
+                        minute: "2-digit",
+                      }),
+                    })}
+                  </Body>
+                  {th.stopped && <Small>{t.ended}</Small>}
+                </Pressable>
+                <Button label={t.delete} variant="quiet" onPress={() => remove(th.id)} />
+              </View>
+            ))}
+          </View>
         )}
       </View>
     </KeyboardAvoidingView>

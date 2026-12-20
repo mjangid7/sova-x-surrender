@@ -339,6 +339,17 @@ export const hi: Messages = {
       thinking: "Coach jawab de raha hai",
       you: "Aap",
       coach: "Coach",
+      past: "Pichhli baatcheet",
+      hidePast: "Pichhli baatcheet chhupao",
+      noPast: "Abhi koi aur baatcheet nahi hai.",
+      pastRow: "{date}",
+      ended: "Khatam",
+      open: "Kholo",
+      delete: "Delete karo",
+      deleteTitle: "Yeh baatcheet delete karein?",
+      deleteBody:
+        "Yeh hamesha ke liye hat jayegi. Coach ko isse jo yaad hai, woh tab tak rahega jab tak aap Settings mein bhool jaane ko na kaho.",
+      cancel: "Cancel",
     },
     learn: {
       intro: "Jo peedhiyon se couples ko mazboot rakhta aaya hai.",
