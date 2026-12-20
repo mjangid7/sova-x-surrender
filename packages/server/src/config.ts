@@ -18,7 +18,7 @@ export type Env = (name: string) => string | undefined;
  * runs on the local keys.
  */
 export function loadConfig(env: Env) {
-  const environment = env("SURRENDER_ENV") || "local";
+  const environment = (env("SURRENDER_ENV") || "local") as "local" | "staging" | "production";
   if (!["local", "staging", "production"].includes(environment))
     throw new Error(`SURRENDER_ENV must be local, staging or production, not "${environment}"`);
   const production = environment === "production";

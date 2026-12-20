@@ -75,7 +75,8 @@ const handlers: Record<string, (r: Request) => Promise<Response>> = {
     log,
     provider: devVerification,
     enabled: config.matchEnabled,
-    devVerification: true,
+    devVerification: config.environment === "local",
+    environment: config.environment,
     siteUrl: config.siteUrl,
   }),
   jobs: createJobsHandler({

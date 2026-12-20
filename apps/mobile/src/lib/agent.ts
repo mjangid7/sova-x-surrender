@@ -1,6 +1,7 @@
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 import type { Situation, Stage, Story, Topic } from "@surrender/shared/engine";
+import { config } from "./config";
 import { agentViaServer, agentViaServerAvailable } from "./agent-remote";
 
 /**
@@ -17,6 +18,9 @@ import { agentViaServer, agentViaServerAvailable } from "./agent-remote";
  * on-device rules.
  */
 export function agentBase(): string | null {
+  // Direct client-to-agent calls are development-only, even if the URL was baked into a
+  // store build: staging/production always go through the backend (agent-remote.ts).
+  if (!config.devLoginAllowed) return null;
   const fromEnv = process.env.EXPO_PUBLIC_AGENT_URL;
   if (fromEnv) return fromEnv.replace(/\/$/, "");
   if (!__DEV__) return null;

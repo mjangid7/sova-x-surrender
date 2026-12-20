@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readConfig } from "../src/lib/config";
+import { assertDevFallbackAllowed, readConfig } from "../src/lib/config";
 
 describe("readConfig", () => {
   it("uses Supabase only when both public values are set", () => {
@@ -23,6 +23,21 @@ describe("readConfig", () => {
     const store = { EXPO_PUBLIC_SUPABASE_URL: "http://x", EXPO_PUBLIC_SUPABASE_ANON_KEY: "k" };
     expect(readConfig({ ...store, EXPO_PUBLIC_APP_ENV: "production" }).devLoginAllowed).toBe(false);
     expect(readConfig({ ...store, EXPO_PUBLIC_APP_ENV: "staging" }).devLoginAllowed).toBe(false);
+  });
+
+  it("refuses development fallbacks in store builds, whatever else is configured", () => {
+    const store = { EXPO_PUBLIC_SUPABASE_URL: "http://x", EXPO_PUBLIC_SUPABASE_ANON_KEY: "k" };
+    for (const appEnv of ["staging", "production"])
+      expect(() =>
+        assertDevFallbackAllowed(
+          readConfig({ ...store, EXPO_PUBLIC_APP_ENV: appEnv }),
+          "The local Me API (scripted coach)",
+        ),
+      ).toThrow(/development fallback and is off/);
+    expect(() => assertDevFallbackAllowed(readConfig({}), "The local Me API")).not.toThrow();
+    expect(() =>
+      assertDevFallbackAllowed(readConfig({ EXPO_PUBLIC_APP_ENV: "preview" }), "The local Us API"),
+    ).not.toThrow();
   });
 
   it("refuses a store build with no Supabase project", () => {

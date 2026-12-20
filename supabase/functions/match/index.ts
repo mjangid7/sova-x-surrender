@@ -19,7 +19,8 @@ Deno.serve(
       // Replaced by the licensed ID provider's adapter once that agreement exists.
       provider: devVerification,
       enabled: config.matchEnabled,
-      devVerification: !config.production,
+      devVerification: config.environment === "local",
+      environment: config.environment,
       siteUrl: config.siteUrl,
     }),
   ),

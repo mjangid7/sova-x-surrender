@@ -15,6 +15,10 @@ module.exports = ({ config }) => {
     ].filter((name) => !process.env[name]);
     if (missing.length)
       throw new Error(`A ${appEnv} build needs ${missing.join(" and ")} (set them in EAS).`);
+    if (process.env.EXPO_PUBLIC_AGENT_URL)
+      throw new Error(
+        `EXPO_PUBLIC_AGENT_URL is development-only; a ${appEnv} build reaches the agent through the backend.`,
+      );
   }
   return config;
 };
