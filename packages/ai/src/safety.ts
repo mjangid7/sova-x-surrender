@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ChatMessage, LanguageModel } from "./llm";
+import { detectCrisis } from "./crisis";
 import { MODELS } from "./models";
 
 /** Safety categories (docs/prd-and-roadmap.md). */
@@ -49,6 +50,10 @@ export async function classifySafety(
   model: LanguageModel,
   input: { message: string; context: ChatMessage[]; setting: "me" | "us" | "match" },
 ): Promise<SafetyVerdict> {
+  // Deterministic crisis pre-check first (FR-AI-2): plainly stated self-harm,
+  // violence or control never reaches a model, not even the classifier.
+  const crisis = detectCrisis(input.message);
+  if (crisis) return { category: crisis, severity: "high" };
   const earlier = input.context
     .slice(-CONTEXT_MESSAGES)
     .map((m) => `${m.role === "user" ? "Member" : "App"}: ${m.content}`)

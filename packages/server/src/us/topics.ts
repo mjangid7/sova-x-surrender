@@ -12,6 +12,7 @@ import type { Envelope } from "../crypto";
 import { asMember, type TransactionSql } from "../db";
 import { errors, eventStream, json } from "../http";
 import type { UsDeps } from "./deps";
+import { budgetedModel } from "../ai-budget";
 import { applyFlag, checkShared } from "./safety";
 import {
   comparisonSummary,
@@ -157,10 +158,11 @@ async function mediatorTurn(
   const { space, topic, opener, other, mediation } = input;
 
   const started = Date.now();
-  const { text } = await mediatorReply(deps.model, mediation, (delta) =>
+  const model = budgetedModel(deps.model, deps.sql, memberId, deps.aiBudget);
+  const { text } = await mediatorReply(model, mediation, (delta) =>
     stream.send("delta", { text: delta }),
   );
-  const draft = topic.step === 4 ? await draftAgreement(deps.model, mediation) : null;
+  const draft = topic.step === 4 ? await draftAgreement(model, mediation) : null;
 
   const saved = await asMember(deps.sql, memberId, async (tx) => {
     const current = await loadTopic(tx, topicId, true);
@@ -264,7 +266,7 @@ export async function openTopic(deps: UsDeps, memberId: string, body: unknown) {
   });
   if ("error" in pre && pre.error) return pre.error;
   const space = pre.space as Space;
-  const verdict = await checkShared(deps, `${title}\n\n${message}`);
+  const verdict = await checkShared(deps, memberId, `${title}\n\n${message}`);
 
   const stream = eventStream();
   return run(deps, stream, async () => {
@@ -323,7 +325,7 @@ export async function postTopicMessage(
   });
   if ("error" in pre && pre.error) return pre.error;
   const space = pre.space as Space;
-  const verdict = await checkShared(deps, message, pre.context);
+  const verdict = await checkShared(deps, memberId, message, pre.context);
 
   const stream = eventStream();
   return run(deps, stream, async () => {

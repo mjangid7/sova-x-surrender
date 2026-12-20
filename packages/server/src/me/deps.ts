@@ -3,6 +3,7 @@ import type { VerifyToken } from "../auth";
 import type { AgentConfig } from "./agent";
 import type { Envelope } from "../crypto";
 import type { Sql } from "../db";
+import type { AiBudgetConfig } from "../ai-budget";
 import type { Logger } from "../log";
 
 export interface MeDeps {
@@ -18,5 +19,7 @@ export interface MeDeps {
   planDailyLimit?: number;
   /** Coach agent limits. The harness runs in-process behind the AI gateway (PR E). */
   agent?: AgentConfig;
+  /** AI gateway caps; defaults apply when unset. */
+  aiBudget?: AiBudgetConfig;
   now?: () => Date;
 }

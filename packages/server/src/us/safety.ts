@@ -5,6 +5,7 @@ import {
   type ChatMessage,
   type SafetyVerdict,
 } from "@sova/ai";
+import { budgetedModel } from "../ai-budget";
 import type { Envelope } from "../crypto";
 import type { TransactionSql } from "../db";
 import { firstName, partnerOf, type Space } from "./space";
@@ -20,10 +21,15 @@ export interface UsFlag {
 
 export async function checkShared(
   deps: UsDeps,
+  memberId: string,
   message: string,
   context: ChatMessage[] = [],
 ): Promise<SafetyVerdict> {
-  return classifySafety(deps.model, { message, context, setting: "us" });
+  return classifySafety(budgetedModel(deps.model, deps.sql, memberId, deps.aiBudget), {
+    message,
+    context,
+    setting: "us",
+  });
 }
 
 /**
