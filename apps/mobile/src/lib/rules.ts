@@ -581,7 +581,6 @@ export function humanDays(days: number): string {
   return `${(days / 365).toFixed(1).replace(/\.0$/, "")} years`;
 }
 
-
 // ---------- Contextual tips ----------
 
 export interface TipSignals {
