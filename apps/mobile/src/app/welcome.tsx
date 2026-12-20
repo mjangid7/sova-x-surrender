@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Body, Button, Screen, Title } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
 import { colors, font, radius, space } from "@/lib/theme";
-import { config } from "@/lib/config";
 import { locales, messages } from "@surrender/shared";
 
 /** The Welcome mockup (design/mockups/Main.dc.html). */
@@ -47,13 +46,6 @@ export default function Welcome() {
         variant="quiet"
         onPress={() => router.push("/login/phone")}
       />
-      {config.previewEnabled && (
-        <Button
-          label="Try it without an account"
-          variant="quiet"
-          onPress={() => router.push("/try")}
-        />
-      )}
       <Body muted>{m.landing.footnote}</Body>
     </Screen>
   );

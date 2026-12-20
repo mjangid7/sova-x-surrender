@@ -14,7 +14,7 @@ import { config } from "@/lib/config";
 import { useProfile } from "@/lib/queries";
 import { looks, type Look } from "@/lib/look";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 import type { Gender } from "@/learn/growth";
 import type { Me } from "@/learn/personal";
 
@@ -64,7 +64,7 @@ export function useMatchVisible(): boolean {
  * focus. The situation decides the stage; older saves that only have a stage keep it.
  */
 export function useLifeStage(): LifeStage {
-  const { state } = usePreview();
+  const { state } = useMember();
   const { data: profile } = useProfile();
   const saved = state.lifeStage;
   const fromProfile = profile?.date_of_birth ? ageOn(profile.date_of_birth, new Date()) : 26;

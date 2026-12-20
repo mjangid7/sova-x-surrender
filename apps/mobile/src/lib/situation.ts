@@ -126,7 +126,7 @@ export interface HelpLine {
 const counsellor: HelpLine = {
   label: "Find a counsellor",
   detail: "Couples and individual counsellors near you",
-  href: "/coach/counsellors",
+  href: "/coach",
 };
 const teleManas: HelpLine = {
   label: "Tele-MANAS",

@@ -9,7 +9,6 @@ import {
   OptionCard,
   OptionGrid,
   Radar,
-  Segmented,
   Serif,
   VoiceField,
 } from "@/components/kit";
@@ -21,16 +20,13 @@ import {
   conflictChip,
   manual,
   moneyChip,
-  oneThing,
-  partnerProfile,
   profileFrom,
   questions,
   scaleLabels,
   type Answers,
 } from "@/learn/questionnaire";
 import { colors, font, space } from "@/lib/theme";
-import { PARTNER } from "@/preview/content";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 import { profileAsk } from "@/learn/ai-cache";
 import { useAiAnswer } from "@/learn/use-ai-answer";
 import { CoachRead } from "@/components/coach-read";
@@ -41,7 +37,7 @@ import { at } from "@/lib/at";
  * and how you and your partner see the relationship.
  */
 export default function LoveProfile() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const [retake, setRetake] = useState(false);
   if (state.profile && !retake) return <Result onRetake={() => setRetake(true)} />;
   return (
@@ -287,7 +283,7 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
             textAlign: "center",
           }}
         >
-          No right answers. {PARTNER} answers too, and you compare at the end.
+          No right answers. This is your private profile.
         </Text>
         <Button
           label={last ? "See my profile" : "Next"}
@@ -300,12 +296,10 @@ function Quiz({ initial, onDone }: { initial: Answers; onDone(a: Answers): void 
 }
 
 function Result({ onRetake }: { onRetake(): void }) {
-  const { state, update } = usePreview();
-  const [view, setView] = useState<"me" | "partner" | "both">("both");
+  const { state } = useMember();
   const answers = state.profile?.answers ?? {};
   const me = profileFrom(answers);
   const type = archetypes[me.language];
-  const shared = !!state.profile?.shared;
   const chips = [attachmentChip[me.attachment], conflictChip[me.conflict], moneyChip[me.money]];
   const read = useAiAnswer(
     profileAsk({
@@ -374,22 +368,10 @@ function Result({ onRetake }: { onRetake(): void }) {
         </View>
         <CoachRead answer={read} />
 
-        <Segmented<"me" | "partner" | "both">
-          value={view}
-          onChange={setView}
-          options={[
-            { id: "me", label: "You" },
-            { id: "partner", label: PARTNER },
-            { id: "both", label: "Together" },
-          ]}
-        />
         <Radar
           axes={areas}
-          label={`How you and ${PARTNER} see five areas of your relationship`}
-          series={[
-            { values: me.areas, color: colors.gold, visible: view !== "partner" },
-            { values: partnerProfile.areas, color: colors.rose, visible: view !== "me" },
-          ]}
+          label="How you see five areas of your relationship"
+          series={[{ values: me.areas, color: colors.gold, visible: true }]}
         />
         <View
           style={{
@@ -400,7 +382,6 @@ function Result({ onRetake }: { onRetake(): void }) {
           }}
         >
           <Legend color={colors.gold} label="You" />
-          <Legend color={colors.rose} label={`${PARTNER} (sample)`} />
         </View>
 
         <View
@@ -429,7 +410,7 @@ function Result({ onRetake }: { onRetake(): void }) {
             <Text
               style={{ fontFamily: font.body, fontSize: 15, lineHeight: 21, color: colors.text }}
             >
-              {oneThing(me, partnerProfile, PARTNER)}
+              Pick one small, kind thing to do this week, and tell your partner why.
             </Text>
           </View>
         </View>
@@ -461,13 +442,6 @@ function Result({ onRetake }: { onRetake(): void }) {
           ))}
         </View>
 
-        <Button
-          label={shared ? `Shared with ${PARTNER}` : `Share “How to love me” with ${PARTNER}`}
-          variant={shared ? "quiet" : "primary"}
-          onPress={() =>
-            update((s) => (s.profile ? { ...s, profile: { ...s.profile, shared: !shared } } : s))
-          }
-        />
         <Button label="Take it again" variant="quiet" onPress={onRetake} />
         <Button
           label="Read stories for this"

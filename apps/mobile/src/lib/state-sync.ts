@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
- * Keeps the app's on-device state (the preview store: rituals, goals, check-ups, growth
+ * Keeps the app's on-device state (the member store: rituals, goals, check-ups, growth
  * notes, gender and situation…) in step with the member's encrypted copy on the server
  * (`/me/state`), so it follows them to a new phone.
  *

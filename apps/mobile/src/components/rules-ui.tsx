@@ -9,7 +9,6 @@ import {
   dueText,
   evidenceInfo,
   nextDue,
-  sampleRhythm,
   tipFor,
   type Cadence,
   type CadenceLog,
@@ -17,8 +16,8 @@ import {
   type Rule,
   type RuleCategory,
   type TipSignals,
-} from "./rules";
-import { usePreview } from "./store";
+} from "@/lib/rules";
+import { useMember } from "@/member/store";
 
 export function evidenceColor(e: Evidence): string {
   const tone = evidenceInfo[e].tone;
@@ -47,16 +46,16 @@ export const cadenceColor: Record<Cadence, string> = {
   holiday: colors.gold,
 };
 
-/** The rhythm log, falling back to sample history until the member logs something. */
+/** The rhythm log: only what the member has logged. */
 export function useRhythm(): { log: CadenceLog[]; add(entry: Omit<CadenceLog, "id">): void } {
-  const { state, update } = usePreview();
-  const log = state.rhythm ?? sampleRhythm();
+  const { state, update } = useMember();
+  const log = state.rhythm ?? [];
   return {
     log,
     add: (entry) =>
       update((s) => ({
         ...s,
-        rhythm: [{ ...entry, id: `r${Date.now()}` }, ...(s.rhythm ?? sampleRhythm())],
+        rhythm: [{ ...entry, id: `r${Date.now()}` }, ...(s.rhythm ?? [])],
       })),
   };
 }

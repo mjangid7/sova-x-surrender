@@ -18,7 +18,7 @@ import { practiceFeedback, storyById, trackOf, type PracticeFeedback } from "@/l
 import { colors, font, space } from "@/lib/theme";
 import { appendSpoken, useVoice } from "@/lib/voice";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * Practise the better response out loud. The coach plays the other person; you answer by
@@ -27,7 +27,7 @@ import { usePreview } from "@/preview/store";
 export default function Practice() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const story = storyById(id ?? "");
-  const { update } = usePreview();
+  const { update } = useMember();
   const [said, setSaid] = useState("");
   const [attempt, setAttempt] = useState(1);
   const [feedback, setFeedback] = useState<PracticeFeedback | null>(null);

@@ -10,14 +10,14 @@ import { stageInfo } from "@/lib/look";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /** One growth lesson: the idea, why it holds, one thing to try, a line to say, a question. */
 export default function GrowthLessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const lesson = growthLesson(id ?? "");
   const look = useLook();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { toast, celebrate } = useCelebrate();
   const saved = lesson ? state.growthNotes[lesson.id]?.text : undefined;
   const [note, setNote] = useState(saved ?? "");

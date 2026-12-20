@@ -19,22 +19,24 @@ import {
   type Doc,
   type SyncMeta,
 } from "@/lib/state-sync";
-import { initialPreview, type PreviewState } from "./content";
+import { initialMemberState, sanitizeMemberState, type MemberState } from "./state";
 
 /**
- * The app's own state: the super app preview's sample data, plus what the member set up
- * (gender, situation, check-ups, growth notes, saved stories…). It is kept on this device,
- * and when signed in to Supabase it is also kept, encrypted, on the server (`/me/state`),
- * so it follows the member to a new phone. In development it stays on the device only.
+ * Member state provider (kill-list PR C): mounts unconditionally, including store
+ * builds. Kept on this device, and when signed in to Supabase also kept, encrypted,
+ * on the server (`/me/state`), so it follows the member to a new phone. Only member
+ * fields sync — sanitizeMemberState drops sample-derived fields from older saves.
+ * Storage keys keep their pre-rebrand names so existing installs migrate in place;
+ * renaming them is the deferred storage-key sweep (audit PR F).
  */
 const KEY = "surrender.preview.v1";
 const META_KEY = "surrender.preview.sync.v1";
 /** Wait this long after the last change before sending, so a burst of taps is one save. */
 const SEND_AFTER_MS = 2500;
 
-interface PreviewContext {
-  state: PreviewState;
-  update(change: (state: PreviewState) => PreviewState): void;
+interface MemberContext {
+  state: MemberState;
+  update(change: (state: MemberState) => MemberState): void;
   reset(): void;
   /**
    * Removes this phone's copy without sending anything, for signing out or deleting the
@@ -43,31 +45,17 @@ interface PreviewContext {
   forget(): Promise<void>;
 }
 
-const Context = createContext<PreviewContext>({
-  state: initialPreview(),
+const Context = createContext<MemberContext>({
+  state: initialMemberState(),
   update: () => undefined,
   reset: () => undefined,
   forget: async () => undefined,
 });
 
-const fromDoc = (doc: Doc): PreviewState => ({
-  ...initialPreview(),
-  ...(doc as Partial<PreviewState>),
-});
+const fromDoc = (doc: Doc): MemberState => sanitizeMemberState(doc);
 
-/**
- * Production guard (kill-list audit, issue #3): when preview is disabled — always the
- * case in staging/production builds — the provider does not mount at all, so sample
- * state is neither loaded from this device nor synced to the server. usePreview()
- * then returns the inert default context above.
- */
-export function PreviewProvider({ children }: { children: ReactNode }) {
-  if (!config.previewEnabled) return <>{children}</>;
-  return <PreviewProviderInner>{children}</PreviewProviderInner>;
-}
-
-function PreviewProviderInner({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<PreviewState>(initialPreview);
+export function MemberProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<MemberState>(initialMemberState);
   const [loaded, setLoaded] = useState(false);
   const { session } = useAuth();
   const member = session?.userId ?? null;
@@ -93,9 +81,7 @@ function PreviewProviderInner({ children }: { children: ReactNode }) {
       .then(([saved, savedMeta]) => {
         if (savedMeta) meta.current = { ...emptyMeta, ...(JSON.parse(savedMeta) as SyncMeta) };
         if (!saved) return;
-        const parsed = JSON.parse(saved) as Partial<PreviewState>;
-        if (parsed.version === initialPreview().version)
-          setState({ ...initialPreview(), ...parsed });
+        setState(sanitizeMemberState(JSON.parse(saved)));
       })
       .catch(() => undefined)
       .finally(() => setLoaded(true));
@@ -179,14 +165,14 @@ function PreviewProviderInner({ children }: { children: ReactNode }) {
   // update and reset never change, so effects can depend on them safely.
   const actions = useMemo(
     () => ({
-      update: (change: (state: PreviewState) => PreviewState) => setState(change),
-      reset: () => setState(initialPreview()),
+      update: (change: (state: MemberState) => MemberState) => setState(change),
+      reset: () => setState(initialMemberState()),
       forget: async () => {
         if (timer.current) clearTimeout(timer.current);
         timer.current = null;
         quiet.current = true;
         meta.current = emptyMeta;
-        setState(initialPreview());
+        setState(initialMemberState());
         await Promise.all([storage.removeItem(KEY), storage.removeItem(META_KEY)]).catch(
           () => undefined,
         );
@@ -194,10 +180,10 @@ function PreviewProviderInner({ children }: { children: ReactNode }) {
     }),
     [],
   );
-  const value = useMemo<PreviewContext>(() => ({ state, ...actions }), [state, actions]);
+  const value = useMemo<MemberContext>(() => ({ state, ...actions }), [state, actions]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
-export function usePreview(): PreviewContext {
+export function useMember(): MemberContext {
   return useContext(Context);
 }

@@ -3,15 +3,15 @@ import { View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { dutyRoles } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Callout, Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { dutyRoles } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Callout, Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 const scale = ["Fell short", "Okay", "Did well"];
 
 /** The nightly role and duty review (True Stoic), with a coach reply (FitGether). */
 export default function Review() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const existing = state.reviews.find((r) => r.day === today());
   const [roles, setRoles] = useState<Record<string, number>>(existing?.roles ?? {});
   const [note, setNote] = useState(existing?.note ?? "");
@@ -33,7 +33,7 @@ export default function Review() {
   }
 
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Nightly review"
       who="private"
       intro="How well did I fulfil my roles and duties today?"
@@ -69,6 +69,6 @@ export default function Review() {
           <Small>Rate at least two roles. Skip any that didn't apply today.</Small>
         </View>
       )}
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

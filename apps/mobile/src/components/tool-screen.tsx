@@ -2,41 +2,19 @@ import { router, type Href } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Animated, Pressable, Text, View } from "react-native";
 import { Icon, type IconName } from "@/components/icons";
-import { PageHero, SampleNote, Steps } from "@/components/page";
+import { PageHero, Steps } from "@/components/page";
 import { BackButton, Screen, Small, styles, usePressScale } from "@/components/ui";
-import { config } from "@/lib/config";
 import { useLook } from "@/lib/look-context";
 import { colors, font, radius, space } from "@/lib/theme";
 import { dayOffset, today } from "../lib/dates";
-
-/** Marks every preview screen, so sample data is never mistaken for real data. */
-export function PreviewNote({ text = "Preview · sample data" }: { text?: string }) {
-  return (
-    <Text
-      style={{
-        alignSelf: "flex-start",
-        fontFamily: font.bodySemibold,
-        fontSize: 12,
-        color: colors.toDiscuss,
-        backgroundColor: colors.toDiscussBackground,
-        borderRadius: radius.pill,
-        paddingHorizontal: space.md,
-        paddingVertical: 3,
-        overflow: "hidden",
-      }}
-    >
-      {text}
-    </Text>
-  );
-}
 
 /** Kept for screens that place their own back control. */
 export function BackLink() {
   return <BackButton />;
 }
 
-/** A preview screen: back button, the page's picture and name, and who sees it. */
-export function PreviewScreen(props: {
+/** A tool screen: back button, the page's picture and name, and who sees it. */
+export function ToolScreen(props: {
   title: string;
   who?: "private" | "shared" | "circle";
   intro?: string;
@@ -44,21 +22,11 @@ export function PreviewScreen(props: {
   steps?: { current: number; total: number };
   children: ReactNode;
 }) {
-  // Production guard (kill-list audit, issue #3): preview screens render sample data,
-  // so they are unreachable when preview is disabled (always, in store builds) —
-  // including by deep link. Children are not rendered, so no sample data is read.
-  if (!config.previewEnabled)
-    return (
-      <Screen>
-        <PageHero title="Not available yet" intro="This part of SOVA is still being built." />
-      </Screen>
-    );
   return (
     <Screen>
       {props.steps && <Steps current={props.steps.current} total={props.steps.total} />}
       <PageHero title={props.title} intro={props.intro} who={props.who} />
       {props.children}
-      <SampleNote />
     </Screen>
   );
 }

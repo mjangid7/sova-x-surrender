@@ -13,8 +13,8 @@ import { shareText } from "@/lib/share";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
-import { Chip, Chips } from "@/preview/ui";
+import { useMember } from "@/member/store";
+import { Chip, Chips } from "@/components/tool-screen";
 
 const kindLabel: Record<Question["kind"], string> = {
   self: "A question for you",
@@ -32,7 +32,7 @@ export default function Reflect() {
   const question = engineQuestion(id ?? "");
   const { age, stage, gender, situation, kids } = useLifeStage();
   const look = useLook();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { celebrate, toast } = useCelebrate();
   const [text, setText] = useState(question ? (state.reflections[question.id]?.text ?? "") : "");
   const [why, setWhy] = useState(false);

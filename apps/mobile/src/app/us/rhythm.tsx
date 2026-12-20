@@ -6,7 +6,6 @@ import { Kicker, Ring } from "@/components/kit";
 import { Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
 import { dayOffset, daysBetween, today } from "@/lib/dates";
-import { PARTNER } from "@/preview/content";
 import {
   WEEKLY_MINUTES,
   cadenceStatus,
@@ -15,9 +14,9 @@ import {
   formatMinutes,
   humanDays,
   type Cadence,
-} from "@/preview/rules";
-import { cadenceColor, cadenceIcon, useRhythm } from "@/preview/rules-ui";
-import { Callout, Chip, Chips, PreviewScreen } from "@/preview/ui";
+} from "@/lib/rules";
+import { cadenceColor, cadenceIcon, useRhythm } from "@/components/rules-ui";
+import { Callout, Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 const durations = [30, 60, 90, 120];
 
@@ -42,10 +41,10 @@ export default function Rhythm() {
   }
 
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Our 2-2-2-2 rhythm"
       who="shared"
-      intro={`2 hours together each week, a date every 2 weeks, a weekend away every 2 months and a holiday every 2 years, with ${PARTNER}.`}
+      intro={`2 hours together each week, a date every 2 weeks, a weekend away every 2 months and a holiday every 2 years, with your partner.`}
     >
       <Callout title="Honest note" color={colors.toDiscuss}>
         <Small>
@@ -196,6 +195,6 @@ export default function Rhythm() {
         variant="quiet"
         onPress={() => router.push("/grow/rules")}
       />
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

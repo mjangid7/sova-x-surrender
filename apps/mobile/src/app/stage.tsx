@@ -23,7 +23,7 @@ import { useProfile } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
 import { today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * The check-in: where are you right now? Single, looking, dating, engaged, married,
@@ -32,7 +32,7 @@ import { usePreview } from "@/preview/store";
  */
 export default function StageCheck() {
   const current = useLifeStage();
-  const { update } = usePreview();
+  const { update } = useMember();
   const { toast } = useCelebrate();
   const { data: profile } = useProfile();
   const profileAge = profile?.date_of_birth ? ageOn(profile.date_of_birth, new Date()) : null;

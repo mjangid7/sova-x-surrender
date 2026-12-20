@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
-import { values } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { values } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 /** Life direction (Path): values, a North Star, and the identity-direction-decision-action chain. */
 export default function Direction() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const d = state.direction;
   const [edit, setEdit] = useState(false);
   const set = (patch: Partial<typeof d>) =>
     update((s) => ({ ...s, direction: { ...s.direction, ...patch } }));
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Life direction"
       who="private"
       intro="You're not broken, you're unfinished. Work backwards from who you want to become."
@@ -72,6 +72,6 @@ export default function Direction() {
         </>
       )}
       <Small>The coach keeps this in mind and asks about your weekly action on Sunday.</Small>
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

@@ -17,14 +17,13 @@ import { useUsApi, type TopicLine, type TurnResult } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useSpace, useSpaceLive, useTopic } from "@/lib/queries";
 import { colors, space } from "@/lib/theme";
-import { config } from "@/lib/config";
 import {
   CoolingPanel,
   LineAssist,
   TalkRating,
   TopicToolbar,
   needsCooling,
-} from "@/preview/topic-assist";
+} from "@/components/topic-assist";
 
 /**
  * A mediated conversation. Each partner finishes before the other responds; the mediator
@@ -67,7 +66,7 @@ export default function TopicScreen() {
   async function send(override?: string) {
     const message = (override ?? input).trim();
     if (!api || !id || !message || streaming !== null) return;
-    if (config.previewEnabled && override === undefined && needsCooling(message)) {
+    if (override === undefined && needsCooling(message)) {
       setCooling(message);
       return;
     }
@@ -129,7 +128,7 @@ export default function TopicScreen() {
           <Title>{topic.title}</Title>
           <Small>{format(t.stepOf, { step: topic.step, name: stepName })}</Small>
           <SharedBadge label={m.us.bothSee} />
-          {config.previewEnabled && <TopicToolbar />}
+          {<TopicToolbar />}
         </View>
         <FlatList
           ref={list}
@@ -147,9 +146,7 @@ export default function TopicScreen() {
                 text={item.text}
                 live={item.id === "streaming"}
               />
-              {config.previewEnabled && item.id !== "streaming" && (
-                <LineAssist author={item.author} text={item.text} />
-              )}
+              {item.id !== "streaming" && <LineAssist author={item.author} text={item.text} />}
             </View>
           )}
         />
@@ -172,7 +169,7 @@ export default function TopicScreen() {
             </>
           )}
           {topic.status === "closed" && <Body muted>{t.closed}</Body>}
-          {config.previewEnabled && (topic.status === "agreed" || topic.status === "closed") && (
+          {(topic.status === "agreed" || topic.status === "closed") && (
             <TalkRating topicId={topic.id} />
           )}
           {cooling !== null && (

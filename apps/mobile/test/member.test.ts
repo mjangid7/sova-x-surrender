@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { dayOffset, daysBetween } from "../src/lib/dates";
-import { visitsLeft, cyclePhase } from "../src/preview/content";
-import { oneThing, partnerProfile, profileFrom, questions } from "../src/learn/questionnaire";
+import { visitsLeft, cyclePhase } from "../src/member/content";
+import { oneThing, profileFrom, questions } from "../src/learn/questionnaire";
 import { practiceFeedback, stories, storyOfTheDay, tracks } from "../src/learn/stories";
-import { rewrite, tagsFor, temperatureOf } from "../src/preview/cooling";
+import { rewrite, tagsFor, temperatureOf } from "../src/lib/cooling";
+import { initialMemberState, sanitizeMemberState } from "../src/member/state";
 
-describe("preview cooling-off", () => {
+describe("cooling-off", () => {
   it("tags blame, generalising and contempt, and leaves a calm line alone", () => {
     const ids = tagsFor("You always do this, it's ridiculous").map((t) => t.id);
     expect(ids).toEqual(expect.arrayContaining(["general", "blame", "contempt"]));
@@ -26,7 +27,7 @@ describe("preview cooling-off", () => {
   });
 });
 
-describe("preview content helpers", () => {
+describe("member content helpers", () => {
   it("counts days and finds the cycle phase", () => {
     expect(daysBetween("2026-01-01", dayOffset(10, "2026-01-01"))).toBe(10);
     expect(cyclePhase(12).name).toBe("Follicular");
@@ -71,7 +72,7 @@ describe("preview content helpers", () => {
 
   it("suggests one thing from the biggest difference", () => {
     const me = profileFrom({ "rough-week": "tap", thanks: "done" });
-    expect(oneThing(me, partnerProfile, "Meera")).toMatch(/time together/);
+    expect(oneThing(me, { ...me, language: "time" }, "your partner")).toMatch(/time together/);
   });
 });
 
@@ -103,5 +104,39 @@ describe("coach stories", () => {
     expect(good.watch).toEqual([]);
     const bad = practiceFeedback("You always overreact, but I was busy");
     expect(bad.watch).toEqual(expect.arrayContaining(["Always or never", "Dismissing"]));
+  });
+});
+
+describe("member state", () => {
+  it("starts empty, with no sample seeding and sharing default-off", () => {
+    const s = initialMemberState();
+    expect(s.practiceDays).toEqual([]);
+    expect(s.people).toEqual([]);
+    expect(s.storiesRead).toEqual([]);
+    expect(s.goal).toBeNull();
+    expect(s.cycle.share).toEqual({ phase: false, cues: false, symptoms: false });
+  });
+
+  it("migrates a version-1 preview save, dropping sample-derived fields", () => {
+    const s = sanitizeMemberState({
+      version: 1,
+      gender: "woman",
+      checkups: { single: { at: "2026-12-01", answers: { a: 3 } } },
+      vault: [{ id: "v1" }],
+      circles: [{ id: "c1" }],
+      questionAnswer: "sample",
+      partnerAnswered: true,
+      deck: { i1: "yes" },
+    }) as unknown as Record<string, unknown>;
+    expect(s.version).toBe(2);
+    expect(s.gender).toBe("woman");
+    expect(s.checkups).toEqual({ single: { at: "2026-12-01", answers: { a: 3 } } });
+    for (const k of ["vault", "circles", "questionAnswer", "partnerAnswered", "deck"])
+      expect(k in s).toBe(false);
+  });
+
+  it("falls back to empty defaults for junk documents", () => {
+    expect(sanitizeMemberState(null)).toEqual(initialMemberState());
+    expect(sanitizeMemberState("nope").gender).toBeNull();
   });
 });

@@ -10,14 +10,14 @@ import { Button, Screen } from "@/components/ui";
 import { stageInfo } from "@/lib/look";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /** A guide: someone's real question, a one-line answer, then exactly what to do. */
 export default function GuideScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const guide = engineGuide(id ?? "");
   const look = useLook();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const { toast, celebrate } = useCelebrate();
   if (!guide)
     return (

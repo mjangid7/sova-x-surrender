@@ -355,7 +355,7 @@ export function quickTilesFor(
 ): Tile[] {
   const coupled = withPartner.includes(me.situation);
   const hardDay: Tile = coupled
-    ? { icon: "heart", label: "Hard day", href: "/us/hard-day", color: colors.rose }
+    ? { icon: "heart", label: "Hard day", href: "/coach/calm", color: colors.rose }
     : { icon: "wind", label: "Calm down", href: "/coach/calm", color: colors.jade };
   const review: Tile = {
     icon: "moon",
@@ -369,7 +369,7 @@ export function quickTilesFor(
     me.gender === "woman"
       ? { icon: "flower", label: "My cycle", href: "/grow/cycle", color: colors.rose }
       : coupled
-        ? { icon: "flower", label: "Cycle care", href: "/us/cycle", color: colors.rose }
+        ? { icon: "flower", label: "Cycle care", href: "/grow/cycle", color: colors.rose }
         : null;
   const growth: Tile = { icon: "sprout", label: "Grow", href: "/growth", color: colors.jade };
   const checkup: Tile = { icon: "check", label: "Check-up", href: "/checkup", color: colors.gold };

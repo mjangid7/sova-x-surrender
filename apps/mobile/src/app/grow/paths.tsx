@@ -1,15 +1,15 @@
 import { router } from "expo-router";
 import { Choice, Small } from "@/components/ui";
 import { today } from "@/lib/dates";
-import { struggles } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { PreviewScreen } from "@/preview/ui";
+import { struggles } from "@/member/content";
+import { useMember } from "@/member/store";
+import { ToolScreen } from "@/components/tool-screen";
 
 /** Struggle-based start (Virtus): what's weighing on you routes to a 7-day path. */
 export default function Paths() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   return (
-    <PreviewScreen title="What's weighing on you right now?" who="private">
+    <ToolScreen title="What's weighing on you right now?" who="private">
       <Small>
         Pick one. You'll get a seven-day path, five minutes a day. You can switch any time.
       </Small>
@@ -25,6 +25,6 @@ export default function Paths() {
           }}
         />
       ))}
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

@@ -12,7 +12,7 @@ import { registerStories } from "@/learn/stories";
 import { agent } from "@/lib/agent";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 /**
  * Questions written for the member. The coach agent writes them from their profile and
@@ -49,7 +49,7 @@ export function QuestionsForYou({ fallback }: { fallback: { id: string; text: st
 export function StoryForYou({ topic, fallback }: { topic?: Topic | undefined; fallback?: Story }) {
   const look = useLook();
   const member = useAgentMember();
-  const { update } = usePreview();
+  const { update } = useMember();
   const { toast } = useCelebrate();
   const [busy, setBusy] = useState(false);
 

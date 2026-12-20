@@ -1,5 +1,5 @@
 /**
- * The preview's stand-in for the drafting helper (docs/08-super-app-plan.md, "The AI").
+ * The stand-in for the drafting helper (docs/08-super-app-plan.md, "The AI").
  * In the real app the AI reads the writer's draft and suggests a calmer version that only
  * the writer sees. Here simple word patterns show the flow without any AI call.
  */

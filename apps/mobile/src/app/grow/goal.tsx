@@ -4,8 +4,8 @@ import { Text, View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
 import { dayOffset, daysBetween, today } from "@/lib/dates";
-import { usePreview } from "@/preview/store";
-import { Callout, PreviewScreen } from "@/preview/ui";
+import { useMember } from "@/member/store";
+import { Callout, ToolScreen } from "@/components/tool-screen";
 
 const replies = {
   yes: "That's another yes. Notice what made it easier today, maybe the phone in the other room? Keep that.",
@@ -15,7 +15,7 @@ const replies = {
 /** A 21-day yes-or-no goal with a coach reply to every check-in (FitGether). */
 export default function Goal() {
   const { answer } = useLocalSearchParams<{ answer?: string }>();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const [target, setTarget] = useState("");
   const goal = state.goal;
   const todayAnswer = goal?.answers[today()];
@@ -38,7 +38,7 @@ export default function Goal() {
 
   if (!goal) {
     return (
-      <PreviewScreen
+      <ToolScreen
         title="21-day goal"
         who="private"
         intro="One target you can answer yes or no to on day 21."
@@ -56,14 +56,14 @@ export default function Goal() {
             update((s) => ({ ...s, goal: { target: target.trim(), start: today(), answers: {} } }))
           }
         />
-      </PreviewScreen>
+      </ToolScreen>
     );
   }
 
   const day = daysBetween(goal.start, today()) + 1;
   const yes = Object.values(goal.answers).filter(Boolean).length;
   return (
-    <PreviewScreen
+    <ToolScreen
       title="21-day goal"
       who="private"
       intro={`Day ${Math.min(day, 21)} of 21 · ${yes} yes so far`}
@@ -130,6 +130,6 @@ export default function Goal() {
         variant="quiet"
         onPress={() => update((s) => ({ ...s, goal: null }))}
       />
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

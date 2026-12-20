@@ -28,7 +28,7 @@ import { situationInfo } from "@/lib/situation";
 import { describe } from "@/learn/personal";
 import { keys, useMemory, useProfile } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 
 export default function Settings() {
   const { m, locale, setLocale } = useI18n();
@@ -40,7 +40,7 @@ export default function Settings() {
   const { data: profile } = useProfile();
   const { data: memory } = useMemory();
   const life = useLifeStage();
-  const preview = usePreview();
+  const member = useMember();
   const [reminder, setReminder] = useState("");
   const [confirming, setConfirming] = useState<"export" | "delete" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -65,7 +65,7 @@ export default function Settings() {
     await unregisterDevice(unregisterWith);
     queryClient.clear();
     await service.signOut();
-    if (config.supabase) await preview.forget();
+    if (config.supabase) await member.forget();
     router.replace("/welcome");
   }
 
@@ -110,9 +110,9 @@ export default function Settings() {
           onPress={() => router.push("/ai-cache")}
         />
         <Button
-          label={preview.state.aiPaused ? "Resume personal picks" : "Pause personal picks"}
+          label={member.state.aiPaused ? "Resume personal picks" : "Pause personal picks"}
           variant="quiet"
-          onPress={() => preview.update((s) => ({ ...s, aiPaused: !s.aiPaused }))}
+          onPress={() => member.update((s) => ({ ...s, aiPaused: !s.aiPaused }))}
         />
       </Card>
 

@@ -3,13 +3,13 @@ import { Pressable, Text, View } from "react-native";
 import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors, space } from "@/lib/theme";
 import { dayOffset, today } from "@/lib/dates";
-import { defaultRituals, milestones } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Heatmap, PreviewScreen, Tag, forgivingStreak } from "@/preview/ui";
+import { defaultRituals, milestones } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Heatmap, ToolScreen, Tag, forgivingStreak } from "@/components/tool-screen";
 
 /** Morning and evening rituals with a forgiving streak (Renew, Virtus, Daily Quotes). */
 export default function Rituals() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const done = state.ritualsDone[today()] ?? [];
   const streak = forgivingStreak(state.practiceDays);
   const last30 = Array.from({ length: 30 }, (_, i) => dayOffset(-i));
@@ -31,7 +31,7 @@ export default function Rituals() {
   }
 
   return (
-    <PreviewScreen
+    <ToolScreen
       title="Rituals and progress"
       who="private"
       intro="Small, daily and forgiving. Skipping or swapping one item never breaks your streak."
@@ -90,6 +90,6 @@ export default function Rituals() {
         onPress={() => router.push("/grow/insights")}
       />
       <Button label="Milestones" variant="quiet" onPress={() => router.push("/grow/milestones")} />
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

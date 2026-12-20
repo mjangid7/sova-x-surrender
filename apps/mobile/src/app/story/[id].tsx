@@ -10,7 +10,7 @@ import { GuidePlan } from "@/components/guide-plan";
 import { nextStory, storyById, trackOf, type Story } from "@/learn/stories";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { usePreview } from "@/preview/store";
+import { useMember } from "@/member/store";
 import { at } from "@/lib/at";
 
 /** A story told in a few swipeable frames, then what was really going on underneath. */
@@ -18,7 +18,7 @@ export default function StoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const story = storyById(id ?? "");
   const [step, setStep] = useState(0);
-  const { update } = usePreview();
+  const { update } = useMember();
   if (!story) return <Missing />;
   const lessonStep = story.frames.length;
   const finish = () =>

@@ -581,31 +581,6 @@ export function humanDays(days: number): string {
   return `${(days / 365).toFixed(1).replace(/\.0$/, "")} years`;
 }
 
-/** Sample history so the tracker isn't empty in the preview. */
-export function sampleRhythm(now = today()): CadenceLog[] {
-  const start = weekStart(now);
-  const hours: CadenceLog[] = [
-    { id: "h1", kind: "hours", day: start, minutes: 45, note: "Evening walk" },
-    { id: "h2", kind: "hours", day: dayOffset(-5, start), minutes: 90, note: "Cooked together" },
-    {
-      id: "h3",
-      kind: "hours",
-      day: dayOffset(-3, start),
-      minutes: 40,
-      note: "Chai on the terrace",
-    },
-  ];
-  if (now !== start)
-    hours.push({ id: "h4", kind: "hours", day: now, minutes: 30, note: "Phone-free dinner" });
-  return [
-    ...hours,
-    { id: "d1", kind: "date", day: dayOffset(-12, now), note: "Tried the new Lebanese place" },
-    { id: "d0", kind: "date", day: dayOffset(-29, now), note: "Pottery class" },
-    { id: "g1", kind: "getaway", day: dayOffset(-52, now), note: "Two nights in Lonavala" },
-    { id: "v1", kind: "holiday", day: dayOffset(-430, now), note: "Kerala, ten days" },
-  ];
-}
-
 // ---------- Contextual tips ----------
 
 export interface TipSignals {

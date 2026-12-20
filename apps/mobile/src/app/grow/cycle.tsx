@@ -2,22 +2,22 @@ import { Switch, Text, View } from "react-native";
 import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
 import { dayOffset, daysBetween, today } from "@/lib/dates";
-import { PARTNER, cyclePhase, cyclePhases, symptoms } from "@/preview/content";
-import { usePreview } from "@/preview/store";
-import { Callout, Chip, Chips, PreviewScreen } from "@/preview/ui";
+import { cyclePhase, cyclePhases, symptoms } from "@/member/content";
+import { useMember } from "@/member/store";
+import { Callout, Chip, Chips, ToolScreen } from "@/components/tool-screen";
 
 /**
  * Cycle care (Tides), for the member who tracks. Dates and symptoms stay private; the member
  * chooses whether a partner sees the phase name and care cues, and nothing else.
  */
 export default function Cycle() {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const c = state.cycle;
   const setCycle = (patch: Partial<typeof c>) =>
     update((s) => ({ ...s, cycle: { ...s.cycle, ...patch } }));
   if (!c.on) {
     return (
-      <PreviewScreen
+      <ToolScreen
         title="Cycle care"
         who="private"
         intro="Optional. Turn it on only if it helps you."
@@ -27,7 +27,7 @@ export default function Cycle() {
           only the phase and a suggestion for how to support you, never your dates or symptoms.
         </Body>
         <Button label="Turn on cycle care" onPress={() => setCycle({ on: true })} />
-      </PreviewScreen>
+      </ToolScreen>
     );
   }
   const day = (daysBetween(c.start, today()) % c.length) + 1;
@@ -35,7 +35,7 @@ export default function Cycle() {
   const logged = c.symptoms[today()] ?? [];
   const month = Array.from({ length: 28 }, (_, i) => dayOffset(i - day + 1));
   return (
-    <PreviewScreen title="Cycle care" who="private">
+    <ToolScreen title="Cycle care" who="private">
       <Card>
         <Small>Day {day} · estimated</Small>
         <Heading>{phase.name} phase</Heading>
@@ -91,7 +91,7 @@ export default function Cycle() {
         </Chips>
       </Card>
       <Card>
-        <Heading>What {PARTNER} sees</Heading>
+        <Heading>What Your partner sees</Heading>
         {(
           [
             ["phase", "Phase name"],
@@ -120,7 +120,7 @@ export default function Cycle() {
         <Small>Your dates are never shared. You can stop sharing at any time.</Small>
       </Card>
       {c.share.cues && (
-        <Callout title={`${PARTNER} sees today`}>
+        <Callout title={`$Your partner sees today`}>
           <Body>{phase.cue}</Body>
         </Callout>
       )}
@@ -129,6 +129,6 @@ export default function Cycle() {
         variant="quiet"
         onPress={() => setCycle({ on: false, symptoms: {} })}
       />
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 import { Body, Card, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import { Bar, PreviewScreen } from "@/preview/ui";
+import { Bar, ToolScreen } from "@/components/tool-screen";
 
 const rows = [
   { habit: "Evening walk, no phone", with: 6.8, without: 5.4, days: 41 },
@@ -13,7 +13,7 @@ const rows = [
 /** Before and after (Renew): which rituals line up with better days, from your own check-ins. */
 export default function Insights() {
   return (
-    <PreviewScreen
+    <ToolScreen
       title="What's working"
       who="private"
       intro="Your check-in mood (out of 10) on days you did each ritual, against days you didn't. Sample: last 90 days."
@@ -54,6 +54,6 @@ export default function Insights() {
         These are patterns, not proof. The evening walk shows the clearest lift, so it might be the
         one to protect on busy weeks.
       </Body>
-    </PreviewScreen>
+    </ToolScreen>
   );
 }

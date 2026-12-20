@@ -3,10 +3,9 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors, font, radius, space } from "@/lib/theme";
-import { PARTNER } from "./content";
-import { rewrite, tagsFor, temperatureOf, temperatureText } from "./cooling";
-import { usePreview } from "./store";
-import { Chip, Chips, PreviewNote, Tag } from "./ui";
+import { rewrite, tagsFor, temperatureOf, temperatureText } from "@/lib/cooling";
+import { useMember } from "@/member/store";
+import { Chip, Chips, Tag } from "@/components/tool-screen";
 
 /** Whether a draft should pause for the cooling-off step before it is sent. */
 export function needsCooling(text: string): boolean {
@@ -23,8 +22,7 @@ export function CoolingPanel(props: { draft: string; onSend(text: string): void;
   const tags = tagsFor(props.draft);
   return (
     <Card>
-      <Heading>Before this goes to {PARTNER}</Heading>
-      <PreviewNote text="Preview" />
+      <Heading>Before this goes to your partner</Heading>
       <Small>Only you see this. Your draft hasn't been sent.</Small>
       <Text style={{ fontFamily: font.bodySemibold, color: temp.color }}>
         {temp.label} · {temp.detail}
@@ -119,12 +117,12 @@ export function LineAssist({
     <View style={{ alignSelf: "flex-start", maxWidth: "85%" }}>
       {open ? (
         <Small>
-          {PARTNER} may be feeling unseen more than angry. Underneath this is probably a need to
+          Your partner may be feeling unseen more than angry. Underneath this is probably a need to
           matter and to be asked.
         </Small>
       ) : (
         <Pressable accessibilityRole="button" onPress={() => setOpen("feel")}>
-          <Small>What might {PARTNER} be feeling? ›</Small>
+          <Small>What might your partner be feeling? ›</Small>
         </Pressable>
       )}
     </View>
@@ -133,12 +131,7 @@ export function LineAssist({
 
 /** Topic tools: the issue map, shared memory, a private step-out, and a voice session. */
 export function TopicToolbar() {
-  const items = [
-    { label: "Issue map", href: "/us/issue-map" as const },
-    { label: "What we've learned", href: "/us/memory" as const },
-    { label: "Step out to the coach", href: "/coach" as const },
-    { label: "Switch to voice", href: "/us/voice" as const },
-  ];
+  const items = [{ label: "Step out to the coach", href: "/coach" as const }];
   return (
     <ScrollView
       horizontal
@@ -154,7 +147,7 @@ export function TopicToolbar() {
 
 /** After a topic: each partner rates it privately. Never a score of the relationship. */
 export function TalkRating({ topicId }: { topicId: string }) {
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const rating = state.ratings[topicId];
   return (
     <View style={{ gap: space.xs }}>
@@ -173,41 +166,5 @@ export function TalkRating({ topicId }: { topicId: string }) {
         <Body muted>Thanks. Only you see your ratings, as a trend over time.</Body>
       )}
     </View>
-  );
-}
-
-/** Attachments on an agreement: a budget, rota or schedule (BetweenUs' vault, kept safer). */
-export function AgreementAttachments({ agreementId }: { agreementId: string }) {
-  const { state, update } = usePreview();
-  const files = state.attachments[agreementId] ?? [];
-  return (
-    <Card>
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <Heading>Attachments</Heading>
-        <PreviewNote text="Preview" />
-      </View>
-      {files.length === 0 && (
-        <Small>Add a budget, a rota or a schedule that goes with this agreement.</Small>
-      )}
-      {files.map((f) => (
-        <Body key={f}>· {f}</Body>
-      ))}
-      <Button
-        label="Attach a file"
-        variant="quiet"
-        onPress={() =>
-          update((s) => ({
-            ...s,
-            attachments: {
-              ...s.attachments,
-              [agreementId]: [
-                ...files,
-                files.length ? `Schedule ${files.length + 1}.png` : "Weekly rota.png",
-              ],
-            },
-          }))
-        }
-      />
-    </Card>
   );
 }

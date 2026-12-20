@@ -32,7 +32,7 @@ const three = (good: string, mid: string, low: string): [CheckOption, CheckOptio
 const calm: Href = "/coach/calm";
 const talk: Href = "/coach?mode=talk";
 const growth: Href = "/growth";
-const counsellors: Href = "/coach/counsellors";
+const counsellors: Href = "/coach";
 const expectations: Href = "/expectations";
 
 /** The two questions everyone answers, whatever their situation. */

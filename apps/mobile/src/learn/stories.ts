@@ -1939,7 +1939,7 @@ export interface PracticeFeedback {
 }
 
 /**
- * The preview's stand-in for the AI's practice feedback: simple word patterns that spot
+ * The stand-in for the AI's practice feedback: simple word patterns that spot
  * turning toward, owning it and asking, and flag defending and blaming.
  */
 export function practiceFeedback(text: string): PracticeFeedback {

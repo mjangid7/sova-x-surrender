@@ -3,21 +3,21 @@ import { Text, View } from "react-native";
 import { Kicker, Serif } from "@/components/kit";
 import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import { evidenceInfo, ruleById, ruleCategories } from "@/preview/rules";
-import { EvidenceBadge, RhythmCard, evidenceColor } from "@/preview/rules-ui";
-import { usePreview } from "@/preview/store";
-import { Callout, PreviewScreen } from "@/preview/ui";
+import { evidenceInfo, ruleById, ruleCategories } from "@/lib/rules";
+import { EvidenceBadge, RhythmCard, evidenceColor } from "@/components/rules-ui";
+import { useMember } from "@/member/store";
+import { Callout, ToolScreen } from "@/components/tool-screen";
 
 /** One rule: what it is, what the evidence says, how to do it and one thing to try. */
 export default function RuleDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { state, update } = usePreview();
+  const { state, update } = useMember();
   const rule = ruleById(id ?? "");
   if (!rule)
     return (
-      <PreviewScreen title="Not found">
+      <ToolScreen title="Not found">
         <Button label="Back to the playbook" onPress={() => router.replace("/grow/rules")} />
-      </PreviewScreen>
+      </ToolScreen>
     );
   const trying = state.rulesTried.includes(rule.id);
   const c = evidenceColor(rule.evidence);
@@ -33,7 +33,7 @@ export default function RuleDetail() {
   }
 
   return (
-    <PreviewScreen title={rule.title} who="private" intro={rule.line}>
+    <ToolScreen title={rule.title} who="private" intro={rule.line}>
       <View style={{ flexDirection: "row", gap: space.sm, alignItems: "center" }}>
         <EvidenceBadge evidence={rule.evidence} long />
         <Small>{category}</Small>
@@ -72,6 +72,6 @@ export default function RuleDetail() {
       />
 
       <Small>Source: {rule.source}</Small>
-    </PreviewScreen>
+    </ToolScreen>
   );
 }
