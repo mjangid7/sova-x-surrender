@@ -63,6 +63,10 @@ export function loadConfig(env: Env) {
       "postgresql://postgres:postgres@127.0.0.1:54322/postgres",
     ),
     serviceRoleKey: required("SUPABASE_SERVICE_ROLE_KEY", ""),
+    /** Anon key the auth function presents to Supabase Auth for OTP send/verify. */
+    anonKey: required("SUPABASE_ANON_KEY", "local-anon-key"),
+    /** Pepper for OTP phone/device hashes, so the attempt table cannot be reversed. */
+    otpHashPepper: required("OTP_HASH_PEPPER", "local-only-pepper"),
     /** "id:base64url-32-bytes", comma-separated, newest first. */
     messageKeys: required("MESSAGE_KEYS", "local:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),
     anthropicKey: env("ANTHROPIC_API_KEY") || undefined,

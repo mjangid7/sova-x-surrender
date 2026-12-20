@@ -49,6 +49,7 @@ pnpm db:start && pnpm db:test
 | `account` | service role | Account deletion in one step. Never reads content |
 | `match` | `match_service` | Release 3, off until `MATCH_ENABLED=true`: profile, ID verification, weekly suggestions, guided first conversations, family sharing, report and block. Lint-blocked like `us`; the role cannot read private or shared data |
 | `verification` | service role | The ID provider's webhook, authorised by `VERIFICATION_WEBHOOK_SECRET`. Records verified or failed, never the document |
+| `auth` | service role | Hardened phone OTP send/verify: per-number/device caps, cooldown, lockout (ops.otp_*), then Supabase Auth issues the session |
 | `billing` | service role | RevenueCat's webhook, authorised by `BILLING_WEBHOOK_SECRET`. Writes subscriptions through two narrow functions |
 
 Set the RevenueCat webhook URL to `https://<project-ref>.supabase.co/functions/v1/billing` with the Authorization header value `BILLING_WEBHOOK_SECRET`, and configure the app so that RevenueCat's app user id is the member's id. The couple plan follows its purchaser: it covers whichever active space the purchaser is in.

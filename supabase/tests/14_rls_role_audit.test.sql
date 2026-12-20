@@ -25,7 +25,7 @@ select is(
       and not exists (select 1 from pg_policy p where p.polrelid = c.oid)),
   'content.items,content.revisions,core.quiz_results,core.site_events,core.waitlist,'
     || 'core.waitlist_invites,ops.ai_cache,ops.audit_log,ops.idempotency_keys,'
-    || 'ops.job_state,ops.rate_hits,ops.safety_events,ops.usage_daily',
+    || 'ops.job_state,ops.otp_attempts,ops.rate_hits,ops.safety_events,ops.usage_daily',
   'only the intentional deny-all tables have no policy');
 select ok(not has_table_privilege('service_role', 'private.coach_messages', 'truncate'),
   'service_role cannot truncate private tables');
