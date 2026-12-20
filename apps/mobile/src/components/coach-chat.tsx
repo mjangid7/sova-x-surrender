@@ -16,6 +16,7 @@ import { Body, Button, ErrorText, Small, styles } from "@/components/ui";
 import { useApi, type ChatLine } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { keys, useThreads } from "@/lib/queries";
+import { recoverExchange } from "@/lib/coach-recover";
 import { colors, font, radius, space } from "@/lib/theme";
 
 /**
@@ -68,19 +69,31 @@ export function CoachChat({
     setInput("");
     setNotice(null);
     const mine: ChatLine = { id: `local-${Date.now()}`, role: "member", text: message };
+    const linesBefore = lines.length;
+    const sentAt = Date.now();
     setLines((l) => [...l, mine]);
     setStreaming("");
     let text = "";
-    const result = await api.sendCoachMessage(message, threadId ?? null, (delta) => {
-      text += delta;
+    const result = await api.sendCoachMessage(message, threadId ?? null, (delta, replace) => {
+      text = replace ? delta : text + delta;
       setStreaming(text);
     });
     setStreaming(null);
-    if (result.ok) {
+    // A dropped connection can follow a save: if the exchange was saved, show it rather
+    // than put the message back, which would save it twice when resent.
+    const recovered =
+      !result.ok && result.error === "try_again"
+        ? await recoverExchange(api, { threadId: threadId ?? null, message, linesBefore, sentAt })
+        : null;
+    if (recovered) {
+      setLines(recovered.messages);
+      setThreadId(recovered.threadId);
+      void queryClient.invalidateQueries({ queryKey: keys.threads });
+    } else if (result.ok) {
       setLines((l) => [...l, { id: `local-${Date.now()}-c`, role: "coach", text }]);
       setThreadId(result.threadId);
       setStopped(result.stopped);
-      setRemaining(result.remaining);
+      if (result.remaining !== null) setRemaining(result.remaining);
       void queryClient.invalidateQueries({ queryKey: keys.threads });
     } else {
       setLines((l) => l.filter((line) => line !== mine));

@@ -180,7 +180,7 @@ describe.skipIf(!url)("server functions on the database", () => {
     );
     const { handler } = me({}, model);
     const evs = await events(await call(handler, a, "POST", "/coach", { message: "She hit me" }));
-    const text = evs.find((e) => e.event === "delta")?.data.text as string;
+    const text = evs.find((e) => e.event === "replace")?.data.text as string;
     expect(text).not.toContain("181");
     expect(text).toContain("112");
     expect(text).toContain("14416");
@@ -196,7 +196,7 @@ describe.skipIf(!url)("server functions on the database", () => {
     const evs = await events(
       await call(handler, a, "POST", "/coach", { message: `He hit me ${PLANTED}` }),
     );
-    expect(evs.find((e) => e.event === "delta")?.data.text).toContain("181");
+    expect(evs.find((e) => e.event === "replace")?.data.text).toContain("181");
     expect(evs.find((e) => e.event === "done")?.data).toMatchObject({
       kind: "partner_violence",
       stopped: true,

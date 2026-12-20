@@ -62,7 +62,8 @@ export interface ThreadData {
 }
 
 export type CoachResult =
-  | { ok: true; threadId: string; stopped: boolean; remaining: number }
+  /** remaining is null when the connection dropped after the reply was saved. */
+  | { ok: true; threadId: string; stopped: boolean; remaining: number | null }
   /** The daily limit, or a restricted account: a fixed message and no model call. */
   | { ok: false; error: "daily_limit" | "paused" | "under_18"; text: string }
   | { ok: false; error: "try_again" | "thread_stopped" };
@@ -115,7 +116,8 @@ export interface MeApi {
   sendCoachMessage(
     message: string,
     threadId: string | null,
-    onDelta: (text: string) => void,
+    /** replace: the text replaces what streamed so far (a fixed reply after a refusal). */
+    onDelta: (text: string, replace?: boolean) => void,
   ): Promise<CoachResult>;
   getMemory(): Promise<MemoryItem[]>;
   forgetMemory(id: string): Promise<void>;

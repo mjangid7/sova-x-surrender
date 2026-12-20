@@ -123,7 +123,9 @@ export async function postCoachMessage(
       stream.close();
       return;
     }
-    if (outcome.kind === "fixed") stream.send("delta", { text: outcome.text });
+    // A fixed reply replaces anything already streamed (a refusal can come part-way), so
+    // the screen shows exactly what is saved.
+    if (outcome.kind === "fixed") stream.send("replace", { text: outcome.text });
 
     const saved = await asMember(sql, memberId, async (tx) => {
       const [thread] = prepared.thread
