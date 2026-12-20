@@ -1,3 +1,14 @@
+import {
+  buildKnowledge,
+  Harness,
+  MemoryCache,
+  OverBudget,
+  type LessonInput,
+  type NeedInput,
+} from "@surrender/ai";
+import { growthLessons } from "@surrender/shared/content";
+import { needInfo, needs as needIds } from "@surrender/shared/insight";
+import type { Topic } from "@surrender/shared/engine";
 import { z } from "zod";
 import { asMember } from "../db";
 import { errors, json } from "../http";
@@ -5,28 +16,46 @@ import type { MeDeps } from "./deps";
 import { situations, type Situation } from "./state";
 
 /**
- * The gateway to the coach agent (packages/ai/src/harness, docs/implementation/08). The
- * agent is a stateless service holding the model key; the app never calls it directly in
- * production. This route:
+ * The coach agent, in-process behind the AI gateway (kill-list PR E: the standalone
+ * agent server and direct client calls are deleted). The harness runs here with the
+ * gateway as its model (route "agent": Gemini first, Claude fallback, provider chosen
+ * by eval per Q3); the app only ever calls this backend route. This route:
  *
  *   1. verifies the member (done by the `me` handler),
  *   2. builds the member's profile from the database, so the app can't spoof it,
  *   3. counts the call against a daily limit,
  *   4. serves questions and stories from the shared Postgres cache when it can,
- *   5. calls the agent with a shared secret and a hashed member key for its budget,
+ *   5. runs the harness with a hashed member key for its token budget,
  *   6. answers `{ fallback: true }` on any failure, and the app uses its on-device rules.
  */
 export interface AgentConfig {
-  /** Base URL of the agent service, e.g. https://agent.internal:8787. Unset: always fallback. */
-  url: string | undefined;
-  /** Sent as a bearer token; the agent refuses calls without it. */
-  secret: string | undefined;
   /** Agent calls a member may make per day, all three tasks together. */
   dailyCalls: number;
   /** How long a cached question set or story is served before it is written again. */
   cacheDays: number;
-  fetch?: typeof fetch;
-  timeoutMs?: number;
+  /** Test seam: a harness stand-in. Production builds one from the gateway model. */
+  harness?: Pick<Harness, "reply" | "questions" | "story">;
+}
+
+let sharedHarness: Harness | null = null;
+function harnessFor(deps: MeDeps): Pick<Harness, "reply" | "questions" | "story"> {
+  if (deps.agent?.harness) return deps.agent.harness;
+  sharedHarness ??= new Harness({
+    knowledge: buildKnowledge({
+      lessons: growthLessons as LessonInput[],
+      needs: needIds.map((id): NeedInput => ({
+        id,
+        plain: needInfo[id].plain,
+        topics: needInfo[id].topics,
+        lessons: needInfo[id].lessons,
+        words: needInfo[id].words,
+      })),
+    }),
+    model: deps.model,
+    modelName: "agent",
+    cache: new MemoryCache(),
+  });
+  return sharedHarness;
 }
 
 const engineStage: Record<Situation, "exploring" | "dating" | "settling" | "committed"> = {
@@ -170,43 +199,30 @@ export async function agentTask(
       select ops.ai_cache_get(${key}, ${maxAge}::interval) as payload`;
     if (hit?.payload) return json({ ...(hit.payload as object), source: "cache" });
   }
-  if (!config?.url) return fallback("not_configured");
-
-  const doFetch = config.fetch ?? fetch;
-  const controller = new AbortController();
-  const timer = setTimeout(
-    () => controller.abort(),
-    config.timeoutMs ?? (task === "story" ? 40_000 : 15_000),
-  );
   const started = Date.now();
   try {
-    const response = await doFetch(`${config.url.replace(/\/$/, "")}/coach/${task}`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        ...(config.secret ? { authorization: `Bearer ${config.secret}` } : {}),
-      },
-      body: JSON.stringify({
-        member,
-        memberKey: await sha256(`agent:${memberId}`),
-        ...(task === "reply" ? { message: input.message, history: input.history } : {}),
-        ...(task === "story" && input.topic ? { topic: input.topic } : {}),
-      }),
-      signal: controller.signal,
-    });
-    const result = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    const memberKey = await sha256(`agent:${memberId}`);
+    const harness = harnessFor(deps);
+    const result =
+      task === "reply"
+        ? await harness.reply({
+            member,
+            message: input.message ?? "",
+            history: input.history,
+            memberKey,
+          })
+        : task === "questions"
+          ? await harness.questions({ member, memberKey })
+          : await harness.story({ member, memberKey, topic: input.topic as Topic | undefined });
     deps.log("agent_call", {
       member: memberId,
       task,
-      status: response.status,
-      source: typeof result?.source === "string" ? result.source : "none",
+      source: result.source,
       ms: Date.now() - started,
     });
-    if (!response.ok || !result)
-      return fallback(response.status === 429 ? "over_budget" : "agent_failed");
     // Only answers the model wrote are worth sharing; rules and library answers are free.
     if (key && result.source === "model") {
-      const { source: _source, ...payload } = result;
+      const { source: _source, ...payload } = result as unknown as Record<string, unknown>;
       await deps.sql`select ops.ai_cache_put(${key}, ${task}, ${deps.sql.json(payload as never)}, ${"agent"})`;
     }
     return json(result);
@@ -216,14 +232,11 @@ export async function agentTask(
       {
         member: memberId,
         task,
-        status: 0,
         error: error instanceof Error ? error.name : "unknown",
         ms: Date.now() - started,
       },
       error,
     );
-    return fallback("agent_failed");
-  } finally {
-    clearTimeout(timer);
+    return fallback(error instanceof OverBudget ? "over_budget" : "agent_failed");
   }
 }

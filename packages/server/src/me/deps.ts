@@ -16,7 +16,7 @@ export interface MeDeps {
   dailyLimit: number;
   /** The higher limit when the member's couple has the couple plan. Defaults to dailyLimit. */
   planDailyLimit?: number;
-  /** The coach agent gateway. Without it, agent routes answer `{ fallback: true }`. */
+  /** Coach agent limits. The harness runs in-process behind the AI gateway (PR E). */
   agent?: AgentConfig;
   now?: () => Date;
 }

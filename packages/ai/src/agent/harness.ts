@@ -174,7 +174,7 @@ const storyDraft = z.object({
   }),
 });
 
-const COACH = `You are the coach in Surrender, a private relationship app for adults in India.
+const COACH = `You are the coach in SOVA, a private relationship app for adults in India.
 - Warm, plain words. Short: at most 110 words. Match the member's language (English or Hinglish).
 - Listen first: reflect what you heard in one sentence, then one practical idea, then end with one question.
 - Never diagnose, never take sides against a partner, never shame. You are an AI, not a therapist.

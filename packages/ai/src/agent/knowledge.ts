@@ -29,7 +29,7 @@ export interface Doc {
   terms?: string[] | undefined;
 }
 
-/** Lessons and needs live in the app today; the server passes them in. */
+/** Lessons and needs live in @surrender/shared; the backend passes them in. */
 export interface LessonInput {
   id: string;
   for: Audience;

@@ -174,45 +174,41 @@ describe.skipIf(!url)("state and agent gateway on the database", () => {
     expect(res.status).toBe(413);
   });
 
-  it("calls the agent with the profile from the database, then serves the next member like them from the cache", async () => {
+  it("runs the agent harness with the profile from the database, then serves the next member like them from the cache", async () => {
     const a = await newMember();
     await admin`update core.profiles set gender = 'man', situation = 'divorced', has_kids = true where id = ${a}`;
-    const sent: { url: string; auth: string | null; body: Record<string, unknown> }[] = [];
-    const fakeFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-      sent.push({
-        url: String(input),
-        auth: new Headers(init?.headers).get("authorization"),
-        body: JSON.parse(String(init?.body)) as Record<string, unknown>,
-      });
-      return new Response(JSON.stringify({ questions: ["Q1", "Q2", "Q3"], source: "model" }), {
-        headers: { "content-type": "application/json" },
-      });
-    }) as typeof fetch;
-    const h = handler({
-      agent: {
-        url: "http://agent.test",
-        secret: "s3cret",
-        dailyCalls: 5,
-        cacheDays: 30,
-        fetch: fakeFetch,
+    const sent: { member: unknown; memberKey?: string | undefined }[] = [];
+    const harness = {
+      reply: async () => ({
+        reply: "hi",
+        picks: [],
+        followUp: null,
+        concern: "none" as const,
+        source: "rules" as const,
+      }),
+      questions: async (input: { member: unknown; memberKey?: string | undefined }) => {
+        sent.push(input);
+        return { questions: ["Q1", "Q2", "Q3"], source: "model" as const };
       },
-    });
+      story: async () => {
+        throw new Error("unused");
+      },
+    };
+    const h = handler({ agent: { dailyCalls: 5, cacheDays: 30, harness } });
 
     const needs = ["trust"];
     await admin`delete from ops.ai_cache where key like 'questions:man:%'`;
     const first = await (await call(h, a, "POST", "/agent/questions", { needs })).json();
     expect(first).toEqual({ questions: ["Q1", "Q2", "Q3"], source: "model" });
     expect(sent).toHaveLength(1);
-    expect(sent[0]?.url).toBe("http://agent.test/coach/questions");
-    expect(sent[0]?.auth).toBe("Bearer s3cret");
-    expect(sent[0]?.body.member).toMatchObject({
+    expect(sent[0]?.member).toMatchObject({
       gender: "man",
       situation: "divorced",
       kids: true,
       stage: "exploring",
       needs,
     });
-    expect(JSON.stringify(sent[0]?.body)).not.toContain(a);
+    expect(JSON.stringify(sent[0])).not.toContain(a);
 
     const b = await newMember();
     await admin`update core.profiles set gender = 'man', situation = 'divorced', has_kids = true where id = ${b}`;
@@ -221,37 +217,32 @@ describe.skipIf(!url)("state and agent gateway on the database", () => {
     expect(sent).toHaveLength(1);
   });
 
-  it("falls back when the agent is not set up, fails, or the member is over the daily limit", async () => {
+  it("falls back when the harness fails or the member is over the daily limit", async () => {
     const a = await newMember();
-    const none = handler();
-    expect(await (await call(none, a, "POST", "/agent/reply", { message: "hi" })).json()).toEqual({
-      fallback: true,
-      reason: "not_configured",
-    });
-
     const broken = handler({
       agent: {
-        url: "http://agent.test",
-        secret: "s",
         dailyCalls: 1,
         cacheDays: 30,
-        fetch: (async () => new Response("{}", { status: 502 })) as typeof fetch,
+        harness: {
+          reply: async () => {
+            throw new Error("model down");
+          },
+          questions: async () => {
+            throw new Error("model down");
+          },
+          story: async () => {
+            throw new Error("model down");
+          },
+        },
       },
     });
     expect(
       await (await call(broken, a, "POST", "/agent/reply", { message: "hi" })).json(),
-    ).toMatchObject({
-      fallback: true,
-      reason: "daily_limit",
-    });
-    const b = await newMember();
+    ).toMatchObject({ fallback: true, reason: "agent_failed" });
     expect(
-      await (await call(broken, b, "POST", "/agent/reply", { message: "hi" })).json(),
-    ).toMatchObject({
-      fallback: true,
-      reason: "agent_failed",
-    });
-    expect((await call(broken, b, "POST", "/agent/reply", {})).status).toBe(400);
+      await (await call(broken, a, "POST", "/agent/reply", { message: "hi" })).json(),
+    ).toMatchObject({ fallback: true, reason: "daily_limit" });
+    expect((await call(broken, a, "POST", "/agent/reply", {})).status).toBe(400);
   });
 
   it("includes the state in the export", async () => {
