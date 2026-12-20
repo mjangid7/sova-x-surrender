@@ -7,7 +7,7 @@ import { BackButton, Screen, Small, styles, usePressScale } from "@/components/u
 import { config } from "@/lib/config";
 import { useLook } from "@/lib/look-context";
 import { colors, font, radius, space } from "@/lib/theme";
-import { dayOffset, today } from "./content";
+import { dayOffset, today } from "../lib/dates";
 
 /** Marks every preview screen, so sample data is never mistaken for real data. */
 export function PreviewNote({ text = "Preview · sample data" }: { text?: string }) {

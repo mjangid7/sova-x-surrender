@@ -15,7 +15,7 @@ import { useLifeStage } from "@/lib/stage";
 import type { Gender } from "./growth";
 import { lean } from "./personal";
 import { useInsight } from "./use-insight";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 
 export interface Feed {

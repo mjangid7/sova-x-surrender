@@ -1,7 +1,8 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
-import { desiredFeelings, emotions, today } from "@/preview/content";
+import { today } from "@/lib/dates";
+import { desiredFeelings, emotions } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { Chip, Chips, PreviewScreen, Tag } from "@/preview/ui";
 

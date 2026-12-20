@@ -17,7 +17,7 @@ import { Button } from "@/components/ui";
 import { practiceFeedback, storyById, trackOf, type PracticeFeedback } from "@/learn/stories";
 import { colors, font, space } from "@/lib/theme";
 import { appendSpoken, useVoice } from "@/lib/voice";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 
 /**

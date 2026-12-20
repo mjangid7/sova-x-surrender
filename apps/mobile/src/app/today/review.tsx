@@ -2,7 +2,8 @@ import { useState } from "react";
 import { View } from "react-native";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { space } from "@/lib/theme";
-import { dutyRoles, today } from "@/preview/content";
+import { today } from "@/lib/dates";
+import { dutyRoles } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { Callout, Chip, Chips, PreviewScreen } from "@/preview/ui";
 

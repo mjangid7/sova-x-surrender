@@ -8,7 +8,7 @@ import { needStarters } from "@/learn/insight";
 import { useInsight } from "@/learn/use-insight";
 import { useLifeStage } from "@/lib/stage";
 import { colors, font, space } from "@/lib/theme";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 import { checkupDue, results, toWork } from "@/learn/checkups";
 import { situationHelp, situationTool } from "@/lib/situation";

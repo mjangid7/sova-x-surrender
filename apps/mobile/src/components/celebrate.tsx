@@ -13,7 +13,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { Button } from "@/components/ui";
 import { useLook } from "@/lib/look-context";
 import { colors, font, space } from "@/lib/theme";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 
 /**

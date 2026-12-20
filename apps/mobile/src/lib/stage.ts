@@ -13,7 +13,7 @@ import {
 import { config } from "@/lib/config";
 import { useProfile } from "@/lib/queries";
 import { looks, type Look } from "@/lib/look";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { usePreview } from "@/preview/store";
 import type { Gender } from "@/learn/growth";
 import type { Me } from "@/learn/personal";

@@ -4,16 +4,9 @@ import { ActivityIndicator, View } from "react-native";
 import { Serif, VoiceAnswer } from "@/components/kit";
 import { Body, Button, Card, Field, Heading, Small } from "@/components/ui";
 import { colors, space } from "@/lib/theme";
-import {
-  PARTNER,
-  daysBetween,
-  partnerAnswers,
-  pastAnswers,
-  questions,
-  today,
-} from "@/preview/content";
+import { daysBetween, today } from "@/lib/dates";
+import { PARTNER, partnerAnswers, pastAnswers, questions } from "@/preview/content";
 import { usePreview } from "@/preview/store";
-import { ShareWithPartner } from "@/preview/chat-ui";
 import { Callout, PreviewScreen } from "@/preview/ui";
 
 /** The double-blind daily question (Closer, Knowly): answers unlock only when both reply. */
@@ -70,12 +63,6 @@ export default function Question() {
             <Callout title={PARTNER} color={colors.accent}>
               <Body>{partnerAnswers[index]}</Body>
             </Callout>
-            <ShareWithPartner
-              label="Talk about it in chat"
-              share="question"
-              id={String(index)}
-              quote={`My answer: ${mine}`}
-            />
           </>
         ) : (
           <View style={{ flexDirection: "row", gap: space.sm, alignItems: "center" }}>

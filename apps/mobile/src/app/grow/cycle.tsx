@@ -1,15 +1,8 @@
 import { Switch, Text, View } from "react-native";
 import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors, font, space } from "@/lib/theme";
-import {
-  PARTNER,
-  cyclePhase,
-  cyclePhases,
-  dayOffset,
-  daysBetween,
-  symptoms,
-  today,
-} from "@/preview/content";
+import { dayOffset, daysBetween, today } from "@/lib/dates";
+import { PARTNER, cyclePhase, cyclePhases, symptoms } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { Callout, Chip, Chips, PreviewScreen } from "@/preview/ui";
 

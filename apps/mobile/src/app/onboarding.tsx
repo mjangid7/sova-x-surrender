@@ -11,7 +11,7 @@ import { GenderChoices, toGender, type GenderAnswer } from "@/components/gender-
 import { usePreview } from "@/preview/store";
 import { situationStage, type Situation } from "@surrender/shared/engine";
 import { KidsToggle, SituationPicker } from "@/components/situation-picker";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 
 /** The profile keeps the six statuses the server knows; the device keeps the exact situation. */
 const statusOf: Record<Situation, RelationshipStatus> = {

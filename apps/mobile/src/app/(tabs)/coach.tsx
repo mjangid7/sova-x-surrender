@@ -12,7 +12,7 @@ import {
   Starters,
 } from "@/components/growth-card";
 import { coachTip, lessonsFor, orderTools } from "@/learn/personal";
-import { today } from "@/preview/content";
+import { today } from "@/lib/dates";
 import { Icon, type IconName } from "@/components/icons";
 import { Kicker, Orb, Ring, RowCard, Scene, Segmented, Serif } from "@/components/kit";
 import { PrivateBadge, Title } from "@/components/ui";

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Body, Button, Field, Heading, Small } from "@/components/ui";
 import { colors, font, radius } from "@/lib/theme";
-import { desiredFeelings, emotions, today } from "@/preview/content";
+import { today } from "@/lib/dates";
+import { desiredFeelings, emotions } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { Callout, Chip, Chips, PreviewScreen } from "@/preview/ui";
 

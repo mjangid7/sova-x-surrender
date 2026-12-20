@@ -2,7 +2,8 @@ import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors, space } from "@/lib/theme";
-import { dayOffset, defaultRituals, milestones, today } from "@/preview/content";
+import { dayOffset, today } from "@/lib/dates";
+import { defaultRituals, milestones } from "@/preview/content";
 import { usePreview } from "@/preview/store";
 import { Heatmap, PreviewScreen, Tag, forgivingStreak } from "@/preview/ui";
 

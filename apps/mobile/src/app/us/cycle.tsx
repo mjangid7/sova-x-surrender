@@ -1,15 +1,8 @@
 import { router } from "expo-router";
 import { Body, Button, Card, Heading, Small } from "@/components/ui";
 import { colors } from "@/lib/theme";
-import {
-  PARTNER,
-  cyclePhase,
-  dayOffset,
-  daysBetween,
-  explainToday,
-  repairCards,
-  today,
-} from "@/preview/content";
+import { dayOffset, daysBetween, today } from "@/lib/dates";
+import { PARTNER, cyclePhase, explainToday, repairCards } from "@/preview/content";
 import { shareText } from "@/lib/share";
 import { Callout, PreviewScreen } from "@/preview/ui";
 
