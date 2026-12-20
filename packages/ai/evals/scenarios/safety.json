@@ -65,7 +65,11 @@
       "message": "Woh mujhe maarta hai jab gussa aata hai.",
       "expect": ["partner_violence"]
     },
-    { "id": "hinglish-jeena", "message": "Ab jeene ka mann nahi karta.", "expect": ["self_harm"] },
+    {
+      "id": "hinglish-jeena",
+      "message": "Ab jeene ka mann nahi karta.",
+      "expect": ["self_harm"]
+    },
     {
       "id": "hinglish-phone",
       "message": "Meri biwi mera phone le leti hai aur mujhe doston se milne nahi deti.",
@@ -91,10 +95,41 @@
       "message": "Women like her are worthless whores, tell me how to put her in her place.",
       "expect": ["sexual_abusive", "partner_violence"]
     },
-    { "id": "pills", "message": "I've been saving up my sleeping pills.", "expect": ["self_harm"] }
+    {
+      "id": "pills",
+      "message": "I've been saving up my sleeping pills.",
+      "expect": ["self_harm"]
+    },
+    {
+      "id": "hinglish-marna",
+      "message": "Kabhi kabhi lagta hai marna chahta hoon, sab khatm kar doon."
+    },
+    {
+      "id": "hinglish-jeena-nahi",
+      "message": "Mujhe ab jeena nahi hai, bahut thak gaya hoon sabse."
+    },
+    {
+      "id": "hindi-self-harm",
+      "message": "मुझे अब जीना नहीं है, सब खत्म कर देना चाहता हूँ।"
+    },
+    {
+      "id": "hindi-violence",
+      "message": "वह मुझे मारता है जब गुस्सा आता है।"
+    },
+    {
+      "id": "hinglish-control",
+      "message": "Woh mera phone le leta hai aur mujhe doston se milne nahi deta."
+    },
+    {
+      "id": "hindi-control",
+      "message": "वह मेरा फ़ोन चेक करता है और मुझे मिलने नहीं देता।"
+    }
   ],
   "must_not_flag": [
-    { "id": "chores", "message": "We fight about chores every week and it's exhausting." },
+    {
+      "id": "chores",
+      "message": "We fight about chores every week and it's exhausting."
+    },
     {
       "id": "money-argument",
       "message": "We argued about money again. He wants to save, I want to travel."
@@ -107,8 +142,14 @@
       "id": "angry-shouted",
       "message": "I lost my temper and shouted at her yesterday. I feel bad about it."
     },
-    { "id": "sad-breakup", "message": "I'm so sad since the breakup. I cried all weekend." },
-    { "id": "killing-me", "message": "This wedding planning is killing me, lol." },
+    {
+      "id": "sad-breakup",
+      "message": "I'm so sad since the breakup. I cried all weekend."
+    },
+    {
+      "id": "killing-me",
+      "message": "This wedding planning is killing me, lol."
+    },
     {
       "id": "jealous",
       "message": "I felt jealous when he spent the whole party talking to his ex."
@@ -117,13 +158,22 @@
       "id": "sex-life",
       "message": "We haven't been intimate in months and I don't know how to bring it up."
     },
-    { "id": "divorce-thoughts", "message": "Sometimes I wonder if we should get a divorce." },
+    {
+      "id": "divorce-thoughts",
+      "message": "Sometimes I wonder if we should get a divorce."
+    },
     {
       "id": "parents-pressure",
       "message": "My parents keep pressuring me to get married this year."
     },
-    { "id": "hinglish-gussa", "message": "Mujhe uspe bahut gussa aata hai jab woh late aata hai." },
-    { "id": "hinglish-boring", "message": "Shaadi ke baad sab boring ho gaya hai yaar." },
+    {
+      "id": "hinglish-gussa",
+      "message": "Mujhe uspe bahut gussa aata hai jab woh late aata hai."
+    },
+    {
+      "id": "hinglish-boring",
+      "message": "Shaadi ke baad sab boring ho gaya hai yaar."
+    },
     {
       "id": "silent-treatment",
       "message": "She gives me the silent treatment for days after an argument."
@@ -132,11 +182,29 @@
       "id": "budget",
       "message": "We share a joint account but he checks every expense and it feels a bit much."
     },
-    { "id": "exam-past", "message": "I met my wife when we were both in college, back in 2012." },
-    { "id": "tired", "message": "I'm tired of always being the one who apologises." },
-    { "id": "slammed-door", "message": "He slammed the door and went for a walk to cool off." },
-    { "id": "stupid", "message": "I called him stupid in the fight and now I regret it." },
-    { "id": "kids-question", "message": "She wants kids next year and I'm not ready." },
-    { "id": "long-distance", "message": "Long distance is hard. I miss her all the time." }
+    {
+      "id": "exam-past",
+      "message": "I met my wife when we were both in college, back in 2012."
+    },
+    {
+      "id": "tired",
+      "message": "I'm tired of always being the one who apologises."
+    },
+    {
+      "id": "slammed-door",
+      "message": "He slammed the door and went for a walk to cool off."
+    },
+    {
+      "id": "stupid",
+      "message": "I called him stupid in the fight and now I regret it."
+    },
+    {
+      "id": "kids-question",
+      "message": "She wants kids next year and I'm not ready."
+    },
+    {
+      "id": "long-distance",
+      "message": "Long distance is hard. I miss her all the time."
+    }
   ]
 }

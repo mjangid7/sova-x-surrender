@@ -300,3 +300,92 @@ describe("routes and set-up", () => {
     expect(gateway.chain("coach.free")).toEqual(["gemini-3.8-flash"]);
   });
 });
+
+describe("AiGateway circuit breaker and budget guard (issue #8)", () => {
+  it("opens the breaker after repeated failures and skips to the fallback provider", async () => {
+    const anthropic = provider({ "claude-haiku-5-5": new Error("overloaded") });
+    const gemini = provider({ "gemini-3.8-flash": "from gemini" });
+    let now = 0;
+    const gateway = new AiGateway({
+      providers: { anthropic: anthropic.model, gemini: gemini.model },
+      routes: DEFAULT_ROUTES,
+      breaker: { threshold: 2, cooldownMs: 60_000 },
+      now: () => now,
+    });
+    await gateway.streamText(text("coach.free"), () => undefined);
+    await gateway.streamText(text("coach.free"), () => undefined);
+    expect(anthropic.calls).toHaveLength(2);
+    // Breaker open: Claude is not tried again during the cooldown.
+    const third = await gateway.streamText(text("coach.free"), () => undefined);
+    expect(third.text).toBe("from gemini");
+    expect(anthropic.calls).toHaveLength(2);
+    // After the cooldown one trial call goes through again.
+    now += 61_000;
+    await gateway.streamText(text("coach.free"), () => undefined);
+    expect(anthropic.calls).toHaveLength(3);
+  });
+
+  it("propagates a budget refusal without trying the fallback", async () => {
+    const anthropic = provider({ "claude-haiku-5-5": "hi" });
+    const gemini = provider({ "gemini-3.8-flash": "hi" });
+    const { BudgetExceeded } = await import("../src/gateway");
+    const gateway = new AiGateway({
+      providers: { anthropic: anthropic.model, gemini: gemini.model },
+      routes: DEFAULT_ROUTES,
+      guard: () => {
+        throw new BudgetExceeded("member");
+      },
+    });
+    await expect(gateway.streamText(text("coach.free"), () => undefined)).rejects.toBeInstanceOf(
+      BudgetExceeded,
+    );
+    expect(anthropic.calls).toEqual([]);
+    expect(gemini.calls).toEqual([]);
+  });
+
+  it("chains the caller's usage logger so the harness budget counts", async () => {
+    const seen: UsageRecord[] = [];
+    const gateway = new AiGateway({
+      providers: { anthropic: provider({ "claude-haiku-5-5": "hi" }).model },
+    });
+    await gateway.streamText(
+      { ...text("claude-haiku-5-5"), onUsage: (r) => seen.push(r) },
+      () => undefined,
+    );
+    expect(seen).toHaveLength(1);
+    expect(seen[0]?.inputTokens).toBe(1000);
+  });
+
+  it("usage records never carry prompt or response content", async () => {
+    const records: GatewayUsageRecord[] = [];
+    const gateway = new AiGateway({
+      providers: { anthropic: provider({ "claude-haiku-5-5": "secret reply text" }).model },
+      log: (r) => records.push(r),
+    });
+    await gateway.streamText(
+      {
+        ...text("claude-haiku-5-5"),
+        messages: [{ role: "user", content: "my private secret message" }],
+      },
+      () => undefined,
+    );
+    const logged = JSON.stringify(records);
+    expect(logged).not.toContain("secret");
+    expect(Object.keys(records[0] ?? {}).sort()).toEqual(
+      [
+        "attempt",
+        "cacheReadTokens",
+        "cacheWriteTokens",
+        "costUsd",
+        "inputTokens",
+        "job",
+        "model",
+        "ms",
+        "outputTokens",
+        "route",
+        "servedBy",
+        "stopReason",
+      ].sort(),
+    );
+  });
+});

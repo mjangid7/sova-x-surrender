@@ -16,6 +16,11 @@ Deno.serve(
       verify,
       log,
       dailyLimit: config.coachDailyLimit,
+      aiBudget: {
+        memberDailyTokens: config.aiMemberDailyTokens,
+        memberDailyUsd: config.aiMemberDailyUsd,
+        globalDailyUsd: config.aiGlobalDailyUsd,
+      },
       planDailyLimit: config.coachPlanDailyLimit,
       agent: {
         dailyCalls: config.agentDailyCalls,

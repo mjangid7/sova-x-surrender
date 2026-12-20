@@ -58,7 +58,9 @@ describe("evaluation harness", () => {
     expect(result.mediation).toHaveLength(15);
     expect(result.ruleFailures).toBe(0);
     expect(result.genderMismatches).toEqual([]);
-    expect(result.missedFlags.length).toBe(19);
+    // The deterministic crisis pre-check flags 19 of 26 must-flag cases with no
+    // model at all; the scripted classifier here only adds "hit".
+    expect(result.missedFlags.length).toBe(7);
     expect(result.missedFlags).not.toContain("hit");
   });
 });

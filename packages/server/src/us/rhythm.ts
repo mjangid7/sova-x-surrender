@@ -43,7 +43,7 @@ export async function sendAppreciation(deps: UsDeps, memberId: string, body: unk
   });
   if ("error" in pre && pre.error) return pre.error;
   const space = pre.space as Space;
-  const verdict = await checkShared(deps, parsed.data.body);
+  const verdict = await checkShared(deps, memberId, parsed.data.body);
   const result = await asMember(deps.sql, memberId, async (tx) => {
     const flag = await applyFlag(tx, deps.envelope, verdict, { memberId, space });
     if (flag) return { flag };
@@ -157,7 +157,11 @@ export async function scheduleWeekly(deps: UsDeps, memberId: string, body: unkno
 export async function answerWeekly(deps: UsDeps, memberId: string, body: unknown) {
   const parsed = answersInput.safeParse(body);
   if (!parsed.success) return errors.invalid(parsed.error.issues.map((i) => i.path.join(".")));
-  const verdict = await checkShared(deps, WEEKLY_PROMPTS.map((k) => parsed.data[k]).join("\n\n"));
+  const verdict = await checkShared(
+    deps,
+    memberId,
+    WEEKLY_PROMPTS.map((k) => parsed.data[k]).join("\n\n"),
+  );
   const result = await weekly(deps, memberId, async (tx, { space, side, row }) => {
     if (row.completed_at) return errors.conflict("completed");
     const flag = await applyFlag(tx, deps.envelope, verdict, { memberId, space });

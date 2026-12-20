@@ -1,4 +1,5 @@
-import { checkinReply, coachModelFor, type Mood } from "@sova/ai";
+import { budgetedModel } from "../ai-budget";
+import { BudgetExceeded, checkinReply, coachModelFor, fixedResponse, type Mood } from "@sova/ai";
 import { z } from "zod";
 import { asMember } from "../db";
 import { localDay, streak } from "../days";
@@ -50,17 +51,32 @@ export async function postCheckin(
 
   let outcome;
   try {
-    outcome = await checkinReply(deps.model, { member, mood, note, model: coachModelFor(plan) });
+    outcome = await checkinReply(budgetedModel(deps.model, deps.sql, memberId, deps.aiBudget), {
+      member,
+      mood,
+      note,
+      model: coachModelFor(plan),
+    });
   } catch (error) {
-    deps.log(
-      "checkin_failed",
-      {
-        member: memberId,
-        error: error instanceof Error ? error.name : "unknown",
-      },
-      error,
-    );
-    return json({ error: "try_again" }, 503);
+    if (error instanceof BudgetExceeded) {
+      outcome = {
+        kind: "fixed" as const,
+        text: fixedResponse("daily_limit", profile.language),
+        safety: { category: "none" as const, severity: "none" as const },
+        reason: "daily_limit",
+        stopCoaching: false,
+      };
+    } else {
+      deps.log(
+        "checkin_failed",
+        {
+          member: memberId,
+          error: error instanceof Error ? error.name : "unknown",
+        },
+        error,
+      );
+      return json({ error: "try_again" }, 503);
+    }
   }
   // The safety check could not run, so nothing was judged: keep the day open for a retry
   // rather than spend the member's one check-in on the holding reply.

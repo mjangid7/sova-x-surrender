@@ -3,6 +3,7 @@ import type { VerifyToken } from "../auth";
 import type { Envelope } from "../crypto";
 import type { Sql } from "../db";
 import type { SendPush } from "../push";
+import type { AiBudgetConfig } from "../ai-budget";
 import type { Logger } from "../log";
 
 export interface UsDeps {
@@ -15,5 +16,7 @@ export interface UsDeps {
   log: Logger;
   /** The website, for invitation links: `${siteUrl}/u/<token>`. */
   siteUrl: string;
+  /** AI gateway caps; defaults apply when unset. */
+  aiBudget?: AiBudgetConfig;
   now?: () => Date;
 }

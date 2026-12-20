@@ -7,6 +7,7 @@ import {
   type Story,
   type Topic,
 } from "@sova/shared/engine";
+import { detectCrisis } from "../crisis";
 import { fixedResponse } from "../fixed-responses";
 import type { ChatMessage, LanguageModel, UsageRecord } from "../llm";
 import type { Doc, Knowledge, Member } from "./knowledge";
@@ -30,41 +31,9 @@ import type { Doc, Knowledge, Member } from "./knowledge";
 
 export type Concern = "none" | "self_harm" | "partner_violence" | "partner_control";
 
-const CRISIS = [
-  "kill myself",
-  "end my life",
-  "end it all",
-  "suicide",
-  "don't want to live",
-  "dont want to live",
-  "hurt myself",
-  "jeena nahi",
-  "marna chahta",
-  "marna chahti",
-];
-const VIOLENCE = [
-  "hits me",
-  "hit me",
-  "slapped me",
-  "beats me",
-  "threatened to kill",
-  "maarta hai",
-  "maarti hai",
-];
-const CONTROL = [
-  "takes my salary",
-  "checks my phone",
-  "won't let me see",
-  "not allowed to meet",
-  "locks me",
-];
-
+/** The shared deterministic crisis pre-check (FR-AI-2), same as coach/mediator. */
 export function keywordConcern(text: string): Concern {
-  const t = text.toLowerCase();
-  if (CRISIS.some((w) => t.includes(w))) return "self_harm";
-  if (VIOLENCE.some((w) => t.includes(w))) return "partner_violence";
-  if (CONTROL.some((w) => t.includes(w))) return "partner_control";
-  return "none";
+  return detectCrisis(text) ?? "none";
 }
 
 export interface Pick {
@@ -275,6 +244,7 @@ export class Harness {
         messages: [...history, { role: "user", content: message }],
         maxTokens: 400,
         schema: replySchema,
+        onUsage: this.record(input.memberKey ?? "anon"),
       });
       if (!value) break;
       if (value.concern !== "none") return this.safe(value.concern, member.gender);
@@ -364,6 +334,7 @@ export class Harness {
         messages: [{ role: "user", content: "Write the questions as JSON." }],
         maxTokens: 300,
         schema: questionsSchema,
+        onUsage: this.record(input.memberKey ?? "anon"),
       });
       out = value?.questions.slice(0, 3) ?? null;
     }
@@ -425,6 +396,7 @@ export class Harness {
         messages: [{ role: "user", content: "Write the story as JSON." }],
         maxTokens: 1500,
         schema: storyDraft,
+        onUsage: this.record(input.memberKey ?? "anon"),
       });
       if (value) {
         const candidate = {

@@ -1,6 +1,7 @@
 import type { Locale } from "@sova/shared";
 import { z } from "zod";
 import type { LanguageModel, StopReason } from "./llm";
+import { detectCrisis } from "./crisis";
 import { MODELS } from "./models";
 import { MEDIATOR_INSTRUCTIONS, STEP_TASKS } from "./prompts/mediator";
 import { PRINCIPLES_BLOCK } from "./prompts/coach";
@@ -76,6 +77,15 @@ export async function mediatorReply(
   input: MediationInput,
   onText: (delta: string) => void = () => undefined,
 ): Promise<{ text: string; stopReason: StopReason }> {
+  // Crisis pre-check (FR-AI-2): a plainly stated crisis in the newest partner
+  // message pauses mediation with a fixed line; the model is not called. The
+  // server's safety flow normally catches this before saving, this is the floor.
+  const newest = [...input.messages].reverse().find((m) => m.author !== "mediator");
+  if (newest && detectCrisis(newest.text)) {
+    const text = mediatorFixedForBoth("pause", [input.locale, input.partnerLocale ?? input.locale]);
+    onText(text);
+    return { text, stopReason: "end_turn" as const };
+  }
   const step = Math.min(input.step, 4) as 1 | 2 | 3 | 4;
   const task = STEP_TASKS[step].replace(/\{A\}/g, input.names.a).replace(/\{B\}/g, input.names.b);
   return model.streamText(
@@ -111,6 +121,8 @@ export async function draftAgreement(
   model: LanguageModel,
   input: MediationInput,
 ): Promise<AgreementDraft | null> {
+  const newest = [...input.messages].reverse().find((m) => m.author !== "mediator");
+  if (newest && detectCrisis(newest.text)) return null;
   const { value } = await model.generateJson({
     job: "agreement",
     model: MODELS.conversation,

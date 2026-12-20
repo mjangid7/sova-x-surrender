@@ -10,6 +10,8 @@ import { growthLessons } from "@sova/shared/content";
 import { needInfo, needs as needIds } from "@sova/shared/insight";
 import type { Topic } from "@sova/shared/engine";
 import { z } from "zod";
+import { BudgetExceeded } from "@sova/ai";
+import { budgetedModel } from "../ai-budget";
 import { asMember } from "../db";
 import { errors, json } from "../http";
 import type { MeDeps } from "./deps";
@@ -37,25 +39,30 @@ export interface AgentConfig {
   harness?: Pick<Harness, "reply" | "questions" | "story">;
 }
 
-let sharedHarness: Harness | null = null;
-function harnessFor(deps: MeDeps): Pick<Harness, "reply" | "questions" | "story"> {
+let sharedKnowledge: ReturnType<typeof buildKnowledge> | null = null;
+function harnessFor(
+  deps: MeDeps,
+  memberId: string,
+): Pick<Harness, "reply" | "questions" | "story"> {
   if (deps.agent?.harness) return deps.agent.harness;
-  sharedHarness ??= new Harness({
-    knowledge: buildKnowledge({
-      lessons: growthLessons as LessonInput[],
-      needs: needIds.map((id): NeedInput => ({
-        id,
-        plain: needInfo[id].plain,
-        topics: needInfo[id].topics,
-        lessons: needInfo[id].lessons,
-        words: needInfo[id].words,
-      })),
-    }),
-    model: deps.model,
+  sharedKnowledge ??= buildKnowledge({
+    lessons: growthLessons as LessonInput[],
+    needs: needIds.map((id): NeedInput => ({
+      id,
+      plain: needInfo[id].plain,
+      topics: needInfo[id].topics,
+      lessons: needInfo[id].lessons,
+      words: needInfo[id].words,
+    })),
+  });
+  // Per-member harness so the gateway budget wrapper scopes caps and usage
+  // recording to this member; the knowledge graph is shared.
+  return new Harness({
+    knowledge: sharedKnowledge,
+    model: budgetedModel(deps.model, deps.sql, memberId, deps.aiBudget),
     modelName: "agent",
     cache: new MemoryCache(),
   });
-  return sharedHarness;
 }
 
 const engineStage: Record<Situation, "exploring" | "dating" | "settling" | "committed"> = {
@@ -202,7 +209,7 @@ export async function agentTask(
   const started = Date.now();
   try {
     const memberKey = await sha256(`agent:${memberId}`);
-    const harness = harnessFor(deps);
+    const harness = harnessFor(deps, memberId);
     const result =
       task === "reply"
         ? await harness.reply({
@@ -237,6 +244,10 @@ export async function agentTask(
       },
       error,
     );
-    return fallback(error instanceof OverBudget ? "over_budget" : "agent_failed");
+    return fallback(
+      error instanceof OverBudget || error instanceof BudgetExceeded
+        ? "over_budget"
+        : "agent_failed",
+    );
   }
 }

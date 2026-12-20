@@ -52,6 +52,20 @@ export interface GatewayOptions {
   guard?: (call: { route: string; model: string; job: UsageRecord["job"] }) => void | Promise<void>;
   /** Told when a model fails and the next one is tried. Never carries content. */
   onFallback?: (event: { route: string; from: string; to: string; reason: string }) => void;
+  /**
+   * Circuit breaker per model: after `threshold` consecutive failures the model is
+   * skipped (the chain falls through to the fallback provider) for `cooldownMs`,
+   * then one trial call is allowed through. Defaults: 5 failures, 60 s.
+   */
+  breaker?: { threshold?: number; cooldownMs?: number };
+  now?: () => number;
+}
+
+/** Thrown by a budget guard when a cap is reached. Never retried on a fallback. */
+export class BudgetExceeded extends Error {
+  constructor(readonly scope: "member" | "global") {
+    super(scope === "member" ? "member AI budget reached" : "service AI budget reached");
+  }
 }
 
 /** Thrown when every model in a route failed. Carries each failure's reason. */
@@ -85,6 +99,7 @@ const reasonOf = (e: unknown) => (e instanceof Error ? e.message : String(e)).sl
 export class AiGateway implements LanguageModel {
   private readonly routes: Routes;
   private readonly timeoutMs: number;
+  private readonly failures = new Map<string, { count: number; openUntil: number }>();
 
   constructor(private readonly options: GatewayOptions) {
     this.routes = options.routes ?? {};
@@ -148,14 +163,44 @@ export class AiGateway implements LanguageModel {
     if (to) this.options.onFallback?.({ route, from, to, reason });
   }
 
+  private now() {
+    return this.options.now?.() ?? Date.now();
+  }
+
+  /** True while this model's breaker is open; the chain skips it for the fallback. */
+  private circuitOpen(id: string): boolean {
+    const f = this.failures.get(id);
+    return !!f && f.openUntil > this.now();
+  }
+
+  private recordFailure(id: string) {
+    const threshold = this.options.breaker?.threshold ?? 5;
+    const cooldownMs = this.options.breaker?.cooldownMs ?? 60_000;
+    const count = (this.failures.get(id)?.count ?? 0) + 1;
+    this.failures.set(id, {
+      count,
+      openUntil: count >= threshold ? this.now() + cooldownMs : 0,
+    });
+  }
+
+  private recordSuccess(id: string) {
+    this.failures.delete(id);
+  }
+
   async streamText(request: TextRequest, onText: (delta: string) => void) {
     const route = request.model;
     const chain = this.chain(route);
     const reasons: { model: string; reason: string }[] = [];
     for (const [i, id] of chain.entries()) {
       let shown = false;
+      // Budget refusal is not a provider failure: it propagates, never falls back.
+      await this.options.guard?.({ route, model: id, job: request.job });
+      if (this.circuitOpen(id) && i < chain.length - 1) {
+        reasons.push({ model: id, reason: "circuit_open" });
+        this.fellBack(route, id, chain[i + 1], "circuit_open");
+        continue;
+      }
       try {
-        await this.options.guard?.({ route, model: id, job: request.job });
         const result = await withTimeout(
           this.withLog(id, route, i + 1).streamText({ ...request, model: id }, (delta) => {
             shown = true;
@@ -165,6 +210,7 @@ export class AiGateway implements LanguageModel {
           id,
         );
         // A refusal before any text moves on; after text, the member already has an answer.
+        this.recordSuccess(id);
         if (result.stopReason === "refusal" && !shown && i < chain.length - 1) {
           reasons.push({ model: id, reason: "refusal" });
           this.fellBack(route, id, chain[i + 1], "refusal");
@@ -172,6 +218,7 @@ export class AiGateway implements LanguageModel {
         }
         return result;
       } catch (e) {
+        this.recordFailure(id);
         if (shown) throw e;
         reasons.push({ model: id, reason: reasonOf(e) });
         this.fellBack(route, id, chain[i + 1], reasonOf(e));
@@ -186,19 +233,26 @@ export class AiGateway implements LanguageModel {
     const reasons: { model: string; reason: string }[] = [];
     let last: { value: T | null; stopReason: StopReason } | null = null;
     for (const [i, id] of chain.entries()) {
+      await this.options.guard?.({ route, model: id, job: request.job });
+      if (this.circuitOpen(id) && i < chain.length - 1) {
+        reasons.push({ model: id, reason: "circuit_open" });
+        this.fellBack(route, id, chain[i + 1], "circuit_open");
+        continue;
+      }
       try {
-        await this.options.guard?.({ route, model: id, job: request.job });
         const result = await withTimeout(
           this.withLog(id, route, i + 1).generateJson({ ...request, model: id }),
           this.timeoutMs,
           id,
         );
+        this.recordSuccess(id);
         if (result.value !== null) return result;
         // No usable value (refused, or did not match the schema): try the next model.
         last = result;
         reasons.push({ model: id, reason: result.stopReason });
         this.fellBack(route, id, chain[i + 1], result.stopReason);
       } catch (e) {
+        this.recordFailure(id);
         reasons.push({ model: id, reason: reasonOf(e) });
         this.fellBack(route, id, chain[i + 1], reasonOf(e));
       }
@@ -211,10 +265,18 @@ export class AiGateway implements LanguageModel {
   /** The provider's model, with each call's usage sent to the gateway's logger as well. */
   private withLog(id: string, route: string, attempt: number): LanguageModel {
     const model = this.provider(id);
-    const onUsage = this.logger(route, attempt);
+    const log = this.logger(route, attempt);
+    // Chain, never replace, the caller's usage logger: the agent harness counts
+    // its per-member token budget from it.
+    const chain =
+      (req: TextRequest | JsonRequest<unknown>): UsageLogger =>
+      (r) => {
+        log(r);
+        req.onUsage?.(r);
+      };
     return {
-      streamText: (req, onText) => model.streamText({ ...req, onUsage }, onText),
-      generateJson: (req) => model.generateJson({ ...req, onUsage }),
+      streamText: (req, onText) => model.streamText({ ...req, onUsage: chain(req) }, onText),
+      generateJson: (req) => model.generateJson({ ...req, onUsage: chain(req) }),
     };
   }
 }

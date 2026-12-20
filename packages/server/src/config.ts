@@ -108,6 +108,12 @@ export function loadConfig(env: Env) {
     sentryDsn: env("SENTRY_DSN") || undefined,
     /** Coach agent calls a member may make per day (in-process harness, PR E). */
     agentDailyCalls: Number(env("AGENT_DAILY_CALLS") || 40),
+    /** AI gateway caps (issue #8): per-member daily tokens/USD, service daily USD. 0 = off. */
+    aiMemberDailyTokens: Number(env("AI_MEMBER_DAILY_TOKENS") || 200_000),
+    aiMemberDailyUsd: Number(env("AI_MEMBER_DAILY_USD") || 1),
+    aiGlobalDailyUsd: Number(env("AI_GLOBAL_DAILY_USD") || 50),
+    /** Per-call gateway timeout. */
+    aiTimeoutMs: Number(env("AI_TIMEOUT_MS") || 60_000),
     agentCacheDays: Number(env("AGENT_CACHE_DAYS") || 30),
   };
 }
@@ -133,6 +139,7 @@ export function createModel(
         routes: config.aiRoutes,
       },
       {
+        timeoutMs: config.aiTimeoutMs,
         log: (record) => log("ai_call", { ...record }),
         onFallback: (event) => log("ai_fallback", { ...event }),
       },

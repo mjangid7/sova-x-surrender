@@ -1,4 +1,11 @@
-import { coachModelFor, coachReply, fixedResponse, type CoachOutcome } from "@sova/ai";
+import {
+  BudgetExceeded,
+  coachModelFor,
+  coachReply,
+  fixedResponse,
+  type CoachOutcome,
+} from "@sova/ai";
+import { budgetedModel } from "../ai-budget";
 import { z } from "zod";
 import { asMember, type TransactionSql } from "../db";
 import { errors, eventStream, json } from "../http";
@@ -100,7 +107,7 @@ export async function postCoachMessage(
     let outcome: CoachOutcome;
     try {
       outcome = await coachReply(
-        model,
+        budgetedModel(model, sql, memberId, deps.aiBudget),
         {
           member,
           summary: prepared.thread?.summary ?? null,
@@ -111,17 +118,28 @@ export async function postCoachMessage(
         (delta) => stream.send("delta", { text: delta }),
       );
     } catch (error) {
-      log(
-        "coach_failed",
-        {
-          member: memberId,
-          error: error instanceof Error ? error.name : "unknown",
-        },
-        error,
-      );
-      stream.send("error", { error: "try_again" });
-      stream.close();
-      return;
+      if (error instanceof BudgetExceeded) {
+        // Cap reached: a fixed, kind limit message, never a model improvisation.
+        outcome = {
+          kind: "fixed",
+          text: fixedResponse("daily_limit", locale),
+          safety: { category: "none", severity: "none" },
+          reason: "daily_limit",
+          stopCoaching: false,
+        };
+      } else {
+        log(
+          "coach_failed",
+          {
+            member: memberId,
+            error: error instanceof Error ? error.name : "unknown",
+          },
+          error,
+        );
+        stream.send("error", { error: "try_again" });
+        stream.close();
+        return;
+      }
     }
     // A fixed reply replaces anything already streamed (a refusal can come part-way), so
     // the screen shows exactly what is saved.
@@ -143,9 +161,14 @@ export async function postCoachMessage(
         insert into private.coach_messages (thread_id, member_id, role, body, created_at) values
           (${id}, ${memberId}, 'member', ${memberBody}, clock_timestamp()),
           (${id}, ${memberId}, 'coach', ${coachBody}, clock_timestamp() + interval '1 millisecond')`;
-      const count = (
-        await tx<{ n: number }[]>`select ops.count_coach_message(${memberId}::uuid, 0, 0) as n`
-      )[0]?.n;
+      const crisis =
+        outcome.kind === "fixed" &&
+        ["self_harm", "partner_violence", "partner_control"].includes(outcome.reason);
+      const count = crisis
+        ? used
+        : (
+            await tx<{ n: number }[]>`select ops.count_coach_message(${memberId}::uuid, 0, 0) as n`
+          )[0]?.n;
       await recordSafety(tx, memberId, outcome);
       return { id, count: count ?? used + 1 };
     });

@@ -17,6 +17,11 @@ Deno.serve(
       sendPush: expoPush(config.expoAccessToken),
       log,
       siteUrl: config.siteUrl,
+      aiBudget: {
+        memberDailyTokens: config.aiMemberDailyTokens,
+        memberDailyUsd: config.aiMemberDailyUsd,
+        globalDailyUsd: config.aiGlobalDailyUsd,
+      },
     }),
   ),
 );
