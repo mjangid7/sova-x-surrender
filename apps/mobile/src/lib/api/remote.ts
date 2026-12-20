@@ -159,7 +159,7 @@ export class RemoteApi implements MeApi {
   async sendCoachMessage(
     message: string,
     threadId: string | null,
-    onDelta: (text: string) => void,
+    onDelta: (text: string, replace?: boolean) => void,
   ): Promise<CoachResult> {
     let response;
     try {
@@ -199,15 +199,18 @@ export class RemoteApi implements MeApi {
       for (const event of parse(decoder.decode(value, { stream: true }))) {
         const data = event.data as Record<string, unknown>;
         if (event.event === "delta") onDelta(String(data.text ?? ""));
+        else if (event.event === "replace") onDelta(String(data.text ?? ""), true);
         else if (event.event === "thread") thread = String(data.threadId);
         else if (event.event === "done")
           done = { stopped: data.stopped === true, remaining: Number(data.remaining ?? 0) };
         else if (event.event === "error") return { ok: false, error: "try_again" };
       }
     }
-    return thread && done
-      ? { ok: true, threadId: thread, ...done }
-      : { ok: false, error: "try_again" };
+    if (thread && done) return { ok: true, threadId: thread, ...done };
+    // The server sends the thread only after saving both messages, so a connection that
+    // dropped after it lost nothing: report success rather than invite a duplicate resend.
+    if (thread) return { ok: true, threadId: thread, stopped: false, remaining: null };
+    return { ok: false, error: "try_again" };
   }
 
   async getMemory() {
