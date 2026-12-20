@@ -7,7 +7,7 @@ import type {
   SiteEventKind,
   SiteStore,
 } from "./types";
-import type { QuizAnswers, QuizSummary } from "@surrender/shared";
+import type { QuizAnswers, QuizSummary } from "@sova/shared";
 
 interface Signup extends NewSignup {
   id: string;

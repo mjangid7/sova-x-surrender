@@ -1,4 +1,4 @@
-import { contentLabel, type ContentKind } from "@surrender/shared/content";
+import { contentLabel, type ContentKind } from "@sova/shared/content";
 import { ContentConflict, type ContentRecord, type ContentStore } from "./types";
 
 /** Content in memory, with the database's rules, for local development and tests. */

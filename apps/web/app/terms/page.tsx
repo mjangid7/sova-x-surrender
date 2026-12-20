@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { legalDetails } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Terms of use · Surrender" };
+export const metadata: Metadata = { title: "Terms of use · SOVA" };
 
 /**
  * Terms of use, including the rules of conduct the IT Rules, 2021 ask a platform to
@@ -13,12 +13,12 @@ export default function Terms() {
   return (
     <LegalPage title="Terms of use" details={d}>
       <p>
-        These terms are an agreement between you and {d.entity} ({d.address}) for using the
-        Surrender app and website. By creating an account you accept them. Please also read our{" "}
+        These terms are an agreement between you and {d.entity} ({d.address}) for using the SOVA app
+        and website. By creating an account you accept them. Please also read our{" "}
         <a href="/privacy">privacy policy</a>.
       </p>
 
-      <h2>Who can use Surrender</h2>
+      <h2>Who can use SOVA</h2>
       <ul>
         <li>You must be 18 or older and able to agree to these terms.</li>
         <li>You must give true information about your age and relationship status.</li>
@@ -36,7 +36,7 @@ export default function Terms() {
           a professional.
         </li>
         <li>
-          Surrender is not an emergency service. If you or someone else is in danger, call 112. For
+          SOVA is not an emergency service. If you or someone else is in danger, call 112. For
           mental health support at any time, call Tele-MANAS on 14416.
         </li>
         <li>
@@ -46,7 +46,7 @@ export default function Terms() {
       </ul>
 
       <h2>Rules of conduct</h2>
-      <p>You must not use Surrender to post, share or send anything that:</p>
+      <p>You must not use SOVA to post, share or send anything that:</p>
       <ul>
         <li>threatens, harasses, abuses, stalks or controls another person;</li>
         <li>is sexual, obscene, or involves anyone under 18 in any way;</li>
@@ -95,8 +95,8 @@ export default function Terms() {
 
       <h2>Your content</h2>
       <p>
-        What you write stays yours. You let us store and process it only to run Surrender for you,
-        as the privacy policy describes.
+        What you write stays yours. You let us store and process it only to run SOVA for you, as the
+        privacy policy describes.
       </p>
 
       <h2>Ending your account</h2>
@@ -107,11 +107,11 @@ export default function Terms() {
 
       <h2>Liability</h2>
       <p>
-        We work hard to keep Surrender available and safe, but we provide it as it is. To the extent
-        the law allows, we are not liable for decisions you make based on the coach&apos;s
-        suggestions, or for losses that we could not reasonably foresee. Nothing here limits rights
-        you have under the Consumer Protection Act, 2019 or any other law that cannot be excluded.
-        [Liability cap to be set with the lawyer.]
+        We work hard to keep SOVA available and safe, but we provide it as it is. To the extent the
+        law allows, we are not liable for decisions you make based on the coach&apos;s suggestions,
+        or for losses that we could not reasonably foresee. Nothing here limits rights you have
+        under the Consumer Protection Act, 2019 or any other law that cannot be excluded. [Liability
+        cap to be set with the lawyer.]
       </p>
 
       <h2>Law and disputes</h2>

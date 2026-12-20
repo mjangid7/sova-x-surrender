@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Lesson } from "@surrender/shared";
+import type { Lesson } from "@sova/shared";
 import { LOCAL_DAILY_LIMIT, LocalApi, localLessons, streakOf } from "../src/lib/api/local";
 import { pickLanguage } from "../src/lib/api/lessons";
 import { sseParser } from "../src/lib/api/sse";

@@ -6,14 +6,14 @@ import type { SiteStore } from "./types";
 
 export type * from "./types";
 
-const globalStore = globalThis as unknown as { __surrenderStore?: SiteStore };
+const globalStore = globalThis as unknown as { __sovaStore?: SiteStore };
 
 export function store(): SiteStore {
-  if (!globalStore.__surrenderStore) {
+  if (!globalStore.__sovaStore) {
     const { supabase } = config();
-    globalStore.__surrenderStore = supabase
+    globalStore.__sovaStore = supabase
       ? new SupabaseStore(supabase.url, supabase.serviceRoleKey)
       : new MemoryStore();
   }
-  return globalStore.__surrenderStore;
+  return globalStore.__sovaStore;
 }

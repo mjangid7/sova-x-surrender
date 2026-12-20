@@ -30,7 +30,7 @@ export default async function PartnerInvitePage({
       <h1>{m.invite.appLandingTitle}</h1>
       <p className="lede">{m.invite.appLandingDetail}</p>
       <div className="actions">
-        <a className="button" href={`surrender://invite/${token}`}>
+        <a className="button" href={`sova://invite/${token}`}>
           {m.invite.openApp}
         </a>
         <a className="button button-quiet" href={`/app/invite/${token}`}>

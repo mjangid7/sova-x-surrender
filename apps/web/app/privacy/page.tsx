@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { legalDetails } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Privacy policy · Surrender" };
+export const metadata: Metadata = { title: "Privacy policy · SOVA" };
 
 /**
  * The privacy policy, written for the Digital Personal Data Protection Act, 2023 and the
@@ -15,9 +15,9 @@ export default function Privacy() {
   return (
     <LegalPage title="Privacy policy" details={d}>
       <p>
-        Surrender is run by {d.entity} ({d.address}), &ldquo;we&rdquo; below. This policy explains
-        what personal data we collect, why, who helps us process it, how long we keep it and the
-        rights you have. Surrender is for adults aged 18 and over.
+        SOVA is run by {d.entity} ({d.address}), &ldquo;we&rdquo; below. This policy explains what
+        personal data we collect, why, who helps us process it, how long we keep it and the rights
+        you have. SOVA is for adults aged 18 and over.
       </p>
 
       <h2>Our promises</h2>
@@ -141,8 +141,7 @@ export default function Privacy() {
         <li>Shared conversations and agreements: until the shared space closes.</li>
         <li>Safety records: 12 months. Usage counts: 13 months.</li>
         <li>
-          Waitlist entries: until six months after Surrender opens to everyone, or sooner if you
-          ask.
+          Waitlist entries: until six months after SOVA opens to everyone, or sooner if you ask.
         </li>
         <li>
           Deleted data can remain in encrypted backups for up to 30 days before it is gone for good.
@@ -177,8 +176,8 @@ export default function Privacy() {
 
       <h2>Children</h2>
       <p>
-        Surrender is only for adults. If we learn that someone is under 18, we restrict the account
-        and delete its data. If you think a child is using Surrender, tell the grievance officer.
+        SOVA is only for adults. If we learn that someone is under 18, we restrict the account and
+        delete its data. If you think a child is using SOVA, tell the grievance officer.
       </p>
 
       <h2>Changes</h2>

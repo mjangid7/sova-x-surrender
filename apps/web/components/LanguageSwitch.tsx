@@ -1,4 +1,4 @@
-import { locales, messages, type Locale } from "@surrender/shared";
+import { locales, messages, type Locale } from "@sova/shared";
 
 export function LanguageSwitch({
   current,

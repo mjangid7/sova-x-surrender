@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { growthLesson, growthLessons } from "@surrender/shared/content";
+import { growthLesson, growthLessons } from "@sova/shared/content";
 import {
   applySaved,
   CHECK_EVERY_MS,

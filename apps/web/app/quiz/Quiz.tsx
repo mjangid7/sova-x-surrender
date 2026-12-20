@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { format, quizQuestions, type Messages, type QuizAnswers } from "@surrender/shared";
+import { format, quizQuestions, type Messages, type QuizAnswers } from "@sova/shared";
 
 type Draft = Partial<Record<keyof QuizAnswers, { choice: string; non_negotiable: boolean }>>;
 

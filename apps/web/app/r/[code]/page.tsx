@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { format } from "@surrender/shared";
+import { format } from "@sova/shared";
 import { config } from "@/lib/config";
 import { RESULT_COOKIE } from "@/lib/cookies";
 import { t } from "@/lib/i18n";

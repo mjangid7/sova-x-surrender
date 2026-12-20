@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import { cssVariables } from "@surrender/ui";
+import { cssVariables } from "@sova/ui";
 import { locale } from "@/lib/i18n";
 import "./globals.css";
 

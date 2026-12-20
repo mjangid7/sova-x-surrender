@@ -14,7 +14,7 @@ export interface Measure {
 
 const ratio = (part: number, whole: number) => (whole === 0 ? null : part / whole);
 
-/** The five Gate 1 measures and their pass marks, from docs/05-launch-and-validation.md. */
+/** The five Gate 1 measures and their pass marks, from docs/prd-and-roadmap.md. */
 export function gate1Measures(c: Gate1Counts): Measure[] {
   const rows: Omit<Measure, "passing">[] = [
     { key: "signups", value: c.signups, kind: "count", target: 1000 },

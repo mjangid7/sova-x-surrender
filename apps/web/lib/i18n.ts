@@ -1,6 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { isLocale, messages, type Locale, type Messages } from "@surrender/shared";
+import { isLocale, messages, type Locale, type Messages } from "@sova/shared";
 
 export const LANG_COOKIE = "lang";
 
