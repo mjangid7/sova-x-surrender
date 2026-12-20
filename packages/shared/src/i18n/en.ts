@@ -4,7 +4,7 @@
  * Placeholders use {name} and are filled by `format`.
  */
 export const en = {
-  brand: "Surrender",
+  brand: "SOVA",
   languageName: "English",
   headlines: {
     a: "The daily app for a relationship that works",
@@ -150,27 +150,27 @@ export const en = {
     relationship: "Are you in a relationship?",
     relationships: { single: "Single", partnered: "In a relationship" },
     consent:
-      "I agree that Surrender may store these details to contact me about the app. I can ask for them to be deleted at any time.",
+      "I agree that SOVA may store these details to contact me about the app. I can ask for them to be deleted at any time.",
     submit: "Join",
     done: "You are on the list.",
     alreadyJoined: "You are already on the list.",
     error: "Something went wrong. Please try again.",
-    minAge: "Surrender is for adults aged 18 and over.",
+    minAge: "SOVA is for adults aged 18 and over.",
   },
   invite: {
     title: "Invite your partner",
     detail: "Us works when you are both in it. Send your partner a personal invitation.",
     defaultMessage:
-      "I joined the waitlist for Surrender, an app that helps couples agree who does what and stick to it. Would you take the 3-minute quiz too? {link}",
+      "I joined the waitlist for SOVA, an app that helps couples agree who does what and stick to it. Would you take the 3-minute quiz too? {link}",
     edit: "Your message",
     whatsapp: "Send on WhatsApp",
     sms: "Send by SMS",
-    landingTitle: "{name} invited you to Surrender",
-    landingTitleAnonymous: "Your partner invited you to Surrender",
+    landingTitle: "{name} invited you to SOVA",
+    landingTitleAnonymous: "Your partner invited you to SOVA",
     landingDetail: "Take the quiz, then compare your styles. Your answers stay yours.",
-    appLandingTitle: "Your partner invited you to share a space on Surrender",
+    appLandingTitle: "Your partner invited you to share a space on SOVA",
     appLandingDetail:
-      "Open the invitation in the Surrender app to join. You'll share topics, agreements and notes; your private coach stays private.",
+      "Open the invitation in the SOVA app to join. You'll share topics, agreements and notes; your private coach stays private.",
     openInBrowser: "Or continue in your browser",
     openApp: "Open in the app",
     noApp:
@@ -249,13 +249,13 @@ export const en = {
       genderHint:
         "Everyone gets the same core lessons. This adds ones written for what men and women often weren't taught. Only you see it.",
       dobTitle: "When were you born?",
-      dobHint: "Surrender is for adults aged 18 and over.",
+      dobHint: "SOVA is for adults aged 18 and over.",
       dobLabel: "Date of birth (DD-MM-YYYY)",
       dobInvalid: "Enter a real date, like 02-04-1995.",
       dobPick: "Pick from a calendar",
       dobDone: "Done",
       underAge:
-        "Surrender is only for adults aged 18 and over, so we can't create an account for you. If something is worrying you, Childline is free on 1098.",
+        "SOVA is only for adults aged 18 and over, so we can't create an account for you. If something is worrying you, Childline is free on 1098.",
       statusTitle: "Where are you in relationships?",
       statusHint:
         "Your questions, stories and check-ups are written for where you are. You can change it any time.",
@@ -370,7 +370,7 @@ export const en = {
       reminderWeb:
         "Reminders arrive on your phone once you install the app. A browser can't send them.",
       notificationsOff:
-        "Saved, but notifications are off for Surrender. Turn them on in your phone's settings to get reminders and hear from your partner.",
+        "Saved, but notifications are off for SOVA. Turn them on in your phone's settings to get reminders and hear from your partner.",
       reminderHint: "A reminder to check in at this time. Notifications never show what you wrote.",
       reminderLabel: "Time (HH:MM, 24-hour)",
       reminderOff: "Turn off",
@@ -386,7 +386,7 @@ export const en = {
       appLockOn: "Turn on app lock",
       appLockOff: "Turn off app lock",
       unlock: "Unlock",
-      locked: "Surrender is locked",
+      locked: "SOVA is locked",
       expectations: "Edit expectations",
       exportTitle: "Download my data",
       exportHint: "We will ask for a new login code first.",
@@ -434,7 +434,7 @@ export const en = {
         "Send a personal invitation by WhatsApp or SMS. The link works once and expires in seven days.",
       messageLabel: "Your message",
       defaultMessage:
-        "I've started using Surrender to work on us. Would you join me? It's private where it should be, and shared where it helps: {link}",
+        "I've started using SOVA to work on us. Would you join me? It's private where it should be, and shared where it helps: {link}",
       share: "Share the invitation",
       waiting: "Waiting for your partner to join. The link works until {date}.",
       newLink: "Send a new link",
@@ -694,7 +694,7 @@ export const en = {
         "This message wasn't sent. We noticed you might be going through a hard time. Tele-MANAS on 14416 is free and open day and night. If you are in danger, call 112.",
       restricted: "Your account is under review, so messages are paused for now.",
       holding: "We couldn't check this message just now. Please send it again in a moment.",
-      guideName: "Surrender",
+      guideName: "SOVA",
       reported: "Thank you. They can no longer contact you.",
     },
     family: {

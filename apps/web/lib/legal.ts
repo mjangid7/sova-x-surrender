@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * Who runs Surrender, for the privacy policy, terms and grievance page. Set these in the
+ * Who runs SOVA, for the privacy policy, terms and grievance page. Set these in the
  * website's environment once the company is registered and a grievance officer is named;
  * until then the pages show a placeholder in square brackets, so a missing value is plain
  * to see rather than invented.

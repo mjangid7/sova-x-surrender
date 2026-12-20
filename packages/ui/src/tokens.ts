@@ -1,17 +1,17 @@
 /**
- * Design tokens taken from the mockups in design/ (see design/README.md).
- * Shared by the website and, from week 3, the mobile app.
+ * SOVA Teal & Cream design tokens (Q2 rebrand): warm cream ground,
+ * deep teal primary, brass accent. Shared by the website and mobile app.
  */
 export const colors = {
-  primary: "#7A1F3D",
-  primaryDark: "#5E1730",
-  accent: "#F2B43C",
-  ground: "#F5F1F2",
-  surface: "#FFFFFF",
-  text: "#1F1418",
-  textSecondary: "#6B5A60",
+  primary: "#0E5A5A",
+  primaryDark: "#083F42",
+  accent: "#D9A441",
+  ground: "#FAF3E7",
+  surface: "#FFFDF8",
+  text: "#17302E",
+  textSecondary: "#4E625E",
   aligned: "#0F766E",
-  alignedBackground: "#E3F3F1",
+  alignedBackground: "#E0F0EA",
   toDiscuss: "#7A4E00",
   toDiscussBackground: "#FBF0D6",
 } as const;

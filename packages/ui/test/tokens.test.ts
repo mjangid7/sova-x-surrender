@@ -29,7 +29,7 @@ describe("tokens", () => {
 
   it("export CSS variables in kebab case", () => {
     const vars = cssVariables();
-    expect(vars["--color-primary-dark"]).toBe("#5E1730");
+    expect(vars["--color-primary-dark"]).toBe("#083F42");
     expect(vars["--space-lg"]).toBe("16px");
   });
 });
