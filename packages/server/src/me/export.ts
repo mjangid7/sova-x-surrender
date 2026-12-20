@@ -1,6 +1,7 @@
 import { asMember } from "../db";
 import { json } from "../http";
 import type { MeDeps } from "./deps";
+import { loadConsentLedger } from "./consent";
 
 /**
  * GET /me/export: everything we hold about the member, decrypted, as one JSON document
@@ -41,8 +42,10 @@ export async function exportData(deps: MeDeps, memberId: string): Promise<Respon
       select body, updated_at from private.app_state`;
     const reflections = await tx<{ period: string; body: string }[]>`
       select to_char(period, 'YYYY-MM-DD') as period, body from private.reflections order by period`;
+    const consent = await loadConsentLedger(tx, null);
     return {
       exportedAt: new Date().toISOString(),
+      consent,
       profile: profile ?? null,
       expectations,
       coachMemory: memory,

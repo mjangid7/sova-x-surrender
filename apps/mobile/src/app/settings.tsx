@@ -2,8 +2,17 @@ import { PageHero } from "@/components/page";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Linking, Platform, View } from "react-native";
-import { displayIndianMobile, format, locales, messages } from "@sova/shared";
+import { Linking, Platform, Switch, View } from "react-native";
+import {
+  displayIndianMobile,
+  format,
+  isConsentGranted,
+  locales,
+  messages,
+  toggleableConsentScopes,
+  type ConsentScope,
+  type ConsentState,
+} from "@sova/shared";
 import { ConfirmLogin } from "@/components/ConfirmLogin";
 import {
   Body,
@@ -26,9 +35,10 @@ import { useI18n } from "@/lib/i18n";
 import { useLock } from "@/lib/lock";
 import { situationInfo } from "@/lib/situation";
 import { describe } from "@/learn/personal";
-import { keys, useMemory, useProfile } from "@/lib/queries";
+import { keys, useConsent, useMemory, useProfile } from "@/lib/queries";
 import { useLifeStage } from "@/lib/stage";
 import { useMember } from "@/member/store";
+import { colors, space } from "@/lib/theme";
 
 export default function Settings() {
   const { m, locale, setLocale } = useI18n();
@@ -39,6 +49,8 @@ export default function Settings() {
   const lock = useLock();
   const { data: profile } = useProfile();
   const { data: memory } = useMemory();
+  const consent = useConsent();
+  const [consentBusy, setConsentBusy] = useState<ConsentScope | null>(null);
   const life = useLifeStage();
   const member = useMember();
   const [reminder, setReminder] = useState("");
@@ -67,6 +79,27 @@ export default function Settings() {
     await service.signOut();
     if (config.supabase) await member.forget();
     router.replace("/welcome");
+  }
+
+  async function changeConsent(row: ConsentState | ConsentScope, granted: boolean) {
+    if (!api) return;
+    const scope = typeof row === "string" ? row : row.scope;
+    setConsentBusy(scope);
+    setError(null);
+    try {
+      await api.setConsent(scope, granted, {
+        source: "settings",
+        ...(typeof row === "string"
+          ? {}
+          : { granteeType: row.granteeType, granteeId: row.granteeId }),
+      });
+      await queryClient.invalidateQueries({ queryKey: keys.consent });
+      setMessage(m.me.saved);
+    } catch {
+      setError(m.me.tryAgain);
+    } finally {
+      setConsentBusy(null);
+    }
   }
 
   async function saveReminder(value: string | null) {
@@ -150,6 +183,96 @@ export default function Settings() {
             }}
           />
         ))}
+      </Card>
+
+      <Card>
+        <Heading>{t.consentTitle}</Heading>
+        <Body muted>{t.consentHint}</Body>
+        {consent.isPending ? (
+          <Body muted>{t.consentLoading}</Body>
+        ) : consent.isError || !consent.data ? (
+          <>
+            <ErrorText>{t.consentError}</ErrorText>
+            <Button label={t.consentRetry} variant="quiet" onPress={() => void consent.refetch()} />
+          </>
+        ) : (
+          <>
+            {toggleableConsentScopes.map((scope) => {
+              const on = isConsentGranted(consent.data.current, scope);
+              return (
+                <View
+                  key={scope}
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: space.md,
+                  }}
+                >
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Body>{t.consentScopes[scope].label}</Body>
+                    <Small>{t.consentScopes[scope].detail}</Small>
+                    <Small>{on ? t.consentOn : t.consentOff}</Small>
+                  </View>
+                  <Switch
+                    accessibilityLabel={t.consentScopes[scope].label}
+                    value={on}
+                    disabled={consentBusy !== null}
+                    onValueChange={(value) => void changeConsent(scope, value)}
+                    trackColor={{ true: colors.aligned, false: colors.ground }}
+                  />
+                </View>
+              );
+            })}
+            {consent.data.current.some(
+              (row) =>
+                row.granted &&
+                !(toggleableConsentScopes as readonly string[]).includes(row.scope) &&
+                row.scope !== "privacy_terms",
+            ) && (
+              <>
+                <Heading>{t.consentContextualTitle}</Heading>
+                <Small>{t.consentContextualHint}</Small>
+                {consent.data.current
+                  .filter(
+                    (row) =>
+                      row.granted &&
+                      !(toggleableConsentScopes as readonly string[]).includes(row.scope) &&
+                      row.scope !== "privacy_terms",
+                  )
+                  .map((row) => (
+                    <View
+                      key={row.id}
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: space.md,
+                      }}
+                    >
+                      <Body>{t.consentScopeNames[row.scope]}</Body>
+                      <Switch
+                        accessibilityLabel={t.consentScopeNames[row.scope]}
+                        value
+                        disabled={consentBusy !== null}
+                        onValueChange={() => void changeConsent(row, false)}
+                        trackColor={{ true: colors.aligned, false: colors.ground }}
+                      />
+                    </View>
+                  ))}
+              </>
+            )}
+            <Heading>{t.consentHistoryTitle}</Heading>
+            {!consent.data.history.length && <Body muted>{t.consentHistoryEmpty}</Body>}
+            {consent.data.history.slice(0, 10).map((entry) => (
+              <Small key={entry.id}>
+                {`${t.consentScopeNames[entry.scope]} · ${
+                  entry.action === "granted" ? t.consentGranted : t.consentRevoked
+                } · ${entry.createdAt.slice(0, 10)}`}
+              </Small>
+            ))}
+          </>
+        )}
       </Card>
 
       <Button label={t.expectations} variant="quiet" onPress={() => router.push("/expectations")} />

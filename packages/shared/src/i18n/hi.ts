@@ -399,6 +399,53 @@ export const hi: Messages = {
       confirmTitle: "Confirm karo ki yeh aap ho",
       confirmBody: "Humne {phone} par code bheja hai.",
       deleted: "Aapka account delete ho gaya.",
+      consentTitle: "Sharing aur consent",
+      consentHint:
+        "Yahan sab kuch off se shuru hota hai. On karne par sirf wahi share hota hai jo likha hai, aur aap kabhi bhi off kar sakte ho. Off karne se aage ki sharing ruk jaati hai; jo pehle dikh chuka hai, woh wapas nahi liya ja sakta.",
+      consentLoading: "Aapki sharing choices load ho rahi hain…",
+      consentError:
+        "Sharing choices load nahi ho paayi, isliye kuch bhi on nahi dikhaya ja raha. Connection check karke phir try karo.",
+      consentRetry: "Phir try karo",
+      consentScopes: {
+        checkin_visibility: {
+          label: "Check-in dikhana",
+          detail:
+            "Partner dekh sakta hai ki aapne check-in kiya aur aapka mood. Aapke shabd private rehte hain.",
+        },
+        cycle_empathy_cues: {
+          label: "Cycle care cues",
+          detail:
+            "Partner ko ek naram care suggestion dikhta hai. Aapki dates ya symptoms kabhi nahi.",
+        },
+        partner_coach_cues: {
+          label: "Partner coach cues",
+          detail:
+            "Partner ka coach aapse ek aam cue use kar sakta hai, aapke private shabd kabhi nahi.",
+        },
+        expectations_profile_share: {
+          label: "Expectations profile",
+          detail: "Partner aapki expectations profile ka summary dekh sakta hai.",
+        },
+      },
+      consentContextualTitle: "Context mein shared",
+      consentContextualHint:
+        "Yeh wahin agree hote hain jahan hote hain — expectations compare, photo reveal, ya family link. Aap inhe yahan se rok sakte ho.",
+      consentOn: "On",
+      consentOff: "Off",
+      consentHistoryTitle: "Haal ki consent history",
+      consentHistoryEmpty: "Abhi koi consent decision record nahi hai.",
+      consentGranted: "Diya gaya",
+      consentRevoked: "Wapas liya gaya",
+      consentScopeNames: {
+        privacy_terms: "Privacy policy aur terms",
+        checkin_visibility: "Check-in dikhana",
+        cycle_empathy_cues: "Cycle care cues",
+        partner_coach_cues: "Partner coach cues",
+        expectations_profile_share: "Expectations profile",
+        expectations_compare: "Expectations compare karna",
+        photo_reveal: "Photo reveal",
+        family_share_link: "Family share link",
+      },
       legalTitle: "Privacy aur shikayat",
       privacy: "Privacy policy",
       terms: "Terms of use",

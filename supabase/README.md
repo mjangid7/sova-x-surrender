@@ -6,7 +6,7 @@ Migrations in `migrations/` are applied in order, the same way in every environm
 
 | Schema | Holds | Who can read a row |
 | --- | --- | --- |
-| `core` | Profiles, expectations, lessons, subscriptions, waitlist | The member it belongs to. Published lessons are public. The waitlist is server-only |
+| `core` | Profiles, expectations, lessons, subscriptions, waitlist, consent ledger | The member it belongs to. Published lessons are public. The waitlist is server-only |
 | `private` | Coach threads and messages, check-ins, coach memory, lesson progress, reflections, safety notes | Only the owning member, and the coach service acting for them |
 | `shared` | Spaces, invites, topics and messages, agreements, appreciation, weekly check-ins | Only the two members of that space, and the mediator service acting for one of them |
 | `ops` | Usage counters, safety events, audit log | Server only, through narrow functions |
@@ -17,6 +17,8 @@ Two database roles keep the coach and the mediator apart:
 | --- | --- | --- |
 | `coach_service` | `core` (its member only) and `private` | The coach, check-in, memory and reflection functions |
 | `mediator_service` | `core` (names only) and `shared`, plus one function, `private.leave_safety_note`, that records a fixed category for a member at risk | The mediator, invite and agreement functions |
+
+Consent (`core.consent_ledger`) is append-only and default-off: the member reads their own history and `core.consent_current`; no service role has direct table access. Decisions are recorded through `core.record_consent`, pinned to the acting member, from `me` (settings/onboarding), `us` (compare) and `match` (family link); `core.has_consent` returns one boolean for enforcement.
 
 Server functions verify the member's login token, connect as one of these roles, and set `request.jwt.claims` for the transaction, so the same row-level policies apply. `core.acting_member()` reads it.
 
@@ -41,7 +43,7 @@ pnpm db:start && pnpm db:test
 
 | Function | Connects as | Does |
 | --- | --- | --- |
-| `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, the app's encrypted state document (`/me/state`), the coach agent gateway (`/me/agent/*`, see [09-backend.md](../docs/prd-and-roadmap.md)), export |
+| `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, the app's encrypted state document (`/me/state`), the coach agent gateway (`/me/agent/*`), consent ledger (`/me/consent`), export |
 | `us` | `mediator_service` | The shared space: invitations, comparing expectations, mediated topics (streamed), agreements, appreciation notes and the weekly check-in. Lint-blocked from importing anything private |
 | `jobs` | `coach_service` | Memory updates, check-in, agreement review and weekly check-in reminders, and monthly reflections, called by the scheduler with `x-job-secret` |
 | `account` | service role | Account deletion in one step. Never reads content |

@@ -5,6 +5,10 @@ import { pickLanguage } from "./lessons";
 import { sseParser } from "./sse";
 import type {
   CheckinResult,
+  ConsentChange,
+  ConsentEntry,
+  ConsentLedger,
+  ConsentScope,
   CheckinsData,
   CoachResult,
   ExpectationAnswerData,
@@ -215,6 +219,18 @@ export class RemoteApi implements MeApi {
     // dropped after it lost nothing: report success rather than invite a duplicate resend.
     if (thread) return { ok: true, threadId: thread, stopped: false, remaining: null };
     return { ok: false, error: "try_again" };
+  }
+
+  async getConsent() {
+    return this.call<ConsentLedger>("/me/consent");
+  }
+
+  async setConsent(scope: ConsentScope, granted: boolean, change: Partial<ConsentChange> = {}) {
+    const { entry } = await this.call<{ entry: ConsentEntry }>(
+      `/me/consent/${scope}/${granted ? "grant" : "revoke"}`,
+      { method: "POST", body: change },
+    );
+    return entry;
   }
 
   async getMemory() {

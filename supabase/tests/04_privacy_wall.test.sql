@@ -2,7 +2,7 @@
 -- (docs/implementation/05-security-and-privacy.md, layers 1, 2 and 4).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(50);
+select plan(51);
 
 -- pgTAP lives in the extensions schema, which the service roles cannot use. Let them
 -- call the test functions for the length of this test (rolled back at the end).
@@ -101,12 +101,33 @@ select throws_ok($$ insert into shared.expectation_shares (space_id, member_id)
   '42501', null, 'B cannot agree on A''s behalf');
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}';
 insert into shared.expectation_shares (space_id, member_id) values ('40000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-0000000000a1');
+-- The server mirrors each agree into the consent ledger (issue #6); the
+-- comparison requires the ledger grant as well as the share rows.
+reset role;
+insert into core.consent_ledger (member_id, scope, grantee_type, grantee_id, action, version, source)
+values ('00000000-0000-0000-0000-0000000000a1', 'expectations_compare', 'partner',
+        '40000000-0000-0000-0000-000000000001', 'granted', '2026-11', 'us_compare'),
+       ('00000000-0000-0000-0000-0000000000b1', 'expectations_compare', 'partner',
+        '40000000-0000-0000-0000-000000000001', 'granted', '2026-11', 'us_compare');
+set local role authenticated;
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}';
 select results_eq(
   $$ select area::text, my_stance::text, partner_stance::text, aligned from shared.compare_expectations('40000000-0000-0000-0000-000000000001') $$,
   $$ values ('money', 'partner_leads', 'i_lead', true), ('household', 'i_lead', 'shared', false) $$,
   'after both agree, the comparison shows stances and alignment');
 select is(pg_temp.leaks('ZEBRA-LEAK-7731'), '{}'::text[], 'LEAK TEST: the comparison never shows A''s private note');
+-- Revoking consent in settings stops the comparison even though the share
+-- rows still exist.
+reset role;
+set local role coach_service;
+set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000b1"}';
+select core.record_consent('expectations_compare', 'revoked', '2026-11', 'settings',
+  'partner', '40000000-0000-0000-0000-000000000001');
+reset role;
+set local role authenticated;
+set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}';
+select is((select count(*)::int from shared.compare_expectations('40000000-0000-0000-0000-000000000001')), 0,
+  'revoking compare consent stops the comparison');
 
 -- 4. A stranger sees nothing of the couple ------------------------------------------------
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}';

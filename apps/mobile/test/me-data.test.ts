@@ -107,6 +107,18 @@ describe("LocalApi", () => {
     expect(await api.getThread(first.threadId)).toBeNull();
   });
 
+  it("keeps consent default-off and append-only in development", async () => {
+    const api = new LocalApi(memoryStore(), "u1", 0);
+    expect(await api.getConsent()).toEqual({ current: [], history: [] });
+    await api.setConsent("cycle_empathy_cues", true, { source: "cycle" });
+    let ledger = await api.getConsent();
+    expect(ledger.current).toMatchObject([{ scope: "cycle_empathy_cues", granted: true }]);
+    await api.setConsent("cycle_empathy_cues", false, { source: "settings" });
+    ledger = await api.getConsent();
+    expect(ledger.current).toMatchObject([{ scope: "cycle_empathy_cues", granted: false }]);
+    expect(ledger.history.map((e) => e.action)).toEqual(["revoked", "granted"]);
+  });
+
   it("saves lesson progress and deletes everything with the account", async () => {
     const store = memoryStore();
     const api = new LocalApi(store, "u1", 0);

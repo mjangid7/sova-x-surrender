@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
-import { format, locales, messages, type RelationshipStatus } from "@sova/shared";
+import { CONSENT_VERSION, format, locales, messages, type RelationshipStatus } from "@sova/shared";
 import { Steps } from "@/components/page";
 import { Body, Button, Choice, ErrorText, Field, Heading, Screen, Title } from "@/components/ui";
 import { useApi } from "@/lib/api";
@@ -35,8 +35,6 @@ import { PENDING_INVITE } from "@/lib/invite";
 import { useAuth } from "@/lib/auth";
 
 const STEPS = 5;
-/** Bump when the privacy promise or terms change, so members can be asked again. */
-const CONSENT_VERSION = "2026-11";
 
 /**
  * Onboarding in five screens: name, gender, date of birth (under-18s are refused),
@@ -87,10 +85,14 @@ export default function Onboarding() {
         language: locale,
         reminder_time: null,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata",
-        consent_at: new Date().toISOString(),
-        consent_version: CONSENT_VERSION,
       };
       await api.saveProfile(profile);
+      // Consent is recorded by the server in the ledger, never written by the
+      // client into the profile (issue #6).
+      await api.setConsent("privacy_terms", true, {
+        version: CONSENT_VERSION,
+        source: "onboarding",
+      });
       update((s) => ({
         ...s,
         gender: toGender(gender),

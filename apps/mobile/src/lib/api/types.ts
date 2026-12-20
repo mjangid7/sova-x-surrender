@@ -1,4 +1,8 @@
 import type {
+  ConsentChange,
+  ConsentEntry,
+  ConsentLedger,
+  ConsentScope,
   ExpectationArea,
   ExpectationStance,
   Lesson,
@@ -13,10 +17,9 @@ export interface ProfileData {
   language: Locale;
   reminder_time: string | null;
   timezone: string;
-  /** Set once, when the member accepts the privacy promise at the end of onboarding. */
-  consent_at?: string;
-  consent_version?: string;
 }
+
+export type { ConsentChange, ConsentEntry, ConsentLedger, ConsentScope };
 
 export interface ExpectationAnswerData {
   area: ExpectationArea;
@@ -121,6 +124,14 @@ export interface MeApi {
     /** replace: the text replaces what streamed so far (a fixed reply after a refusal). */
     onDelta: (text: string, replace?: boolean) => void,
   ): Promise<CoachResult>;
+  /** Current consent state (absence means off) and recent history, from the ledger. */
+  getConsent(): Promise<ConsentLedger>;
+  /** Appends a grant or revocation to the consent ledger. */
+  setConsent(
+    scope: ConsentScope,
+    granted: boolean,
+    change?: Partial<ConsentChange>,
+  ): Promise<ConsentEntry>;
   getMemory(): Promise<MemoryItem[]>;
   forgetMemory(id: string): Promise<void>;
   getSafetyNotes(): Promise<SafetyNote[]>;

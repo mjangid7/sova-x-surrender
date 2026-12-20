@@ -1,4 +1,5 @@
 export * from "./ids";
+export * from "./consent";
 export * from "./profile";
 export * from "./expectations";
 export * from "./lesson";

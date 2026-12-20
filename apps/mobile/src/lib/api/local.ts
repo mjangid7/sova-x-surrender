@@ -1,4 +1,14 @@
-import { principles, type Lesson, type Locale } from "@sova/shared";
+import {
+  CONSENT_VERSION,
+  consentGranteeForScope,
+  principles,
+  type ConsentChange,
+  type ConsentEntry,
+  type ConsentLedger,
+  type ConsentScope,
+  type Lesson,
+  type Locale,
+} from "@sova/shared";
 import type { KeyValueStore } from "../storage";
 import { answerCache, checkinAsk } from "../../learn/ai-cache";
 import { agentReply } from "../../learn/coach-bridge";
@@ -21,6 +31,8 @@ interface LocalData {
   checkins: CheckinEntry[];
   threads: (ThreadData & { lastMessageAt: string })[];
   memory: MemoryItem[];
+  /** Append-only consent history, mirroring the server ledger in development. */
+  consent: ConsentEntry[];
   coachToday: { day: string; count: number };
 }
 
@@ -31,6 +43,7 @@ const empty = (): LocalData => ({
   checkins: [],
   threads: [],
   memory: [],
+  consent: [],
   coachToday: { day: "", count: 0 },
 });
 
@@ -262,6 +275,35 @@ export class LocalApi implements MeApi {
         stopped: false,
         remaining: LOCAL_DAILY_LIMIT - used - 1,
       } as const;
+    });
+  }
+
+  async getConsent(): Promise<ConsentLedger> {
+    const history = [...(await this.load()).consent].reverse();
+    const seen = new Set<string>();
+    const current = history.flatMap((entry) => {
+      const key = `${entry.scope}:${entry.granteeType}:${entry.granteeId ?? ""}`;
+      if (seen.has(key)) return [];
+      seen.add(key);
+      return [{ ...entry, granted: entry.action === "granted" }];
+    });
+    return { current, history };
+  }
+
+  async setConsent(scope: ConsentScope, granted: boolean, change: Partial<ConsentChange> = {}) {
+    return this.update((d) => {
+      const entry: ConsentEntry = {
+        id: id(),
+        scope,
+        granteeType: change.granteeType ?? consentGranteeForScope[scope],
+        granteeId: change.granteeId ?? null,
+        action: granted ? "granted" : "revoked",
+        version: change.version ?? CONSENT_VERSION,
+        source: change.source ?? "settings",
+        createdAt: new Date().toISOString(),
+      };
+      d.consent.push(entry);
+      return entry;
     });
   }
 

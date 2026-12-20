@@ -1,5 +1,5 @@
 import { classifySafety, type LanguageModel } from "@sova/ai";
-import { expectationAreas, messages as translations } from "@sova/shared";
+import { CONSENT_VERSION, expectationAreas, messages as translations } from "@sova/shared";
 import { z } from "zod";
 import { bearer, type VerifyToken } from "../auth";
 import type { Envelope } from "../crypto";
@@ -559,16 +559,22 @@ const consentInput = z.object({ consent: z.boolean() });
 async function consentFamilyLink(deps: MatchDeps, memberId: string, id: string, input: unknown) {
   const parsed = consentInput.safeParse(input);
   if (!parsed.success) return errors.invalid();
-  const rows = await asMember(
-    deps.sql,
-    memberId,
-    (tx) => tx`
+  const rows = await asMember(deps.sql, memberId, async (tx) => {
+    const updated = await tx<{ id: string; suggestion_id: string }[]>`
       update match.family_links
          set consented_at = case when ${parsed.data.consent} then now() end,
              declined_at = case when ${parsed.data.consent} then null else now() end,
              expires_at = case when ${parsed.data.consent} then now() + interval '7 days' end
-       where id = ${id} and subject = ${memberId} returning id`,
-  );
+       where id = ${id} and subject = ${memberId} returning id, suggestion_id`;
+    // Mirror the decision into the consent ledger, same transaction. A
+    // decline is a revocation row: history shows the member was asked.
+    if (updated[0])
+      await tx`select core.record_consent(
+        'family_share_link', ${parsed.data.consent ? "granted" : "revoked"},
+        ${CONSENT_VERSION}, 'match_family_link', 'family',
+        ${updated[0].suggestion_id}::uuid)`;
+    return updated;
+  });
   return rows.length ? json({ consent: parsed.data.consent }) : errors.notFound();
 }
 

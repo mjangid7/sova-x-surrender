@@ -12,6 +12,8 @@ import { expectationsSummary } from "../src/me/context";
 import { createModel, loadConfig, type Config } from "../src/config";
 import { createMatchHandler, devVerification, type MatchDeps } from "../src/match";
 import { reportingLogger } from "../src/log";
+import { changeConsent, getConsent } from "../src/me/consent";
+import type { MeDeps } from "../src/me/deps";
 
 describe("envelope", () => {
   it("round-trips and never stores plaintext", async () => {
@@ -151,5 +153,59 @@ describe("development fallbacks refuse deployed environments", () => {
     expect(() => createModel(deployed, () => undefined)).toThrow(/ANTHROPIC_API_KEY is required/);
     const local = { ...deployed, environment: "local", deployed: false } as Config;
     expect(createModel(local, () => undefined).model).toBeDefined();
+  });
+});
+
+describe("consent endpoints", () => {
+  const row = {
+    id: "4f1c1d1e-8a5b-4c1f-9a7e-2b3c4d5e6f70",
+    scope: "checkin_visibility",
+    grantee_type: "partner",
+    grantee_id: null,
+    action: "granted",
+    version: "2026-11",
+    source: "settings",
+    created_at: new Date("2026-12-20T00:00:00.000Z"),
+  };
+  const deps = (calls: string[]): MeDeps =>
+    ({
+      sql: {
+        begin: async (fn: (tx: unknown) => Promise<unknown>) =>
+          fn(async (strings: TemplateStringsArray) => {
+            const sql = strings.join("?");
+            calls.push(sql);
+            if (sql.includes("current_consent")) return [{ ...row, granted: true }];
+            return [row];
+          }),
+      },
+      log: () => undefined,
+    }) as unknown as MeDeps;
+
+  it("lists current state and history through the ledger functions", async () => {
+    const calls: string[] = [];
+    const response = await getConsent(deps(calls), "member-1");
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      current: [{ scope: "checkin_visibility", granted: true, granteeType: "partner" }],
+      history: [{ action: "granted", createdAt: "2026-12-20T00:00:00.000Z" }],
+    });
+    expect(calls.join(" ")).toContain("core.current_consent()");
+    expect(calls.join(" ")).toContain("core.list_consent_ledger");
+    expect(calls.join(" ")).not.toContain("core.consent_ledger");
+  });
+
+  it("grants through record_consent and rejects bad scopes and terms revocation", async () => {
+    const calls: string[] = [];
+    const granted = await changeConsent(deps(calls), "member-1", "checkin_visibility", true, {});
+    expect(granted.status).toBe(201);
+    expect(calls.join(" ")).toContain("core.record_consent");
+    expect((await changeConsent(deps([]), "member-1", "made_up", true, {})).status).toBe(400);
+    expect((await changeConsent(deps([]), "member-1", "privacy_terms", false, {})).status).toBe(
+      400,
+    );
+    expect(
+      (await changeConsent(deps([]), "member-1", "checkin_visibility", true, { source: "nope" }))
+        .status,
+    ).toBe(400);
   });
 });

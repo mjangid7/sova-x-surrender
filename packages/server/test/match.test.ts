@@ -339,7 +339,7 @@ describe.skipIf(!url)("the match function on the database", () => {
     expect((await call(h, null, "GET", `/family/${linkToken}`)).status).toBe(404);
   });
 
-  it("turns a match into a couple in Us, with the comparison already shared", async () => {
+  it("turns a match into a couple in Us, with comparison consent still default-off", async () => {
     await newCity();
     const a = await single("Asha Rao", "woman", SHARED);
     const b = await single("Ravi Kumar", "man", SHARED);
@@ -361,7 +361,7 @@ describe.skipIf(!url)("the match function on the database", () => {
     expect(members).toHaveLength(2);
     const shares =
       await admin`select member_id from shared.expectation_shares where space_id = ${done.spaceId}`;
-    expect(shares).toHaveLength(2);
+    expect(shares).toHaveLength(0);
     // They leave the matching pool.
     expect((await (await call(h, a, "GET", "/status")).json()).eligible).toBe(false);
   });

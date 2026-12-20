@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   ageOn,
+  consentChange,
+  consentGranteeForScope,
+  consentScopes,
+  isConsentGranted,
+  toggleableConsentScopes,
   lessonSections,
   expectationAnswer,
   expectationAreas,
@@ -89,5 +94,38 @@ describe("lessonSections", () => {
       { heading: "In everyday life", text: "An example." },
       { heading: "Try this", text: "The exercise." },
     ]);
+  });
+});
+
+describe("consent ledger contract", () => {
+  it("defaults every scope off when there is no ledger row", () => {
+    for (const scope of consentScopes) expect(isConsentGranted([], scope)).toBe(false);
+  });
+
+  it("reads the latest state per scope and grantee", () => {
+    const row = {
+      id: "4f1c1d1e-8a5b-4c1f-9a7e-2b3c4d5e6f70",
+      scope: "family_share_link" as const,
+      granteeType: "family" as const,
+      granteeId: "4f1c1d1e-8a5b-4c1f-9a7e-2b3c4d5e6f71",
+      action: "granted" as const,
+      version: "2026-11",
+      source: "match_family_link" as const,
+      createdAt: "2026-12-20T00:00:00.000Z",
+      granted: true,
+    };
+    expect(isConsentGranted([row], "family_share_link", row.granteeId)).toBe(true);
+    expect(isConsentGranted([row], "family_share_link")).toBe(false);
+    expect(isConsentGranted([{ ...row, granted: false }], "family_share_link", row.granteeId)).toBe(
+      false,
+    );
+  });
+
+  it("keeps privacy/terms out of the settings toggles and maps grantees", () => {
+    expect(toggleableConsentScopes).not.toContain("privacy_terms");
+    expect(consentGranteeForScope.privacy_terms).toBe("sova");
+    expect(consentGranteeForScope.partner_coach_cues).toBe("partner_coach");
+    expect(consentChange.parse({})).toMatchObject({ version: "2026-11", source: "settings" });
+    expect(consentChange.safeParse({ source: "made_up" }).success).toBe(false);
   });
 });

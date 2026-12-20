@@ -5,6 +5,11 @@ import { dayOffset, daysBetween, today } from "@/lib/dates";
 import { cyclePhase, cyclePhases, symptoms } from "@/member/content";
 import { useMember } from "@/member/store";
 import { Callout, Chip, Chips, ToolScreen } from "@/components/tool-screen";
+import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { isConsentGranted } from "@sova/shared";
+import { useApi } from "@/lib/api";
+import { keys, useConsent } from "@/lib/queries";
 
 /**
  * Cycle care (Tides), for the member who tracks. Dates and symptoms stay private; the member
@@ -12,7 +17,27 @@ import { Callout, Chip, Chips, ToolScreen } from "@/components/tool-screen";
  */
 export default function Cycle() {
   const { state, update } = useMember();
+  const api = useApi();
+  const consent = useConsent();
+  const queryClient = useQueryClient();
+  const [consentError, setConsentError] = useState(false);
   const c = state.cycle;
+  // Care cues are a ledger consent (issue #6), not local state: the switch
+  // reflects the server record and stays off until it loads.
+  const cuesOn = consent.data
+    ? isConsentGranted(consent.data.current, "cycle_empathy_cues")
+    : false;
+  async function setCues(value: boolean) {
+    if (!api) return;
+    setConsentError(false);
+    try {
+      await api.setConsent("cycle_empathy_cues", value, { source: "cycle" });
+      await queryClient.invalidateQueries({ queryKey: keys.consent });
+      setCycle({ share: { ...c.share, cues: value } });
+    } catch {
+      setConsentError(true);
+    }
+  }
   const setCycle = (patch: Partial<typeof c>) =>
     update((s) => ({ ...s, cycle: { ...s.cycle, ...patch } }));
   if (!c.on) {
@@ -111,15 +136,21 @@ export default function Cycle() {
             <Body>{label}</Body>
             <Switch
               accessibilityLabel={label}
-              value={c.share[key]}
-              onValueChange={(v) => setCycle({ share: { ...c.share, [key]: v } })}
+              value={key === "cues" ? cuesOn : c.share[key]}
+              disabled={key === "cues" && !consent.data}
+              onValueChange={(v) =>
+                key === "cues" ? void setCues(v) : setCycle({ share: { ...c.share, [key]: v } })
+              }
               trackColor={{ true: colors.aligned, false: colors.ground }}
             />
           </View>
         ))}
         <Small>Your dates are never shared. You can stop sharing at any time.</Small>
+        {consentError && (
+          <Small>That didn't save, so nothing changed. Check your connection and try again.</Small>
+        )}
       </Card>
-      {c.share.cues && (
+      {cuesOn && (
         <Callout title={`$Your partner sees today`}>
           <Body>{phase.cue}</Body>
         </Callout>
