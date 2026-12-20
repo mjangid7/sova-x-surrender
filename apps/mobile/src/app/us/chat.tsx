@@ -15,6 +15,7 @@ import { Icon } from "@/components/icons";
 import { Initial, Kicker, noOutline } from "@/components/kit";
 import { PageHero, SampleNote } from "@/components/page";
 import { BackButton, Button, Glow, Screen, styles } from "@/components/ui";
+import { config } from "@/lib/config";
 import { useSpace } from "@/lib/queries";
 import { colors, font, radius, space } from "@/lib/theme";
 import { Bubble, LearningCardView, Receipt, TypingDots, dayLabel, timeOf } from "@/preview/chat-ui";
@@ -61,6 +62,14 @@ export default function PartnerChat() {
     // The card is built once from what the screen was opened with.
     [params.share, params.id],
   );
+  // Production guard (kill-list audit, issue #3): this screen's partner is scripted
+  // sample data, so it is unreachable when preview is disabled (always, in store builds).
+  if (!config.previewEnabled)
+    return (
+      <Screen>
+        <PageHero title="Not available yet" intro="Partner chat is still being built." />
+      </Screen>
+    );
   if (unpaired) return <Unpaired card={pending} forced={params.view === "unpaired"} />;
   return <Thread partner={realPartner ?? PARTNER} initialCard={pending} />;
 }

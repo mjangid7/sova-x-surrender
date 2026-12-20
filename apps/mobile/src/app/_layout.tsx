@@ -15,6 +15,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
 import { LockProvider } from "@/lib/lock";
+import { config } from "@/lib/config";
 import { colors } from "@/lib/theme";
 import { PreviewProvider } from "@/preview/store";
 import { AgentSync } from "@/components/agent-sync";
@@ -54,32 +55,36 @@ function RootLayout() {
   // If fonts fail to load, carry on with system fonts rather than block the app.
   if (!fontsLoaded && !fontError) return null;
 
+  const content = (
+    <LookProvider>
+      <AgentSync />
+      <PushSetup />
+      <StatusBar style="light" />
+      <View style={{ flex: 1, backgroundColor: colors.ground }}>
+        <View style={webFrame}>
+          <CelebrateProvider>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.ground },
+                animation: "slide_from_right",
+              }}
+            />
+          </CelebrateProvider>
+        </View>
+      </View>
+    </LookProvider>
+  );
+
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <I18nProvider>
           <AuthProvider>
             <LockProvider>
-              <PreviewProvider>
-                <LookProvider>
-                  <AgentSync />
-                  <PushSetup />
-                  <StatusBar style="light" />
-                  <View style={{ flex: 1, backgroundColor: colors.ground }}>
-                    <View style={webFrame}>
-                      <CelebrateProvider>
-                        <Stack
-                          screenOptions={{
-                            headerShown: false,
-                            contentStyle: { backgroundColor: colors.ground },
-                            animation: "slide_from_right",
-                          }}
-                        />
-                      </CelebrateProvider>
-                    </View>
-                  </View>
-                </LookProvider>
-              </PreviewProvider>
+              {/* Preview (sample data) never mounts in staging/production builds:
+                  config.previewEnabled is always false there. See docs/kill-list-audit.md. */}
+              {config.previewEnabled ? <PreviewProvider>{content}</PreviewProvider> : content}
             </LockProvider>
           </AuthProvider>
         </I18nProvider>
