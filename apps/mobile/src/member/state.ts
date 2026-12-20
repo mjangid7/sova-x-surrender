@@ -4,7 +4,7 @@
  * store (kill-list PR C): it mounts in every build, including store builds, and
  * contains no sample data. Defaults are empty; nothing is seeded.
  */
-import type { Situation, Stage, Story as EngineStory } from "@surrender/shared/engine";
+import type { Situation, Stage, Story as EngineStory } from "@sova/shared/engine";
 import type { Gender } from "@/learn/growth";
 import type { NeedId } from "@/learn/insight";
 import type { Kind as UntangleKind } from "@/learn/untangle";

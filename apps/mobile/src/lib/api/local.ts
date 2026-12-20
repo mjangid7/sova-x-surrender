@@ -1,4 +1,4 @@
-import { principles, type Lesson, type Locale } from "@surrender/shared";
+import { principles, type Lesson, type Locale } from "@sova/shared";
 import type { KeyValueStore } from "../storage";
 import { answerCache, checkinAsk } from "../../learn/ai-cache";
 import { agentReply } from "../../learn/coach-bridge";
@@ -90,7 +90,7 @@ export class LocalApi implements MeApi {
   ) {}
 
   private get key() {
-    return `surrender.dev-data.${this.userId}`;
+    return `sova.dev-data.${this.userId}`;
   }
 
   private async load(): Promise<LocalData> {

@@ -1,4 +1,4 @@
-import type { BandId, Stage } from "@surrender/shared/engine";
+import type { BandId, Stage } from "@sova/shared/engine";
 
 /**
  * How the app looks and sounds for each age band. The dark evening ground stays the same;

@@ -6,7 +6,7 @@ import {
   type Situation,
   type Stage,
   type Topic,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import type { IconName } from "@/components/icons";
 import { growthLessons, type Audience, type Gender, type GrowthLesson } from "./growth";
 

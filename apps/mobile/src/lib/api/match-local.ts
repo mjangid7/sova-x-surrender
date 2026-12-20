@@ -1,4 +1,4 @@
-import { expectationAreas, type ExpectationArea } from "@surrender/shared";
+import { expectationAreas, type ExpectationArea } from "@sova/shared";
 import type { KeyValueStore } from "../storage";
 import type { MeApi } from "./types";
 import type {
@@ -65,7 +65,7 @@ export class LocalMatchApi implements MatchApi {
   ) {}
 
   private get key() {
-    return `surrender.dev-match.${this.userId}`;
+    return `sova.dev-match.${this.userId}`;
   }
   private async load(): Promise<LocalMatch> {
     const raw = await this.storage.getItem(this.key);

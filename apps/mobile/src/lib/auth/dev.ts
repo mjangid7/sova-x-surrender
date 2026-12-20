@@ -2,7 +2,7 @@ import type { AuthResult, AuthService, Session } from "./types";
 import type { KeyValueStore } from "../storage";
 
 export const DEV_CODE = "123456";
-const KEY = "surrender.dev-session";
+const KEY = "sova.dev-session";
 
 /** Stable fake user id per phone number, so data survives a sign-out locally. */
 function devUserId(phone: string): string {

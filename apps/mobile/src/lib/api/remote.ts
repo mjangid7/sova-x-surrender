@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { fetch as streamingFetch } from "expo/fetch";
-import type { Lesson, Locale } from "@surrender/shared";
+import type { Lesson, Locale } from "@sova/shared";
 import { pickLanguage } from "./lessons";
 import { sseParser } from "./sse";
 import type {

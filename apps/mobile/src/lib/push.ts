@@ -6,7 +6,7 @@ import type { MeApi } from "./api/types";
 import { storage } from "./storage";
 
 /** The Expo push token this phone last registered, so signing out can remove it. */
-export const PUSH_TOKEN_KEY = "surrender.push-token";
+export const PUSH_TOKEN_KEY = "sova.push-token";
 
 /** Why a phone has no push token. */
 export type NoPush = "unsupported" | "denied";

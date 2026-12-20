@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import { citeSources } from "@surrender/shared/engine";
+import { citeSources } from "@sova/shared/engine";
 import { Kicker } from "@/components/kit";
 import { colors, font, space } from "@/lib/theme";
 

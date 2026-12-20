@@ -4,7 +4,7 @@ import type {
   Lesson,
   Locale,
   RelationshipStatus,
-} from "@surrender/shared";
+} from "@sova/shared";
 
 export interface ProfileData {
   display_name: string;

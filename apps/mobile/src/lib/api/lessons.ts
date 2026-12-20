@@ -1,4 +1,4 @@
-import type { Lesson, Locale } from "@surrender/shared";
+import type { Lesson, Locale } from "@sova/shared";
 
 /** One lesson per position, in the member's language, falling back to English. */
 export function pickLanguage(lessons: Lesson[], locale: Locale): Lesson[] {

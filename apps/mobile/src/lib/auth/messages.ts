@@ -1,4 +1,4 @@
-import type { Messages } from "@surrender/shared";
+import type { Messages } from "@sova/shared";
 import type { AuthError } from "./types";
 
 export function authErrorMessage(m: Messages, error: AuthError): string {

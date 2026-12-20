@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from "react-native";
-import type { Situation } from "@surrender/shared/engine";
+import type { Situation } from "@sova/shared/engine";
 import { Icon } from "@/components/icons";
 import { Kicker } from "@/components/kit";
 import { useLook } from "@/lib/look-context";

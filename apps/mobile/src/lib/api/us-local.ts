@@ -72,7 +72,7 @@ export class LocalUsApi implements UsApi {
   ) {}
 
   private get key() {
-    return `surrender.dev-us.${this.userId}`;
+    return `sova.dev-us.${this.userId}`;
   }
   private async load(): Promise<LocalUs> {
     const raw = await this.storage.getItem(this.key);

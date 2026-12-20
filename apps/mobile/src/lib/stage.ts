@@ -1,4 +1,4 @@
-import { ageOn, type RelationshipStatus } from "@surrender/shared";
+import { ageOn, type RelationshipStatus } from "@sova/shared";
 import {
   bandOf,
   clampAge,
@@ -9,7 +9,7 @@ import {
   stageCheckDue,
   type Situation,
   type Stage,
-} from "@surrender/shared/engine";
+} from "@sova/shared/engine";
 import { config } from "@/lib/config";
 import { useProfile } from "@/lib/queries";
 import { looks, type Look } from "@/lib/look";

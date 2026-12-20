@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
-import type { Advice } from "@surrender/shared/engine";
+import type { Advice } from "@sova/shared/engine";
 import { Icon, type IconName } from "@/components/icons";
 import { colors, font, space } from "@/lib/theme";
 

@@ -16,7 +16,7 @@ import { storage } from "./storage";
 import { colors } from "./theme";
 import { Icon } from "@/components/icons";
 
-const KEY = "surrender.app-lock";
+const KEY = "sova.app-lock";
 
 interface LockState {
   available: boolean;

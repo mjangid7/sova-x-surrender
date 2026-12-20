@@ -1,4 +1,4 @@
-import type { Audience } from "@surrender/shared/content";
+import type { Audience } from "@sova/shared/content";
 
 /**
  * Growth lessons: what men often need to learn, what women often need to learn, and what
@@ -16,8 +16,8 @@ import type { Audience } from "@surrender/shared/content";
 export const genders = ["man", "woman"] as const;
 export type Gender = (typeof genders)[number];
 
-export type { Audience, GrowthLesson } from "@surrender/shared/content";
-export { growthLesson, growthLessons } from "@surrender/shared/content";
+export type { Audience, GrowthLesson } from "@sova/shared/content";
+export { growthLesson, growthLessons } from "@sova/shared/content";
 
 export const audienceInfo: Record<
   Audience,

@@ -1,38 +1,39 @@
-import { radius, space } from "@surrender/ui";
+import { radius, space } from "@sova/ui";
 
 export { radius, space };
 
 /**
- * The app's evening palette ("Velvet Dusk", from the research in docs/08-super-app-plan.md):
- * a deep indigo ground, gold for actions, rose for the partner and jade for progress. The
- * website keeps its own light tokens from @surrender/ui. Names match those tokens, so
- * every screen picks up the palette without changes.
+ * SOVA Teal & Cream palette (Q2 rebrand), matching @sova/ui tokens: warm cream
+ * ground, deep teal primary, brass accent. Extra keys (surfaceRaised, line,
+ * onPrimary, sky, gold, rose, jade, dusk) are mobile-only scene/partner colours
+ * kept in the same family. Names match the ui tokens, so screens pick up the
+ * palette without changes.
  */
 export const colors = {
-  primary: "#D4AF37",
-  primaryDark: "#B8952A",
-  accent: "#E8998D",
-  ground: "#0F141C",
-  surface: "#18202C",
-  surfaceRaised: "#222C3B",
-  line: "#2A3546",
-  text: "#F4EFE9",
-  textSecondary: "#A3ADBD",
-  /** Text on a gold or rose fill. */
-  onPrimary: "#1B1607",
-  onAccent: "#3A1F1B",
-  aligned: "#7CC6A6",
-  alignedBackground: "#1C3A31",
-  toDiscuss: "#E9C85A",
-  toDiscussBackground: "#3A3218",
-  danger: "#E36F5F",
-  sky: "#9FB4F0",
-  gold: "#D4AF37",
-  rose: "#E8998D",
-  jade: "#7CC6A6",
+  primary: "#0E5A5A",
+  primaryDark: "#083F42",
+  accent: "#D9A441",
+  ground: "#FAF3E7",
+  surface: "#FFFDF8",
+  surfaceRaised: "#FFFFFF",
+  line: "#E7DCC8",
+  text: "#17302E",
+  textSecondary: "#4E625E",
+  /** Text on a teal or brass fill. */
+  onPrimary: "#FFFDF8",
+  onAccent: "#3A2A07",
+  aligned: "#0F766E",
+  alignedBackground: "#E0F0EA",
+  toDiscuss: "#7A4E00",
+  toDiscussBackground: "#FBF0D6",
+  danger: "#B3402E",
+  sky: "#5B7FA6",
+  gold: "#D9A441",
+  rose: "#C96F5A",
+  jade: "#0F766E",
   /** Story scene colours. */
-  dusk: "#33284A",
-  duskDeep: "#241C38",
+  dusk: "#14532D",
+  duskDeep: "#083F42",
 } as const;
 
 /** Font family names as loaded in the root layout. Text scales with the phone setting. */

@@ -1,9 +1,9 @@
 import { getLocales } from "expo-localization";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { isLocale, messages, type Locale, type Messages } from "@surrender/shared";
+import { isLocale, messages, type Locale, type Messages } from "@sova/shared";
 import { storage } from "./storage";
 
-const KEY = "surrender.locale";
+const KEY = "sova.locale";
 
 /** Hindi phone settings get Hinglish; everyone else starts in English. */
 export function deviceLocale(languageCodes: (string | null)[]): Locale {

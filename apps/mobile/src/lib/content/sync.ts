@@ -1,4 +1,4 @@
-import { applyContent, type ContentChange } from "@surrender/shared/content";
+import { applyContent, type ContentChange } from "@sova/shared/content";
 
 /**
  * Keeps the app's stories, guides, questions and lessons up to date with the database

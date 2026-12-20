@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
-import type { Messages } from "@surrender/shared";
+import type { Messages } from "@sova/shared";
 import type { UsError } from "@/lib/api";
 import { colors, font, radius, space } from "@/lib/theme";
 import { Button, Small } from "./ui";
