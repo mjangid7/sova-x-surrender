@@ -102,7 +102,7 @@ insert into shared.invites (space_id, token_hash) values
   ('14000000-0000-4000-8000-0000000000d4', 'hash-14-other-space');
 insert into core.subscriptions (space_id, purchaser_id, plan, status, store, store_transaction_id)
   values ('14000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000014a1',
-          'couple', 'active', 'play', 'tx-14-secret');
+          'couple', 'active', 'play_store', 'tx-14-secret');
 -- Match fixtures: C suggested to D, with conversation, message, family link.
 insert into match.cities (city, unlocked_at) values ('pune14', now());
 insert into match.profiles (member_id, city, gender, seeking, about) values
