@@ -23,6 +23,12 @@ create table ops.ai_spend_daily (
 comment on table ops.ai_spend_daily is
   'Service-wide AI usage per day (Asia/Kolkata): calls, tokens, cost. Never content.';
 alter table ops.ai_spend_daily enable row level security;
+-- Explicit, not relying on default privileges (which differ between a bare
+-- Postgres and Supabase): no direct access for the app or any service role;
+-- only the security-definer functions below touch spend counters.
+revoke all on table ops.ai_spend_daily
+  from public, anon, authenticated, coach_service, mediator_service, match_service;
+grant select, insert, update, delete on table ops.ai_spend_daily to service_role;
 
 -- 'ok', 'member' or 'global'. A cap of 0 or less means that cap is off.
 -- Member may be null for member-less jobs (grader, batch): global cap only.
