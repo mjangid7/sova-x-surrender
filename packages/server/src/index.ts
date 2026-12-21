@@ -4,6 +4,7 @@ export * from "./auth";
 export * from "./config";
 export * from "./crypto";
 export * from "./db";
+export * from "./entitlements";
 export * from "./days";
 export * from "./guard";
 export * from "./http";

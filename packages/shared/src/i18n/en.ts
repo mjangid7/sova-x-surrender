@@ -453,6 +453,11 @@ export const en = {
   },
   us: {
     bothSee: "You both see this",
+    notAvailable: {
+      title: "Us isn't open yet",
+      detail:
+        "The shared space for couples opens in a later phase. Your private Me, Learn and Coach are ready now, and nothing about this invitation is lost.",
+    },
     tryAgain: "Something went wrong. Please try again in a moment.",
     loadFailed: "This didn't load. Check your connection and try again.",
     reload: "Try again",

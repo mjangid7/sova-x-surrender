@@ -1,6 +1,8 @@
 import {
   CONSENT_VERSION,
   consentGranteeForScope,
+  FREE_LIMITS,
+  freeEntitlementState,
   principles,
   type ConsentChange,
   type ConsentEntry,
@@ -9,6 +11,7 @@ import {
   type Lesson,
   type Locale,
 } from "@sova/shared";
+import { config } from "../config";
 import type { KeyValueStore } from "../storage";
 import { answerCache, checkinAsk } from "../../learn/ai-cache";
 import { agentReply } from "../../learn/coach-bridge";
@@ -47,7 +50,7 @@ const empty = (): LocalData => ({
   coachToday: { day: "", count: 0 },
 });
 
-export const LOCAL_DAILY_LIMIT = 5;
+export const LOCAL_DAILY_LIMIT = FREE_LIMITS.coachMessagesPerDay;
 const CANNED_REPLY =
   "(Development mode: this reply is scripted.) That sounds important. What happened, in your own words?";
 
@@ -276,6 +279,21 @@ export class LocalApi implements MeApi {
         remaining: LOCAL_DAILY_LIMIT - used - 1,
       } as const;
     });
+  }
+
+  async getEntitlements() {
+    // Development only: no server, no grants, and the scripted Us surface is
+    // on so it can be worked on. Store builds never reach this code.
+    const d = await this.load();
+    const used = d.coachToday.day === today() ? d.coachToday.count : 0;
+    const state = freeEntitlementState({
+      usEnabled: true,
+      matchEnabled: config.matchEnabled,
+      paywallEnabled: false,
+    });
+    state.limits.coachMessagesUsedToday = used;
+    state.limits.coachMessagesRemaining = Math.max(0, LOCAL_DAILY_LIMIT - used);
+    return state;
   }
 
   async getConsent(): Promise<ConsentLedger> {

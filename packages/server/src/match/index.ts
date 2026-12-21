@@ -4,6 +4,7 @@ import { z } from "zod";
 import { bearer, type VerifyToken } from "../auth";
 import type { Envelope } from "../crypto";
 import { asMember, type Sql, type TransactionSql } from "../db";
+import { featureEnabled, featureUnavailable } from "../entitlements";
 import { corsHeaders, errors, json, routePath } from "../http";
 import type { Logger } from "../log";
 import type { SendPush } from "../push";
@@ -30,7 +31,11 @@ export interface MatchDeps {
   sendPush: SendPush;
   log: Logger;
   provider: VerificationProvider;
-  /** Match stays off until Gate 3 (docs/prd-and-roadmap.md). */
+  /**
+   * Environment kill-switch (MATCH_ENABLED). Match also needs the
+   * match_enabled feature flag on (issue #9): both must be on, either
+   * alone keeps Match unreachable.
+   */
   enabled: boolean;
   /** Allows POST /verification/dev-complete. Local only; refused at boot elsewhere. */
   devVerification: boolean;
@@ -607,8 +612,9 @@ async function familyView(deps: MatchDeps, link: string) {
 }
 
 /**
- * The `match` server function (Release 3), off until MATCH_ENABLED is set. It connects as
- * match_service, which cannot read private or shared data.
+ * The `match` server function (Release 3), off until MATCH_ENABLED is set and the
+ * match_enabled feature flag is flipped on. It connects as match_service, which
+ * cannot read private or shared data.
  */
 export function createMatchHandler(deps: MatchDeps): (request: Request) => Promise<Response> {
   // Boot-time refusal, not convention: development verification (completable from the app,
@@ -622,7 +628,8 @@ export function createMatchHandler(deps: MatchDeps): (request: Request) => Promi
     );
   return async (request) => {
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-    if (!deps.enabled) return json({ error: "match_disabled" }, 404);
+    if (!deps.enabled || !(await featureEnabled(deps.sql, "match_enabled")))
+      return featureUnavailable("match");
     const url = new URL(request.url);
     const path = routePath(url, "match");
     const route = `${request.method} ${path}`;

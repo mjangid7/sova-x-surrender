@@ -1,3 +1,4 @@
+import { planForProductId } from "@sova/shared";
 import { z } from "zod";
 import type { Sql } from "../db";
 import { errors, json } from "../http";
@@ -21,6 +22,7 @@ const webhook = z.object({
     app_user_id: z.string().nullish(),
     original_app_user_id: z.string().nullish(),
     product_id: z.string().nullish(),
+    entitlement_ids: z.array(z.string()).nullish(),
     expiration_at_ms: z.number().nullish(),
     environment: z.string().nullish(),
     store: z.string().nullish(),
@@ -41,6 +43,8 @@ const STATUS: Record<string, "active" | "grace" | "expired" | "cancelled"> = {
   BILLING_ISSUE: "grace",
   EXPIRATION: "expired",
   SUBSCRIPTION_PAUSED: "expired",
+  // A refund ends the grant at once; it does not run to the period's end.
+  REFUND: "expired",
 };
 
 const STORE: Record<string, "app_store" | "play_store"> = {
@@ -57,9 +61,16 @@ function sameSecret(a: string, b: string): boolean {
 }
 
 /**
- * The `billing` server function: RevenueCat's webhook for App Store and Play billing
- * (02-architecture.md). One purchase covers both partners: entitlement follows the
- * purchaser into their shared space. Events carry no message content.
+ * The `billing` server function: RevenueCat's webhook for App Store and Play
+ * billing. Each event upserts core.subscriptions through
+ * core.record_subscription; a database trigger mirrors that into
+ * core.entitlements, the source of truth every limit and gate reads
+ * (issue #9). Grant, revoke and expire are status changes: purchase/renewal
+ * grant, cancellation runs to the paid period's end, expiration and refund
+ * end the grant. The couple plan covers both partners (entitlement follows
+ * the purchaser into their shared space); Plus and Match are the purchaser's
+ * alone. Replayed events are idempotent — the store transaction id is the
+ * key. Events carry no message content.
  */
 export function createBillingHandler(deps: BillingDeps): (request: Request) => Promise<Response> {
   return async (request) => {
@@ -91,7 +102,9 @@ export function createBillingHandler(deps: BillingDeps): (request: Request) => P
       const store = STORE[e.store ?? ""];
       const transaction = e.original_transaction_id ?? e.transaction_id;
       if (!purchaser || !store || !transaction) return json({ ignored: "incomplete" });
-      const plan = (e.product_id ?? "").toLowerCase().includes("match") ? "match" : "couple";
+      // RevenueCat's entitlement ids name the plan directly (`plus`,
+      // `couple`, `match`); fall back to the product id for older setups.
+      const plan = planForProductId(e.entitlement_ids?.[0] ?? e.product_id);
       const renews = e.expiration_at_ms ? new Date(e.expiration_at_ms) : null;
       await deps.sql`
         select core.record_subscription(${purchaser}::uuid, ${plan}, ${status}::core.subscription_status,

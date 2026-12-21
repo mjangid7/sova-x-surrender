@@ -11,7 +11,7 @@ import {
   type Stage,
 } from "@sova/shared/engine";
 import { config } from "@/lib/config";
-import { useProfile } from "@/lib/queries";
+import { useEntitlements, useProfile } from "@/lib/queries";
 import { looks, type Look } from "@/lib/look";
 import { today } from "@/lib/dates";
 import { useMember } from "@/member/store";
@@ -51,12 +51,20 @@ export interface LifeStage {
 const TAKEN: readonly Situation[] = ["dating", "relationship", "complicated", "engaged", "married"];
 
 /**
- * Whether Match (meeting new people) is open to this member. It is off for the build unless
- * switched on, and always off for someone already engaged or married: they get Us instead.
+ * Whether Match (meeting new people) is open to this member. It needs the
+ * build switch and the server's match_enabled flag (off until Phase 3), and
+ * is always off for someone already engaged or married: they get Us instead.
  */
 export function useMatchVisible(): boolean {
   const { inRelationship } = useLifeStage();
-  return config.matchEnabled && !inRelationship;
+  const { data } = useEntitlements();
+  return config.matchEnabled && data?.flags.matchEnabled === true && !inRelationship;
+}
+
+/** Whether Us is open: the server's us_enabled flag, off until Phase 2. */
+export function useUsVisible(): boolean {
+  const { data } = useEntitlements();
+  return data?.flags.usEnabled === true;
 }
 
 /**

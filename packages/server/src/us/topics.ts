@@ -257,11 +257,20 @@ export async function openTopic(deps: UsDeps, memberId: string, body: unknown) {
     if (!space) return { error: errors.notFound() };
     if (space.members.length < 2) return { error: errors.conflict("no_partner") };
     if (await isRestricted(tx, memberId)) return { error: json({ error: "restricted" }, 403) };
-    if (
-      !(await hasPlan(tx, space.id)) &&
-      (await usage(tx, space.id)).topics >= FREE_TOPICS_PER_MONTH
-    )
-      return { error: json({ error: "plan_required", limit: "topics" }, 402) };
+    const usedTopics = (await usage(tx, space.id)).topics;
+    if (!(await hasPlan(tx, space.id)) && usedTopics >= FREE_TOPICS_PER_MONTH)
+      return {
+        error: json(
+          {
+            error: "plan_required",
+            limit: "topics",
+            limitValue: FREE_TOPICS_PER_MONTH,
+            used: usedTopics,
+            remaining: 0,
+          },
+          402,
+        ),
+      };
     return { space };
   });
   if ("error" in pre && pre.error) return pre.error;

@@ -55,11 +55,14 @@ describe.skipIf(!url)("the match function on the database", () => {
     matchSql = as("match_service");
     coach = as("coach_service");
     envelope = await createEnvelope(newKey("test"));
+    // Match needs the env switch and the match_enabled flag (issue #9).
+    await admin`update core.feature_flags set enabled = true where key = 'match_enabled'`;
   });
 
   afterAll(async () => {
     if (created.length) await admin`delete from auth.users where id = any(${created}::uuid[])`;
     await admin`delete from match.cities where city like 'testcity%'`;
+    await admin`update core.feature_flags set enabled = false where key = 'match_enabled'`;
     await matchSql?.end();
     await coach?.end();
     await admin?.end();
@@ -161,7 +164,9 @@ describe.skipIf(!url)("the match function on the database", () => {
     }) as unknown as JobDeps;
 
   it("is off unless enabled", async () => {
-    expect((await call(handler(false), crypto.randomUUID(), "GET", "/status")).status).toBe(404);
+    const res = await call(handler(false), crypto.randomUUID(), "GET", "/status");
+    expect(res.status).toBe(403);
+    expect(await res.json()).toMatchObject({ error: "feature_not_available", feature: "match" });
   });
 
   it("suggests a fitting pair once, with reasons, and opens a guided conversation", async () => {

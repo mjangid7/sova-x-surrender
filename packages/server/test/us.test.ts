@@ -70,10 +70,13 @@ describe.skipIf(!url)("the us function on the database", () => {
     mediator = as("mediator_service");
     coach = as("coach_service");
     envelope = await createEnvelope(newKey("test"));
+    // Us is flag-gated off by default (issue #9); this suite tests Us itself.
+    await admin`update core.feature_flags set enabled = true where key = 'us_enabled'`;
   });
 
   afterAll(async () => {
     if (created.length) await admin`delete from auth.users where id = any(${created}::uuid[])`;
+    await admin`update core.feature_flags set enabled = false where key = 'us_enabled'`;
     await mediator?.end();
     await coach?.end();
     await admin?.end();

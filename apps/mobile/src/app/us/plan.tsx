@@ -6,7 +6,7 @@ import { useUsApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { purchasesFor } from "@/lib/purchases";
-import { useSpace } from "@/lib/queries";
+import { useEntitlements, useSpace } from "@/lib/queries";
 
 /**
  * The couple plan: one purchase covers both partners, and restore works on a new phone.
@@ -20,10 +20,12 @@ export default function Plan() {
   const purchases = purchasesFor(api, memberId);
   const queryClient = useQueryClient();
   const has = useSpace().data?.space?.plan ?? false;
+  // No purchase surface until the paywall opens (paywall_enabled, Phase 2).
+  const paywallOpen = useEntitlements().data?.flags.paywallEnabled === true;
   const options = useQuery({
     queryKey: ["us", "plan-options", memberId ?? null],
     queryFn: () => purchases.options(),
-    enabled: purchases.available && !has,
+    enabled: purchases.available && paywallOpen && !has,
   });
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -50,7 +52,7 @@ export default function Plan() {
       </Card>
       {has ? (
         <Body>{t.active}</Body>
-      ) : purchases.available ? (
+      ) : purchases.available && paywallOpen ? (
         <>
           {(options.data ?? []).map((o) => (
             <Button

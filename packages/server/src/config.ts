@@ -7,6 +7,7 @@ import {
   type LanguageModel,
   type ThinkingLevel,
 } from "@sova/ai";
+import { FREE_LIMITS, PAID_LIMITS } from "@sova/shared";
 import type { Logger } from "./log";
 
 export type Env = (name: string) => string | undefined;
@@ -53,7 +54,11 @@ export function loadConfig(env: Env) {
       "MATCH_DB_URL",
       "postgresql://match_service:local-only@127.0.0.1:54322/postgres",
     ),
-    /** Match stays off until Gate 3. Set to "true" to turn it on. */
+    /**
+     * Match environment kill-switch. Match also needs the match_enabled
+     * feature flag on in core.feature_flags (issue #9); Us and the paywall
+     * are flag-only (us_enabled / paywall_enabled, default off).
+     */
     matchEnabled: env("MATCH_ENABLED") === "true",
     /** The ID provider's webhook secret. Without a provider, development checks only. */
     verificationSecret: env("VERIFICATION_WEBHOOK_SECRET") || undefined,
@@ -75,10 +80,10 @@ export function loadConfig(env: Env) {
     geminiThinking: (env("GEMINI_THINKING") || undefined) as ThinkingLevel | undefined,
     /** JSON object of route to model list, over the gateway's defaults. Checked at start-up. */
     aiRoutes: routesFrom(env("AI_ROUTES")),
-    /** Free members' coach messages a day; 5 keeps the free tier inside the cost plan. */
-    coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || 5),
-    /** The higher limit for both partners on the couple plan (docs/prd-and-roadmap.md). */
-    coachPlanDailyLimit: Number(env("COACH_PLAN_DAILY_LIMIT") || 60),
+    /** Free members' coach messages a day (FREE_LIMITS in @sova/shared). */
+    coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || FREE_LIMITS.coachMessagesPerDay),
+    /** The higher limit on Plus / the couple plan (PAID_LIMITS in @sova/shared). */
+    coachPlanDailyLimit: Number(env("COACH_PLAN_DAILY_LIMIT") || PAID_LIMITS.coachMessagesPerDay),
     /** The website, for partner invitation links. */
     siteUrl: required("SITE_URL", "http://localhost:3000"),
     /** The Authorization header value set on the RevenueCat webhook. */

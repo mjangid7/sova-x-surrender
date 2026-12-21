@@ -4,7 +4,7 @@ import { z } from "zod";
 import { asMember } from "../db";
 import { localDay, streak } from "../days";
 import { errors, json } from "../http";
-import { hasCouplePlan, recordSafety } from "./coach";
+import { hasPaidPlan, recordSafety } from "./coach";
 import { loadMemberContext, loadProfile } from "./context";
 import type { MeDeps } from "./deps";
 
@@ -41,7 +41,7 @@ export async function postCheckin(
       ok: true,
       profile,
       today,
-      plan: await hasCouplePlan(tx, memberId),
+      plan: await hasPaidPlan(tx, memberId),
       member: await loadMemberContext(tx, deps.envelope, profile),
     } as const;
   });

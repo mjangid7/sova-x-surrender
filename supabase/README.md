@@ -20,6 +20,8 @@ Two database roles keep the coach and the mediator apart:
 
 Consent (`core.consent_ledger`) is append-only and default-off: the member reads their own history and `core.consent_current`; no service role has direct table access. Decisions are recorded through `core.record_consent`, pinned to the acting member, from `me` (settings/onboarding), `us` (compare) and `match` (family link); `core.has_consent` returns one boolean for enforcement.
 
+Entitlements (`core.entitlements`) are the source of truth for paid plans (plus/couple/match), synced by trigger from `core.subscriptions`, which only the billing webhook writes. Members read only their own rows (no transaction id, no writes — grants cannot be forged); a partner is entitled by a couple purchase without reading the purchaser's row. Launch flags (`core.feature_flags`: `us_enabled`, `match_enabled`, `paywall_enabled`) default off, are readable by members, and are flipped only by operations (service role). See `docs/entitlements-and-flags.md`.
+
 Server functions verify the member's login token, connect as one of these roles, and set `request.jwt.claims` for the transaction, so the same row-level policies apply. `core.acting_member()` reads it.
 
 The roles are created without login. In each environment, give them a login once, with a password kept in the server functions' secret store and never in this repository:
@@ -43,14 +45,14 @@ pnpm db:start && pnpm db:test
 
 | Function | Connects as | Does |
 | --- | --- | --- |
-| `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, the app's encrypted state document (`/me/state`), the coach agent gateway (`/me/agent/*`), consent ledger (`/me/consent`), export |
-| `us` | `mediator_service` | The shared space: invitations, comparing expectations, mediated topics (streamed), agreements, appreciation notes and the weekly check-in. Lint-blocked from importing anything private |
+| `me` | `coach_service` | Coach messages (streamed), conversation history, daily check-ins, lesson progress, reflections, the app's encrypted state document (`/me/state`), the coach agent gateway (`/me/agent/*`), consent ledger (`/me/consent`), entitlements and flags (`/me/entitlements`), export |
+| `us` | `mediator_service` | Off until the `us_enabled` flag is flipped on. The shared space: invitations, comparing expectations, mediated topics (streamed), agreements, appreciation notes and the weekly check-in. Lint-blocked from importing anything private |
 | `jobs` | `coach_service` | Memory updates, check-in, agreement review and weekly check-in reminders, and monthly reflections, called by the scheduler with `x-job-secret` |
 | `account` | service role | Account deletion in one step. Never reads content |
-| `match` | `match_service` | Release 3, off until `MATCH_ENABLED=true`: profile, ID verification, weekly suggestions, guided first conversations, family sharing, report and block. Lint-blocked like `us`; the role cannot read private or shared data |
+| `match` | `match_service` | Release 3, off until `MATCH_ENABLED=true` and the `match_enabled` flag is on: profile, ID verification, weekly suggestions, guided first conversations, family sharing, report and block. Lint-blocked like `us`; the role cannot read private or shared data |
 | `verification` | service role | The ID provider's webhook, authorised by `VERIFICATION_WEBHOOK_SECRET`. Records verified or failed, never the document |
 | `auth` | service role | Hardened phone OTP send/verify: per-number/device caps, cooldown, lockout (ops.otp_*), then Supabase Auth issues the session |
-| `billing` | service role | RevenueCat's webhook, authorised by `BILLING_WEBHOOK_SECRET`. Writes subscriptions through two narrow functions |
+| `billing` | service role | RevenueCat's webhook, authorised by `BILLING_WEBHOOK_SECRET`. Writes subscriptions through two narrow functions; a trigger mirrors them into `core.entitlements` |
 
 Set the RevenueCat webhook URL to `https://<project-ref>.supabase.co/functions/v1/billing` with the Authorization header value `BILLING_WEBHOOK_SECRET`, and configure the app so that RevenueCat's app user id is the member's id. The couple plan follows its purchaser: it covers whichever active space the purchaser is in.
 
