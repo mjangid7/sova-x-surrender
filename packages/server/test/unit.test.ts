@@ -135,8 +135,8 @@ describe("loadConfig", () => {
       OTP_HASH_PEPPER: "short",
       MESSAGE_KEYS: "k1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       SITE_URL: "https://sova.example.com",
-      BILLING_WEBHOOK_SECRET: "billing-secret-0123456789",
-      JOB_SECRET: "job-secret-0123456789",
+      BILLING_WEBHOOK_SECRET: "aaaaaaaaaaaaaaaaaaaa",
+      JOB_SECRET: "bbbbbbbbbbbbbbbbbbbb",
     };
     expect(() => loadConfig(from(deployed))).toThrow(/SUPABASE_URL must be an https URL/);
     expect(() => loadConfig(from({ ...deployed, SUPABASE_URL: "https://db.example.com" }))).toThrow(
@@ -146,7 +146,7 @@ describe("loadConfig", () => {
       from({
         ...deployed,
         SUPABASE_URL: "https://db.example.com",
-        OTP_HASH_PEPPER: "a-long-random-pepper-value",
+        OTP_HASH_PEPPER: "cccccccccccccccccccc",
       }),
     );
     expect(ok.environment).toBe("staging");

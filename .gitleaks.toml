@@ -4,5 +4,11 @@
 useDefault = true
 
 [allowlist]
-description = "Example environment files contain no secrets"
+description = "Example environment files contain no secrets; one fake test fixture"
+condition = "OR"
 paths = ['''(^|/)\.env\.example$''']
+# Obviously-fake billing-secret fixture that appeared in an earlier commit of
+# PR #23 (since replaced with a repeated-character placeholder). Allowlisted
+# by exact value so the PR-commit scan does not keep flagging that history.
+regexTarget = "secret"
+regexes = ['''^billing-secret-0123456789$''']
