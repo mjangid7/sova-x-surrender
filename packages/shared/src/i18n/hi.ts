@@ -456,6 +456,11 @@ export const hi: Messages = {
   },
   us: {
     bothSee: "Aap dono yeh dekhte ho",
+    notAvailable: {
+      title: "Us abhi khula nahi hai",
+      detail:
+        "Couples ke liye shared space baad ke phase mein khulega. Aapke private Me, Learn aur Coach abhi taiyaar hain, aur is invitation ka kuch nahi khoyega.",
+    },
     tryAgain: "Kuch gadbad ho gayi. Thodi der mein phir try karo.",
     loadFailed: "Yeh load nahi hua. Connection check karke dobara try karo.",
     reload: "Dobara try karo",

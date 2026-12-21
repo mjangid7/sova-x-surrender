@@ -9,6 +9,7 @@ import { getState, putState } from "./state";
 import { deleteMemory, listMemory, listSafetyNotes, markSafetyNoteSeen } from "./privacy";
 import { changeConsent, getConsent } from "./consent";
 import { listLessonProgress, listReflections, putLessonProgress } from "./lessons";
+import { getEntitlements } from "./entitlements";
 
 export type { MeDeps } from "./deps";
 export type { AgentConfig, AgentMember } from "./agent";
@@ -58,6 +59,11 @@ export function createMeHandler(deps: MeDeps): (request: Request) => Promise<Res
       if (route === "PUT /state") return await putState(deps, member, await body(request));
       if ((match = route.match(/^POST \/agent\/(reply|questions|story)$/)))
         return await agentTask(deps, member, match[1] as string, await body(request));
+      if (route === "GET /entitlements")
+        return await getEntitlements(
+          { sql: deps.sql, dailyLimit: deps.dailyLimit, planDailyLimit: deps.planDailyLimit },
+          member,
+        );
       if (route === "GET /consent") return await getConsent(deps, member);
       if ((match = route.match(/^POST \/consent\/([a-z_]+)\/(grant|revoke)$/)))
         return await changeConsent(

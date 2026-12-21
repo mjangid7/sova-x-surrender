@@ -7,7 +7,7 @@ import { Body, Button, ErrorText, Screen } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { useUsApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { usKeys } from "@/lib/queries";
+import { useEntitlements, usKeys } from "@/lib/queries";
 import { storage } from "@/lib/storage";
 import { PENDING_INVITE } from "@/lib/invite";
 import { useAskForNotifications } from "@/components/push-setup";
@@ -26,6 +26,7 @@ export default function AcceptInvite() {
   const askForNotifications = useAskForNotifications();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const entitlements = useEntitlements();
   const preview = useQuery({
     queryKey: usKeys.invite(token ?? ""),
     queryFn: () => (api && token ? api.previewInvite(token) : null),
@@ -43,6 +44,16 @@ export default function AcceptInvite() {
       <Screen>
         <PageHero title={t.titleAnonymous} intro={t.detail} />
         <Button label={m.app.getStarted} onPress={() => router.replace("/welcome")} />
+      </Screen>
+    );
+
+  // Us opens in Phase 2 (us_enabled flag): say so plainly instead of
+  // failing the join. The invitation stays stored for when it opens.
+  if (!entitlements.isLoading && entitlements.data?.flags.usEnabled !== true)
+    return (
+      <Screen>
+        <PageHero title={m.us.notAvailable.title} intro={m.us.notAvailable.detail} />
+        <Button label={m.app.tabs.today} onPress={() => router.replace("/today")} />
       </Screen>
     );
 

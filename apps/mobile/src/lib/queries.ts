@@ -20,6 +20,7 @@ export const keys = {
   thread: (id: string) => ["thread", id],
   memory: ["memory"],
   consent: ["consent"],
+  entitlements: ["entitlements"],
   safetyNotes: ["safety-notes"],
   reflections: ["reflections"],
 } as const;
@@ -75,6 +76,19 @@ export function useThreads() {
   return useQuery({
     queryKey: keys.threads,
     queryFn: () => need(api).getThreads(),
+    enabled: !!api,
+  });
+}
+
+/**
+ * Plan, launch flags and coach usage. Until this loads (or if it fails),
+ * gated surfaces stay hidden: flags read as off, never on.
+ */
+export function useEntitlements() {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.entitlements,
+    queryFn: () => need(api).getEntitlements(),
     enabled: !!api,
   });
 }

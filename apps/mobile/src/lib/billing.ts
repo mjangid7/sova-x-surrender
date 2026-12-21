@@ -5,19 +5,21 @@
  * not the app, decides who has a plan.
  *
  * Set up in RevenueCat (names this file expects):
- * - Entitlements `couple` and `match`.
- * - Offerings `couple` and `match`, each with a quarterly package (THREE_MONTH) and a yearly
- *   one (ANNUAL). Quarterly and yearly launch first; a monthly package (MONTHLY) is shown
- *   too if it is added later.
- * - Store product ids that contain `couple` or `match`, since the webhook tells the plans
- *   apart by product id (packages/server/src/billing).
+ * - Entitlements `plus`, `couple` and `match` (SOVA Plus, the couple plan and
+ *   Match premium; charging starts in Phase 2, so no purchase surface shows
+ *   until the paywall_enabled flag opens).
+ * - Offerings `plus`, `couple` and `match`, each with a quarterly package (THREE_MONTH) and a
+ *   yearly one (ANNUAL). Quarterly and yearly launch first; a monthly package (MONTHLY) is
+ *   shown too if it is added later.
+ * - Store product ids that contain `plus`, `couple` or `match`, since the webhook tells the
+ *   plans apart by entitlement/product id (packages/server/src/billing).
  *
  * The app's public SDK keys come from EXPO_PUBLIC_REVENUECAT_ANDROID_KEY and
  * EXPO_PUBLIC_REVENUECAT_IOS_KEY. Without the key for the platform, purchases show as
  * unavailable, as they did before this was wired.
  */
 
-export type PlanKind = "couple" | "match";
+export type PlanKind = "plus" | "couple" | "match";
 export type Period = "quarterly" | "yearly" | "monthly";
 
 /** One way to pay, as the store prices it for this member. */

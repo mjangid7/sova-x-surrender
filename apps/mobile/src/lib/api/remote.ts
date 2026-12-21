@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { fetch as streamingFetch } from "expo/fetch";
-import type { Lesson, Locale } from "@sova/shared";
+import { entitlementState, type Lesson, type Locale } from "@sova/shared";
 import { pickLanguage } from "./lessons";
 import { sseParser } from "./sse";
 import type {
@@ -219,6 +219,12 @@ export class RemoteApi implements MeApi {
     // dropped after it lost nothing: report success rather than invite a duplicate resend.
     if (thread) return { ok: true, threadId: thread, stopped: false, remaining: null };
     return { ok: false, error: "try_again" };
+  }
+
+  async getEntitlements() {
+    // Parsed against the shared contract: a malformed reply fails the query
+    // and gated surfaces stay hidden, never the other way round.
+    return entitlementState.parse(await this.call<unknown>("/me/entitlements"));
   }
 
   async getConsent() {

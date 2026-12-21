@@ -103,7 +103,10 @@ async function weekly<T>(
     const space = await loadSpace(tx, memberId);
     if (!space || space.members.length < 2) return errors.conflict("no_partner");
     if (!(await hasPlan(tx, space.id)))
-      return json({ error: "plan_required", limit: "weekly" }, 402);
+      return json(
+        { error: "plan_required", limit: "weekly", limitValue: 0, used: 0, remaining: 0 },
+        402,
+      );
     return fn(tx, {
       ok: true,
       space,

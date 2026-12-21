@@ -43,9 +43,13 @@ export async function exportData(deps: MeDeps, memberId: string): Promise<Respon
     const reflections = await tx<{ period: string; body: string }[]>`
       select to_char(period, 'YYYY-MM-DD') as period, body from private.reflections order by period`;
     const consent = await loadConsentLedger(tx, null);
+    const entitlements = await tx`
+      select plan, status, expires_at, created_at, updated_at
+        from core.my_entitlement_history()`;
     return {
       exportedAt: new Date().toISOString(),
       consent,
+      entitlements,
       profile: profile ?? null,
       expectations,
       coachMemory: memory,

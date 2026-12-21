@@ -1,5 +1,6 @@
 import { bearer } from "../auth";
 import { asMember } from "../db";
+import { featureEnabled, featureUnavailable } from "../entitlements";
 import { corsHeaders, errors, json, routePath } from "../http";
 import {
   acceptAgreement,
@@ -128,6 +129,9 @@ async function getSpace(deps: UsDeps, memberId: string) {
 export function createUsHandler(deps: UsDeps): (request: Request) => Promise<Response> {
   return async (request) => {
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+    // Phase gate (issue #9): Us is unreachable server-side until us_enabled
+    // is flipped by operations, whatever the app shows. Fails closed.
+    if (!(await featureEnabled(deps.sql, "us_enabled"))) return featureUnavailable("us");
     const token = bearer(request);
     const session = token ? await deps.verify(token) : null;
     if (!session) return errors.unauthorised();

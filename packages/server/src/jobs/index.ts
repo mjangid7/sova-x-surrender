@@ -10,6 +10,7 @@ import {
 import { messages as translations } from "@sova/shared";
 import type { Envelope } from "../crypto";
 import { asMember, type Sql } from "../db";
+import { featureEnabled } from "../entitlements";
 import { corsHeaders, errors, json, routePath } from "../http";
 import type { Logger } from "../log";
 import { loadMessages, loadProfile } from "../me/context";
@@ -170,7 +171,9 @@ export async function runReminders(
  * makes this week's few suggestions per member, and tells those members, in generic words.
  */
 export async function runMatchWeekly(deps: JobDeps): Promise<{ made: number; told: number }> {
-  if (!deps.matchEnabled) return { made: 0, told: 0 };
+  // Both switches, as in the match function: env kill-switch and DB flag.
+  if (!deps.matchEnabled || !(await featureEnabled(deps.sql, "match_enabled")))
+    return { made: 0, told: 0 };
   const since = (deps.now ?? (() => new Date()))();
   const [row] = await deps.sql<{ made: number }[]>`select match.make_weekly_suggestions(3) as made`;
   const due = await deps.sql<Due[]>`

@@ -226,14 +226,20 @@ export function acceptAgreement(deps: UsDeps, memberId: string, id: string) {
     const acceptedA = side === "a" ? new Date() : a.accepted_a_at;
     const acceptedB = side === "b" ? new Date() : a.accepted_b_at;
     const both = !!acceptedA && !!acceptedB;
-    if (
-      both &&
-      !(await hasPlan(tx, spaceId)) &&
-      (await usage(tx, spaceId)).agreements >= FREE_ACTIVE_AGREEMENTS
-    )
+    const usedAgreements = (await usage(tx, spaceId)).agreements;
+    if (both && !(await hasPlan(tx, spaceId)) && usedAgreements >= FREE_ACTIVE_AGREEMENTS)
       return {
         ok: false,
-        response: json({ error: "plan_required", limit: "agreements" }, 402),
+        response: json(
+          {
+            error: "plan_required",
+            limit: "agreements",
+            limitValue: FREE_ACTIVE_AGREEMENTS,
+            used: usedAgreements,
+            remaining: 0,
+          },
+          402,
+        ),
       };
     await tx`update shared.agreements
                 set accepted_a_at = ${acceptedA}, accepted_b_at = ${acceptedB},

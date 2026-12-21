@@ -2,6 +2,7 @@ import {
   BudgetExceeded,
   coachModelFor,
   coachReply,
+  detectCrisis,
   fixedResponse,
   type CoachOutcome,
 } from "@sova/ai";
@@ -9,6 +10,8 @@ import { budgetedModel } from "../ai-budget";
 import { z } from "zod";
 import { asMember, type TransactionSql } from "../db";
 import { errors, eventStream, json } from "../http";
+import { limitReached } from "@sova/shared";
+import { hasEntitlement } from "../entitlements";
 import { loadMemberContext, loadMessages, loadProfile, type ThreadRow } from "./context";
 import type { MeDeps } from "./deps";
 import { RECENT_MESSAGES } from "@sova/ai";
@@ -19,11 +22,14 @@ export const coachMessageInput = z.object({
   threadId: z.uuid().optional(),
 });
 
-/** Whether the member's couple has the couple plan, which sets their limit and model. */
-export async function hasCouplePlan(tx: TransactionSql, memberId: string): Promise<boolean> {
+/**
+ * Whether the member is on a paid coach plan — SOVA Plus, or the couple plan
+ * (their own purchase or their partner's) — which sets their limit and model.
+ * Reads core.entitlements, the source of truth (issue #9).
+ */
+export async function hasPaidPlan(tx: TransactionSql, memberId: string): Promise<boolean> {
   return (
-    (await tx<{ ok: boolean }[]>`select core.has_couple_plan(${memberId}::uuid) as ok`)[0]?.ok ??
-    false
+    (await hasEntitlement(tx, memberId, "couple")) || (await hasEntitlement(tx, memberId, "plus"))
   );
 }
 
@@ -75,7 +81,7 @@ export async function postCoachMessage(
     const used =
       (await tx<{ n: number }[]>`select ops.coach_messages_today(${memberId}::uuid) as n`)[0]?.n ??
       0;
-    const plan = await hasCouplePlan(tx, memberId);
+    const plan = await hasPaidPlan(tx, memberId);
     const limit = plan ? (deps.planDailyLimit ?? deps.dailyLimit) : deps.dailyLimit;
     const member = await loadMemberContext(tx, envelope, profile);
     const history = thread
@@ -92,11 +98,19 @@ export async function postCoachMessage(
   const { profile, used, limit, plan, member, history } = prepared;
   const locale = profile.language;
 
-  // Restricted pending review, or over today's limit: a fixed reply, and the model is not called.
-  if (profile.under_review || used >= limit) {
+  // Restricted pending review, or over today's limit: a fixed reply, and the
+  // model is not called. A crisis message is the exception (FR-CM-3): it is
+  // never paywalled, paused or counted, so it always reaches the fixed
+  // helpline response below even when the day's limit is spent.
+  if ((profile.under_review || used >= limit) && !detectCrisis(message)) {
     const reason = profile.under_review ? "paused" : "daily_limit";
     return json(
-      { kind: reason, text: fixedResponse(reason, locale), remaining: 0 },
+      {
+        kind: reason,
+        text: fixedResponse(reason, locale),
+        remaining: 0,
+        ...(reason === "daily_limit" ? limitReached("coach_messages", limit, used) : {}),
+      },
       profile.under_review ? 403 : 429,
     );
   }

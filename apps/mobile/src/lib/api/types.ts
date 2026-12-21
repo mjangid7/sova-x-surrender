@@ -1,5 +1,6 @@
 import type {
   ConsentChange,
+  EntitlementState,
   ConsentEntry,
   ConsentLedger,
   ConsentScope,
@@ -19,7 +20,7 @@ export interface ProfileData {
   timezone: string;
 }
 
-export type { ConsentChange, ConsentEntry, ConsentLedger, ConsentScope };
+export type { ConsentChange, ConsentEntry, ConsentLedger, ConsentScope, EntitlementState };
 
 export interface ExpectationAnswerData {
   area: ExpectationArea;
@@ -124,6 +125,12 @@ export interface MeApi {
     /** replace: the text replaces what streamed so far (a fixed reply after a refusal). */
     onDelta: (text: string, replace?: boolean) => void,
   ): Promise<CoachResult>;
+  /**
+   * The member's plan, launch flags and today's coach usage, from the server
+   * (GET /me/entitlements). Gated surfaces hide when their flag is off; the
+   * server refuses them regardless of what the app shows.
+   */
+  getEntitlements(): Promise<EntitlementState>;
   /** Current consent state (absence means off) and recent history, from the ledger. */
   getConsent(): Promise<ConsentLedger>;
   /** Appends a grant or revocation to the consent ledger. */
