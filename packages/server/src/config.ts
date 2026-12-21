@@ -32,11 +32,37 @@ export function loadConfig(env: Env) {
     if (deployed) throw new Error(`${name} is required in ${environment}`);
     return fallback;
   };
+  // Issue #10: a deployed function must fail closed on malformed values too, not
+  // only missing ones. A NaN cap or limit would silently disable the guard it
+  // configures, and a short secret or plain-http URL is a misconfiguration, not
+  // a choice.
+  const num = (name: string, fallback: number, min = 0) => {
+    const raw = env(name);
+    if (!raw) return fallback;
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < min)
+      throw new Error(`${name} must be a number >= ${min}, not "${raw}"`);
+    return value;
+  };
+  const requiredHttps = (name: string, fallback: string) => {
+    const value = required(name, fallback);
+    if (deployed && !value.startsWith("https://"))
+      throw new Error(`${name} must be an https URL in ${environment}`);
+    return value;
+  };
+  const requiredSecret = (name: string, fallback: string) => {
+    const value = required(name, fallback);
+    if (deployed && value.length < 16)
+      throw new Error(`${name} must be at least 16 characters in ${environment}`);
+    return value;
+  };
+  if (production && env("MATCH_ENABLED") === "true" && !env("VERIFICATION_WEBHOOK_SECRET"))
+    throw new Error("VERIFICATION_WEBHOOK_SECRET is required in production with MATCH_ENABLED");
   return {
     environment,
     production,
     deployed,
-    supabaseUrl: required("SUPABASE_URL", "http://127.0.0.1:54321"),
+    supabaseUrl: requiredHttps("SUPABASE_URL", "http://127.0.0.1:54321"),
     /** Only for projects still on the legacy shared JWT secret. */
     jwtSecret: env("SUPABASE_JWT_SECRET") || undefined,
     /** Postgres URL that logs in as coach_service. */
@@ -71,7 +97,7 @@ export function loadConfig(env: Env) {
     /** Anon key the auth function presents to Supabase Auth for OTP send/verify. */
     anonKey: required("SUPABASE_ANON_KEY", "local-anon-key"),
     /** Pepper for OTP phone/device hashes, so the attempt table cannot be reversed. */
-    otpHashPepper: required("OTP_HASH_PEPPER", "local-only-pepper"),
+    otpHashPepper: requiredSecret("OTP_HASH_PEPPER", "local-only-pepper"),
     /** "id:base64url-32-bytes", comma-separated, newest first. */
     messageKeys: required("MESSAGE_KEYS", "local:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),
     anthropicKey: env("ANTHROPIC_API_KEY") || undefined,
@@ -81,14 +107,14 @@ export function loadConfig(env: Env) {
     /** JSON object of route to model list, over the gateway's defaults. Checked at start-up. */
     aiRoutes: routesFrom(env("AI_ROUTES")),
     /** Free members' coach messages a day (FREE_LIMITS in @sova/shared). */
-    coachDailyLimit: Number(env("COACH_DAILY_LIMIT") || FREE_LIMITS.coachMessagesPerDay),
+    coachDailyLimit: num("COACH_DAILY_LIMIT", FREE_LIMITS.coachMessagesPerDay, 1),
     /** The higher limit on Plus / the couple plan (PAID_LIMITS in @sova/shared). */
-    coachPlanDailyLimit: Number(env("COACH_PLAN_DAILY_LIMIT") || PAID_LIMITS.coachMessagesPerDay),
+    coachPlanDailyLimit: num("COACH_PLAN_DAILY_LIMIT", PAID_LIMITS.coachMessagesPerDay, 1),
     /** The website, for partner invitation links. */
-    siteUrl: required("SITE_URL", "http://localhost:3000"),
+    siteUrl: requiredHttps("SITE_URL", "http://localhost:3000"),
     /** The Authorization header value set on the RevenueCat webhook. */
-    billingSecret: required("BILLING_WEBHOOK_SECRET", "local-billing-secret"),
-    jobSecret: required("JOB_SECRET", "local-job-secret"),
+    billingSecret: requiredSecret("BILLING_WEBHOOK_SECRET", "local-billing-secret"),
+    jobSecret: requiredSecret("JOB_SECRET", "local-job-secret"),
     expoAccessToken: env("EXPO_ACCESS_TOKEN") || undefined,
     /**
      * Website origins allowed to call the functions from a browser, comma-separated. The
@@ -96,7 +122,7 @@ export function loadConfig(env: Env) {
      */
     allowedOrigins: [
       ...new Set([
-        new URL(required("SITE_URL", "http://localhost:3000")).origin,
+        new URL(requiredHttps("SITE_URL", "http://localhost:3000")).origin,
         ...(env("ALLOWED_ORIGINS") ?? "")
           .split(",")
           .map((o) => o.trim())
@@ -105,21 +131,21 @@ export function loadConfig(env: Env) {
       ]),
     ],
     /** Largest request body in bytes: room for the 256 KB app state document and its wrapping. */
-    maxBodyBytes: Number(env("MAX_BODY_BYTES") || 327_680),
+    maxBodyBytes: num("MAX_BODY_BYTES", 327_680, 1024),
     /** Requests a minute for one login, and from one network address. */
-    perLoginPerMinute: Number(env("RATE_LIMIT_PER_LOGIN") || 120),
-    perAddressPerMinute: Number(env("RATE_LIMIT_PER_ADDRESS") || 1200),
+    perLoginPerMinute: num("RATE_LIMIT_PER_LOGIN", 120, 1),
+    perAddressPerMinute: num("RATE_LIMIT_PER_ADDRESS", 1200, 1),
     /** Crash reporting: the Sentry DSN of the "server" project. Unset sends nothing. */
     sentryDsn: env("SENTRY_DSN") || undefined,
     /** Coach agent calls a member may make per day (in-process harness, PR E). */
-    agentDailyCalls: Number(env("AGENT_DAILY_CALLS") || 40),
+    agentDailyCalls: num("AGENT_DAILY_CALLS", 40, 1),
     /** AI gateway caps (issue #8): per-member daily tokens/USD, service daily USD. 0 = off. */
-    aiMemberDailyTokens: Number(env("AI_MEMBER_DAILY_TOKENS") || 200_000),
-    aiMemberDailyUsd: Number(env("AI_MEMBER_DAILY_USD") || 1),
-    aiGlobalDailyUsd: Number(env("AI_GLOBAL_DAILY_USD") || 50),
+    aiMemberDailyTokens: num("AI_MEMBER_DAILY_TOKENS", 200_000),
+    aiMemberDailyUsd: num("AI_MEMBER_DAILY_USD", 1),
+    aiGlobalDailyUsd: num("AI_GLOBAL_DAILY_USD", 50),
     /** Per-call gateway timeout. */
-    aiTimeoutMs: Number(env("AI_TIMEOUT_MS") || 60_000),
-    agentCacheDays: Number(env("AGENT_CACHE_DAYS") || 30),
+    aiTimeoutMs: num("AI_TIMEOUT_MS", 60_000, 1000),
+    agentCacheDays: num("AGENT_CACHE_DAYS", 30),
   };
 }
 export type Config = ReturnType<typeof loadConfig>;

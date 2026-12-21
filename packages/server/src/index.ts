@@ -7,6 +7,7 @@ export * from "./db";
 export * from "./entitlements";
 export * from "./days";
 export * from "./guard";
+export * from "./health";
 export * from "./http";
 export * from "./jobs";
 export * from "./log";
