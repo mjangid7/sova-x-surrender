@@ -175,22 +175,14 @@ describe("options", () => {
       for (const stage of stages) expect(startersFor(me({ gender, stage }))).toHaveLength(4);
   });
 
-  it("orders coach tools by stage and gender, never dropping one", () => {
-    const tools = [
-      "calm",
-      "clarity",
-      "reply",
-      "vent",
-      "second",
-      "lenses",
-      "import",
-      "counsellors",
-    ].map((id) => ({ id }));
-    const forMen = orderTools(tools, me({ stage: "committed" }));
-    expect(forMen).toHaveLength(tools.length);
-    expect(forMen[1]?.id).toBe("vent");
-    expect(orderTools(tools, me({ gender: "woman", stage: "exploring" }))[1]?.id).toBe("clarity");
-    expect(orderTools(tools, me({ gender: null, stage: "exploring" }))[0]?.id).toBe("reply");
+  it("orders coach tools by stage, never dropping one", () => {
+    // Calm down is the only tool that exists; an unranked tool keeps its place
+    // after the ranked ones rather than being hidden.
+    const tools = [{ id: "unranked" }, { id: "calm" }];
+    for (const stage of stages) {
+      const ordered = orderTools(tools, me({ stage }));
+      expect(ordered.map((t) => t.id)).toEqual(["calm", "unranked"]);
+    }
   });
 
   it("picks quick tiles that fit: my cycle for women, no cycle care for single men", () => {

@@ -1,0 +1,1890 @@
+[
+  {
+    "id": "family-two-homes-one-heart",
+    "slug": "family-two-homes-one-heart",
+    "type": "story",
+    "title": "Two Homes, One Heart",
+    "body": "Meera dreaded Diwali planning. Her mother in Indore expected her home for Lakshmi puja, while her mother-in-law in Jaipur had already told relatives that Meera and Arjun would host. Meera felt pulled in two directions and snapped at Arjun, who went silent. That evening they sat with chai and named the real fear underneath: Meera worried her parents would feel forgotten, and Arjun worried his mother would feel disrespected. They called both mothers together, explained the travel limits honestly, and made a rotating plan — Diwali in Jaipur this year, a longer visit to Indore for Bhai Dooj, and a video call during both pujas. Neither mother got everything, but both felt considered. Meera realised loyalty is not a pie that shrinks when shared. Clear plans, shared early, protect love in both homes.",
+    "summary": "Meera learns that loving her maika does not reduce her care for her sasural, and a shared festival plan eases the tension.",
+    "life_stages": ["newlywed", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["family_inlaws", "boundaries", "communication"],
+    "tags": ["maika", "sasural", "festivals", "diwali"],
+    "language": {
+      "en": {
+        "title": "Two Homes, One Heart",
+        "summary": "Meera learns that loving her maika does not reduce her care for her sasural, and a shared festival plan eases the tension."
+      },
+      "hinglish": {
+        "title": "Do Ghar, Ek Dil",
+        "summary": "Meera samajhti hai ki maika se pyaar ka matlab sasural se kam pyaar nahi hota, aur tyohar ka saath wala plan tension kam kar deta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Love for both families can coexist when plans are shared early and kindly.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about two homes, one heart?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "family-visits-that-feel-good",
+      "family-script-saying-no-to-relatives",
+      "family-festival-planning-without-tears"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "family-joint-family-quiet-corner",
+    "slug": "family-joint-family-quiet-corner",
+    "type": "story",
+    "title": "A Quiet Corner in a Joint Family",
+    "body": "Sana loved Rohan's joint family in Lucknow — the shared breakfasts, his grandmother's stories, cousins dropping in. But by 10 p.m. she was exhausted, and every closed bedroom door seemed to invite a comment. Rohan first said, 'Adjust a little,' and Sana felt alone. Later he listened properly and understood she was not rejecting his family; she needed rest and some couple time. Together they spoke to his parents with respect, suggested a family dinner together four nights a week, and kept two evenings for a walk and early sleep. They also stopped discussing disagreements in the common room. Slowly, the comments faded because the family still felt included. The lesson was simple: privacy requested with warmth is easier to accept than distance that looks like rejection. Small boundaries can protect closeness.",
+    "summary": "Rohan and Sana find privacy and respect inside a busy joint-family home without withdrawing from everyone.",
+    "life_stages": ["newlywed", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["family_inlaws", "boundaries", "newlywed"],
+    "tags": ["joint family", "privacy", "boundaries"],
+    "language": {
+      "en": {
+        "title": "A Quiet Corner in a Joint Family",
+        "summary": "Rohan and Sana find privacy and respect inside a busy joint-family home without withdrawing from everyone."
+      },
+      "hinglish": {
+        "title": "Joint Family Mein Apna Chhota Sa Kona",
+        "summary": "Rohan aur Sana bhare joint-family ghar mein bina sabse door hue apni privacy aur respect ka tareeka dhoondhte hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Privacy asked for warmly is easier for family to accept than silent withdrawal.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about a quiet corner in a joint family?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "newlywed-need-privacy-script",
+      "family-whose-home-feels-like-home",
+      "family-visits-that-feel-good"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "family-loyalty-is-not-a-contest",
+    "slug": "family-loyalty-is-not-a-contest",
+    "type": "principle",
+    "title": "Loyalty Is Not a Contest",
+    "body": "Many couples feel trapped between two loyalties: to parents who raised them and to the partner they chose. When every disagreement becomes a contest, someone always loses and resentment grows. A steadier principle is this — discuss differences privately as a couple first, then present decisions to family with united respect. That does not mean parents are ignored, or that a partner is always right. It means neither person is left alone to defend a shared decision in front of relatives. Try this exercise: pick one recurring family topic, such as visits, gifts, or helping with expenses. Each of you writes what you need, what you fear, and what you can flex on. Compare notes, find the overlap, and agree on one sentence you will both use with family. Unity, spoken calmly, usually earns more respect than argument.",
+    "summary": "Choosing your partner in a disagreement does not mean disrespecting your parents; it means solving problems as a team first.",
+    "life_stages": ["engaged", "newlywed", "established"],
+    "relationship_contexts": ["premarital", "married", "family"],
+    "themes": ["family_inlaws", "trust", "boundaries"],
+    "tags": ["loyalty", "parents", "teamwork"],
+    "language": {
+      "en": {
+        "title": "Loyalty Is Not a Contest",
+        "summary": "Choosing your partner in a disagreement does not mean disrespecting your parents; it means solving problems as a team first."
+      },
+      "hinglish": {
+        "title": "Wafadari Koi Muqabla Nahi Hai",
+        "summary": "Partner ka saath dene ka matlab parents ki beizzati nahi hai; iska matlab hai pehle team bankar problem solve karna."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Decide privately as a couple, then speak to family with united respect.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about loyalty is not a contest?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "family-whose-home-feels-like-home",
+      "family-visits-that-feel-good",
+      "family-two-homes-one-heart"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "family-festival-planning-without-tears",
+    "slug": "family-festival-planning-without-tears",
+    "type": "practice",
+    "title": "Festival Planning Without Tears",
+    "body": "Festivals carry love, food, rituals, and also expectations. Planning early turns pressure into choice. First, list the year together: Diwali, Holi, Eid, Christmas, Pongal, Rakhi, birthdays, anniversaries, and any family functions that matter to either side. Mark which ones need travel and which can be celebrated with a call, sweets, or a small puja at home. Second, alternate or split fairly where possible, and say so to both families before invitations harden into assumptions. Third, budget for travel and gifts together so money stress does not land on one person. Fourth, protect one quiet day after travel for rest. Finally, review after each festival without blame: what felt good, what felt heavy, what will we change? A calendar will not please everyone every time, but fairness and early honesty reduce tears a great deal.",
+    "summary": "A simple yearly calendar for festivals, birthdays, and visits can prevent last-minute guilt and conflict.",
+    "life_stages": ["newlywed", "established", "parents"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["family_inlaws", "money", "boundaries"],
+    "tags": ["festivals", "calendar", "travel"],
+    "language": {
+      "en": {
+        "title": "Festival Planning Without Tears",
+        "summary": "A simple yearly calendar for festivals, birthdays, and visits can prevent last-minute guilt and conflict."
+      },
+      "hinglish": {
+        "title": "Bina Aansu Ke Tyohar Planning",
+        "summary": "Tyoharon, birthdays aur visits ka simple saal bhar ka calendar last-minute guilt aur jhagde rok sakta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Planning festivals early turns pressure into a fair, shared choice.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about festival planning without tears?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "family-two-homes-one-heart",
+      "family-whose-home-feels-like-home",
+      "family-script-saying-no-to-relatives"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "family-visits-that-feel-good",
+    "slug": "family-visits-that-feel-good",
+    "type": "practice",
+    "title": "Visits That Feel Good for Everyone",
+    "body": "Long family visits can be joyful and tiring at the same time, especially when one partner is always the guest and the other always the host. Before the next visit, agree on a few basics together. Decide how many days feel good, where you will sleep, and how much time is for relatives versus rest. Share hosting duties openly: who cooks, who drives elders to appointments, who manages children during functions. If you live with parents, discuss guest space and quiet hours before relatives arrive. During the visit, check in privately each evening for two minutes — energy level, anything awkward, anything sweet to notice. After returning, thank the hosts specifically. When visits have shape and limits, people relax. The goal is not a perfect performance; it is time together that nobody needs to recover from for a week.",
+    "summary": "Agreeing on visit length, hosting duties, and downtime helps both maika and sasural visits stay warm.",
+    "life_stages": ["established", "parents", "newlywed"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["family_inlaws", "boundaries", "communication"],
+    "tags": ["visits", "hosting", "rest"],
+    "language": {
+      "en": {
+        "title": "Visits That Feel Good for Everyone",
+        "summary": "Agreeing on visit length, hosting duties, and downtime helps both maika and sasural visits stay warm."
+      },
+      "hinglish": {
+        "title": "Aisi Visits Jo Sabko Achhi Lagein",
+        "summary": "Visit ki length, hosting ki zimmedari aur rest time pehle decide karne se maika aur sasural dono ki visits pyaari rehti hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Visits with clear length, duties, and downtime stay warm for everyone.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about visits that feel good for everyone?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "family-two-homes-one-heart",
+      "family-script-saying-no-to-relatives",
+      "family-whose-home-feels-like-home"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "family-whose-home-feels-like-home",
+    "slug": "family-whose-home-feels-like-home",
+    "type": "prompt",
+    "title": "Whose Home Feels Like Home?",
+    "body": "Sit separately for ten minutes and write honestly, without showing anyone yet. When you enter your maika or your parents' home, what does your body feel — relief, pride, pressure, childhood roles returning? When you enter your sasural or your partner's family home, what changes? Note specific moments: being served first or last, jokes about your work, help offered or expected, freedom to rest, how children are corrected. Then write what your own home — joint, nuclear, rented, or one room — should feel like for both of you. Share only what you choose, using 'I feel' language, and listen without defending your family. The aim is not to rank homes. It is to understand old patterns so you can keep the warmth and gently leave behind what hurts.",
+    "summary": "Reflect on what makes each family home feel welcoming or heavy, and what you want your own home to carry forward.",
+    "life_stages": ["dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["couple", "family"],
+    "themes": ["family_inlaws", "boundaries", "long_term"],
+    "tags": ["home", "reflection", "belonging"],
+    "language": {
+      "en": {
+        "title": "Whose Home Feels Like Home?",
+        "summary": "Reflect on what makes each family home feel welcoming or heavy, and what you want your own home to carry forward."
+      },
+      "hinglish": {
+        "title": "Kiska Ghar, Ghar Jaisa Lagta Hai?",
+        "summary": "Sochiye ki har family home kab apna aur kab bhaari lagta hai, aur aap apne ghar mein kya aage le jaana chahte hain."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Understanding how each home feels helps you shape your own home consciously.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about whose home feels like home??",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "family-visits-that-feel-good",
+      "family-two-homes-one-heart",
+      "family-script-saying-no-to-relatives"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "family-myth-good-spouse-adjusts",
+    "slug": "family-myth-good-spouse-adjusts",
+    "type": "myth_fact",
+    "title": "Myth: A Good Spouse Just Adjusts",
+    "body": "Myth: A good bahu, damad, or spouse simply adjusts to everything without complaint, and speaking up means being difficult or modern in a bad way. Fact: Adjustment is healthy when it is mutual, temporary, and chosen — like helping during a wedding week or caring for a sick elder. It becomes harmful when one person always gives up rest, career, food choices, privacy, or contact with their own parents, and is praised only for silence. Families usually respect clear, kind communication more than families fear: 'I can do this, I need help with that, and this part is hard for me.' A household where needs can be spoken early rarely reaches explosion point. Respect is not proven by disappearing. It is proven by staying kind, honest, and present — together.",
+    "summary": "Constant silent adjustment usually builds resentment; respectful negotiation builds a stronger family life.",
+    "life_stages": ["newlywed", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["family_inlaws", "boundaries", "mental_health_support"],
+    "tags": ["adjustment", "respect", "myth"],
+    "language": {
+      "en": {
+        "title": "Myth: A Good Spouse Just Adjusts",
+        "summary": "Constant silent adjustment usually builds resentment; respectful negotiation builds a stronger family life."
+      },
+      "hinglish": {
+        "title": "Myth: Achha Partner Bas Adjust Karta Hai",
+        "summary": "Chup chaap hamesha adjust karne se aksar mann mein kadwahat banti hai; respect ke saath baat karna family life ko mazboot karta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Mutual, chosen adjustment is healthy; one-sided silence builds resentment.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about myth: a good spouse just adjusts?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "family-whose-home-feels-like-home",
+      "family-visits-that-feel-good",
+      "family-two-homes-one-heart"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "family-script-saying-no-to-relatives",
+    "slug": "family-script-saying-no-to-relatives",
+    "type": "script",
+    "title": "Saying No to Relatives, Kindly",
+    "body": "When a relative asks for money, a long stay, or help you cannot give, try these words, spoken warmly and once: 'We love you and we thought about this carefully. This month we cannot do it, because our own commitments are full. What we can do is help you think through other options this weekend.' If pressure continues: 'I understand this is disappointing. Our answer will stay the same, and I do not want this to spoil our relationship. Let us talk about something else for now.' If your partner's family is asking, let your partner lead, and stand beside them: 'We decided this together.' Avoid inventing excuses, blaming your spouse, or promising 'next time' if you do not mean it. A kind, clear no protects both the relationship and your household.",
+    "summary": "Exact words for declining a family request without guilt, blame, or a long explanation.",
+    "life_stages": ["established", "newlywed", "parents"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["family_inlaws", "boundaries", "communication"],
+    "tags": ["script", "saying no", "relatives"],
+    "language": {
+      "en": {
+        "title": "Saying No to Relatives, Kindly",
+        "summary": "Exact words for declining a family request without guilt, blame, or a long explanation."
+      },
+      "hinglish": {
+        "title": "Rishtedaron Ko Pyaar Se Na Kehna",
+        "summary": "Family ki request ko bina guilt, blame ya lambi safai ke mana karne ke exact shabd."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "A warm, clear no, said once together, protects the relationship.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about saying no to relatives, kindly?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "family-visits-that-feel-good",
+      "family-two-homes-one-heart",
+      "family-whose-home-feels-like-home"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-emi-and-evenings",
+    "slug": "money-emi-and-evenings",
+    "type": "story",
+    "title": "EMI and Evenings",
+    "body": "Kabir and Ananya's flat in Pune came with a proud key handover and a heavy EMI. Within months, evenings turned tense: Ananya hid online orders, Kabir hid bike accessories, and both checked the bank balance with dread. One Sunday they laid every statement on the table, not to blame but to see clearly. The surprise was relief — the numbers were tight but manageable. They created three buckets: fixed costs including EMI and support to parents, shared joys like eating out twice a month, and personal pocket money neither had to justify. They also agreed to tell each other before any purchase above an amount they chose together. The EMI did not shrink, but secrecy did. Their lesson: money fights are often fear fights. Shared visibility, plus a little guilt-free personal money, brought back their evenings.",
+    "summary": "Kabir and Ananya stop hiding small spends and build a shared plan for their home loan and daily life.",
+    "life_stages": ["newlywed", "established"],
+    "relationship_contexts": ["married", "couple"],
+    "themes": ["money", "trust", "communication"],
+    "tags": ["emi", "budget", "secrecy"],
+    "language": {
+      "en": {
+        "title": "EMI and Evenings",
+        "summary": "Kabir and Ananya stop hiding small spends and build a shared plan for their home loan and daily life."
+      },
+      "hinglish": {
+        "title": "EMI Aur Shaamein",
+        "summary": "Kabir aur Ananya chhote kharche chhupana band karke home loan aur roz ki zindagi ka shared plan banate hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Shared visibility and guilt-free personal money reduce money fear.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about emi and evenings?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-monthly-money-date",
+      "money-myth-love-means-no-budget",
+      "money-what-money-means"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-one-team-many-accounts",
+    "slug": "money-one-team-many-accounts",
+    "type": "principle",
+    "title": "One Team, Many Accounts",
+    "body": "Indian couples hear strong opinions about money: everything joint, everything separate, the husband should pay, the wife should save. A calmer principle is one team, many accounts. What matters is not the number of bank accounts but whether both partners know the full picture, agree on goals, and feel the arrangement is fair. Fair does not always mean equal rupees; incomes, caregiving, and family duties differ. Try this exercise together: list all income, debts, EMIs, insurance, and regular support to parents. Then name three shared goals for the next year — an emergency cushion, a festival trip, a child's school fees. Decide what each person contributes and what stays personal. Review every few months without judgement. Transparency is the real joint account; the banking structure can fit your life.",
+    "summary": "Couples do not need one joint account for everything; they need shared goals, transparency, and fairness.",
+    "life_stages": ["engaged", "newlywed", "established"],
+    "relationship_contexts": ["premarital", "married", "couple"],
+    "themes": ["money", "trust", "premarital"],
+    "tags": ["accounts", "fairness", "goals"],
+    "language": {
+      "en": {
+        "title": "One Team, Many Accounts",
+        "summary": "Couples do not need one joint account for everything; they need shared goals, transparency, and fairness."
+      },
+      "hinglish": {
+        "title": "Ek Team, Kai Accounts",
+        "summary": "Couples ko sab kuch ek joint account mein rakhna zaroori nahi; shared goals, transparency aur fairness zaroori hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Transparency and shared goals matter more than one account structure.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about one team, many accounts?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-what-money-means",
+      "money-script-asking-about-debt",
+      "money-myth-love-means-no-budget"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-monthly-money-date",
+    "slug": "money-monthly-money-date",
+    "type": "practice",
+    "title": "The Monthly Money Date",
+    "body": "Pick a fixed time each month, perhaps the first Sunday morning with chai, and keep it to forty-five minutes. Start with appreciation: one money thing that went well. Then review the basics together — salary credited, EMI and rent paid, credit card due dates, support sent to parents, and any surprise expenses. Look at one goal only, such as building an emergency fund or saving for a family function, and decide the next small step. End by planning one affordable pleasure, so money talks are not only about restriction. Rules help: no blame, no bringing up old purchases, phones away, and anything heated gets noted for next time. If numbers feel overwhelming, write questions down and seek general educational resources or a qualified professional for personalised guidance. Regular small talks prevent big explosions.",
+    "summary": "A short, calm monthly check-in keeps bills, EMIs, and goals on track without daily money arguments.",
+    "life_stages": ["newlywed", "established", "parents"],
+    "relationship_contexts": ["married", "couple"],
+    "themes": ["money", "communication", "long_term"],
+    "tags": ["budget", "emi", "check-in"],
+    "language": {
+      "en": {
+        "title": "The Monthly Money Date",
+        "summary": "A short, calm monthly check-in keeps bills, EMIs, and goals on track without daily money arguments."
+      },
+      "hinglish": {
+        "title": "Har Mahine Ki Money Date",
+        "summary": "Ek chhoti si shaant monthly baithak bills, EMI aur goals ko track par rakhti hai, bina roz ke paiso wale jhagdon ke."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "A regular calm money check-in prevents big financial explosions.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about the monthly money date?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-emi-and-evenings",
+      "money-myth-love-means-no-budget",
+      "money-what-money-means"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-supporting-parents-fairly",
+    "slug": "money-supporting-parents-fairly",
+    "type": "practice",
+    "title": "Supporting Parents, Fairly",
+    "body": "Supporting parents is a value many Indian couples hold dear, and it can also strain a young household. Begin by listing what each set of parents actually needs: monthly expenses, medicines, rent, help at home, or only support during festivals and emergencies. Separate needs from wishes, kindly. Then look at your own budget honestly — income, EMI, children's costs, and savings you cannot skip. Agree on amounts or forms of help for both sides, remembering fairness may mean different amounts for different needs. Where siblings exist, discuss sharing rather than silently carrying everything. Tell parents the plan with warmth: 'We will send this every month, and we will review if things change.' Predictable support reduces anxious requests and guilt. Review yearly, because incomes, health, and needs all change with time.",
+    "summary": "How to help both sets of parents with money and care in a way that feels respectful and sustainable.",
+    "life_stages": ["established", "parents", "newlywed"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["money", "family_inlaws", "boundaries"],
+    "tags": ["parents", "remittance", "fairness"],
+    "language": {
+      "en": {
+        "title": "Supporting Parents, Fairly",
+        "summary": "How to help both sets of parents with money and care in a way that feels respectful and sustainable."
+      },
+      "hinglish": {
+        "title": "Parents Ki Madad, Fair Tareeke Se",
+        "summary": "Dono taraf ke parents ki paiso aur care se madad ka aisa tareeka jo respectful aur sustainable lage."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Predictable, needs-based support for parents reduces guilt and strain.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about supporting parents, fairly?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-one-team-many-accounts",
+      "money-what-money-means",
+      "money-script-asking-about-debt"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-what-money-means",
+    "slug": "money-what-money-means",
+    "type": "prompt",
+    "title": "What Does Money Mean to You?",
+    "body": "Money arguments are rarely only about rupees. One partner may have grown up watching parents count every note before month-end, so saving feels like safety. The other may have seen money used for generosity, weddings, and helping relatives, so spending feels like love. Write separately for ten minutes: What did your family say about rich people, debt, women earning, men providing, or asking for help? What money moment from childhood still sits in your chest? Then share one story each, listening without correcting. Ask: 'When I spend or save, what do you fear it means?' You may discover your partner is not careless or miserly, but protecting an old wound. Naming the meaning behind money makes practical budgeting far kinder and more honest.",
+    "summary": "Explore the childhood money messages each of you carries, from scarcity and saving to generosity and status.",
+    "life_stages": ["dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["couple", "premarital"],
+    "themes": ["money", "trust", "premarital"],
+    "tags": ["money values", "childhood", "reflection"],
+    "language": {
+      "en": {
+        "title": "What Does Money Mean to You?",
+        "summary": "Explore the childhood money messages each of you carries, from scarcity and saving to generosity and status."
+      },
+      "hinglish": {
+        "title": "Paisa Aapke Liye Kya Matlab Rakhta Hai?",
+        "summary": "Apne bachpan ke paiso wale messages ko samjhiye — kami, bachat, udaarta aur status se jude ehsaas."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Childhood money messages shape adult spending and saving fears.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about what does money mean to you??",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-script-asking-about-debt",
+      "money-one-team-many-accounts",
+      "money-myth-love-means-no-budget"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-if-income-dropped",
+    "slug": "money-if-income-dropped",
+    "type": "prompt",
+    "title": "If Our Income Dropped Tomorrow",
+    "body": "Imagine, just as an exercise, that your household income dropped by a third for six months — a job change, a business slowdown, parental leave, or a health pause. Separately, list what you would protect first, what you would pause, and what you would never cut. Compare lists with curiosity. Many couples discover they agree more than expected: children's basics, medicines for parents, rent or EMI, and some small joy to stay human. Notice where you differ — perhaps one protects supporting relatives, the other protects savings. Talk about the fear under each choice rather than arguing the item. End by choosing one resilience step you can take now, such as tracking expenses for a month or building a small emergency cushion. Planning in calm weather makes hard weather less frightening.",
+    "summary": "A gentle what-if conversation that reveals priorities, fears, and flexibility before a real crisis arrives.",
+    "life_stages": ["established", "parents", "newlywed"],
+    "relationship_contexts": ["married", "couple"],
+    "themes": ["money", "trust", "mental_health_support"],
+    "tags": ["income", "planning", "priorities"],
+    "language": {
+      "en": {
+        "title": "If Our Income Dropped Tomorrow",
+        "summary": "A gentle what-if conversation that reveals priorities, fears, and flexibility before a real crisis arrives."
+      },
+      "hinglish": {
+        "title": "Agar Kal Income Kam Ho Jaye",
+        "summary": "Ek halki si what-if baat-cheet jo asli crisis se pehle priorities, dar aur flexibility ko saamne laati hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Imagining an income drop in calm times reveals shared priorities.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about if our income dropped tomorrow?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-script-asking-about-debt",
+      "money-one-team-many-accounts",
+      "money-myth-love-means-no-budget"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-myth-love-means-no-budget",
+    "slug": "money-myth-love-means-no-budget",
+    "type": "myth_fact",
+    "title": "Myth: Love Means No Budget Talks",
+    "body": "Myth: Truly loving couples do not need to discuss budgets, debts, or who pays for what — it will all work out, and talking about money is unromantic or insulting. Fact: Silence about money is one of the fastest ways for small issues to become betrayals: a hidden loan, a credit card quietly growing, support to family one partner never agreed to. Budget talks are not the opposite of romance; they are how couples protect the life romance lives in — the home, the trips, the children's schooling, care for parents. The talk does not need to be heavy. Short, regular, blame-free check-ins, with full honesty about debts before marriage or big commitments, build trust. Love plus clarity lasts longer than love plus avoidance.",
+    "summary": "Avoiding money conversations does not protect romance; gentle clarity usually protects both love and peace.",
+    "life_stages": ["dating", "engaged", "newlywed"],
+    "relationship_contexts": ["dating", "premarital", "couple"],
+    "themes": ["money", "trust", "premarital"],
+    "tags": ["budget", "myth", "trust"],
+    "language": {
+      "en": {
+        "title": "Myth: Love Means No Budget Talks",
+        "summary": "Avoiding money conversations does not protect romance; gentle clarity usually protects both love and peace."
+      },
+      "hinglish": {
+        "title": "Myth: Pyaar Matlab Budget Ki Baat Nahi",
+        "summary": "Paison ki baat se bachna romance ko nahi bachata; halki si clarity pyaar aur shaanti dono ko bachati hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Short, honest money talks build trust; avoidance creates betrayals.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about myth: love means no budget talks?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-what-money-means",
+      "money-script-asking-about-debt",
+      "money-one-team-many-accounts"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "money-script-asking-about-debt",
+    "slug": "money-script-asking-about-debt",
+    "type": "script",
+    "title": "Asking About Debt, Without Shame",
+    "body": "Before marriage or a big shared commitment, try these words in a private, unhurried moment: 'I want us to start with full trust, so can we share our complete money picture — income, savings, loans, EMIs, credit cards, and support we give our families? I will go first, and nothing you share will be used to shame you. We will just plan together.' If your partner hesitates: 'Take a few days if you need. This matters to me because our future expenses will be shared, not because I am judging your past.' If a large debt appears: 'Thank you for telling me. Let us understand the amount, the monthly payment, and the timeline, and decide together how it fits our plans.' Honesty met with calm makes the next honest conversation easier.",
+    "summary": "Exact words for a premarital or early-marriage conversation about loans, EMIs, and financial commitments.",
+    "life_stages": ["engaged", "newlywed", "dating"],
+    "relationship_contexts": ["premarital", "couple"],
+    "themes": ["money", "trust", "premarital"],
+    "tags": ["script", "debt", "premarital"],
+    "language": {
+      "en": {
+        "title": "Asking About Debt, Without Shame",
+        "summary": "Exact words for a premarital or early-marriage conversation about loans, EMIs, and financial commitments."
+      },
+      "hinglish": {
+        "title": "Bina Sharm Ke Karz Ke Baare Mein Poochhna",
+        "summary": "Shaadi se pehle ya nayi shaadi mein loan, EMI aur financial commitments par baat karne ke exact shabd."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Debt shared without shame can be planned for together.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about asking about debt, without shame?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "money-what-money-means",
+      "money-one-team-many-accounts",
+      "money-myth-love-means-no-budget"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-grandparents-and-screen-time",
+    "slug": "parenting-grandparents-and-screen-time",
+    "type": "story",
+    "title": "Grandparents, Screens, and One Small Rule",
+    "body": "Priya returned from work to find her four-year-old glued to a tablet while her father-in-law beamed, 'He eats only with cartoons.' Nikhil shrugged; Priya felt undermined and snapped at dinner. Later, calmer, the couple spoke to the grandparents together. Instead of 'You are spoiling him,' they said, 'His teacher asked us to reduce screens before bed because he is not sleeping. Can you help us? You are the only ones he listens to for stories.' Grandfather took charge of a nightly story and a balcony plant they watered together. Tablet time shrank to one show after lunch. The shift was not only the rule; it was respect. Grandparents who feel honoured as partners rarely need to compete with parents. Children thrive when the adults around them feel like one team.",
+    "summary": "Priya and Nikhil align with grandparents on screen time by explaining the why instead of issuing orders.",
+    "life_stages": ["parents", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["parenting", "family_inlaws", "digital_habits"],
+    "tags": ["grandparents", "screen time", "kids"],
+    "language": {
+      "en": {
+        "title": "Grandparents, Screens, and One Small Rule",
+        "summary": "Priya and Nikhil align with grandparents on screen time by explaining the why instead of issuing orders."
+      },
+      "hinglish": {
+        "title": "Dada-Dadi, Screen Aur Ek Chhota Rule",
+        "summary": "Priya aur Nikhil dada-dadi ko order dene ke bajaye wajah samjhakar screen time par ek raay banate hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Grandparents treated as partners help rules work better for children.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about grandparents, screens, and one small rule?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-weekly-family-huddle",
+      "parenting-what-kind-of-parent",
+      "parenting-sharing-the-invisible-load"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-two-styles-one-child",
+    "slug": "parenting-two-styles-one-child",
+    "type": "story",
+    "title": "Two Parenting Styles, One Child",
+    "body": "Farah believed in routines: homework before play, bedtime at nine, no bargaining. Imran believed childhood should breathe: one more story, ice cream on a Tuesday, rules bent for laughter. Their daughter quickly learned to ask the parent likely to say yes, and Farah felt like the villain in her own home. A counsellor friend suggested they stop debating in front of their daughter and instead sort rules into three lists: non-negotiables like safety and school, flexible joys, and things to review monthly. Imran backed Farah on bedtime even when he wanted to play; Farah protected Sunday silliness even when homework loomed. Their daughter tested less once answers matched. The lesson: children do not need identical parents. They need parents who respect each other's strengths and present one steady frame.",
+    "summary": "Strict Farah and playful Imran learn to blend discipline and warmth instead of cancelling each other out.",
+    "life_stages": ["parents", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["parenting", "conflict_repair", "communication"],
+    "tags": ["parenting styles", "discipline", "teamwork"],
+    "language": {
+      "en": {
+        "title": "Two Parenting Styles, One Child",
+        "summary": "Strict Farah and playful Imran learn to blend discipline and warmth instead of cancelling each other out."
+      },
+      "hinglish": {
+        "title": "Do Parenting Styles, Ek Bachcha",
+        "summary": "Strict Farah aur playful Imran ek dusre ko cancel karne ke bajaye discipline aur warmth ko milana seekhte hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Children need one steady frame, not two identical parents.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about two parenting styles, one child?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-script-backing-each-other",
+      "parenting-myth-good-parents-never-fight",
+      "parenting-connection-before-correction"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-connection-before-correction",
+    "slug": "parenting-connection-before-correction",
+    "type": "principle",
+    "title": "Connection Before Correction",
+    "body": "When a child melts down over homework or a partner snaps after a long day, correction delivered first usually lands as attack. The principle of connection before correction asks for a pause: name the feeling, show you are on the same side, then guide. With a child it sounds like, 'You are furious the game ended. I get it. Screens still stop now, and I will sit with you while it feels bad.' With a partner: 'You look wrung out. I am not against you. Can we decide the school fees after dinner?' Try this exercise for one week: before any correction at home, take one breath and one sentence of understanding. Notice how often the second sentence becomes unnecessary. Authority and warmth are not opposites; warmth is what makes authority trustworthy.",
+    "summary": "Children, and partners, hear guidance better after they feel understood and close.",
+    "life_stages": ["parents", "established"],
+    "relationship_contexts": ["family", "couple"],
+    "themes": ["parenting", "communication", "mental_health_support"],
+    "tags": ["connection", "discipline", "empathy"],
+    "language": {
+      "en": {
+        "title": "Connection Before Correction",
+        "summary": "Children, and partners, hear guidance better after they feel understood and close."
+      },
+      "hinglish": {
+        "title": "Sudhaar Se Pehle Judaav",
+        "summary": "Bachche, aur partner bhi, guidance tab behtar sunte hain jab pehle unhe samjha aur paas mehsoos ho."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Understanding first makes guidance easier to hear for everyone.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about connection before correction?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-two-styles-one-child",
+      "parenting-script-backing-each-other",
+      "parenting-what-kind-of-parent"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-weekly-family-huddle",
+    "slug": "parenting-weekly-family-huddle",
+    "type": "practice",
+    "title": "The Weekly Family Huddle",
+    "body": "Choose a relaxed weekly slot, perhaps Sunday after breakfast, and keep it short enough that children do not dread it. Put four items on a small notebook page: the week ahead, who needs what, one problem to solve, and appreciations. Review school events, office travel, grandparents' appointments, and any festival or function coming up. Assign chores visibly — tiffin duty, plant watering, packing bags — rotating so the load does not silently fall on one parent. Let each person, including children, name one feeling and one request without interruption. Solve only one problem per huddle; park the rest. End with specific thanks: 'You helped Dadi with her phone,' 'You handled bedtime when I was late.' Fifteen predictable minutes can prevent a week of reminders, surprises, and resentment.",
+    "summary": "A fifteen-minute weekly family meeting for calendars, chores, feelings, and appreciation.",
+    "life_stages": ["parents", "established"],
+    "relationship_contexts": ["family", "married"],
+    "themes": ["parenting", "communication", "family_inlaws"],
+    "tags": ["family meeting", "chores", "calendar"],
+    "language": {
+      "en": {
+        "title": "The Weekly Family Huddle",
+        "summary": "A fifteen-minute weekly family meeting for calendars, chores, feelings, and appreciation."
+      },
+      "hinglish": {
+        "title": "Hafte Ki Family Baithak",
+        "summary": "Calendar, kaam, feelings aur appreciation ke liye pandrah minute ki weekly family meeting."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "A short weekly huddle prevents reminders, surprises, and resentment.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about the weekly family huddle?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-two-styles-one-child",
+      "parenting-script-backing-each-other",
+      "parenting-myth-good-parents-never-fight"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-sharing-the-invisible-load",
+    "slug": "parenting-sharing-the-invisible-load",
+    "type": "practice",
+    "title": "Sharing the Invisible Load",
+    "body": "Much of parenting is invisible: remembering vaccinations, school forms, uniform sizes, birthday gifts, medicines for elders, and which cousin's function needs a present. When one partner carries all of it, exhaustion looks like irritability. This week, write down every recurring family task on sticky notes or a shared note — including thinking tasks, not only doing tasks. Group them: school, health, home, extended family, money. Then assign whole areas, not single chores: one parent owns school communication end to end, the other owns health appointments, for example. Agree on standards that are good enough, and resist redoing each other's work. Review after a month and rebalance if jobs or health change. Sharing the load is not helping; it is co-owning the family you both chose.",
+    "summary": "Making the mental load of parenting visible so it can be shared fairly between partners.",
+    "life_stages": ["parents", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["parenting", "boundaries", "long_term"],
+    "tags": ["mental load", "chores", "fairness"],
+    "language": {
+      "en": {
+        "title": "Sharing the Invisible Load",
+        "summary": "Making the mental load of parenting visible so it can be shared fairly between partners."
+      },
+      "hinglish": {
+        "title": "Adikha Bojh Baantna",
+        "summary": "Parenting ke mental load ko dikhai dene layak banana taaki partners use fair tareeke se baant sakein."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Assigning whole areas of family work shares the invisible load fairly.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about sharing the invisible load?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-what-kind-of-parent",
+      "parenting-weekly-family-huddle",
+      "parenting-two-styles-one-child"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-what-kind-of-parent",
+    "slug": "parenting-what-kind-of-parent",
+    "type": "prompt",
+    "title": "What Kind of Parent Do I Want to Be?",
+    "body": "Write separately for fifteen minutes, then share gently. What did your parents do that made you feel safe, proud, or deeply loved? What moments still sting — comparisons with cousins, silence after mistakes, pressure about marks, or affection that was rare? Now imagine your child at twenty-five describing their childhood to a friend. What three words do you hope they use? What daily habits would make those words true: listening at dinner, apologising when you shout, showing up for small events, letting them see you and your partner repair after conflict? Notice where you and your partner hope for the same things, even if your methods differ. You cannot redo your own childhood, but you can choose, consciously and together, what your child carries forward.",
+    "summary": "Reflect on the parenting you received, what you want to keep, and what you want to do differently.",
+    "life_stages": ["parents", "engaged", "established"],
+    "relationship_contexts": ["family", "couple"],
+    "themes": ["parenting", "mental_health_support", "long_term"],
+    "tags": ["reflection", "childhood", "values"],
+    "language": {
+      "en": {
+        "title": "What Kind of Parent Do I Want to Be?",
+        "summary": "Reflect on the parenting you received, what you want to keep, and what you want to do differently."
+      },
+      "hinglish": {
+        "title": "Main Kaisa Parent Banna Chahta Hoon?",
+        "summary": "Apni parvarish par sochiye — kya aage le jaana hai aur kya alag karna hai."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Choosing what to carry forward shapes your child's childhood consciously.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about what kind of parent do i want to be??",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-sharing-the-invisible-load",
+      "parenting-connection-before-correction",
+      "parenting-weekly-family-huddle"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-myth-good-parents-never-fight",
+    "slug": "parenting-myth-good-parents-never-fight",
+    "type": "myth_fact",
+    "title": "Myth: Good Parents Never Fight",
+    "body": "Myth: Good parents never argue in front of children, so all disagreement must be hidden and the home must always look peaceful. Fact: Children notice tone, silence, and slammed doors even when words are hidden, and unexplained tension can feel scarier than a calm disagreement. What helps children most is seeing conflict handled safely and repaired: voices that stay respectful, no name-calling or threats, a pause when things heat up, and later an apology or hug they can witness. It is fine to say, 'Mummy and Papa disagreed, we took a break, and we have sorted it. It is not your job to fix us.' Big adult topics — money stress, in-law disputes — still belong in private. The goal is not a fight-free home; it is a home where love visibly survives disagreement.",
+    "summary": "Children benefit more from seeing respectful repair after conflict than from a home where tension is hidden.",
+    "life_stages": ["parents", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["parenting", "conflict_repair", "communication"],
+    "tags": ["myth", "conflict", "repair"],
+    "language": {
+      "en": {
+        "title": "Myth: Good Parents Never Fight",
+        "summary": "Children benefit more from seeing respectful repair after conflict than from a home where tension is hidden."
+      },
+      "hinglish": {
+        "title": "Myth: Achhe Parents Kabhi Nahi Ladte",
+        "summary": "Bachchon ko chhupa hua tension dekhne se zyada fayda jhagde ke baad respect bhara repair dekhne se hota hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Children learn from respectful repair more than hidden tension.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about myth: good parents never fight?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-two-styles-one-child",
+      "parenting-script-backing-each-other",
+      "parenting-weekly-family-huddle"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "parenting-script-backing-each-other",
+    "slug": "parenting-script-backing-each-other",
+    "type": "script",
+    "title": "Backing Each Other in Front of Kids",
+    "body": "When your partner sets a limit you would not have set, and your child looks at you to overturn it, try: 'Papa has said no more screen tonight, and we are a team, so that stands. I know it is disappointing. Shall we read together instead?' Later, privately: 'Earlier I backed you in front of her, and I would like us to rethink that rule together tonight. Can we?' If you are the one corrected mid-moment, resist defending yourself in front of the child; say, 'Mummy is right, let us do it her way now.' The only exception is safety: if a child is at risk, act immediately and discuss after. Children relax when the adult frame holds. Disagreements about rules are healthy — they just belong in adult time, not in front of an audience of one small negotiator.",
+    "summary": "Exact words for supporting your partner's parenting decision in the moment and discussing differences later.",
+    "life_stages": ["parents", "established"],
+    "relationship_contexts": ["married", "family"],
+    "themes": ["parenting", "communication", "conflict_repair"],
+    "tags": ["script", "teamwork", "discipline"],
+    "language": {
+      "en": {
+        "title": "Backing Each Other in Front of Kids",
+        "summary": "Exact words for supporting your partner's parenting decision in the moment and discussing differences later."
+      },
+      "hinglish": {
+        "title": "Bachchon Ke Saamne Ek Dusre Ka Saath",
+        "summary": "Partner ke parenting decision ka usi pal saath dene aur differences baad mein discuss karne ke exact shabd."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Back the limit in the moment; debate the rule later in private.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about backing each other in front of kids?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "parenting-two-styles-one-child",
+      "parenting-myth-good-parents-never-fight",
+      "parenting-connection-before-correction"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-goodnight-across-time-zones",
+    "slug": "distance-goodnight-across-time-zones",
+    "type": "story",
+    "title": "Goodnight Across Time Zones",
+    "body": "Dev's work took him to Toronto while Asha stayed in Bengaluru to finish her course. Their calls kept missing: his morning was her midnight, and both felt guilty and lonely. Resentment crept in over unanswered messages. One weekend they mapped their weeks honestly and chose two anchor times that hurt neither person's sleep, plus a shared note where they left voice messages, photos of meals, and small wins. Dev sent a goodnight recording Asha played with her morning chai; Asha sent him a photo of the Bengaluru sky he missed. They also planned the next visit date and counted down together. Distance did not become easy, but it became designed rather than accidental. Their lesson: in long distance, rituals are not extras. They are the relationship's daily home.",
+    "summary": "Dev in Toronto and Asha in Bengaluru turn a painful time gap into small rituals that keep them close.",
+    "life_stages": ["long_distance", "dating", "established"],
+    "relationship_contexts": ["dating", "couple", "separated"],
+    "themes": ["long_distance", "digital_habits", "intimacy"],
+    "tags": ["time zones", "rituals", "calls"],
+    "language": {
+      "en": {
+        "title": "Goodnight Across Time Zones",
+        "summary": "Dev in Toronto and Asha in Bengaluru turn a painful time gap into small rituals that keep them close."
+      },
+      "hinglish": {
+        "title": "Time Zones Ke Paar Goodnight",
+        "summary": "Toronto mein Dev aur Bengaluru mein Asha time ke antar ko chhote rituals mein badal kar paas rehte hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "In long distance, small rituals are the relationship's daily home.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about goodnight across time zones?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-call-rhythm-that-works",
+      "distance-script-i-miss-you-without-guilt",
+      "distance-lonely-evenings"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-trust-is-a-practice",
+    "slug": "distance-trust-is-a-practice",
+    "type": "principle",
+    "title": "Trust Is a Practice, Not a Test",
+    "body": "When partners live apart — for work, study, or family duty — insecurity can turn love into surveillance: constant location sharing, interrogating every late reply, demanding proof after every outing. The principle here is that trust is a practice, not a test. It grows when words and actions match over time: calling when you said you would, mentioning who you were with naturally, raising discomfort early instead of storing it. Try this exercise together: each of you names three behaviours that help you feel secure and one behaviour that feels controlling, even if well-meant. Agree on check-in rhythms that suit both time zones and workloads. If jealousy spikes, ask for reassurance directly — 'I am feeling wobbly tonight, can we talk for ten minutes?' — rather than launching an investigation. Predictability calms what monitoring never will.",
+    "summary": "Long-distance trust grows from predictable honesty, not from constant checking or location proof.",
+    "life_stages": ["long_distance", "dating", "established"],
+    "relationship_contexts": ["dating", "couple", "separated"],
+    "themes": ["long_distance", "trust", "jealousy"],
+    "tags": ["trust", "jealousy", "check-ins"],
+    "language": {
+      "en": {
+        "title": "Trust Is a Practice, Not a Test",
+        "summary": "Long-distance trust grows from predictable honesty, not from constant checking or location proof."
+      },
+      "hinglish": {
+        "title": "Bharosa Ek Practice Hai, Test Nahi",
+        "summary": "Long-distance bharosa lagatar checking ya location proof se nahi, predictable imaandari se banta hai."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Predictable honesty builds trust; constant monitoring erodes it.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about trust is a practice, not a test?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-what-are-we-building",
+      "distance-myth-real-love-needs-no-plan",
+      "distance-visits-and-reunions"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-call-rhythm-that-works",
+    "slug": "distance-call-rhythm-that-works",
+    "type": "practice",
+    "title": "A Call Rhythm That Actually Works",
+    "body": "Many long-distance couples promise to talk for an hour daily, then feel like failures by Wednesday. Design a rhythm that fits real life instead. First, map both schedules with time zones, work hours, family duties, and sleep. Mark two or three anchor calls a week that are protected, and keep them even when there is no big news. Second, mix call types: a short good-morning voice note, a midweek video chai, a longer weekend talk where feelings and plans get space. Third, agree on what happens when a call must move — a quick message before, not silence after. Fourth, end calls kindly rather than dragging them into exhaustion. Review the rhythm monthly as jobs and seasons change. A sustainable rhythm, kept, builds more closeness than grand promises repeatedly broken.",
+    "summary": "Design call timing, length, and types around time zones and energy instead of guilt.",
+    "life_stages": ["long_distance", "dating", "established"],
+    "relationship_contexts": ["dating", "couple", "separated"],
+    "themes": ["long_distance", "digital_habits", "communication"],
+    "tags": ["calls", "time zones", "rhythm"],
+    "language": {
+      "en": {
+        "title": "A Call Rhythm That Actually Works",
+        "summary": "Design call timing, length, and types around time zones and energy instead of guilt."
+      },
+      "hinglish": {
+        "title": "Call Ka Aisa Rhythm Jo Sach Mein Kaam Kare",
+        "summary": "Time zones aur energy ke hisaab se call ka time, length aur type design kijiye, guilt ke hisaab se nahi."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "A sustainable call rhythm kept beats grand promises broken.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about a call rhythm that actually works?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-goodnight-across-time-zones",
+      "distance-script-i-miss-you-without-guilt",
+      "distance-what-are-we-building"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-visits-and-reunions",
+    "slug": "distance-visits-and-reunions",
+    "type": "practice",
+    "title": "Visits, Reunions, and the Hard Goodbye",
+    "body": "Reunions carry huge hope: the airport hug, family functions, finally sharing a bed and a breakfast. They can also crash — jet lag, relatives claiming every hour, pressure to make every moment special, then the ache of parting again. Plan visits like a team. Agree beforehand how much time is for family, friends, and just the two of you, and protect at least one unplanned half-day. Talk about money for flights and gifts openly so generosity does not become debt or resentment. During the visit, name small irritations early instead of saving them for the last night. Before parting, set the next call time and, if possible, the next visit window. After goodbye, expect two tender days: lighter work if you can, comfort food, and no big relationship verdicts while emotions are raw. Planned tenderness makes distance survivable.",
+    "summary": "Planning visits and the days after parting helps long-distance couples avoid the reunion crash.",
+    "life_stages": ["long_distance", "established", "dating"],
+    "relationship_contexts": ["couple", "separated", "married"],
+    "themes": ["long_distance", "family_inlaws", "money"],
+    "tags": ["visits", "reunion", "goodbye"],
+    "language": {
+      "en": {
+        "title": "Visits, Reunions, and the Hard Goodbye",
+        "summary": "Planning visits and the days after parting helps long-distance couples avoid the reunion crash."
+      },
+      "hinglish": {
+        "title": "Visits, Milan Aur Mushkil Alvida",
+        "summary": "Visits aur alvida ke baad ke dinon ki planning long-distance couples ko reunion crash se bachati hai."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Planning family time, money, and the goodbye softens reunion crashes.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about visits, reunions, and the hard goodbye?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-what-are-we-building",
+      "distance-trust-is-a-practice",
+      "distance-script-i-miss-you-without-guilt"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-what-are-we-building",
+    "slug": "distance-what-are-we-building",
+    "type": "prompt",
+    "title": "What Are We Building Toward?",
+    "body": "Distance is easier to bear when it has a shared purpose. Write separately, then compare: Why are we apart right now — career, study, visa, family care, saving for a home? What would make this chapter feel worthwhile? When do we hope to live in the same place, and what needs to happen before then: a transfer, a course ending, savings reaching a point, parents' health stabilising? What if the timeline slips by a year — what would we change? Notice whether you both describe the same future, or whether one of you is quietly enduring a plan the other chose. Revisit these answers every few months without treating changes as betrayal. A shared direction turns waiting into building, and honest timelines protect both hope and dignity.",
+    "summary": "Reflect together on the purpose, timeline, and conditions of your time apart.",
+    "life_stages": ["long_distance", "dating", "engaged", "established"],
+    "relationship_contexts": ["dating", "couple", "separated"],
+    "themes": ["long_distance", "long_term", "trust"],
+    "tags": ["timeline", "future", "purpose"],
+    "language": {
+      "en": {
+        "title": "What Are We Building Toward?",
+        "summary": "Reflect together on the purpose, timeline, and conditions of your time apart."
+      },
+      "hinglish": {
+        "title": "Hum Kis Manzil Ki Ore Badh Rahe Hain?",
+        "summary": "Apne alag rehne ke maksad, timeline aur sharton par saath mein sochiye."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "A shared purpose and honest timeline turn waiting into building.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about what are we building toward??",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-myth-real-love-needs-no-plan",
+      "distance-trust-is-a-practice",
+      "distance-visits-and-reunions"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-lonely-evenings",
+    "slug": "distance-lonely-evenings",
+    "type": "prompt",
+    "title": "Lonely Evenings, Honest Needs",
+    "body": "On a lonely evening, pause before sending a frustrated message and ask what you actually need. Is it company — someone to share the day's small stories with? Is it practical help — a form, a repair, a decision you are carrying alone in a new city or a joint-family home? Is it reassurance that you still matter most? Or is it rest, food, and a call with a friend nearby? Write the need in one honest sentence: 'Tonight I miss being held,' or 'I feel alone managing your parents' appointments.' Then share it as a request, not an accusation: 'Could we video-call while I cook? It helps me feel less alone.' Partners far away cannot guess well. Clear needs give them a chance to show up in the ways distance still allows.",
+    "summary": "Name what loneliness actually asks for — company, touch, help, or reassurance — and ask clearly.",
+    "life_stages": ["long_distance", "established", "dating"],
+    "relationship_contexts": ["couple", "separated"],
+    "themes": ["long_distance", "mental_health_support", "intimacy"],
+    "tags": ["loneliness", "needs", "reflection"],
+    "language": {
+      "en": {
+        "title": "Lonely Evenings, Honest Needs",
+        "summary": "Name what loneliness actually asks for — company, touch, help, or reassurance — and ask clearly."
+      },
+      "hinglish": {
+        "title": "Akele Shaamein, Sachchi Zarooratein",
+        "summary": "Samjhiye ki akelapan asal mein kya maangta hai — saath, sparsh, madad ya tasalli — aur saaf taur par maangiye."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Naming the real need helps a distant partner show up well.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about lonely evenings, honest needs?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-script-i-miss-you-without-guilt",
+      "distance-goodnight-across-time-zones",
+      "distance-visits-and-reunions"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-myth-real-love-needs-no-plan",
+    "slug": "distance-myth-real-love-needs-no-plan",
+    "type": "myth_fact",
+    "title": "Myth: Real Love Needs No Plan",
+    "body": "Myth: If love is real, long distance will simply work — planning calls, discussing money for flights, or setting a timeline is unromantic and shows doubt. Fact: Distance removes all the small automatic closeness couples usually rely on: shared meals, a hand on the shoulder, noticing a bad day without being told. What replaces it must be built deliberately — call rhythms across time zones, clarity about exclusivity and boundaries with others, a fair plan for visit costs and remittances, and an honest conversation about when and how you will live in the same place. Couples who plan are not less in love; they are protecting love from logistics. Feelings start a long-distance relationship. Structure, kindness, and a shared direction are what carry it home.",
+    "summary": "Long-distance relationships survive on structure and honesty, not only on intensity of feeling.",
+    "life_stages": ["long_distance", "dating", "engaged"],
+    "relationship_contexts": ["dating", "couple", "separated"],
+    "themes": ["long_distance", "trust", "long_term"],
+    "tags": ["myth", "planning", "distance"],
+    "language": {
+      "en": {
+        "title": "Myth: Real Love Needs No Plan",
+        "summary": "Long-distance relationships survive on structure and honesty, not only on intensity of feeling."
+      },
+      "hinglish": {
+        "title": "Myth: Sacche Pyaar Ko Plan Nahi Chahiye",
+        "summary": "Long-distance rishte sirf feelings ki intensity se nahi, structure aur imaandari se tikte hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Structure and a shared direction carry long-distance love home.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about myth: real love needs no plan?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-what-are-we-building",
+      "distance-trust-is-a-practice",
+      "distance-visits-and-reunions"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "distance-script-i-miss-you-without-guilt",
+    "slug": "distance-script-i-miss-you-without-guilt",
+    "type": "script",
+    "title": "Saying I Miss You, Without Guilt",
+    "body": "Missing someone can come out as blame: 'You never call, you have forgotten me.' Try instead: 'I miss you a lot tonight. I know your shift ends late, and I am not angry — I just wanted you to know. Could we talk for fifteen minutes tomorrow morning your time?' If a call was missed: 'When the call did not happen, I felt forgotten, even though I know work can explode. Next time, could you send a quick message so my mind does not spiral?' If you are the one who missed: 'I am sorry. You matter to me, and I will set an alarm for our call. Tell me how your evening was.' Honest missing, spoken softly, invites closeness. Accusation invites defence. Choose the words that bring your person nearer, even from another time zone.",
+    "summary": "Exact words for expressing missing and needs across distance without making your partner feel punished.",
+    "life_stages": ["long_distance", "dating", "established"],
+    "relationship_contexts": ["dating", "couple", "separated"],
+    "themes": ["long_distance", "communication", "intimacy"],
+    "tags": ["script", "missing you", "calls"],
+    "language": {
+      "en": {
+        "title": "Saying I Miss You, Without Guilt",
+        "summary": "Exact words for expressing missing and needs across distance without making your partner feel punished."
+      },
+      "hinglish": {
+        "title": "Bina Guilt Diye I Miss You Kehna",
+        "summary": "Doori mein apni yaad aur zarooratein aise kehne ke exact shabd jinse partner ko saza jaisa na lage."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Soft, honest missing invites closeness instead of defence.",
+        "Small, clear agreements prevent many repeated arguments.",
+        "Respect for everyone involved matters more than winning a single discussion."
+      ],
+      "common_user_questions": [
+        "How do I start this conversation about saying i miss you, without guilt?",
+        "What if my partner sees this very differently?",
+        "What is one small step we can try this week?"
+      ],
+      "coach_talking_points": [
+        "Ask what each person is hoping to protect or feel.",
+        "Separate practical arrangements from feelings of loyalty and care.",
+        "Agree on a review date so the plan can change without blame."
+      ],
+      "do": [
+        "Speak in specific, kind requests rather than general complaints.",
+        "Check understanding before deciding.",
+        "Write down what you agreed."
+      ],
+      "dont": [
+        "Do not recruit relatives to take sides.",
+        "Do not treat a first attempt as a final verdict on the relationship."
+      ]
+    },
+    "related_ids": [
+      "distance-goodnight-across-time-zones",
+      "distance-call-rhythm-that-works",
+      "distance-lonely-evenings"
+    ],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  }
+]

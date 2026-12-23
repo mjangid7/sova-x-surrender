@@ -120,6 +120,10 @@ describe("site configuration", () => {
     SUPABASE_SERVICE_ROLE_KEY: "key",
     SITE_SECRET: "a-long-production-secret",
     SITE_URL: "https://sova.example",
+    LEGAL_ENTITY_NAME: "Example Pvt Ltd",
+    LEGAL_ADDRESS: "1 Example Street, Bengaluru",
+    GRIEVANCE_OFFICER_NAME: "A. Officer",
+    GRIEVANCE_OFFICER_EMAIL: "grievance@example.com",
   };
 
   it("refuses the memory-store switch on a deployed site", () => {
@@ -145,6 +149,12 @@ describe("site configuration", () => {
       SITE_URL: "http://localhost:3000",
     });
     expect(local.dashboardPassword).toBe("founder");
+  });
+
+  it("refuses production while the legal details are placeholders", () => {
+    expect(() => readConfig({ ...prod, LEGAL_ENTITY_NAME: "" })).toThrow(/LEGAL_ENTITY_NAME/);
+    // Local runs keep the visible placeholders.
+    expect(() => readConfig({})).not.toThrow();
   });
 
   it("needs a long password and a one-time code secret for the dashboard in production", () => {

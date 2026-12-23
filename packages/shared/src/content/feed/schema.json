@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "localised": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "minLength": 10, "type": "string" },
+        "title": { "minLength": 3, "type": "string" }
+      },
+      "required": ["title", "summary"],
+      "type": "object"
+    },
+    "stringList": {
+      "items": { "minLength": 5, "type": "string" },
+      "maxItems": 5,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "$id": "https://sova.app/schemas/content-item.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One feed/coach content item. Items files are JSON arrays of these objects.",
+  "properties": {
+    "body": { "minLength": 200, "type": "string" },
+    "coach_cache": {
+      "additionalProperties": false,
+      "properties": {
+        "coach_talking_points": { "$ref": "#/$defs/stringList" },
+        "common_user_questions": { "$ref": "#/$defs/stringList" },
+        "do": { "$ref": "#/$defs/stringList" },
+        "dont": { "$ref": "#/$defs/stringList" },
+        "key_takeaways": { "$ref": "#/$defs/stringList" }
+      },
+      "required": ["key_takeaways", "common_user_questions", "coach_talking_points", "do", "dont"],
+      "type": "object"
+    },
+    "difficulty": { "enum": ["gentle", "moderate", "deep"] },
+    "id": { "pattern": "^[a-z0-9][a-z0-9-]{2,79}$", "type": "string" },
+    "language": {
+      "additionalProperties": false,
+      "properties": {
+        "en": { "$ref": "#/$defs/localised" },
+        "hinglish": { "$ref": "#/$defs/localised" }
+      },
+      "required": ["en", "hinglish"],
+      "type": "object"
+    },
+    "life_stages": {
+      "items": {
+        "enum": [
+          "single",
+          "dating",
+          "engaged",
+          "newlywed",
+          "established",
+          "parents",
+          "long_distance",
+          "rebuild"
+        ]
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "reading_minutes": { "maximum": 6, "minimum": 1, "type": "integer" },
+    "related_ids": { "items": { "type": "string" }, "type": "array", "uniqueItems": true },
+    "relationship_contexts": {
+      "items": {
+        "enum": ["solo", "dating", "premarital", "married", "couple", "family", "separated"]
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "review_status": { "enum": ["needs_human_review", "in_review", "approved", "rejected"] },
+    "safety_flags": {
+      "items": { "enum": ["crisis", "abuse", "self_harm", "violence", "medical", "legal", "none"] },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "slug": { "pattern": "^[a-z0-9][a-z0-9-]{2,79}$", "type": "string" },
+    "source": { "enum": ["ai_generated", "human_written", "ai_generated_human_edited"] },
+    "summary": { "maxLength": 320, "minLength": 20, "type": "string" },
+    "tags": {
+      "items": { "minLength": 2, "type": "string" },
+      "maxItems": 6,
+      "minItems": 3,
+      "type": "array"
+    },
+    "themes": {
+      "items": {
+        "enum": [
+          "communication",
+          "conflict_repair",
+          "intimacy",
+          "trust",
+          "family_inlaws",
+          "money",
+          "parenting",
+          "long_distance",
+          "premarital",
+          "newlywed",
+          "long_term",
+          "boundaries",
+          "jealousy",
+          "grief_loss",
+          "mental_health_support",
+          "digital_habits"
+        ]
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "title": { "maxLength": 120, "minLength": 3, "type": "string" },
+    "type": { "enum": ["story", "principle", "practice", "prompt", "myth_fact", "script"] },
+    "version": { "minimum": 1, "type": "integer" }
+  },
+  "required": [
+    "id",
+    "slug",
+    "type",
+    "title",
+    "body",
+    "summary",
+    "life_stages",
+    "relationship_contexts",
+    "themes",
+    "tags",
+    "language",
+    "reading_minutes",
+    "difficulty",
+    "coach_cache",
+    "related_ids",
+    "safety_flags",
+    "source",
+    "version",
+    "review_status"
+  ],
+  "title": "SOVA relationship content item",
+  "type": "object"
+}

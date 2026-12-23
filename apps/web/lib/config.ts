@@ -1,4 +1,5 @@
 import "server-only";
+import { assertLegalDetails } from "./legal";
 import { base32Decode } from "./totp";
 
 /**
@@ -58,6 +59,9 @@ export function readConfig(env: Record<string, string | undefined> = process.env
   if (production && (!url || !key)) {
     throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required in production");
   }
+  // The legal pages must not ship bracketed placeholders (company, grievance
+  // officer) to production; see lib/legal.ts.
+  if (production) assertLegalDetails(env);
   const secret = env.SITE_SECRET ?? (production ? undefined : DEV_SECRET);
   if (!secret || secret.length < 16) {
     throw new Error("SITE_SECRET must be set to at least 16 characters");

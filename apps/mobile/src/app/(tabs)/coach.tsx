@@ -348,13 +348,6 @@ function Learn() {
           onPress={() => router.push({ pathname: "/lesson/[id]", params: { id: nextLesson.id } })}
         />
       )}
-      <RowCard
-        kicker="Wisdom of the day"
-        title="Old words, plain meaning"
-        icon="quote"
-        iconColor={colors.gold}
-        onPress={() => router.push("/today/wisdom")}
-      />
     </ScrollView>
   );
 }
