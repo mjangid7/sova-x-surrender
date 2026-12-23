@@ -1,5 +1,5 @@
 import { router, type Href } from "expo-router";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Animated, Pressable, Text, View } from "react-native";
 import { Icon, type IconName } from "@/components/icons";
 import { PageHero, Steps } from "@/components/page";
@@ -285,19 +285,4 @@ export function Callout(props: { title?: string; children: ReactNode; color?: st
       {props.children}
     </View>
   );
-}
-
-/** Stands in for an AI call: a short wait, then the sample answer appears. */
-export function useThinking(
-  ms = 900,
-): [phase: "idle" | "thinking" | "done", run: () => void, reset: () => void] {
-  const [phase, setPhase] = useState<"idle" | "thinking" | "done">("idle");
-  return [
-    phase,
-    () => {
-      setPhase("thinking");
-      setTimeout(() => setPhase("done"), ms);
-    },
-    () => setPhase("idle"),
-  ];
 }

@@ -149,18 +149,27 @@ export async function runReminders(
     >`select member_id, language, token from core.due_checkin_reminders(${now}, 15)`,
     "checkin",
   );
-  const reviews = pushes(
-    await deps.sql<
-      Due[]
-    >`select member_id, language, token from core.due_agreement_reviews(${now})`,
-    "review",
-  );
-  const weekly = pushes(
-    await deps.sql<
-      Due[]
-    >`select member_id, language, token from core.due_weekly_checkins(${now}, 15)`,
-    "weekly",
-  );
+  // The Us reminders deep-link into Us, so they stay off until Us launches
+  // (us_enabled), like runMatchWeekly. The gate sits before the queries:
+  // due_agreement_reviews marks agreements reminded as it selects them, and a
+  // gated run must not consume that.
+  const usEnabled = await featureEnabled(deps.sql, "us_enabled");
+  const reviews = usEnabled
+    ? pushes(
+        await deps.sql<
+          Due[]
+        >`select member_id, language, token from core.due_agreement_reviews(${now})`,
+        "review",
+      )
+    : [];
+  const weekly = usEnabled
+    ? pushes(
+        await deps.sql<
+          Due[]
+        >`select member_id, language, token from core.due_weekly_checkins(${now}, 15)`,
+        "weekly",
+      )
+    : [];
   const all = [...checkins, ...reviews, ...weekly];
   if (all.length) await deps.sendPush(all);
   return { sent: checkins.length, reviews: reviews.length, weekly: weekly.length };

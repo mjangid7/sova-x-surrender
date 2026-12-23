@@ -317,23 +317,19 @@ export interface Tool {
   color: string;
 }
 
-/** Coach tools in the order that fits this stage best. */
+/**
+ * Coach tools in the order that fits this stage best. Calm down is the only
+ * tool that exists today; add an id here only when its tool ships.
+ */
 const toolOrder: Record<Stage, string[]> = {
-  exploring: ["reply", "import", "clarity", "calm", "vent", "second", "lenses", "counsellors"],
-  dating: ["reply", "calm", "vent", "clarity", "import", "second", "lenses", "counsellors"],
-  settling: ["second", "clarity", "reply", "calm", "vent", "lenses", "import", "counsellors"],
-  committed: ["calm", "vent", "clarity", "second", "reply", "lenses", "import", "counsellors"],
+  exploring: ["calm"],
+  dating: ["calm"],
+  settling: ["calm"],
+  committed: ["calm"],
 };
 
 export function orderTools<T extends { id: string }>(tools: readonly T[], me: Me): T[] {
-  const ids = [...toolOrder[me.stage]];
-  // "Talk it out" first for men (putting feelings into words), "What can I control?" earlier
-  // for women (boundaries); a small nudge, never a hidden tool.
-  const lift = me.gender === "man" ? "vent" : me.gender === "woman" ? "clarity" : null;
-  if (lift) {
-    ids.splice(ids.indexOf(lift), 1);
-    ids.splice(1, 0, lift);
-  }
+  const ids = toolOrder[me.stage];
   const rank = (id: string) => {
     const i = ids.indexOf(id);
     return i < 0 ? ids.length : i;

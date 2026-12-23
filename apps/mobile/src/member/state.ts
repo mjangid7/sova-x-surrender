@@ -30,7 +30,6 @@ export interface MemberState {
   ritualsDone: Record<string, string[]>;
   practiceDays: string[];
   restDaysUsed: number;
-  wisdomSaved: string[];
   reviews: Review[];
   myMood: { emoji: string; label: string; at: string } | null;
   goal: { target: string; start: string; answers: Record<string, boolean> } | null;
@@ -109,7 +108,6 @@ export function initialMemberState(): MemberState {
     ritualsDone: {},
     practiceDays: [],
     restDaysUsed: 0,
-    wisdomSaved: [],
     reviews: [],
     myMood: null,
     goal: null,

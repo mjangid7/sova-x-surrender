@@ -1,5 +1,5 @@
 /**
- * Real Me/Learn content lists used by member tools: rituals, wisdom cards, emotions,
+ * Real Me/Learn content lists used by member tools: rituals, emotions,
  * struggle paths, values, cycle phases and milestones. Sample partner data and
  * scripted examples were deleted in kill-list PR C (issue #3).
  */
@@ -19,55 +19,6 @@ export const defaultRituals: Ritual[] = [
   { id: "walk", label: "Evening walk, no phone", time: "pm" },
   { id: "dinner", label: "Phones away at dinner", time: "pm" },
   { id: "review", label: "Nightly review", time: "pm" },
-];
-
-export interface Wisdom {
-  id: string;
-  text: string;
-  source: string;
-  tradition: "Stoic" | "Gita" | "Elders";
-  meaning: string;
-  question: string;
-}
-
-/** Each line is checked against its source before launch. */
-export const wisdom: Wisdom[] = [
-  {
-    id: "w1",
-    text: "Some things are in our control and others not.",
-    source: "Epictetus, Enchiridion 1",
-    tradition: "Stoic",
-    meaning:
-      "Your tone, your effort and your apology are yours. Whether your partner forgives today is theirs. Put your energy where your hands reach.",
-    question: "What is one thing in tonight's disagreement that is fully in your hands?",
-  },
-  {
-    id: "w2",
-    text: "We suffer more often in imagination than in reality.",
-    source: "Seneca, Letters to Lucilius 13",
-    tradition: "Stoic",
-    meaning:
-      "Most of the fight in your head never happens. Ask the question before you answer it for them.",
-    question: "What are you assuming about your partner that you have not checked?",
-  },
-  {
-    id: "w3",
-    text: "You have a right to your actions, but never to the fruits of your actions.",
-    source: "Bhagavad Gita 2.47",
-    tradition: "Gita",
-    meaning:
-      "Do your part in the home well because it is your part, not to be thanked or to win the next argument.",
-    question: "Which duty will you do well today without keeping score?",
-  },
-  {
-    id: "w4",
-    text: "The universe is change; our life is what our thoughts make it.",
-    source: "Marcus Aurelius, Meditations 4.3",
-    tradition: "Stoic",
-    meaning:
-      "The story you tell yourself about your partner shapes how you treat them. Choose the kinder true story.",
-    question: "What is a kinder, still true, way to tell today's story?",
-  },
 ];
 
 export const dutyRoles = ["Partner", "Son or daughter", "Friend", "At work", "To myself"] as const;

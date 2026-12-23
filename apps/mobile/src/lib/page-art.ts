@@ -17,7 +17,6 @@ const art: [prefix: string, icon: IconName, tone: Tone][] = [
   ["/settings", "settings", "sky"],
   ["/reflections", "book", "jade"],
   ["/coach/calm", "wind", "jade"],
-  ["/today/wisdom", "quote", "gold"],
   ["/today/rituals", "flame", "jade"],
   ["/today/review", "moon", "sky"],
   ["/grow/goal", "target", "gold"],

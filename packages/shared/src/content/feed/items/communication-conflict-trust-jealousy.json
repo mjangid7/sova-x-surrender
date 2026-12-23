@@ -1,0 +1,1762 @@
+[
+  {
+    "id": "comm-001",
+    "slug": "comm-001",
+    "type": "story",
+    "title": "The Message That Waited Till Dinner",
+    "body": "Priya saw Arjun's WhatsApp message during her office lunch: 'We need to talk about money tonight.' Her stomach tightened. All afternoon she rehearsed defences, imagining he was angry about the Diwali gifts she had bought for her parents. When she reached home, she was already tearful, and Arjun looked surprised. He had only meant that their landlord had raised the maintenance charge and they should plan the month together. Both laughed, a little embarrassed, then sat with chai and named what had happened. Priya admitted that short messages made her imagine the worst. Arjun admitted he typed quickly between meetings without thinking about tone. They agreed on two small habits: urgent or emotional topics would not begin as one-line texts, and either person could reply, 'I am reading this as serious, is it?' before reacting. The lesson was not that texting is bad. It was that love needs context, and a gentle question can save hours of silent worry.",
+    "summary": "A small WhatsApp misunderstanding teaches a couple to ask before assuming, and to save hard talks for when both can listen.",
+    "life_stages": ["dating", "newlywed", "established"],
+    "relationship_contexts": ["dating", "married", "couple"],
+    "themes": ["communication", "digital_habits", "money"],
+    "tags": ["whatsapp", "assumptions", "tone", "asking"],
+    "language": {
+      "en": {
+        "title": "The Message That Waited Till Dinner",
+        "summary": "A small WhatsApp misunderstanding teaches a couple to ask before assuming, and to save hard talks for when both can listen."
+      },
+      "hinglish": {
+        "title": "Dinner Tak Ruka Hua Message",
+        "summary": "Ek chhoti si WhatsApp galatfehmi ek couple ko sikhati hai ki assume karne se pehle poochhna aur mushkil baat sahi time par karna kitna zaroori hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on asking before assuming rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise asking before assuming with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what asking before assuming looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-008", "comm-007", "comm-006"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "comm-002",
+    "slug": "comm-002",
+    "type": "story",
+    "title": "Listening at the Kitchen Door",
+    "body": "Meera and Rohit lived with Rohit's parents in Indore, and most evenings ended with everyone sharing the day over dinner. One night Rohit began describing a problem at work, and his father immediately offered advice while his mother worried aloud. Meera noticed Rohit go quiet. Later, on their evening walk, she asked what he had actually wanted. 'Just to be heard first,' he said. 'Advice can come later.' Meera realised she did the same thing sometimes, jumping in with solutions because she cared. They made a simple agreement for their own talks: the listener would ask, 'Do you want comfort, ideas, or just company?' They also protected a short walk after dinner, not as secrecy from family, but as couple time that helped them return kinder and calmer. In a full house, privacy is not rejection. It is a small, respectful space where two people can hear each other clearly before bringing the wider family in.",
+    "summary": "In a joint family home, Meera and Rohit learn that privacy and listening can coexist with respect for elders.",
+    "life_stages": ["newlywed", "established", "parents"],
+    "relationship_contexts": ["married", "couple", "family"],
+    "themes": ["communication", "family_inlaws", "boundaries"],
+    "tags": ["joint family", "listening", "privacy", "elders"],
+    "language": {
+      "en": {
+        "title": "Listening at the Kitchen Door",
+        "summary": "In a joint family home, Meera and Rohit learn that privacy and listening can coexist with respect for elders."
+      },
+      "hinglish": {
+        "title": "Kitchen Ke Darwaze Par Sunna",
+        "summary": "Joint family mein rehte hue Meera aur Rohit seekhte hain ki badon ki izzat ke saath privacy aur dhyaan se sunna dono mumkin hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on listening before advice rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise listening before advice with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what listening before advice looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-008", "comm-005", "comm-003"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "comm-003",
+    "slug": "comm-003",
+    "type": "principle",
+    "title": "Curiosity Before Conclusion",
+    "body": "Most arguments harden at the moment we decide we already know our partner's motive. 'You never care about my family.' 'You always want control.' Such conclusions may feel protective, but they leave the other person only two options: defend or withdraw. Curiosity offers a third path. It sounds like, 'Help me understand what happened for you,' or 'What were you hoping I would hear?' Curiosity does not mean agreeing, excusing hurt, or giving up your own view. It simply gathers the missing piece before you respond. Try this exercise for one week. When irritation rises, pause, breathe, and ask one genuine question before stating your position. Then repeat back what you heard in your own words and check if you got it right. Many couples discover the fight was about timing, fatigue, or an old fear, not the surface topic. Understanding first makes honesty safer, and safer honesty makes real change possible.",
+    "summary": "Replacing instant judgement with one curious question keeps conversations open, even when you disagree strongly.",
+    "life_stages": ["single", "dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple"],
+    "themes": ["communication"],
+    "tags": ["curiosity", "listening", "judgement", "understanding"],
+    "language": {
+      "en": {
+        "title": "Curiosity Before Conclusion",
+        "summary": "Replacing instant judgement with one curious question keeps conversations open, even when you disagree strongly."
+      },
+      "hinglish": {
+        "title": "Conclusion Se Pehle Curiosity",
+        "summary": "Turant judge karne ke bajay ek curious sawaal poochhne se baatcheet khuli rehti hai, chahe disagreement kitna bhi ho."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on curiosity before conclusion rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise curiosity before conclusion with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what curiosity before conclusion looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-002", "comm-008", "comm-007"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "comm-004",
+    "slug": "comm-004",
+    "type": "practice",
+    "title": "The Ten-Minute Check-In",
+    "body": "Choose a regular ten minutes, perhaps after dinner or during a walk, and keep phones aside. Begin with appreciation: each person names one specific thing they noticed or valued that day, however small. Next, share your inner weather in one sentence, such as 'I feel tired and a bit lonely,' without blaming. Then raise only one practical or emotional topic, using 'I' language and a clear request. The listener reflects back the main point before responding, so the speaker feels heard. End by agreeing on the next step, even if that step is simply to revisit the topic on Sunday. If the conversation heats up, pause and return at an agreed time rather than forcing a finish. Ten minutes may sound too small to matter, yet steady, predictable attention builds trust. Like watering a plant daily, brief care prevents many problems from drying out into resentment.",
+    "summary": "A short daily check-in with a clear structure helps couples stay connected without turning every evening into a heavy discussion.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "long_distance"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["communication", "long_distance", "intimacy"],
+    "tags": ["check-in", "daily ritual", "appreciation", "phones"],
+    "language": {
+      "en": {
+        "title": "The Ten-Minute Check-In",
+        "summary": "A short daily check-in with a clear structure helps couples stay connected without turning every evening into a heavy discussion."
+      },
+      "hinglish": {
+        "title": "Das Minute Ka Check-In",
+        "summary": "Roz ka chhota sa check-in, ek saaf structure ke saath, couples ko connected rakhta hai bina har shaam ko bhaari discussion banaye."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on a daily check-in rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise a daily check-in with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what a daily check-in looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-006", "intimacy-what-helps-you-feel-desired", "comm-008"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "comm-005",
+    "slug": "comm-005",
+    "type": "practice",
+    "title": "Say It in Three Sentences",
+    "body": "When something matters, long speeches often bury the real request. Try three sentences instead. First, name the observable situation without labels: 'When plans change at the last minute, I feel unprepared.' Second, share the feeling and need underneath: 'I need a little time to adjust, especially when family is visiting.' Third, make a specific, doable request: 'Could you message me as soon as you know, even if details are incomplete?' Notice what is absent: no 'always', no 'never', no reading of motives, and no list of past festivals or family events. Practise first on low-stakes topics, like chores, timings, or weekend plans, so the structure feels natural before a harder talk. If your partner responds defensively, gently return to the request rather than debating character. Clarity is kindness. It gives the other person something real they can do, instead of a fog of disappointment they can only fear.",
+    "summary": "A simple three-sentence structure helps you express a need clearly without blame, history, or a long list of complaints.",
+    "life_stages": ["single", "dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple"],
+    "themes": ["communication", "boundaries"],
+    "tags": ["needs", "requests", "clarity", "i-statements"],
+    "language": {
+      "en": {
+        "title": "Say It in Three Sentences",
+        "summary": "A simple three-sentence structure helps you express a need clearly without blame, history, or a long list of complaints."
+      },
+      "hinglish": {
+        "title": "Teen Sentences Mein Baat Kahiye",
+        "summary": "Teen sentences ka simple structure aapki zaroorat ko bina blame aur purani shikayaton ke saaf tareeke se kehne mein madad karta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on clear requests rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise clear requests with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what clear requests looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-008", "comm-007", "comm-002"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "comm-006",
+    "slug": "comm-006",
+    "type": "prompt",
+    "title": "What Do You Wish I Understood?",
+    "body": "Sit somewhere comfortable and take turns answering one question: 'What do you wish I understood about your life right now?' The speaker gets three uninterrupted minutes. Speak about your own experience, not your partner's faults. You might mention pressure from work, care for ageing parents, money worries, loneliness in a new city, or the invisible planning behind festivals and family visits. The listener's only job is to listen, then reflect back the heart of what they heard and ask, 'Did I get that right?' Resist defending, correcting details, or offering solutions in this round. Afterwards, each person names one small way they could respond with care this week. If you are single, write the answer for yourself or share it with a trusted friend. Being understood is often the need beneath the argument. When that need is met, practical problems become much easier to solve together.",
+    "summary": "A reflective prompt to uncover the unspoken wish beneath everyday friction, and to listen without fixing.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "parents"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["communication", "intimacy", "mental_health_support"],
+    "tags": ["reflection", "empathy", "unspoken needs"],
+    "language": {
+      "en": {
+        "title": "What Do You Wish I Understood?",
+        "summary": "A reflective prompt to uncover the unspoken wish beneath everyday friction, and to listen without fixing."
+      },
+      "hinglish": {
+        "title": "Kaash Tum Yeh Samajhte",
+        "summary": "Roz ki chhoti takraar ke peeche chhupi un-kahi ichha ko samajhne aur bina fix kiye sunne ka ek reflective prompt."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on feeling understood rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise feeling understood with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what feeling understood looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-004", "comm-008", "comm-007"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "comm-007",
+    "slug": "comm-007",
+    "type": "myth_fact",
+    "title": "Myth: Good Couples Just Know",
+    "body": "Myth: If your partner truly loved you, they would know what you need without being told. Many of us absorb this idea from films, songs, and family habits where silent sacrifice is praised. Fact: Even devoted partners cannot reliably read minds, especially across different upbringings, work stress, and family expectations. Silence often creates a painful test that nobody can pass. One person waits, hoping to be noticed, while the other senses distance but does not know why. Speaking clearly is not unromantic or demanding. It is generous, because it gives your partner a fair chance to care well. Try naming needs early and kindly: 'I would love your help with my parents' visit,' or 'I need an hour alone after work today.' Notice, too, when your partner does respond, and say so. Love grows not through guessing games, but through honest signals, attentive listening, and repeated small acts of response.",
+    "summary": "Mind-reading is not a sign of love; clear, kind communication is what helps partners actually understand each other.",
+    "life_stages": ["single", "dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple"],
+    "themes": ["communication"],
+    "tags": ["myth", "mind-reading", "needs", "romance"],
+    "language": {
+      "en": {
+        "title": "Myth: Good Couples Just Know",
+        "summary": "Mind-reading is not a sign of love; clear, kind communication is what helps partners actually understand each other."
+      },
+      "hinglish": {
+        "title": "Myth: Achhe Couples Sab Samajh Jaate Hain",
+        "summary": "Mann padhna pyaar ki nishani nahi hai; saaf aur pyaar bhari baatcheet hi partners ko sach mein samajhne mein madad karti hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on speaking needs clearly rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise speaking needs clearly with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what speaking needs clearly looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-005", "comm-008", "comm-006"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "comm-008",
+    "slug": "comm-008",
+    "type": "script",
+    "title": "Words for Needing Space",
+    "body": "Needing space can be hard to say, especially in homes where togetherness is valued and privacy is scarce. Try these words: 'I love being with you, and right now my mind feels crowded. I need thirty minutes alone to recharge, and then I would like us to have tea together.' If a discussion is getting heated, say: 'I want to solve this with you, not win against you. I am feeling overwhelmed, so I need a twenty-minute pause. I will come back at eight and we will continue.' The return time matters, because it turns space into reassurance rather than disappearance. If your partner asks for space, you can reply: 'Thank you for telling me. Take your time; I will be here when you are ready.' Practise these lines when calm, so they are available when emotions rise. Space asked for with love, and honoured with trust, protects both closeness and individuality.",
+    "summary": "Exact, gentle words to ask for a pause or alone time without making your partner feel rejected.",
+    "life_stages": ["dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["communication", "boundaries", "conflict_repair"],
+    "tags": ["space", "pause", "scripts", "reassurance"],
+    "language": {
+      "en": {
+        "title": "Words for Needing Space",
+        "summary": "Exact, gentle words to ask for a pause or alone time without making your partner feel rejected."
+      },
+      "hinglish": {
+        "title": "Space Maangne Ke Shabd",
+        "summary": "Pause ya akela time maangne ke exact, naram shabd, bina partner ko rejected mehsoos karaye."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on asking for space kindly rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise asking for space kindly with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what asking for space kindly looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["comm-005", "comm-002", "comm-007"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-001",
+    "slug": "repair-001",
+    "type": "story",
+    "title": "After the Festival Fight",
+    "body": "During Raksha Bandhan, Kavita felt Ankit had left all the hosting to her while he chatted with his cousins. In the kitchen she snapped, 'You enjoy the festival, I run it.' Ankit replied sharply that she never asked for help, and both went silent in front of family. That night, neither wanted to be the first to soften. Kavita finally said, 'I was exhausted and I spoke to hurt. I am sorry for the tone, and I still need us to share the work.' Ankit paused, then admitted he had avoided the kitchen because he felt clumsy with her mother's expectations. They did not solve everything in one talk. They agreed that before the next festival they would list tasks, divide them visibly, and check in midway. Repair did not erase the fight. It turned a painful pattern into information, and information into a fairer plan they could both trust.",
+    "summary": "A couple repairs a sharp argument during a family festival by owning their parts and making a plan for next time.",
+    "life_stages": ["newlywed", "established", "parents"],
+    "relationship_contexts": ["married", "couple", "family"],
+    "themes": ["conflict_repair", "family_inlaws", "communication"],
+    "tags": ["festivals", "apology", "teamwork", "hosting"],
+    "language": {
+      "en": {
+        "title": "After the Festival Fight",
+        "summary": "A couple repairs a sharp argument during a family festival by owning their parts and making a plan for next time."
+      },
+      "hinglish": {
+        "title": "Tyohar Ke Jhagde Ke Baad",
+        "summary": "Ek couple family festival ke dauraan hue tez jhagde ko apni-apni zimmedari lekar aur agli baar ka plan banakar sudhaarta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on repair after a fight rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise repair after a fight with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what repair after a fight looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-004", "repair-008", "repair-007"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-002",
+    "slug": "repair-002",
+    "type": "principle",
+    "title": "Repair Matters More Than Perfection",
+    "body": "Every close relationship has ruptures: a harsh tone, a forgotten promise, a decision made without consulting. The question is rarely whether conflict will happen. It is whether repair will follow. Repair means returning to each other after distance, naming your part honestly, hearing the impact, and making a believable change. It is different from sweeping things under the carpet to keep peace at home, which often stores resentment for later. Try this exercise after your next disagreement, once both are calmer. Each person answers three prompts: 'My part was...', 'I imagine you felt...', and 'Next time I will try...' Keep it specific and free of counter-blame. Then ask what would help now, perhaps reassurance, practical help, or simply time. Small, sincere repairs repeated over years build a deep confidence: we can hurt, learn, and find our way back. That confidence is sturdier than any promise never to fight.",
+    "summary": "Strong couples are not conflict-free; they are skilled at returning, apologising, and rebuilding after ruptures.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "rebuild"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["conflict_repair", "trust"],
+    "tags": ["repair", "apology", "rupture", "forgiveness"],
+    "language": {
+      "en": {
+        "title": "Repair Matters More Than Perfection",
+        "summary": "Strong couples are not conflict-free; they are skilled at returning, apologising, and rebuilding after ruptures."
+      },
+      "hinglish": {
+        "title": "Perfection Se Zyada Repair Zaroori Hai",
+        "summary": "Mazboot couples jhagde se free nahi hote; woh wapas aane, maafi maangne aur rishte ko dobara jodne mein achhe hote hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on repair over perfection rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise repair over perfection with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what repair over perfection looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-004", "repair-005", "repair-001"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-003",
+    "slug": "repair-003",
+    "type": "practice",
+    "title": "The Pause and Return",
+    "body": "When voices rise, hearts race, and listening disappears, continuing rarely helps. Agree in advance on a pause signal, such as a word or raised hand, that either person can use without debate. The person pausing says when they will return, ideally within twenty to sixty minutes, and then genuinely steps away: walk, drink water, breathe slowly, and avoid rehearsing winning arguments or messaging family for support. The other person respects the pause and does not follow, block the door, or send a stream of texts. Return at the promised time, even if only to say you need a little longer and to set a new time. Begin again more slowly, perhaps with what you each need rather than who was right. A pause is not punishment, stonewalling, or escape. Used honestly, it protects the relationship from words spoken in flooding that both people later regret.",
+    "summary": "A structured pause prevents escalation during arguments while reassuring your partner that you will come back.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "rebuild"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["conflict_repair", "communication"],
+    "tags": ["pause", "escalation", "calm", "return"],
+    "language": {
+      "en": {
+        "title": "The Pause and Return",
+        "summary": "A structured pause prevents escalation during arguments while reassuring your partner that you will come back."
+      },
+      "hinglish": {
+        "title": "Pause Aur Wapas Aana",
+        "summary": "Ek structured pause jhagde ko badhne se rokta hai aur partner ko bharosa deta hai ki aap wapas aayenge."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on pausing and returning rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise pausing and returning with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what pausing and returning looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-006", "repair-008", "repair-007"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-004",
+    "slug": "repair-004",
+    "type": "practice",
+    "title": "A Real Apology, Step by Step",
+    "body": "A real apology has four parts. First, name the specific behaviour: 'I raised my voice and called your idea foolish.' Second, acknowledge the impact without minimising: 'That must have felt humiliating, especially in front of my brother.' Third, take responsibility without excuses: 'Stress explains my state, but it does not excuse how I spoke.' Fourth, offer repair and change: 'I will pause and step out when I feel that angry, and I would like to redo that conversation respectfully.' Avoid adding 'but you also' or demanding immediate forgiveness. Your partner may need time, questions, or reassurance before softening. Listen to what they need rather than arguing about your intention. Then follow through in the coming days, because behaviour is the proof of apology. A sincere apology does not make you small. It shows courage, respect, and a commitment to the relationship over pride.",
+    "summary": "How to apologise in a way that takes responsibility, acknowledges impact, and offers change instead of excuses.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "rebuild"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["conflict_repair", "trust", "communication"],
+    "tags": ["apology", "responsibility", "change"],
+    "language": {
+      "en": {
+        "title": "A Real Apology, Step by Step",
+        "summary": "How to apologise in a way that takes responsibility, acknowledges impact, and offers change instead of excuses."
+      },
+      "hinglish": {
+        "title": "Asli Maafi, Step by Step",
+        "summary": "Aise maafi maangna jo zimmedari le, asar ko samjhe aur bahaanon ke bajay badlaav ka vaada kare."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on a sincere apology rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise a sincere apology with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what a sincere apology looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-005", "repair-002", "repair-001"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-005",
+    "slug": "repair-005",
+    "type": "prompt",
+    "title": "What Still Feels Unfinished?",
+    "body": "A few days after a difficult argument, when life looks normal again, ask each other: 'Is anything from that day still sitting with you?' This question matters because many hurts survive beneath polite routines, shared meals, and busy family schedules. Take turns speaking for a few minutes. Describe what still stings, what you have been telling yourself about it, and what you need now, perhaps acknowledgement, reassurance, or a clearer agreement. The listener should reflect and validate before explaining their side. Avoid reopening every detail or keeping score. If tears or anger return, slow down and remember the goal is understanding, not winning the rematch. End by naming one thing you appreciate about how you handled the repair. If you are reflecting alone, write honestly about what remains unfinished and whether a conversation, apology, or boundary would help. Naming lingering hurt early keeps it from hardening into contempt or quiet withdrawal.",
+    "summary": "A gentle prompt for naming lingering hurt after an argument so it does not quietly turn into distance.",
+    "life_stages": ["dating", "newlywed", "established", "rebuild"],
+    "relationship_contexts": ["dating", "married", "couple"],
+    "themes": ["conflict_repair", "communication", "trust"],
+    "tags": ["lingering hurt", "reflection", "closure"],
+    "language": {
+      "en": {
+        "title": "What Still Feels Unfinished?",
+        "summary": "A gentle prompt for naming lingering hurt after an argument so it does not quietly turn into distance."
+      },
+      "hinglish": {
+        "title": "Kya Ab Bhi Adhoora Lagta Hai?",
+        "summary": "Jhagde ke baad bache hue dard ko naam dene ka naram prompt, taaki woh chupchaap doori na ban jaye."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on naming lingering hurt rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise naming lingering hurt with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what naming lingering hurt looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-004", "repair-008", "repair-007"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-006",
+    "slug": "repair-006",
+    "type": "myth_fact",
+    "title": "Myth: Never Go to Bed Angry",
+    "body": "Myth: Good couples must resolve every fight before sleeping, no matter how late or exhausted they are. Fact: Tired brains listen poorly, exaggerate threat, and reach for old wounds. Forcing a finish at midnight often produces harsher words, not healing. A healthier approach is to pause with care and a clear return plan. You might say, 'I love you, I am too tired to do this well, and I want us to talk at nine tomorrow after breakfast.' A brief goodnight, a glass of water, or a hand squeeze can signal that the bond is intact even while the issue waits. Then honour the morning conversation instead of hoping it disappears. Sleep is not avoidance when the return is real. Rest restores perspective, softens the body, and makes empathy possible. The goal is not to end the day perfectly. It is to protect each other while you work through imperfection.",
+    "summary": "Forcing a resolution late at night often backfires; a kind pause and a promised morning talk can be healthier.",
+    "life_stages": ["dating", "newlywed", "established"],
+    "relationship_contexts": ["dating", "married", "couple"],
+    "themes": ["conflict_repair", "communication"],
+    "tags": ["myth", "sleep", "pause", "timing"],
+    "language": {
+      "en": {
+        "title": "Myth: Never Go to Bed Angry",
+        "summary": "Forcing a resolution late at night often backfires; a kind pause and a promised morning talk can be healthier."
+      },
+      "hinglish": {
+        "title": "Myth: Gusse Mein Sona Hi Nahi Chahiye",
+        "summary": "Der raat zabardasti sulah karna aksar ulta padta hai; naram pause aur subah baat ka vaada zyada healthy ho sakta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on timing repair well rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise timing repair well with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what timing repair well looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-003", "repair-008", "repair-007"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-007",
+    "slug": "repair-007",
+    "type": "script",
+    "title": "Words to Restart After a Fight",
+    "body": "After a fight, silence can feel safer than risking another round, yet long silence slowly becomes its own message. Try opening with these words: 'I have been thinking about yesterday. I do not like how we left things, and I miss feeling close to you. Can we talk for fifteen minutes, slowly?' If you contributed to the hurt, add: 'I am sorry for my part, especially for raising my voice. I want to understand how it was for you.' If your partner is not ready, respect that and ask: 'When would feel okay? I will check in then.' Avoid beginning with a list of their faults or demanding an instant hug to prove things are fine. A gentle restart signals that the relationship matters more than pride. It also gives both of you a chance to learn what the fight was really asking for, beneath the noise.",
+    "summary": "Exact words to reopen a conversation after silence, without blame or pretending nothing happened.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "rebuild"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["conflict_repair", "communication"],
+    "tags": ["restart", "silence", "scripts", "reconnection"],
+    "language": {
+      "en": {
+        "title": "Words to Restart After a Fight",
+        "summary": "Exact words to reopen a conversation after silence, without blame or pretending nothing happened."
+      },
+      "hinglish": {
+        "title": "Jhagde Ke Baad Dobara Shuru Karne Ke Shabd",
+        "summary": "Khamoshi ke baad baatcheet dobara shuru karne ke exact shabd, bina blame ke aur bina aisa dikhaye ki kuch hua hi nahi."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on restarting after conflict rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise restarting after conflict with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what restarting after conflict looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-008", "repair-006", "repair-005"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "repair-008",
+    "slug": "repair-008",
+    "type": "script",
+    "title": "Words When You Feel Criticised",
+    "body": "Criticism, especially about family, money, or parenting, can trigger instant defence. These words can slow the moment down: 'I want to hear you, and I am starting to feel attacked. Can you tell me the specific thing you need, without labels?' If the tone stays harsh, try: 'I care about this issue. I cannot think clearly when voices are raised, so I need us to pause and return at seven.' When there is truth in the feedback, acknowledge it plainly: 'You are right that I forgot to call your mother. I will do it today, and I still need us to speak respectfully.' Notice the balance: you neither collapse into shame nor fire back with old complaints. You separate the useful information from the painful delivery. Practised over time, such responses teach both partners that honesty does not require humiliation, and dignity does not require distance.",
+    "summary": "Calm phrases to respond to criticism without counter-attacking, while still protecting your dignity.",
+    "life_stages": ["dating", "newlywed", "established", "parents"],
+    "relationship_contexts": ["dating", "married", "couple", "family"],
+    "themes": ["conflict_repair", "communication", "boundaries"],
+    "tags": ["criticism", "defence", "scripts", "dignity"],
+    "language": {
+      "en": {
+        "title": "Words When You Feel Criticised",
+        "summary": "Calm phrases to respond to criticism without counter-attacking, while still protecting your dignity."
+      },
+      "hinglish": {
+        "title": "Aalochna Mehsoos Ho Toh Kya Kahein",
+        "summary": "Aalochna ka jawab bina palatvaar kiye dene ke shaant shabd, apni izzat ki hifazat karte hue."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on responding to criticism rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise responding to criticism with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what responding to criticism looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["repair-007", "repair-006", "repair-005"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-001",
+    "slug": "trust-001",
+    "type": "story",
+    "title": "The Borrowed Scooter and a Promise",
+    "body": "Nikhil promised Sana he would return her brother's scooter by six and refill the petrol, because money was tight that month. He came home at nine, tank nearly empty, saying work had exploded. Sana felt less angry about the scooter than about not receiving even one message. 'I start doubting everything,' she admitted. Nikhil wanted to argue that his intentions were good, but he stopped and listened. He apologised for the silence, paid for the petrol, and suggested a shared note on their phones for borrowed items, bills, and promises with timings. For the next few weeks he sent brief updates whenever plans slipped, even when the news was inconvenient. Sana noticed, and slowly relaxed. Trust did not return because of one grand speech. It returned through small, verifiable acts repeated until her nervous system believed him again. Reliability, offered consistently, is a quiet form of love.",
+    "summary": "A small broken promise about money and time becomes a chance to rebuild trust through transparency.",
+    "life_stages": ["dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["trust", "money", "communication"],
+    "tags": ["promises", "reliability", "transparency"],
+    "language": {
+      "en": {
+        "title": "The Borrowed Scooter and a Promise",
+        "summary": "A small broken promise about money and time becomes a chance to rebuild trust through transparency."
+      },
+      "hinglish": {
+        "title": "Udhar Ka Scooter Aur Ek Vaada",
+        "summary": "Paise aur time ko lekar toota ek chhota vaada transparency se bharosa dobara banane ka mauka banta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on keeping small promises rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise keeping small promises with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what keeping small promises looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-006", "trust-004", "trust-003"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-002",
+    "slug": "trust-002",
+    "type": "story",
+    "title": "Trust After a Hidden Loan",
+    "body": "When Divya discovered that Sameer had taken a personal loan to help his cousin, she felt the ground shift. They had agreed to discuss any borrowing, especially with a home loan already running. Sameer said he had feared disappointing both his family and her. Divya needed time before she could talk without shaking. Over several evenings, they laid out every number together, called the bank to understand repayment options, and told the cousin clearly that no further help was possible. Sameer also agreed to a monthly money review and a rule that neither would lend, borrow, or guarantee above an agreed amount without the other's consent. Divya did not pretend to feel fine quickly. Some months she still checked statements with a tight chest, and Sameer answered questions patiently instead of calling her suspicious. Trust after secrecy is rebuilt slowly, through full information, shared control, and respect for the hurt person's pace.",
+    "summary": "A couple faces a secret loan with honesty, a repayment plan, and new agreements about shared money decisions.",
+    "life_stages": ["established", "parents", "rebuild"],
+    "relationship_contexts": ["married", "couple", "family"],
+    "themes": ["trust", "money", "family_inlaws"],
+    "tags": ["secrecy", "money", "loans", "rebuilding"],
+    "language": {
+      "en": {
+        "title": "Trust After a Hidden Loan",
+        "summary": "A couple faces a secret loan with honesty, a repayment plan, and new agreements about shared money decisions."
+      },
+      "hinglish": {
+        "title": "Chhupe hue Loan Ke Baad Bharosa",
+        "summary": "Ek couple chhupe hue loan ka saamna imaandari, repayment plan aur paiso ke shared faislon ke naye agreements se karta hai."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on rebuilding trust after secrecy rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise rebuilding trust after secrecy with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what rebuilding trust after secrecy looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-005", "trust-004", "trust-001"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-003",
+    "slug": "trust-003",
+    "type": "principle",
+    "title": "Trust Is Built in Small Moments",
+    "body": "Trust is rarely created by one dramatic promise. It grows in small moments: arriving when you said you would, admitting a mistake before it is discovered, answering a message during a difficult day, or remembering what matters to your partner's parents. Each moment sends a signal: you are safe with me, your reality matters, I will not leave you guessing. The opposite also accumulates. Small evasions, forgotten commitments, and dismissive jokes teach a partner to stay guarded. Try this exercise for two weeks. Each day, notice one bid for connection from your partner, perhaps a sigh, a story, or a request for help, and turn towards it with attention. Also keep one small promise exactly as made, and if you cannot, communicate early. At the end of each week, share what increased your sense of safety. Big trust is simply small trust, practised faithfully over time.",
+    "summary": "Everyday reliability, honesty about small things, and turning towards each other create the foundation for big trust.",
+    "life_stages": ["single", "dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple"],
+    "themes": ["trust", "intimacy"],
+    "tags": ["small moments", "reliability", "safety"],
+    "language": {
+      "en": {
+        "title": "Trust Is Built in Small Moments",
+        "summary": "Everyday reliability, honesty about small things, and turning towards each other create the foundation for big trust."
+      },
+      "hinglish": {
+        "title": "Bharosa Chhote Palon Mein Banta Hai",
+        "summary": "Roz ki reliability, chhoti baaton mein imaandari aur ek dusre ki taraf mudna bade bharose ki neev banata hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on small moments of trust rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise small moments of trust with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what small moments of trust looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-006", "trust-001", "trust-008"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-004",
+    "slug": "trust-004",
+    "type": "practice",
+    "title": "The Transparency Agreement",
+    "body": "Transparency works best when it is agreed, not demanded in panic. Sit together and list the areas where surprises hurt most: money and loans, friendships and ex-partners, phone and social media, work travel, and commitments made to family. For each area, decide what will be shared proactively, what is private but not secret, and what would count as a breach. Privacy protects individuality, such as journaling or a friend's confidence. Secrecy hides information that affects the partner's choices or safety. Write the agreement in simple language and revisit it every few months, because life stages change. If trust has been broken, temporary extra openness may help, but it should have a purpose and a review date rather than becoming permanent surveillance. The aim is not control. It is a shared map of honesty that lets both people relax, knowing where the boundaries are and that they will be honoured.",
+    "summary": "A practical way for couples to agree on what will be shared about money, friendships, phones, and family commitments.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "rebuild"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["trust", "boundaries", "digital_habits"],
+    "tags": ["transparency", "agreements", "privacy", "secrecy"],
+    "language": {
+      "en": {
+        "title": "The Transparency Agreement",
+        "summary": "A practical way for couples to agree on what will be shared about money, friendships, phones, and family commitments."
+      },
+      "hinglish": {
+        "title": "Transparency Ka Agreement",
+        "summary": "Couples ke liye paiso, doston, phone aur family commitments par kya share hoga, is par agree karne ka practical tareeka."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on agreed transparency rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise agreed transparency with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what agreed transparency looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-008", "trust-002", "trust-001"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-005",
+    "slug": "trust-005",
+    "type": "practice",
+    "title": "Rebuilding After a Breach",
+    "body": "Rebuilding after a breach begins with full honesty, offered without trickling details that force your partner to discover pain in instalments. The person who broke trust should answer reasonable questions patiently, take responsibility without blaming stress or family pressure, and understand that remorse must become changed behaviour. Together, identify what made the breach possible: avoidance, fear of conflict, opportunity, or unspoken resentment, and create concrete safeguards. The hurt partner also needs space to grieve, set the pace of closeness, and say what reassurance helps. Agree on regular check-ins so anxiety does not erupt at random moments, and keep them time-bound and respectful. Progress is rarely linear; a song, place, or festival may reopen grief months later. Meet those waves with patience rather than 'I thought we were over this.' If the breach involves ongoing deception or you feel unsafe, seek support from a qualified counsellor or trusted professional. If you feel unsafe or controlled, support is available: Tele-MANAS 14416 for mental health support, emergency 112 in immediate danger, and Women Helpline 181.",
+    "summary": "A step-by-step practice for couples rebuilding trust after lying, secrecy, or a broken agreement.",
+    "life_stages": ["established", "rebuild"],
+    "relationship_contexts": ["married", "couple", "separated"],
+    "themes": ["trust", "conflict_repair", "mental_health_support"],
+    "tags": ["breach", "rebuilding", "honesty", "patience"],
+    "language": {
+      "en": {
+        "title": "Rebuilding After a Breach",
+        "summary": "A step-by-step practice for couples rebuilding trust after lying, secrecy, or a broken agreement."
+      },
+      "hinglish": {
+        "title": "Bharosa Tootne Ke Baad Dobara Banana",
+        "summary": "Jhooth, secrecy ya toote agreement ke baad bharosa dobara banane ke liye step-by-step practice."
+      }
+    },
+    "reading_minutes": 3,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on rebuilding after a breach rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise rebuilding after a breach with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what rebuilding after a breach looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-007", "trust-002", "trust-008"],
+    "safety_flags": ["abuse"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-006",
+    "slug": "trust-006",
+    "type": "prompt",
+    "title": "When Do You Feel Safest With Me?",
+    "body": "Ask each other, slowly and without interruption: 'When do you feel safest with me, and when do you feel least safe?' Listen for specifics. Safety might grow when you explain delays, defend your partner respectfully before family, keep confidences, or stay calm during disagreement. It might shrink when jokes are made at their expense, phones are hidden suddenly, or promises to parents are made without discussion. The listener should reflect what they heard and thank the speaker for the honesty, even if some of it stings. Then each person chooses one behaviour to do more of and one to reduce over the next fortnight. If you are single, reflect on what safety has felt like in past relationships and friendships, and what you want to offer and receive. Trust deepens when safety is not assumed but studied, named, and protected together.",
+    "summary": "A tender prompt to learn what builds safety for your partner, and what quietly erodes it.",
+    "life_stages": ["dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["trust", "intimacy", "communication"],
+    "tags": ["safety", "reflection", "vulnerability"],
+    "language": {
+      "en": {
+        "title": "When Do You Feel Safest With Me?",
+        "summary": "A tender prompt to learn what builds safety for your partner, and what quietly erodes it."
+      },
+      "hinglish": {
+        "title": "Mere Saath Kab Sabse Safe Lagta Hai?",
+        "summary": "Ek naram prompt yeh jaanne ke liye ki partner ke liye safety kya banata hai aur kya use chupchaap kam karta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on emotional safety rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise emotional safety with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what emotional safety looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-003", "trust-001", "trust-008"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-007",
+    "slug": "trust-007",
+    "type": "prompt",
+    "title": "What Would Repair Look Like?",
+    "body": "When trust is shaken, 'just trust me' helps nobody. Instead, the hurt partner can reflect on this question: 'What would repair actually look like for me over the next month?' Answers might include proactive updates, shared access to specific information for a while, couples counselling, clear boundaries with a third person, or simply consistent kindness without pressure to 'move on'. Write your needs as observable actions rather than tests your partner must guess. Then share them calmly and invite discussion about what is workable, what needs adjustment, and how you will both know progress is happening. The other partner should listen fully before negotiating, and avoid treating every request as punishment. Some needs may reveal deeper grief that actions alone cannot soothe, and that deserves compassion too. Repair becomes possible when expectations are spoken, agreed, and reviewed, instead of living as silent hope on one side and silent fear on the other.",
+    "summary": "A prompt for hurt partners to describe the actions, not just words, that would help trust grow again.",
+    "life_stages": ["established", "rebuild"],
+    "relationship_contexts": ["married", "couple", "separated"],
+    "themes": ["trust", "conflict_repair"],
+    "tags": ["repair", "needs", "actions", "expectations"],
+    "language": {
+      "en": {
+        "title": "What Would Repair Look Like?",
+        "summary": "A prompt for hurt partners to describe the actions, not just words, that would help trust grow again."
+      },
+      "hinglish": {
+        "title": "Repair Kaisa Dikhna Chahiye?",
+        "summary": "Dard mein hue partner ke liye un actions ko batane ka prompt, sirf shabdon ko nahi, jo bharosa dobara badhayein."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on defining repair rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise defining repair with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what defining repair looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-005", "trust-008", "trust-004"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "trust-008",
+    "slug": "trust-008",
+    "type": "myth_fact",
+    "title": "Myth: Trust Means No Questions",
+    "body": "Myth: If you trusted me, you would never ask questions, check anything, or need reassurance. Fact: Trust and verification can coexist, especially after a breach or during stressful seasons like job loss, long distance, or caring for ill parents. Respectful questions, answered honestly, often strengthen confidence. What damages trust is not the question itself but contempt, interrogation, or using information to control. Equally, refusing all transparency while demanding blind faith can protect secrecy rather than the relationship. Healthy couples negotiate what openness looks like, revisit it as trust grows, and distinguish privacy from hiding. A partner who is trustworthy usually understands that reassurance is not an insult; it is part of care. And a partner who asks questions can do so kindly, accept honest answers, and notice consistent behaviour over time. Trust is not the absence of doubt. It is the presence of honesty strong enough to meet doubt with light.",
+    "summary": "Healthy trust allows respectful questions and verification; demanding blind faith often protects secrecy, not love.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "long_distance"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["trust", "boundaries", "long_distance"],
+    "tags": ["myth", "questions", "verification", "reassurance"],
+    "language": {
+      "en": {
+        "title": "Myth: Trust Means No Questions",
+        "summary": "Healthy trust allows respectful questions and verification; demanding blind faith often protects secrecy, not love."
+      },
+      "hinglish": {
+        "title": "Myth: Bharosa Matlab Koi Sawaal Nahi",
+        "summary": "Healthy bharosa izzat bhare sawaal aur verification ki jagah deta hai; andha vishwas maangna aksar secrecy ko bachata hai, pyaar ko nahi."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on trust and questions rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise trust and questions with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what trust and questions looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["trust-004", "trust-007", "trust-006"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-001",
+    "slug": "jealousy-001",
+    "type": "story",
+    "title": "The Colleague's Name at Dinner",
+    "body": "Rahul noticed he went quiet whenever Ananya mentioned her colleague Vikram, who often stayed late with her team during a product launch. One evening he said, more sharply than intended, 'You seem happier at office than at home.' Ananya felt accused and defensive. After a pause, Rahul tried again: 'I think I am jealous, and underneath that I feel left out. We barely talk except about bills and your mother's appointments.' Ananya softened. She explained the project pressure, reassured him about clear boundaries at work, and admitted she missed their old walks too. They agreed to protect two evenings a week without phones and to speak earlier when distance crept in. Jealousy did not make Rahul a bad partner, nor did Ananya's friendships make her disloyal. The feeling was information about a neglected bond. Named honestly and met with reassurance, it led them back towards each other instead of into surveillance.",
+    "summary": "A husband's jealousy about a work colleague becomes a conversation about loneliness rather than accusation.",
+    "life_stages": ["newlywed", "established"],
+    "relationship_contexts": ["married", "couple"],
+    "themes": ["jealousy", "communication", "intimacy"],
+    "tags": ["jealousy", "colleagues", "loneliness", "reassurance"],
+    "language": {
+      "en": {
+        "title": "The Colleague's Name at Dinner",
+        "summary": "A husband's jealousy about a work colleague becomes a conversation about loneliness rather than accusation."
+      },
+      "hinglish": {
+        "title": "Dinner Par Colleague Ka Naam",
+        "summary": "Ek pati ki work colleague ko lekar jealousy ilzaam ke bajay akelapan par baatcheet ban jaati hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on jealousy as information rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise jealousy as information with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what jealousy as information looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-008", "jealousy-003", "jealousy-005"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-002",
+    "slug": "jealousy-002",
+    "type": "principle",
+    "title": "Jealousy Is a Signal, Not a Verdict",
+    "body": "Jealousy arrives uninvited: a partner laughing with someone else, an old photograph, a late reply during travel. The feeling itself is a signal, not a verdict on your partner's character or your worth. It may point to insecurity, past hurt, unmet needs for attention, or occasionally a real boundary concern that deserves discussion. What matters is the response. Accusations, phone checking, and restrictions usually increase distance and fear. Curiosity and honest speech do the opposite. Try this exercise when jealousy spikes. Name the feeling, the story your mind is telling, and the need underneath, such as reassurance, inclusion, or clearer agreements. Then choose one respectful action: ask a question, request time together, or soothe yourself before speaking. Over time, you learn that a feeling can be honoured without being obeyed. That distinction protects both your dignity and your partner's freedom.",
+    "summary": "Feeling jealous does not prove betrayal or make you a bad person; how you respond is what shapes the relationship.",
+    "life_stages": ["single", "dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple"],
+    "themes": ["jealousy", "trust", "mental_health_support"],
+    "tags": ["jealousy", "insecurity", "signals", "self-regulation"],
+    "language": {
+      "en": {
+        "title": "Jealousy Is a Signal, Not a Verdict",
+        "summary": "Feeling jealous does not prove betrayal or make you a bad person; how you respond is what shapes the relationship."
+      },
+      "hinglish": {
+        "title": "Jealousy Ek Signal Hai, Faisla Nahi",
+        "summary": "Jealous mehsoos karna na dhokhe ka saboot hai, na aapko bura insaan banata hai; aap kaise respond karte hain, wahi rishte ko shape karta hai."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on jealousy as a signal rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise jealousy as a signal with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what jealousy as a signal looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-005", "jealousy-008", "jealousy-003"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-003",
+    "slug": "jealousy-003",
+    "type": "practice",
+    "title": "The Jealousy Pause Plan",
+    "body": "When jealousy surges, your body often reacts before your mind can think. First, pause for ten minutes: step away, breathe slowly, splash water on your face, and avoid sending accusatory messages in the heat of the moment. Second, separate facts from stories. Write what you actually know, what you are imagining, and what else could explain the situation, such as traffic, work pressure, or a dead phone battery. Third, identify the need beneath the fear, perhaps reassurance, clarity about boundaries, or more quality time. Fourth, make a kind, specific request: 'I felt insecure when I could not reach you. Could we agree on a quick message during late work nights?' Finally, notice how your partner responds over time and let consistent behaviour update your fears. Practise this plan when calm, and share it with your partner so they understand the pause as care, not punishment.",
+    "summary": "A practical plan to calm a jealousy spike, check facts, and ask for reassurance without accusation.",
+    "life_stages": ["dating", "engaged", "newlywed", "established", "long_distance"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["jealousy", "trust", "communication"],
+    "tags": ["jealousy", "pause", "facts", "reassurance"],
+    "language": {
+      "en": {
+        "title": "The Jealousy Pause Plan",
+        "summary": "A practical plan to calm a jealousy spike, check facts, and ask for reassurance without accusation."
+      },
+      "hinglish": {
+        "title": "Jealousy Pause Plan",
+        "summary": "Jealousy ke spike ko shaant karne, facts check karne aur bina ilzaam reassurance maangne ka practical plan."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on calming jealousy spikes rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise calming jealousy spikes with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what calming jealousy spikes looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-008", "jealousy-001", "jealousy-005"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-004",
+    "slug": "jealousy-004",
+    "type": "practice",
+    "title": "Care or Control? A Honest Check",
+    "body": "Care respects freedom; control restricts it. Care sounds like concern, honest conversation, and agreements both partners freely choose. Control sounds like monitoring phones or location, deciding clothes or friendships, isolating someone from family, threats, or punishment when rules are broken. Jealousy never justifies control, and love does not require surrendering your safety or identity. If you recognise controlling behaviour in yourself, take responsibility, stop the behaviour, and seek support to change. If you are experiencing control, please know it is not your fault and help exists. You can contact Tele-MANAS on 14416 for mental health support, call emergency 112 if you are in immediate danger, or reach the Women Helpline on 181. Consider telling a trusted person and making a safety plan. A healthy relationship makes both people more free, honest, and themselves, not smaller, frightened, or constantly watched.",
+    "summary": "How to tell the difference between loving concern and controlling behaviour, and what to do if control is present.",
+    "life_stages": ["single", "dating", "engaged", "newlywed", "established", "rebuild"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple", "separated"],
+    "themes": ["jealousy", "boundaries", "trust"],
+    "tags": ["control", "care", "safety", "boundaries"],
+    "language": {
+      "en": {
+        "title": "Care or Control? A Honest Check",
+        "summary": "How to tell the difference between loving concern and controlling behaviour, and what to do if control is present."
+      },
+      "hinglish": {
+        "title": "Care Ya Control? Ek Imaandaar Check",
+        "summary": "Pyaar bhari chinta aur controlling behaviour mein farq kaise pehchanein, aur control ho toh kya karein."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on care versus control rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise care versus control with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what care versus control looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-007", "jealousy-008", "jealousy-006"],
+    "safety_flags": ["abuse"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-005",
+    "slug": "jealousy-005",
+    "type": "prompt",
+    "title": "What Is My Jealousy Protecting?",
+    "body": "Find a quiet moment and write without censoring: 'When I feel jealous, what am I most afraid will happen?' Perhaps you fear being replaced, humiliated before family, losing financial security, or repeating a past betrayal. Then ask: 'When did I first learn this fear?' and 'What do I need now that I have not asked for directly?' Notice whether the need is reassurance, clearer boundaries, more affection, help with workload, or healing from an older wound your current partner did not cause. Share only what feels safe and useful, using 'I' language rather than accusations. Your partner's role is to listen with empathy, not to accept blame for every feeling. If jealousy is intense, frequent, or linked to past trauma, consider support from a qualified counsellor. Understanding what jealousy protects turns a shaming emotion into a doorway for self-knowledge, honest requests, and gentler care for yourself.",
+    "summary": "A reflective prompt to explore the fear, memory, or unmet need hiding beneath jealous feelings.",
+    "life_stages": ["single", "dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple"],
+    "themes": ["jealousy", "mental_health_support", "trust"],
+    "tags": ["jealousy", "fear", "reflection", "needs"],
+    "language": {
+      "en": {
+        "title": "What Is My Jealousy Protecting?",
+        "summary": "A reflective prompt to explore the fear, memory, or unmet need hiding beneath jealous feelings."
+      },
+      "hinglish": {
+        "title": "Meri Jealousy Kya Bacha Rahi Hai?",
+        "summary": "Jealous feelings ke peeche chhupe darr, yaad ya unmet need ko samajhne ka reflective prompt."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "deep",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on understanding jealousy rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise understanding jealousy with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what understanding jealousy looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-002", "jealousy-008", "jealousy-003"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-006",
+    "slug": "jealousy-006",
+    "type": "prompt",
+    "title": "Agreements That Help Us Feel Secure",
+    "body": "Jealousy often grows in ambiguity, where each partner follows unspoken rules from their own family or past. Use this prompt together: 'What agreements would help us both feel secure and free?' Discuss friendships with colleagues, contact with ex-partners, social media behaviour, late-night messaging, and how you will handle attention from others at weddings or office parties. Aim for agreements that are mutual, realistic, and respectful of both people's dignity and culture. Notice the difference between a boundary you set for yourself and a rule imposed to control the other. Write down what you decide and review it after a month, adjusting with experience rather than treating it as a contract for punishment. Also ask what reassurance looks like for each of you, because people differ. Clear, freely chosen agreements reduce guessing, and guessing is where jealousy thrives. Security built together feels very different from surveillance imposed alone.",
+    "summary": "A prompt for couples to design fair, mutual agreements about friendships, exes, and social media.",
+    "life_stages": ["dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["jealousy", "boundaries", "digital_habits"],
+    "tags": ["agreements", "friendships", "social media", "security"],
+    "language": {
+      "en": {
+        "title": "Agreements That Help Us Feel Secure",
+        "summary": "A prompt for couples to design fair, mutual agreements about friendships, exes, and social media."
+      },
+      "hinglish": {
+        "title": "Security Dene Wale Agreements",
+        "summary": "Couples ke liye doston, exes aur social media par fair, mutual agreements banane ka prompt."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on security agreements rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise security agreements with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what security agreements looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-007", "jealousy-004", "jealousy-008"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-007",
+    "slug": "jealousy-007",
+    "type": "myth_fact",
+    "title": "Myth: Jealousy Proves Love",
+    "body": "Myth: If someone is jealous, possessive, and constantly checking on you, it proves how much they love you. Fact: Jealous feelings are human, but controlling behaviour is not love. Monitoring phones, restricting friendships, demanding passwords, threatening harm, or punishing a partner for normal independence are warning signs, even when wrapped in romantic language from films or family sayings. Real care protects dignity and freedom. It can say, 'I feel insecure, can we talk?' without surveillance or fear. If you are experiencing control or feel unsafe, support is available: Tele-MANAS 14416 for mental health support, emergency 112 in immediate danger, and Women Helpline 181. If you recognise controlling patterns in yourself, seek help to change them; accountability is a form of care. Love should make your world larger and safer, not narrower and more frightening. Choose, and demand, the kind of love that respects the whole person.",
+    "summary": "Possessiveness and monitoring are not proof of love; respect, trust, and freedom are healthier signs of care.",
+    "life_stages": ["single", "dating", "engaged", "newlywed"],
+    "relationship_contexts": ["solo", "dating", "premarital", "married", "couple"],
+    "themes": ["jealousy", "boundaries", "trust"],
+    "tags": ["myth", "possessiveness", "control", "love"],
+    "language": {
+      "en": {
+        "title": "Myth: Jealousy Proves Love",
+        "summary": "Possessiveness and monitoring are not proof of love; respect, trust, and freedom are healthier signs of care."
+      },
+      "hinglish": {
+        "title": "Myth: Jealousy Pyaar Ka Saboot Hai",
+        "summary": "Possessiveness aur monitoring pyaar ka saboot nahi hain; izzat, bharosa aur azaadi care ki healthy nishaniyan hain."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "moderate",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on jealousy is not proof of love rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise jealousy is not proof of love with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what jealousy is not proof of love looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-004", "jealousy-008", "jealousy-006"],
+    "safety_flags": ["abuse"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  },
+  {
+    "id": "jealousy-008",
+    "slug": "jealousy-008",
+    "type": "script",
+    "title": "Words to Ask for Reassurance",
+    "body": "Asking for reassurance can feel exposing, especially if you were taught to hide insecurity. Try these words: 'I trust you, and I noticed I felt jealous when I saw the photos from your office party. I think I am missing feeling chosen by you. Could we plan an evening together this week?' If a specific boundary matters, say: 'It would help me if we agreed to tell each other about one-to-one plans with ex-partners. Would that feel fair to you too?' Notice the structure: feeling, need, and a request that invites agreement rather than obedience. If your partner shares jealousy, you can respond: 'Thank you for telling me honestly. You matter to me, and I want us to find what helps us both feel secure.' Vulnerability offered with respect usually brings partners closer. It turns a private spiral of fear into a shared problem you can solve with kindness.",
+    "summary": "Exact, vulnerable words to share jealousy and ask for reassurance without accusing or controlling.",
+    "life_stages": ["dating", "engaged", "newlywed", "established"],
+    "relationship_contexts": ["dating", "premarital", "married", "couple"],
+    "themes": ["jealousy", "communication", "trust"],
+    "tags": ["reassurance", "vulnerability", "scripts", "jealousy"],
+    "language": {
+      "en": {
+        "title": "Words to Ask for Reassurance",
+        "summary": "Exact, vulnerable words to share jealousy and ask for reassurance without accusing or controlling."
+      },
+      "hinglish": {
+        "title": "Reassurance Maangne Ke Shabd",
+        "summary": "Jealousy share karne aur bina ilzaam ya control ke reassurance maangne ke exact, vulnerable shabd."
+      }
+    },
+    "reading_minutes": 2,
+    "difficulty": "gentle",
+    "coach_cache": {
+      "key_takeaways": [
+        "Focus on asking for reassurance rather than blame or mind-reading.",
+        "Small, consistent actions build safety over time.",
+        "Both partners' dignity, freedom and pace deserve respect."
+      ],
+      "common_user_questions": [
+        "How do I practise asking for reassurance with my partner?",
+        "What if my partner reacts defensively when I try this?",
+        "How do I know if this is a pattern we need help with?"
+      ],
+      "coach_talking_points": [
+        "Explore what asking for reassurance looks like in the user's specific context, including family and cultural pressures.",
+        "Normalise the feelings involved while separating feelings from harmful behaviour.",
+        "Help the user choose one small, concrete next step for this week."
+      ],
+      "do": [
+        "Use calm, specific, kind language.",
+        "Listen fully and reflect back what you heard.",
+        "Follow through on small agreements consistently."
+      ],
+      "dont": [
+        "Don't use labels, threats, or silent punishment.",
+        "Don't demand instant change or forgiveness."
+      ]
+    },
+    "related_ids": ["jealousy-003", "jealousy-001", "jealousy-005"],
+    "safety_flags": ["none"],
+    "source": "ai_generated",
+    "version": 1,
+    "review_status": "needs_human_review"
+  }
+]

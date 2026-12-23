@@ -7,13 +7,15 @@
     ".": "./src/index.ts",
     "./engine": "./src/engine/index.ts",
     "./content": "./src/content/index.ts",
-    "./insight": "./src/insight.ts"
+    "./insight": "./src/insight.ts",
+    "./content/feed": "./src/content/feed.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
-    "check:engine": "node --experimental-strip-types scripts/check-engine.ts"
+    "check:engine": "node --experimental-strip-types scripts/check-engine.ts",
+    "check:feed": "python3 scripts/validate-feed.py"
   },
   "dependencies": {
     "zod": "^4.1.0"

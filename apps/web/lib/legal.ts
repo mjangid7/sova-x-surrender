@@ -27,3 +27,38 @@ export function legalDetails(env: Record<string, string | undefined> = process.e
     updated: "19 December 2026",
   };
 }
+
+/** The environment variables behind each legal detail, for error messages. */
+const LEGAL_ENV = {
+  entity: "LEGAL_ENTITY_NAME",
+  address: "LEGAL_ADDRESS",
+  officerName: "GRIEVANCE_OFFICER_NAME",
+  officerEmail: "GRIEVANCE_OFFICER_EMAIL",
+} as const;
+
+/**
+ * The legal details still showing a bracketed placeholder, as the environment
+ * variables that would fill them. A value the operator set to bracketed text
+ * counts too: either way the page would ship a placeholder.
+ */
+export function legalPlaceholders(env: Record<string, string | undefined> = process.env): string[] {
+  const details = legalDetails(env);
+  return (Object.keys(LEGAL_ENV) as (keyof typeof LEGAL_ENV)[])
+    .filter((field) => /^\[.*\]$/.test(details[field].trim()))
+    .map((field) => LEGAL_ENV[field]);
+}
+
+/**
+ * Fail closed in production: a deploy must not ship privacy, terms or
+ * grievance pages with bracketed placeholders where the company and the
+ * grievance officer belong. Wired into `readConfig` (lib/config.ts), where
+ * the other production requirements are checked; local and test runs keep
+ * the visible placeholders.
+ */
+export function assertLegalDetails(env: Record<string, string | undefined> = process.env): void {
+  const missing = legalPlaceholders(env);
+  if (missing.length)
+    throw new Error(
+      `Legal details are still placeholders in production; set ${missing.join(", ")}`,
+    );
+}
