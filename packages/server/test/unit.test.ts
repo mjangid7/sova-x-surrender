@@ -111,6 +111,46 @@ describe("loadConfig", () => {
   it("rejects an unknown environment name", () => {
     expect(() => loadConfig(from({ SOVA_ENV: "prod" }))).toThrow(/local, staging or production/);
   });
+
+  it("rejects malformed numeric caps instead of silently disabling them", () => {
+    expect(() => loadConfig(from({ AI_GLOBAL_DAILY_USD: "fifty" }))).toThrow(
+      /AI_GLOBAL_DAILY_USD must be a number/,
+    );
+    expect(() => loadConfig(from({ COACH_DAILY_LIMIT: "0" }))).toThrow(
+      /COACH_DAILY_LIMIT must be a number >= 1/,
+    );
+    expect(loadConfig(from({ AI_GLOBAL_DAILY_USD: "0" })).aiGlobalDailyUsd).toBe(0);
+  });
+
+  it("requires https URLs and real secret lengths when deployed", () => {
+    const deployed = {
+      SOVA_ENV: "staging",
+      SUPABASE_URL: "http://db.example.com",
+      COACH_DB_URL: "postgresql://coach_service:x@db.example.com/postgres",
+      MEDIATOR_DB_URL: "postgresql://mediator_service:x@db.example.com/postgres",
+      MATCH_DB_URL: "postgresql://match_service:x@db.example.com/postgres",
+      SUPABASE_DB_URL: "postgresql://postgres:x@db.example.com/postgres",
+      SUPABASE_SERVICE_ROLE_KEY: "service-role-key",
+      SUPABASE_ANON_KEY: "anon-key",
+      OTP_HASH_PEPPER: "short",
+      MESSAGE_KEYS: "k1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      SITE_URL: "https://sova.example.com",
+      BILLING_WEBHOOK_SECRET: "aaaaaaaaaaaaaaaaaaaa",
+      JOB_SECRET: "bbbbbbbbbbbbbbbbbbbb",
+    };
+    expect(() => loadConfig(from(deployed))).toThrow(/SUPABASE_URL must be an https URL/);
+    expect(() => loadConfig(from({ ...deployed, SUPABASE_URL: "https://db.example.com" }))).toThrow(
+      /OTP_HASH_PEPPER must be at least 16 characters/,
+    );
+    const ok = loadConfig(
+      from({
+        ...deployed,
+        SUPABASE_URL: "https://db.example.com",
+        OTP_HASH_PEPPER: "cccccccccccccccccccc",
+      }),
+    );
+    expect(ok.environment).toBe("staging");
+  });
 });
 
 describe("reportingLogger", () => {
